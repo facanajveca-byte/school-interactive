@@ -1,0 +1,285 @@
+{
+  "exerciseId": "BIO_12_12",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 12 – Mehaničko i hemijsko varenje",
+  "instructions": "Hrana se obrađuje na dva načina: mehanički (usitnjavanjem) i hemijski (razlaganjem pomoću enzima). Uporedi ih.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "simulation",
+          "renderer": "svg-states",
+          "instructions": "Pritisni „Posle obrade“ i uporedi šta se desilo levo, a šta desno.",
+          "initialState": "before",
+          "controls": [
+            "restart"
+          ],
+          "states": [
+            {
+              "id": "before",
+              "label": "Pre obrade",
+              "description": "Levo je veliki komad hrane. Desno je složena materija iz hrane (na primer skrob) – lanac od mnogo delova – i enzim.",
+              "values": {
+                "mech": "Veliki komad hrane",
+                "chem": "Složena materija i enzim"
+              }
+            },
+            {
+              "id": "after",
+              "label": "Posle obrade",
+              "description": "Mehanička obrada samo usitnjava hranu: komadi su manji, ali su od iste materije. Hemijska obrada pomoću enzima razlaže složene materije na nove, jednostavnije materije, koje mogu da se usvoje.",
+              "values": {
+                "mech": "Manji komadi – ista materija",
+                "chem": "Nove, jednostavnije materije"
+              }
+            }
+          ],
+          "infoFields": [
+            {
+              "id": "mech",
+              "label": "Mehanička obrada"
+            },
+            {
+              "id": "chem",
+              "label": "Hemijska obrada"
+            }
+          ],
+          "speeds": [
+            {
+              "id": "normal",
+              "label": "Normalno",
+              "duration": 1000
+            }
+          ],
+          "autoPause": 2000,
+          "text": {
+            "auto": "Pokreni",
+            "stop": "Pauziraj",
+            "restart": "Vrati na početak"
+          },
+          "rendererOptions": {
+            "image": "images/mechanical-chemical.svg",
+            "alt": "Levo mehanička obrada: veliki komad hrane se deli na manje komade iste materije. Desno hemijska obrada: enzim razlaže lanac složene materije na pojedinačne, jednostavnije materije."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "label": "Razvrstaj",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Za svaki proces izaberi vrstu obrade hrane.",
+          "categories": [
+            {
+              "id": "mechanical",
+              "label": "Mehanička obrada"
+            },
+            {
+              "id": "chemical",
+              "label": "Hemijska obrada"
+            },
+            {
+              "id": "physical",
+              "label": "Fizička obrada (bez enzima)"
+            }
+          ],
+          "items": [
+            {
+              "id": "incisors",
+              "label": "Seckanje hrane sekutićima",
+              "answer": "mechanical",
+              "explanation": "Sekutići seku hranu na manje komade – to je mehanička obrada."
+            },
+            {
+              "id": "canines",
+              "label": "Kidanje hrane očnjacima",
+              "answer": "mechanical",
+              "explanation": "Očnjaci kidaju hranu – mehanička obrada."
+            },
+            {
+              "id": "molars",
+              "label": "Mlevenje hrane kutnjacima",
+              "answer": "mechanical",
+              "explanation": "Kutnjaci melju hranu – mehanička obrada."
+            },
+            {
+              "id": "churn",
+              "label": "Mešanje hrane pokretima želuca",
+              "answer": "mechanical",
+              "explanation": "Mišići želuca mešaju i gnječe hranu – mehanička obrada."
+            },
+            {
+              "id": "saliva",
+              "label": "Delovanje enzima iz pljuvačke",
+              "answer": "chemical",
+              "explanation": "Enzim iz pljuvačke razlaže skrob – hemijska obrada."
+            },
+            {
+              "id": "gastric",
+              "label": "Delovanje enzima želudačnog soka",
+              "answer": "chemical",
+              "explanation": "Enzimi želudačnog soka razlažu belančevine – hemijska obrada."
+            },
+            {
+              "id": "pancreas",
+              "label": "Delovanje enzima pankreasa",
+              "answer": "chemical",
+              "explanation": "Enzimi pankreasa razlažu skrob, belančevine i masti – hemijska obrada."
+            },
+            {
+              "id": "bile",
+              "label": "Usitnjavanje kapljica masti dejstvom žuči",
+              "answer": "physical",
+              "explanation": "Žuč nije enzim: ona samo fizički usitnjava kapljice masti na manje, a ne razlaže ih na nove materije."
+            }
+          ],
+          "shuffle": true,
+          "text": {
+            "itemsHeading": "Procesi",
+            "categoriesHeading": "Vrsta obrade",
+            "placeholder": "Izaberi vrstu obrade",
+            "hint": "Izaberi proces sa leve strane, a zatim vrstu obrade sa desne strane. Proces možeš i da prevučeš."
+          }
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "label": "Gde se šta događa? (za peticu)",
+      "intro": "U istom organu hrana se često obrađuje i mehanički i hemijski. Za svaki organ označi sve što se u njemu događa.",
+      "parts": [
+        {
+          "type": "multi-select",
+          "question": "Šta se događa u usnoj duplji?",
+          "shuffle": true,
+          "statements": [
+            {
+              "text": "Zubi usitnjavaju hranu (mehanička obrada).",
+              "correct": true,
+              "explanation": "Zubi seku, kidaju i melju hranu."
+            },
+            {
+              "text": "Enzim iz pljuvačke počinje razlaganje skroba (hemijska obrada).",
+              "correct": true,
+              "explanation": "Hemijsko varenje skroba počinje već u usnoj duplji."
+            },
+            {
+              "text": "Jezik meša hranu sa pljuvačkom (mehanička obrada).",
+              "correct": true,
+              "explanation": "Mešanje je mehanička obrada."
+            },
+            {
+              "text": "Žuč usitnjava kapljice masti.",
+              "correct": false,
+              "explanation": "Žuč dospeva tek u dvanaestopalačno crevo."
+            }
+          ]
+        },
+        {
+          "type": "multi-select",
+          "question": "Šta se događa u želucu?",
+          "shuffle": true,
+          "statements": [
+            {
+              "text": "Mišići želuca mešaju i gnječe hranu (mehanička obrada).",
+              "correct": true,
+              "explanation": "Pokreti želuca mešaju hranu sa želudačnim sokom."
+            },
+            {
+              "text": "Enzimi želudačnog soka razlažu belančevine (hemijska obrada).",
+              "correct": true,
+              "explanation": "U želucu počinje hemijsko varenje belančevina."
+            },
+            {
+              "text": "Zubi melju hranu.",
+              "correct": false,
+              "explanation": "Zubi su u usnoj duplji, a ne u želucu."
+            },
+            {
+              "text": "Usvajaju se gotovo sve hranljive materije.",
+              "correct": false,
+              "explanation": "Hranljive materije se uglavnom usvajaju u tankom crevu."
+            }
+          ]
+        },
+        {
+          "type": "multi-select",
+          "question": "Šta se događa u tankom crevu?",
+          "shuffle": true,
+          "statements": [
+            {
+              "text": "Enzimi pankreasa i creva završavaju varenje (hemijska obrada).",
+              "correct": true,
+              "explanation": "U tankom crevu se završava hemijsko varenje."
+            },
+            {
+              "text": "Žuč usitnjava kapljice masti (fizička obrada, bez enzima).",
+              "correct": true,
+              "explanation": "Žuč usitnjava masti, a enzimi ih zatim razlažu."
+            },
+            {
+              "text": "Mišići creva mešaju sadržaj i guraju ga dalje.",
+              "correct": true,
+              "explanation": "Pokreti creva mešaju i potiskuju sadržaj – i to je mehanička obrada."
+            },
+            {
+              "text": "Zubi usitnjavaju hranu.",
+              "correct": false,
+              "explanation": "Zubi su samo u usnoj duplji."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Proveri razumevanje",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Šta se dešava sa hranom tokom mehaničke obrade?",
+              "options": [
+                "Razlaže se na nove, jednostavnije materije.",
+                "Usitnjava se, ali ostaje ista materija.",
+                "Odmah se usvaja u krv."
+              ],
+              "explanation": "Mehanička obrada samo menja veličinu komada, a ne sastav hrane.",
+              "correct": 1
+            },
+            {
+              "question": "Šta je potrebno za hemijsku obradu hrane?",
+              "options": [
+                "Enzimi",
+                "Samo zubi",
+                "Samo žuč"
+              ],
+              "explanation": "Enzimi razlažu složene materije na jednostavnije.",
+              "correct": 0
+            },
+            {
+              "question": "Zašto je korisno dobro sažvakati hranu?",
+              "options": [
+                "Zato što žvakanje stvara enzime u zubima.",
+                "Zato što se sažvakana hrana ne mora variti.",
+                "Manje komade enzimi lakše i brže razlažu."
+              ],
+              "explanation": "Usitnjena hrana ima veću površinu, pa enzimi brže deluju.",
+              "correct": 2
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}

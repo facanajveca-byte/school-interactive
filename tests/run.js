@@ -1825,6 +1825,175 @@ await test('BIO_12_11 large intestine: water absorbed, feces formed, E. coli, no
   expect(answerPanelQuiz(visiblePanel(p), mc.map((q) => q.correct)) === `${mc.length}/${mc.length}`, 'large intestine quiz');
 });
 
+// ---------------------------------------------------------------- BIO_12 extension, phase 2
+const orderPanel = (panel, part) => {
+  part.correctOrder.map((id) => part.items.find((i) => i.id === id).label).forEach((label, t) => {
+    for (let guard = 0; guard < 12; guard += 1) {
+      const items = [...panel.querySelectorAll('.ord-item')];
+      const idx = items.findIndex((el) => el.textContent.includes(label));
+      if (idx <= t) break;
+      items[idx].querySelectorAll('.ord-move')[0].click();
+    }
+  });
+  panel.querySelector('.actions .btn-primary').click();
+  return panel.querySelector('.result .score').textContent;
+};
+const tickCorrect = (p, panel, statements) => {
+  [...panel.querySelectorAll('.msel-row')].forEach((row) => {
+    if (statements.find((x) => row.textContent.includes(x.text)).correct) row.querySelector('.msel-input').click();
+  });
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovor').click();
+  return panel.querySelector('.result .score').textContent;
+};
+const matchAll = (panel, m) => {
+  for (const item of m.items) tapMatch(panel, item.label, m.categories.find((c) => c.id === item.answer).label);
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovore').click();
+  return panel.querySelector('.result .score').textContent;
+};
+
+await test('BIO_12_12 mechanical vs chemical: same substance vs new substances, bile is physical, organs do both', async () => {
+  const p = await open(`${B12}/mechanical-chemical`);
+  const json = await loadJson(`${B12}/mechanical-chemical`);
+  await waitFor(() => p.$('.ss-svg') && p.$$('.sim-state').length === 2);
+  p.click(byText(p.$$('.sim-state'), 'Posle obrade'));
+  expect(p.$('.ss-svg').dataset.state === 'after' && p.text('.sim-info').includes('ista materija') && p.text('.sim-info').includes('jednostavnije'), 'after processing');
+
+  p.click(tab(p, 'Razvrstaj'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 8);
+  const m = partOf(json, 'sort');
+  expect(m.items.find((i) => i.id === 'bile').answer === 'physical', 'bile is physical processing');
+  expect(matchAll(visiblePanel(p), m).includes('8/8'), 'sorting 8/8');
+
+  p.click(tab(p, 'Gde se šta događa? (za peticu)'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.md-part').length === 3);
+  const parts = json.modes.find((x) => x.id === 'where').parts;
+  [...visiblePanel(p).querySelectorAll('.md-part')].forEach((partEl, k) => {
+    const ticked = parts[k].statements.filter((s) => s.correct);
+    expect(ticked.some((s) => s.text.includes('mehanička') || s.text.includes('Mišići')) && ticked.some((s) => s.text.includes('hemijska')), `organ ${k} has both kinds`);
+    expect(tickCorrect(p, partEl, parts[k].statements) === `Tačno označeno: ${parts[k].statements.length}/${parts[k].statements.length}`, `organ ${k}`);
+  });
+});
+
+await test('BIO_12_13 ruminants: one stomach with compartments, food returns to the mouth, order, recognise, mistake', async () => {
+  const p = await open(`${B12}/ruminants`);
+  const json = await loadJson(`${B12}/ruminants`);
+  await waitFor(() => p.$('.pw-figure .hl-svg'));
+  const svgEl = p.$('.pw-figure .hl-svg');
+  const shown = (sel) => [...svgEl.querySelectorAll(sel)].some((g) => p.win.getComputedStyle(g).display !== 'none');
+  const next = () => p.click(byText(p.$$('.pw-controls .btn'), 'Sledeći korak →'));
+  const seen = [svgEl.dataset.step];
+  for (let i = 0; i < 5; i += 1) { next(); seen.push(svgEl.dataset.step); }
+  expect(seen.join() === 'take,swallow1,return,ruminate,swallow2,continue', seen.join());
+  p.click(p.$$('.pw-step')[2]);
+  expect(shown('.f-ret') && !shown('.f-sw1'), 'food returns toward the mouth');
+  expect(svgEl.querySelectorAll('[data-source-id="stomach-outline"]').length === 1, 'one stomach outline');
+
+  p.click(tab(p, 'Poređaj korake'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.ord-item').length === 6);
+  expect(orderPanel(visiblePanel(p), partOf(json, 'order')) === 'Tačno postavljeno: 6/6', 'order');
+
+  p.click(tab(p, 'Prepoznaj preživare'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.msel-input').length === 9);
+  const st = partOf(json, 'which').statements;
+  expect(!st.find((s) => s.text === 'Konj').correct, 'a horse is not a ruminant');
+  expect(tickCorrect(p, visiblePanel(p), st) === 'Tačno označeno: 9/9', 'ruminants 9/9');
+
+  p.click(tab(p, 'Pronađi grešku'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const mc = partOf(json, 'mistake').questions;
+  expect(mc[0].options[mc[0].correct] === 'Krava ima jedan složen želudac koji se sastoji od četiri odeljka.', 'correction');
+  expect(answerPanelQuiz(visiblePanel(p), mc.map((q) => q.correct)) === `${mc.length}/${mc.length}`, 'mistakes');
+});
+
+await test('BIO_12_14 birds: crop and gizzard stones, labeling, find, Venn with the human, checks', async () => {
+  const p = await open(`${B12}/bird-digestion`);
+  const json = await loadJson(`${B12}/bird-digestion`);
+  await waitFor(() => p.$('.pw-figure .hl-svg'));
+  const svgEl = p.$('.pw-figure .hl-svg');
+  p.click(p.$$('.pw-step')[1]);
+  expect(svgEl.dataset.step === 'crop' && p.text('.pw-info').includes('Voljka je proširenje jednjaka') && p.text('.pw-info').includes('Nemaju sve ptice voljku'), 'crop');
+  p.click(p.$$('.pw-step')[2]);
+  expect(p.text('.pw-info').includes('kamenčići') && svgEl.querySelectorAll('[data-source-id="stones"] circle').length >= 3, 'gizzard stones');
+
+  p.click(tab(p, 'Obeleži'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.il-row select').length === 6);
+  let panel = visiblePanel(p);
+  partOf(json, 'label').labels.forEach((l, i) => p.choose(panel.querySelectorAll('.il-row select')[i], l.answer));
+  panel.querySelector('.il-panel .btn-primary').click();
+  expect(panel.querySelector('.result .score').textContent.includes('6/6'), panel.querySelector('.result .score').textContent);
+
+  p.click(tab(p, 'Pronađi na slici'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.pq-svg .pq-target'));
+  panel = visiblePanel(p);
+  const { questions } = partOf(json, 'find');
+  for (let i = 0; i < questions.length; i += 1) {
+    svgClick(p, pqPart(panel, pqAnswer(panel, questions).answer));
+    panel.querySelector('.actions .btn-primary').click();
+  }
+  expect(panel.querySelector('.result .score').textContent === `Tačno iz prvog pokušaja: ${questions.length}/${questions.length}`, 'find');
+
+  p.click(tab(p, 'Uporedi sa čovekom'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.venn-svg'));
+  const venn = partOf(json, 'compare');
+  expect(venn.items.find((i) => i.id === 'teeth').sets.join() === 'human' && venn.items.find((i) => i.id === 'crop').sets.join() === 'bird', 'teeth vs crop');
+
+  p.click(tab(p, 'Proveri razumevanje'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const mc = partOf(json, 'check').questions;
+  expect(answerPanelQuiz(visiblePanel(p), mc.map((q) => q.correct)) === `${mc.length}/${mc.length}`, 'bird quiz');
+});
+
+await test('BIO_12_15 three types: hydra has one opening, sponge has no digestive organs, sort and recognise', async () => {
+  const p = await open(`${B12}/digestive-types`);
+  const json = await loadJson(`${B12}/digestive-types`);
+  await waitFor(() => p.$('.xp-svg') && p.$$('.xp-scenes .seg').length === 3);
+  expect(p.$('.xp-svg [data-source-id="anus-opening"]'), 'tube has an anus');
+  p.click(p.$$('.xp-scenes .seg')[1]);
+  await waitFor(() => p.$('.xp-svg [data-source-id="cavity"]'));
+  expect(!p.$('.xp-svg [data-source-id="anus-opening"]') && p.$$('.xp-svg [data-source-id="mouth-opening"]').length === 1, 'hydra: one opening only');
+  expect(p.text('.xp-info').includes('jednim otvorom'), 'hydra text');
+  p.click(p.$$('.xp-scenes .seg')[2]);
+  await waitFor(() => p.$('.xp-svg [data-source-id="channels"]'));
+  byText(p.$$('.xp-hotspot'), 'Šupljina sa vodom').click();
+  expect(p.text('.xp-info').includes('nije organ za varenje'), 'sponge channels are not a digestive organ');
+
+  p.click(tab(p, 'Razvrstaj životinje'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 10);
+  expect(matchAll(visiblePanel(p), partOf(json, 'sort')).includes('10/10'), 'sort 10/10');
+
+  for (const [label, id] of [['Prepoznaj prema opisu', 'describe'], ['Prepoznaj prema animaciji', 'animation']]) {
+    p.click(tab(p, label));
+    await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+    const mc = partOf(json, id).questions;
+    if (id === 'animation') {
+      const img = visiblePanel(p).querySelector('.mc-qimage');
+      expect(img && /digestion\.svg$/.test(img.getAttribute('src')), 'animation shown without its title');
+    }
+    expect(answerPanelQuiz(visiblePanel(p), mc.map((q) => q.correct)) === `${mc.length}/${mc.length}`, `${id} quiz`);
+  }
+});
+
+await test('BIO_12_16 feeding adaptations: eight animals, matching, structure to function', async () => {
+  const p = await open(`${B12}/feeding-adaptations`);
+  const json = await loadJson(`${B12}/feeding-adaptations`);
+  await waitFor(() => p.$('.xp-svg') && p.$$('.xp-hotspot').length === 8);
+  expect(p.$('.xp-layout.is-wide'), 'wide drawing');
+  svgClick(p, p.$('.xp-svg [data-source-id="butterfly"] rect'));
+  expect(p.text('.xp-info h3') === 'Leptir' && p.text('.xp-info').includes('sisanju nektara'), 'butterfly');
+  byText(p.$$('.xp-hotspot'), 'Komarac').click();
+  expect(p.text('.xp-info').includes('Ženke mnogih vrsta komaraca'), 'mosquito');
+
+  p.click(tab(p, 'Poveži'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 8);
+  expect(matchAll(visiblePanel(p), partOf(json, 'match')).includes('8/8'), 'match 8/8');
+
+  p.click(tab(p, 'Zaključi iz građe'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const mc = partOf(json, 'challenge').questions;
+  expect(mc.every((q) => q.image), 'every challenge has a picture');
+  expect(answerPanelQuiz(visiblePanel(p), mc.map((q) => q.correct)) === `${mc.length}/${mc.length}`, 'challenge');
+});
+
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 
@@ -1931,7 +2100,7 @@ await test('Progress: the final assessment continues after reload and only full 
 await test('All catalog exercises load; no Cyrillic in content', async () => {
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
   const ids = catalog.lessons.flatMap((l) => l.exercises.map((e) => e.id));
-  expect(ids.length >= 33, 'catalog lists BIO_12 to BIO_15');
+  expect(ids.length >= 38, 'catalog lists BIO_12 to BIO_15');
   for (const id of ids) {
     const raw = await (await fetch(new URL(`content/${id}.json`, BASE))).text();
     expect(!/[Ѐ-ӿ]/.test(raw), `Cyrillic text in ${id}`);

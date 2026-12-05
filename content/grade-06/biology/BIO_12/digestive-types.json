@@ -1,0 +1,354 @@
+{
+  "exerciseId": "BIO_12_15",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 15 – Tri tipa sistema za varenje",
+  "instructions": "Životinje vare hranu na različite načine. Uporedi cevasti sistem, duplju za varenje i varenje bez organa za varenje.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Izaberi tip sistema za varenje, pa klikni na deo slike ili na dugme.",
+          "scenes": [
+            {
+              "id": "tube",
+              "label": "Cevasti sistem",
+              "image": "images/tube-digestion.svg",
+              "state": "labeled",
+              "alt": "Cevasti sistem za varenje: usni otvor, digestivna cev i analni otvor.",
+              "intro": "Hrana se kreće kroz cevasti sistem za varenje. Kod tipičnog potpunog cevastog sistema postoje odvojeni otvori za unošenje hrane i izbacivanje nesvarenih ostataka.",
+              "hotspots": [
+                {
+                  "id": "mouth",
+                  "target": "mouth-opening",
+                  "title": "Usni otvor",
+                  "text": [
+                    "Kroz usni otvor hrana ulazi."
+                  ]
+                },
+                {
+                  "id": "tube",
+                  "target": "tube",
+                  "title": "Digestivna cev",
+                  "text": [
+                    "Hrana se kreće u jednom smeru, vari se, a hranljive materije se usvajaju (narandžaste tačkice)."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Primeri",
+                      "value": "čovek, kišna glista, insekti, ribe, ptice"
+                    }
+                  ]
+                },
+                {
+                  "id": "anus",
+                  "target": "anus-opening",
+                  "title": "Analni otvor",
+                  "text": [
+                    "Nesvareni ostaci izlaze kroz poseban otvor."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cavity",
+              "label": "Duplja za varenje",
+              "image": "images/hydra-digestion.svg",
+              "state": "labeled",
+              "alt": "Hidra: pipci oko jedinog otvora i duplja za varenje u telu.",
+              "intro": "Hidra ima duplju za varenje sa jednim otvorom kroz koji ulazi hrana i izlaze nesvareni ostaci.",
+              "hotspots": [
+                {
+                  "id": "tentacles",
+                  "target": "body",
+                  "title": "Telo i pipci",
+                  "text": [
+                    "Pipci sa žarnim ćelijama hvataju sitne vodene organizme i prinose ih otvoru."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Primeri",
+                      "value": "hidra, meduza, morska sasa, korali"
+                    }
+                  ]
+                },
+                {
+                  "id": "mouth",
+                  "target": "mouth-opening",
+                  "title": "Jedan otvor",
+                  "text": [
+                    "Kroz isti otvor hrana ulazi i nesvareni ostaci izlaze. Hidra nema analni otvor."
+                  ]
+                },
+                {
+                  "id": "cavity",
+                  "target": "cavity",
+                  "title": "Duplja za varenje",
+                  "text": [
+                    "U duplji se hrana vari pomoću enzima (ljubičaste tačkice)."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "none",
+              "label": "Bez organa za varenje",
+              "image": "images/sponge-digestion.svg",
+              "state": "labeled",
+              "alt": "Sunđer: voda ulazi kroz pore, prolazi kroz šupljinu i izlazi kroz glavni otvor; ćelije hvataju čestice hrane i vare ih unutar sebe.",
+              "intro": "Sunđeri nemaju organe za varenje. Pojedine ćelije hvataju čestice hrane iz vode i vare ih unutar ćelije.",
+              "hotspots": [
+                {
+                  "id": "pores",
+                  "target": "body",
+                  "title": "Telo sa porama",
+                  "text": [
+                    "Voda sa česticama hrane ulazi kroz brojne pore na zidu tela."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Primer",
+                      "value": "sunđer"
+                    }
+                  ]
+                },
+                {
+                  "id": "channels",
+                  "target": "channels",
+                  "title": "Šupljina sa vodom",
+                  "text": [
+                    "Kroz unutrašnjost teče voda. Ova šupljina nije organ za varenje."
+                  ]
+                },
+                {
+                  "id": "cells",
+                  "target": "cells",
+                  "title": "Ćelije koje hvataju hranu",
+                  "text": [
+                    "Pojedine ćelije hvataju čestice hrane iz vode i vare ih unutar sebe."
+                  ]
+                },
+                {
+                  "id": "osculum",
+                  "target": "osculum",
+                  "title": "Glavni otvor",
+                  "text": [
+                    "Voda i otpadne materije izlaze kroz glavni otvor na vrhu."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "label": "Razvrstaj životinje",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Za svaku životinju izaberi tip sistema za varenje.",
+          "categories": [
+            {
+              "id": "tube",
+              "label": "Cevasti sistem za varenje"
+            },
+            {
+              "id": "cavity",
+              "label": "Duplja za varenje"
+            },
+            {
+              "id": "none",
+              "label": "Bez posebnih organa za varenje"
+            }
+          ],
+          "items": [
+            {
+              "id": "human",
+              "label": "Čovek",
+              "answer": "tube",
+              "explanation": "Čovek ima cevasti sistem sa usnim i analnim otvorom."
+            },
+            {
+              "id": "earthworm",
+              "label": "Kišna glista",
+              "answer": "tube",
+              "explanation": "Kišna glista ima cevasti sistem za varenje."
+            },
+            {
+              "id": "insects",
+              "label": "Insekti",
+              "answer": "tube",
+              "explanation": "Insekti imaju cevasti sistem za varenje."
+            },
+            {
+              "id": "fish",
+              "label": "Ribe",
+              "answer": "tube",
+              "explanation": "Ribe imaju cevasti sistem za varenje."
+            },
+            {
+              "id": "birds",
+              "label": "Ptice",
+              "answer": "tube",
+              "explanation": "Ptice imaju cevasti sistem (koji se završava kloakom)."
+            },
+            {
+              "id": "hydra",
+              "label": "Hidra",
+              "answer": "cavity",
+              "explanation": "Hidra ima duplju za varenje sa jednim otvorom."
+            },
+            {
+              "id": "jellyfish",
+              "label": "Meduza",
+              "answer": "cavity",
+              "explanation": "Meduza ima duplju za varenje."
+            },
+            {
+              "id": "anemone",
+              "label": "Morska sasa",
+              "answer": "cavity",
+              "explanation": "Morska sasa ima duplju za varenje."
+            },
+            {
+              "id": "coral",
+              "label": "Korali",
+              "answer": "cavity",
+              "explanation": "Korali imaju duplju za varenje."
+            },
+            {
+              "id": "sponge",
+              "label": "Sunđer",
+              "answer": "none",
+              "explanation": "Sunđer nema organe za varenje; ćelije vare hranu unutar sebe."
+            }
+          ],
+          "shuffle": true,
+          "text": {
+            "itemsHeading": "Životinje",
+            "categoriesHeading": "Tip sistema",
+            "placeholder": "Izaberi tip",
+            "hint": "Izaberi životinju sa leve strane, a zatim tip sistema sa desne strane. Životinju možeš i da prevučeš."
+          }
+        }
+      ]
+    },
+    {
+      "id": "describe",
+      "label": "Prepoznaj prema opisu",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "„Životinja ima jedan otvor kroz koji ulazi hrana i izlaze nesvareni ostaci.“ Koji je to tip?",
+              "options": [
+                "Cevasti sistem za varenje",
+                "Bez posebnih organa za varenje",
+                "Duplja za varenje"
+              ],
+              "explanation": "Duplja za varenje ima samo jedan otvor – na primer kod hidre.",
+              "correct": 2
+            },
+            {
+              "question": "„Čestice hrane vare se unutar pojedinačnih ćelija.“ Koja je to životinja?",
+              "options": [
+                "Hidra",
+                "Sunđer",
+                "Kišna glista"
+              ],
+              "explanation": "Sunđer nema organe za varenje – ćelije vare hranu unutar sebe.",
+              "correct": 1
+            },
+            {
+              "question": "„Hrana ulazi kroz jedan otvor, a nesvareni ostaci izlaze kroz drugi.“ Koji je to tip?",
+              "options": [
+                "Cevasti sistem za varenje",
+                "Duplja za varenje",
+                "Bez posebnih organa za varenje"
+              ],
+              "explanation": "Cevasti sistem ima odvojene otvore za unošenje hrane i izbacivanje ostataka.",
+              "correct": 0
+            },
+            {
+              "question": "Da li je šupljina kroz koju teče voda kod sunđera organ za varenje?",
+              "options": [
+                "Jeste, to je duplja za varenje.",
+                "Jeste, to je želudac sunđera.",
+                "Nije – kroz nju samo teče voda, a hranu vare pojedine ćelije."
+              ],
+              "explanation": "Unutrašnja šupljina i kanali sunđera nisu organ za varenje.",
+              "correct": 2
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "animation",
+      "label": "Prepoznaj prema animaciji",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Pogledaj animaciju. Koji je ovo tip sistema za varenje?",
+              "image": {
+                "src": "images/hydra-digestion.svg",
+                "alt": "Animacija bez naslova: životinja sa pipcima hvata plen, plen ulazi kroz otvor u duplju, vari se, a ostaci izlaze kroz isti otvor."
+              },
+              "options": [
+                "Cevasti sistem za varenje",
+                "Duplja za varenje",
+                "Bez posebnih organa za varenje"
+              ],
+              "explanation": "Hrana ulazi i ostaci izlaze kroz isti otvor – to je duplja za varenje (hidra).",
+              "correct": 1
+            },
+            {
+              "question": "Pogledaj animaciju. Koji je ovo tip sistema za varenje?",
+              "image": {
+                "src": "images/tube-digestion.svg",
+                "alt": "Animacija bez naslova: hrana ulazi na jednom kraju cevi, prolazi kroz nju i ostaci izlaze na drugom kraju."
+              },
+              "options": [
+                "Cevasti sistem za varenje",
+                "Duplja za varenje",
+                "Bez posebnih organa za varenje"
+              ],
+              "explanation": "Dva odvojena otvora i cev između njih – cevasti sistem.",
+              "correct": 0
+            },
+            {
+              "question": "Pogledaj animaciju. Koji je ovo tip sistema za varenje?",
+              "image": {
+                "src": "images/sponge-digestion.svg",
+                "alt": "Animacija bez naslova: voda ulazi kroz pore i izlazi na vrhu, a jedna ćelija hvata česticu hrane i vari je unutar sebe."
+              },
+              "options": [
+                "Duplja za varenje",
+                "Cevasti sistem za varenje",
+                "Bez posebnih organa za varenje"
+              ],
+              "explanation": "Ćelije same hvataju i vare hranu – nema organa za varenje (sunđer).",
+              "correct": 2
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}

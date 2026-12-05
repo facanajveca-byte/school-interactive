@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Ptica sa jakim, kukastim kljunom oštrih ivica.</title>
+  <style>
+    .lbl { font-size: 16px; font-weight: 700; fill: #2b2b2b; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .title { font-size: 17px; font-weight: 800; fill: #2b2b2b; }
+    .small { font-size: 13px; fill: #333; }
+    .leader { fill: none; stroke: #444; stroke-width: 1.4; }
+    .labels { display: none; }
+    svg[data-state="labeled"] .labels { display: inline; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none !important; } .anim { animation: none !important; } }
+</style>
+  <rect width="300" height="200" rx="14" fill="#fbf7ef"/><circle cx="110" cy="100" r="40" fill="#8a6a4a" stroke="#4a3420" stroke-width="2"/><circle cx="104" cy="88" r="5" fill="#f2c43a"/><circle cx="104" cy="88" r="2.5" fill="#222"/><path d="M146,86 C190,80 204,110 186,132 C182,118 170,110 148,112 Z" fill="#e3b04a" stroke="#8a6110" stroke-width="2.5"/>
+</svg>

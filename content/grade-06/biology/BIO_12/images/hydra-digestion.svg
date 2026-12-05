@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Hidra sa pipcima oko jedinog otvora. Pipci sa žarnim ćelijama hvataju mali vodeni organizam, hrana ulazi u duplju za varenje, vari se, a nesvareni ostaci izlaze kroz isti otvor.</title>
+  <style>
+    .lbl { font-size: 16px; font-weight: 700; fill: #2b2b2b; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .title { font-size: 17px; font-weight: 800; fill: #2b2b2b; }
+    .small { font-size: 13px; fill: #333; }
+    .leader { fill: none; stroke: #444; stroke-width: 1.4; }
+    .labels { display: none; }
+    svg[data-state="labeled"] .labels { display: inline; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none !important; } .anim { animation: none !important; } }
+
+    .tent { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 2.4s ease-in-out infinite alternate; }
+    @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }</style>
+
+  <defs><path id="p-hydra" d="M520,70 C470,80 420,60 372,74 L330,96 C316,104 304,112 300,124 L300,262 C300,250 300,180 300,124 C296,100 280,70 250,44"/></defs>
+  <rect width="600" height="400" fill="#e3f3fb"/>
+  <path class="tent anim" style="animation-delay:-0.0s" d="M288.0,118 C252.0,80 216.0,74.8 184.8,47.2" fill="none" stroke="#7fb24a" stroke-width="7" stroke-linecap="round"/><circle cx="252" cy="94" r="3" fill="#fff36b" stroke="#a08a10"/><circle cx="230" cy="82" r="3" fill="#fff36b" stroke="#a08a10"/><circle cx="209" cy="70" r="3" fill="#fff36b" stroke="#a08a10"/><path class="tent anim" style="animation-delay:-0.4s" d="M295.0,118 C280.0,80 265.0,72.0 252.0,43.0" fill="none" stroke="#7fb24a" stroke-width="7" stroke-linecap="round"/><circle cx="280" cy="92" r="3" fill="#fff36b" stroke="#a08a10"/><circle cx="271" cy="80" r="3" fill="#fff36b" stroke="#a08a10"/><circle cx="262" cy="68" r="3" fill="#fff36b" stroke="#a08a10"/><path class="tent anim" style="animation-delay:-0.8s" d="M305.0,118 C320.0,80 335.0,72.0 348.0,43.0" fill="none" stroke="#7fb24a" stroke-width="7" stroke-linecap="round"/><circle cx="320" cy="92" r="3" fill="#fff36b" stroke="#a08a10"/><circle cx="329" cy="80" r="3" fill="#fff36b" stroke="#a08a10"/><circle cx="338" cy="68" r="3" fill="#fff36b" stroke="#a08a10"/><path class="tent anim" style="animation-delay:-1.2s" d="M312.0,118 C348.0,80 384.0,74.8 415.2,47.2" fill="none" stroke="#7fb24a" stroke-width="7" stroke-linecap="round"/><circle cx="348" cy="94" r="3" fill="#fff36b" stroke="#a08a10"/><circle cx="370" cy="82" r="3" fill="#fff36b" stroke="#a08a10"/><circle cx="391" cy="70" r="3" fill="#fff36b" stroke="#a08a10"/>
+  <g id="body"><path d="M270,118 C262,170 258,250 262,330 C264,360 270,380 300,384 C330,380 336,360 338,330 C342,250 338,170 330,118 Z" fill="#9ccc6a" stroke="#4f7d22" stroke-width="3"/></g>
+  <g id="cavity"><path d="M286,128 C282,180 280,250 284,320 C288,340 312,340 316,320 C320,250 318,180 314,128 Z" fill="#f6efc8" stroke="#a0a050" stroke-width="2"/></g>
+  <g id="mouth-opening"><ellipse cx="300" cy="120" rx="16" ry="6" fill="#4f7d22"/></g>
+  <g class="moving"><g><circle r="9" fill="#e06a3a" stroke="#8a2c10" stroke-width="1.5"><animate attributeName="fill" values="#e06a3a;#e06a3a;#e06a3a;#8b5a2b;#8b5a2b" keyTimes="0;0.3;0.48;0.66;1" dur="10s" repeatCount="indefinite"/><animate attributeName="r" values="9;9;9;5;5" keyTimes="0;0.3;0.48;0.66;1" dur="10s" repeatCount="indefinite"/></circle><animateMotion dur="10s" repeatCount="indefinite" keyPoints="0;0.28;0.42;0.62;0.62;0.82;1" keyTimes="0;0.2;0.3;0.45;0.66;0.82;1" calcMode="linear"><mpath href="#p-hydra"/></animateMotion></g><circle cx="284" cy="238" r="4" fill="#9a76cf" stroke="#5b3d8c" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.42;0.48;0.62;0.68;1" dur="10s" repeatCount="indefinite"/></circle><circle cx="316" cy="238" r="4" fill="#9a76cf" stroke="#5b3d8c" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.42;0.48;0.62;0.68;1" dur="10s" repeatCount="indefinite"/></circle><circle cx="290" cy="270" r="4" fill="#9a76cf" stroke="#5b3d8c" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.42;0.48;0.62;0.68;1" dur="10s" repeatCount="indefinite"/></circle><circle cx="312" cy="268" r="4" fill="#9a76cf" stroke="#5b3d8c" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.42;0.48;0.62;0.68;1" dur="10s" repeatCount="indefinite"/></circle><circle cx="300" cy="222" r="4" fill="#9a76cf" stroke="#5b3d8c" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.42;0.48;0.62;0.68;1" dur="10s" repeatCount="indefinite"/></circle></g>
+  <g class="labels">
+    <text class="lbl" x="20" y="30">pipci sa žarnim ćelijama</text><path class="leader" d="M120,38 L176,62"/>
+    <text class="lbl" x="420" y="150">jedan otvor (usni)</text><path class="leader" d="M416,146 L318,122"/>
+    <text class="lbl" x="420" y="260">duplja za varenje</text><path class="leader" d="M416,256 L318,256"/>
+  </g>
+</svg>

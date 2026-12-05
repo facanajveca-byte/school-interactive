@@ -1,0 +1,315 @@
+{
+  "exerciseId": "BIO_12_16",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 16 – Prilagođenost organa načinu ishrane",
+  "instructions": "Oblik organa za uzimanje hrane zavisi od toga čime se životinja hrani. Istraži osam primera.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "wide": true,
+          "instructions": "Klikni na životinju na slici ili na dugme sa njenim imenom.",
+          "scenes": [
+            {
+              "id": "animals",
+              "image": "images/feeding.svg",
+              "alt": "Osam sličica: vuk (očnjaci), krava (kutnjaci), leptir (surlica i cvet), komarac (bode kožu), ptica (kljun), kišna glista (voljka), hidra (pipci) i sunđer (voda prolazi kroz telo).",
+              "intro": "Uporedi kakvu hranu jede svaka životinja i kako izgleda njen organ za uzimanje hrane.",
+              "hotspots": [
+                {
+                  "id": "wolf",
+                  "target": "wolf",
+                  "title": "Vuk",
+                  "text": [
+                    "Vuk je mesojed. Ima velike, oštre očnjake za hvatanje i kidanje plena i oštre zube za sečenje mesa."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Prilagođenost",
+                      "value": "Razvijeni očnjaci"
+                    }
+                  ]
+                },
+                {
+                  "id": "cow",
+                  "target": "cow",
+                  "title": "Krava",
+                  "text": [
+                    "Krava je biljojed. Ima široke kutnjake sa hrapavom površinom za mlevenje trave."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Prilagođenost",
+                      "value": "Razvijeni kutnjaci"
+                    }
+                  ]
+                },
+                {
+                  "id": "butterfly",
+                  "target": "butterfly",
+                  "title": "Leptir",
+                  "text": [
+                    "Leptir ima usni aparat prilagođen sisanju nektara: dugačku surlicu koja je u mirovanju smotana, a pri hranjenju se odmotava do cveta."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Prilagođenost",
+                      "value": "Surlica za sisanje nektara"
+                    }
+                  ]
+                },
+                {
+                  "id": "mosquito",
+                  "target": "mosquito",
+                  "title": "Komarac",
+                  "text": [
+                    "Ženke mnogih vrsta komaraca imaju usni aparat prilagođen probadanju kože i sisanju krvi."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Prilagođenost",
+                      "value": "Usni aparat za probadanje i sisanje"
+                    }
+                  ]
+                },
+                {
+                  "id": "bird",
+                  "target": "bird",
+                  "title": "Ptica",
+                  "text": [
+                    "Ptice nemaju zube. Kljunom uzimaju hranu, a oblik kljuna zavisi od vrste hrane."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Prilagođenost",
+                      "value": "Kljun bez zuba"
+                    }
+                  ]
+                },
+                {
+                  "id": "earthworm",
+                  "target": "earthworm",
+                  "title": "Kišna glista",
+                  "text": [
+                    "Kišna glista guta zemlju sa ostacima biljaka. U voljci se hrana privremeno skladišti."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Prilagođenost",
+                      "value": "Voljka za skladištenje hrane"
+                    }
+                  ]
+                },
+                {
+                  "id": "hydra",
+                  "target": "hydra",
+                  "title": "Hidra",
+                  "text": [
+                    "Hidra pipcima sa žarnim ćelijama omamljuje i hvata sitne vodene organizme i prinosi ih otvoru."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Prilagođenost",
+                      "value": "Pipci sa žarnim ćelijama"
+                    }
+                  ]
+                },
+                {
+                  "id": "sponge",
+                  "target": "sponge",
+                  "title": "Sunđer",
+                  "text": [
+                    "Kroz telo sunđera stalno teče voda, a pojedine ćelije iz nje hvataju čestice hrane."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Prilagođenost",
+                      "value": "Ćelije koje hvataju čestice hrane"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "label": "Poveži",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Za svaku životinju izaberi njenu karakterističnu građu za uzimanje hrane.",
+          "categories": [
+            {
+              "id": "wolf-s",
+              "label": "Razvijeni očnjaci"
+            },
+            {
+              "id": "cow-s",
+              "label": "Razvijeni kutnjaci"
+            },
+            {
+              "id": "butterfly-s",
+              "label": "Surlica za sisanje nektara"
+            },
+            {
+              "id": "mosquito-s",
+              "label": "Usni aparat za probadanje i sisanje"
+            },
+            {
+              "id": "bird-s",
+              "label": "Kljun bez zuba"
+            },
+            {
+              "id": "earthworm-s",
+              "label": "Voljka za skladištenje hrane"
+            },
+            {
+              "id": "hydra-s",
+              "label": "Pipci sa žarnim ćelijama"
+            },
+            {
+              "id": "sponge-s",
+              "label": "Ćelije koje hvataju čestice hrane"
+            }
+          ],
+          "items": [
+            {
+              "id": "wolf",
+              "label": "Vuk",
+              "answer": "wolf-s",
+              "explanation": "Vuk je mesojed. Ima velike, oštre očnjake za hvatanje i kidanje plena i oštre zube za sečenje mesa."
+            },
+            {
+              "id": "cow",
+              "label": "Krava",
+              "answer": "cow-s",
+              "explanation": "Krava je biljojed. Ima široke kutnjake sa hrapavom površinom za mlevenje trave."
+            },
+            {
+              "id": "butterfly",
+              "label": "Leptir",
+              "answer": "butterfly-s",
+              "explanation": "Leptir ima usni aparat prilagođen sisanju nektara: dugačku surlicu koja je u mirovanju smotana, a pri hranjenju se odmotava do cveta."
+            },
+            {
+              "id": "mosquito",
+              "label": "Komarac",
+              "answer": "mosquito-s",
+              "explanation": "Ženke mnogih vrsta komaraca imaju usni aparat prilagođen probadanju kože i sisanju krvi."
+            },
+            {
+              "id": "bird",
+              "label": "Ptica",
+              "answer": "bird-s",
+              "explanation": "Ptice nemaju zube. Kljunom uzimaju hranu, a oblik kljuna zavisi od vrste hrane."
+            },
+            {
+              "id": "earthworm",
+              "label": "Kišna glista",
+              "answer": "earthworm-s",
+              "explanation": "Kišna glista guta zemlju sa ostacima biljaka. U voljci se hrana privremeno skladišti."
+            },
+            {
+              "id": "hydra",
+              "label": "Hidra",
+              "answer": "hydra-s",
+              "explanation": "Hidra pipcima sa žarnim ćelijama omamljuje i hvata sitne vodene organizme i prinosi ih otvoru."
+            },
+            {
+              "id": "sponge",
+              "label": "Sunđer",
+              "answer": "sponge-s",
+              "explanation": "Kroz telo sunđera stalno teče voda, a pojedine ćelije iz nje hvataju čestice hrane."
+            }
+          ],
+          "shuffle": true,
+          "text": {
+            "itemsHeading": "Životinje",
+            "categoriesHeading": "Građa",
+            "placeholder": "Izaberi građu",
+            "hint": "Izaberi životinju sa leve strane, a zatim građu sa desne strane. Životinju možeš i da prevučeš."
+          }
+        }
+      ]
+    },
+    {
+      "id": "challenge",
+      "label": "Zaključi iz građe",
+      "intro": "Ove životinje ne moraš da znaš. Pogledaj građu i zaključi čemu služi.",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Ptica ima veoma dug i tanak kljun. Čemu najverovatnije služi?",
+              "image": {
+                "src": "images/structure-long-beak.svg",
+                "alt": "Ptica sa veoma dugim, tankim kljunom pored dubokog, uskog cveta."
+              },
+              "options": [
+                "Za kidanje mesa",
+                "Za uzimanje nektara iz dubokih cvetova",
+                "Za drobljenje tvrdog semenja"
+              ],
+              "explanation": "Dug, tanak kljun dopire duboko u cvet, do nektara.",
+              "correct": 1
+            },
+            {
+              "question": "Životinja u ustima ima gusti niz tankih pločica nalik češlju. Čemu one najverovatnije služe?",
+              "image": {
+                "src": "images/structure-filter.svg",
+                "alt": "Usta sa gustim nizom tankih pločica nalik češlju, u vodi punoj sitnih organizama."
+              },
+              "options": [
+                "Za ceđenje sitnih organizama iz vode",
+                "Za mlevenje trave",
+                "Za probadanje kože"
+              ],
+              "explanation": "Gust „češalj“ propušta vodu, a zadržava sitnu hranu.",
+              "correct": 0
+            },
+            {
+              "question": "Ptica ima jak, kukast kljun oštrih ivica. Čime se najverovatnije hrani?",
+              "image": {
+                "src": "images/structure-hook-beak.svg",
+                "alt": "Ptica sa jakim, kukastim kljunom oštrih ivica."
+              },
+              "options": [
+                "Nektarom",
+                "Sitnim česticama iz vode",
+                "Mesom drugih životinja"
+              ],
+              "explanation": "Kukast, oštar kljun služi za kidanje mesa – kao kod sove ili orla.",
+              "correct": 2
+            },
+            {
+              "question": "Životinja ima široke, ravne zube sa izbrazdanom površinom. Čime se najverovatnije hrani?",
+              "image": {
+                "src": "images/structure-flat-teeth.svg",
+                "alt": "Vilica sa širokim, ravnim zubima sa izbrazdanom površinom."
+              },
+              "options": [
+                "Krvlju",
+                "Biljkama, koje dugo melje",
+                "Nektarom"
+              ],
+              "explanation": "Široki, hrapavi zubi služe za mlevenje biljne hrane – kao kutnjaci krave.",
+              "correct": 1
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}

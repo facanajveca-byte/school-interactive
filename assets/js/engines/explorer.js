@@ -4,6 +4,7 @@
 //
 // A hotspot points at elements of the SVG by their id: "target": "plasma" or ["layer", "cell"].
 // Drawings may contain their own CSS animations (they respect prefers-reduced-motion there).
+// "wide": true puts a wide drawing above the buttons instead of beside them.
 // A scene may set "state" (data-state on the drawing, e.g. "labeled" to show its labels).
 // When an element belongs to several hotspots, a click picks the most specific one (fewest targets).
 
@@ -56,7 +57,7 @@ export async function mount(root, config, { baseUrl } = {}) {
     sceneButtons.length
       ? h('div', { class: 'segmented xp-scenes', role: 'group', 'aria-label': text.scenes }, sceneButtons)
       : null,
-    h('div', { class: 'xp-layout' }, figure, h('div', { class: 'xp-side' }, hotspotList, info)),
+    h('div', { class: `xp-layout${config.wide ? ' is-wide' : ''}` }, figure, h('div', { class: 'xp-side' }, hotspotList, info)),
     cards.length ? h('div', { class: 'xp-cards' }, cards) : null,
   ));
 

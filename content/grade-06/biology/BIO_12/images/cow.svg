@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Krava sa strane: usna duplja, jednjak duž vrata, jedan složen želudac sa četiri odeljka od kojih je najveći burag, i creva.</title>
+  <defs><path id="p-take" d="M20,262 L70,252"/><path id="p-sw1" d="M86,246 C120,230 170,190 230,190 C260,192 280,214 300,236 C320,250 350,250 370,236"/><path id="p-ret" d="M370,236 C350,250 320,250 300,236 C280,214 260,192 230,190 C170,190 120,230 86,246"/><path id="p-chew" d="M60,250 C70,244 84,244 92,250 C84,256 70,256 60,250"/><path id="p-sw2" d="M86,246 C120,230 170,190 230,190 C260,192 280,214 296,240 C300,270 300,290 310,300 C350,312 420,318 470,312 C500,310 530,312 550,318"/><path id="p-gut" d="M550,318 C590,320 610,300 600,280 C590,262 560,270 570,290 C580,312 630,306 640,280 C650,260 660,250 668,236"/></defs>
+  <style>
+    .lbl { font-size: 16px; font-weight: 700; fill: #2b2b2b; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .small { font-size: 13px; fill: #333; }
+    .leader { fill: none; stroke: #444; stroke-width: 1.4; }
+    .labels { display: none; }
+    svg[data-state="labeled"] .labels { display: inline; }
+    .hit { fill: none; stroke: transparent; stroke-width: 22; stroke-linecap: round; pointer-events: stroke; }
+    .flow { display: none; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none !important; } .anim { animation: none !important; } }
+
+    svg[data-step="take"] .f-take, svg[data-step="swallow1"] .f-sw1, svg[data-step="return"] .f-ret,
+    svg[data-step="ruminate"] .f-chew, svg[data-step="swallow2"] .f-sw2, svg[data-step="continue"] .f-gut { display: inline; }
+    .jaw { transform-box: fill-box; transform-origin: 90% 0; }
+    svg[data-step="take"] .jaw, svg[data-step="ruminate"] .jaw { animation: chew .5s ease-in-out infinite alternate; }
+    @keyframes chew { from { transform: rotate(0deg); } to { transform: rotate(8deg); } }
+    @media (prefers-reduced-motion: reduce) { .jaw { animation: none !important; } }
+  </style>
+  <!-- body -->
+  <path d="M170,150 C220,120 520,110 620,140 C670,156 690,200 684,250 C680,300 660,340 620,346 L250,346 C200,340 180,300 176,250 Z" fill="#efe6dc" stroke="#7b6a58" stroke-width="3"/>
+  <path d="M300,150 C330,190 380,170 400,140 M520,130 C540,170 590,160 600,140 M620,300 C600,320 610,340 640,330" fill="#5a4a3c" opacity=".55" stroke="none"/>
+  <ellipse cx="560" cy="160" rx="40" ry="20" fill="#5a4a3c" opacity=".5"/>
+  <ellipse cx="330" cy="140" rx="34" ry="14" fill="#5a4a3c" opacity=".5"/>
+  <path d="M250,330 L246,392" stroke="#7b6a58" stroke-width="22" stroke-linecap="round"/><path d="M250,330 L246,392" stroke="#efe6dc" stroke-width="16" stroke-linecap="round"/><path d="M300,330 L304,392" stroke="#7b6a58" stroke-width="22" stroke-linecap="round"/><path d="M300,330 L304,392" stroke="#efe6dc" stroke-width="16" stroke-linecap="round"/><path d="M590,330 L586,392" stroke="#7b6a58" stroke-width="22" stroke-linecap="round"/><path d="M590,330 L586,392" stroke="#efe6dc" stroke-width="16" stroke-linecap="round"/><path d="M640,330 L646,392" stroke="#7b6a58" stroke-width="22" stroke-linecap="round"/><path d="M640,330 L646,392" stroke="#efe6dc" stroke-width="16" stroke-linecap="round"/>
+  <path d="M684,200 C704,240 708,290 700,330" fill="none" stroke="#7b6a58" stroke-width="5"/>
+  <!-- neck and head -->
+  <path d="M110,190 C130,160 170,150 200,160 L230,250 C200,268 150,262 120,250 Z" fill="#efe6dc" stroke="#7b6a58" stroke-width="3"/>
+  <path d="M40,214 C40,180 80,160 120,170 C150,178 150,214 130,236 C110,258 60,268 44,250 C38,242 40,228 40,214 Z" fill="#efe6dc" stroke="#7b6a58" stroke-width="3"/>
+  <path d="M120,170 C120,150 132,138 140,130 M112,172 C104,152 94,144 84,140" fill="none" stroke="#b7a37a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="98" cy="196" r="5" fill="#2b2b2b"/>
+  <g id="mouth">
+    <path d="M42,240 C54,236 80,240 94,246 C80,252 56,254 42,250 Z" fill="#c76f7c" stroke="#8a3a46" stroke-width="2"/>
+    <path class="jaw anim" d="M42,250 C56,262 80,262 96,252 L94,248 C80,256 56,256 42,250 Z" fill="#efe6dc" stroke="#7b6a58" stroke-width="2"/>
+    <path class="hit" d="M46,246 L92,248"/>
+  </g>
+  <!-- esophagus -->
+  <g id="esophagus"><path d="M90,246 C120,230 170,190 230,190 C260,192 280,214 300,236" fill="none" stroke="#e9a98f" stroke-width="12" stroke-linecap="round"/>
+    <path d="M90,246 C120,230 170,190 230,190 C260,192 280,214 300,236" fill="none" stroke="#b96a4e" stroke-width="2" stroke-dasharray="6 6"/>
+    <path class="hit" d="M90,246 C120,230 170,190 230,190 C260,192 280,214 300,236"/></g>
+  <!-- intestine -->
+  <g id="intestine"><path d="M550,318 C590,320 610,300 600,280 C590,262 560,270 570,290 C580,312 630,306 640,280 C650,260 660,250 668,236" fill="none" stroke="#c98b5a" stroke-width="16" stroke-linecap="round"/><path d="M550,318 C590,320 610,300 600,280 C590,262 560,270 570,290 C580,312 630,306 640,280 C650,260 660,250 668,236" fill="none" stroke="#f3cfa3" stroke-width="11" stroke-linecap="round"/>
+    <path class="hit" d="M550,318 C590,320 610,300 600,280 C590,262 560,270 570,290 C580,312 630,306 640,280 C650,260 660,250 668,236"/></g>
+  <!-- one stomach with four compartments -->
+  <g id="stomach-outline"><path d="M300,236 C300,190 340,170 390,172 C440,174 470,196 470,236 C470,262 456,282 440,292 L470,296 C500,298 540,300 556,312 C566,322 556,334 540,334 C500,334 470,330 440,324 C400,320 330,318 312,306 C290,292 290,262 300,236 Z" fill="none" stroke="#5e7a2c" stroke-width="5"/></g>
+  <g id="rumen"><path d="M300,236 C300,190 340,170 390,172 C440,174 470,196 470,236 C470,262 456,282 440,292 C400,300 330,300 312,292 C296,282 294,260 300,236 Z" fill="#b9d77f" stroke="#5e7a2c" stroke-width="2.5"/>
+    <path d="M330,230 C360,214 410,214 440,230" fill="none" stroke="#7d9c40" stroke-width="2" stroke-dasharray="5 5"/></g>
+  <g id="other-compartments">
+    <ellipse cx="318" cy="300" rx="24" ry="18" fill="#d5e6a8" stroke="#5e7a2c" stroke-width="2.5"/>
+    <ellipse cx="452" cy="312" rx="26" ry="20" fill="#e2c9a0" stroke="#8a6a3c" stroke-width="2.5"/>
+    <path d="M478,300 C510,300 540,302 554,314 C562,324 552,334 538,334 C510,334 490,330 476,326 Z" fill="#f0b9a8" stroke="#a5604b" stroke-width="2.5"/>
+  </g>
+  <g class="moving flow f-take"><path d="M-8,0 L8,0 M-6,-4 L6,4" stroke="#3f6e1c" stroke-width="3" stroke-linecap="round"><animateMotion dur="1.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-take"/></animateMotion></path><path d="M-8,0 L8,0 M-6,-4 L6,4" stroke="#3f6e1c" stroke-width="3" stroke-linecap="round"><animateMotion dur="1.4s" begin="-0.47s" repeatCount="indefinite"><mpath href="#p-take"/></animateMotion></path><path d="M-8,0 L8,0 M-6,-4 L6,4" stroke="#3f6e1c" stroke-width="3" stroke-linecap="round"><animateMotion dur="1.4s" begin="-0.93s" repeatCount="indefinite"><mpath href="#p-take"/></animateMotion></path></g>
+  <g class="moving flow f-sw1"><circle r="8" fill="#7fb24a" stroke="#3f6e1c" stroke-width="1.5"><animateMotion dur="3.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-sw1"/></animateMotion></circle></g>
+  <g class="moving flow f-ret"><circle r="8" fill="#a8c86a" stroke="#3f6e1c" stroke-width="1.5"><animateMotion dur="3.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-ret"/></animateMotion></circle></g>
+  <g class="moving flow f-chew"><circle r="7" fill="#a8c86a" stroke="#3f6e1c" stroke-width="1.5"><animateMotion dur="1.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-chew"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1"><animateMotion dur="1.3s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-chew"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1"><animateMotion dur="1.3s" begin="-0.43s" repeatCount="indefinite"><mpath href="#p-chew"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1"><animateMotion dur="1.3s" begin="-0.87s" repeatCount="indefinite"><mpath href="#p-chew"/></animateMotion></circle></g>
+  <g class="moving flow f-sw2"><circle r="8" fill="#c9b06a" stroke="#7a5310" stroke-width="1.5"><animateMotion dur="4.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-sw2"/></animateMotion></circle></g>
+  <g class="moving flow f-gut"><circle r="6" fill="#c9a46a" stroke="#7a5310" stroke-width="1.5"><animateMotion dur="3.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-gut"/></animateMotion></circle><circle r="6" fill="#c9a46a" stroke="#7a5310" stroke-width="1.5"><animateMotion dur="3.0s" begin="-1.50s" repeatCount="indefinite"><mpath href="#p-gut"/></animateMotion></circle></g>
+  <g class="labels">
+    <text class="lbl" x="10" y="292">usna duplja</text><path class="leader" d="M50,278 L62,254"/>
+    <text class="lbl" x="150" y="140">jednjak</text><path class="leader" d="M180,146 L196,196"/>
+    <text class="lbl" x="390" y="100" text-anchor="middle">burag</text><path class="leader" d="M390,106 L390,190"/>
+    <text class="lbl" x="420" y="378" text-anchor="middle">ostali odeljci želuca</text><path class="leader" d="M420,360 L450,330 M380,360 L330,316 M460,360 L520,334"/>
+    <text class="lbl" x="660" y="378" text-anchor="end">creva</text><path class="leader" d="M640,362 L612,314"/>
+  </g>
+</svg>

@@ -1,0 +1,226 @@
+{
+  "exerciseId": "BIO_12_13",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 13 – Kako preživari vare hranu?",
+  "instructions": "Krava, ovca i koza vraćaju progutanu hranu u usta i ponovo je žvaću. Prati put trave kroz kravu.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "pathway",
+          "image": "images/cow.svg",
+          "state": "labeled",
+          "alt": "Krava sa strane sa natpisima: usna duplja, jednjak, burag, ostali odeljci želuca i creva. Kuglice pokazuju kretanje hrane u svakom koraku.",
+          "restartButton": true,
+          "wide": true,
+          "interval": 4500,
+          "routes": [
+            {
+              "id": "rumination",
+              "label": "Preživanje",
+              "steps": [
+                {
+                  "id": "take",
+                  "target": "mouth",
+                  "title": "Uzimanje hrane",
+                  "text": "Krava čupa travu i samo je delimično sažvaće."
+                },
+                {
+                  "id": "swallow1",
+                  "target": [
+                    "esophagus",
+                    "rumen"
+                  ],
+                  "title": "Prvo gutanje",
+                  "text": "Hrana kroz jednjak odlazi u burag – najveći odeljak želuca. U buragu se trava meša i omekšava."
+                },
+                {
+                  "id": "return",
+                  "target": [
+                    "rumen",
+                    "esophagus"
+                  ],
+                  "title": "Vraćanje hrane",
+                  "text": "Delovi omekšale hrane vraćaju se iz želuca kroz jednjak nazad u usnu duplju."
+                },
+                {
+                  "id": "ruminate",
+                  "target": "mouth",
+                  "title": "Preživanje",
+                  "text": "Krava ponovo dugo žvaće hranu i meša je sa pljuvačkom. To se zove preživanje – zato se ove životinje zovu preživari."
+                },
+                {
+                  "id": "swallow2",
+                  "target": [
+                    "esophagus",
+                    "other-compartments"
+                  ],
+                  "title": "Ponovno gutanje",
+                  "text": "Dobro sažvakana hrana se ponovo guta i prolazi kroz ostale odeljke želuca."
+                },
+                {
+                  "id": "continue",
+                  "target": "intestine",
+                  "title": "Nastavak varenja",
+                  "text": "Hrana prelazi u creva, gde se varenje završava i hranljive materije usvajaju."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Poređaj korake",
+      "parts": [
+        {
+          "type": "ordering",
+          "instructions": "Poređaj korake varenja kod krave.",
+          "items": [
+            {
+              "id": "take",
+              "label": "Uzimanje i delimično žvakanje hrane."
+            },
+            {
+              "id": "swallow",
+              "label": "Gutanje hrane."
+            },
+            {
+              "id": "rumen",
+              "label": "Dolazak hrane u burag."
+            },
+            {
+              "id": "return",
+              "label": "Vraćanje hrane u usnu duplju."
+            },
+            {
+              "id": "chew",
+              "label": "Ponovno žvakanje."
+            },
+            {
+              "id": "again",
+              "label": "Ponovno gutanje i nastavak varenja."
+            }
+          ],
+          "correctOrder": [
+            "take",
+            "swallow",
+            "rumen",
+            "return",
+            "chew",
+            "again"
+          ],
+          "shuffleOnStart": true,
+          "feedback": "Tačno! Preživari hranu najpre progutaju u burag, zatim je vrate u usta, ponovo sažvaću i progutaju."
+        }
+      ]
+    },
+    {
+      "id": "which",
+      "label": "Prepoznaj preživare",
+      "parts": [
+        {
+          "type": "multi-select",
+          "question": "Označi sve životinje koje su preživari.",
+          "shuffle": true,
+          "statements": [
+            {
+              "text": "Krava",
+              "correct": true,
+              "explanation": "Krava je preživar."
+            },
+            {
+              "text": "Ovca",
+              "correct": true,
+              "explanation": "Ovca je preživar."
+            },
+            {
+              "text": "Koza",
+              "correct": true,
+              "explanation": "Koza je preživar."
+            },
+            {
+              "text": "Jelen",
+              "correct": true,
+              "explanation": "Jelen je preživar."
+            },
+            {
+              "text": "Bizon",
+              "correct": true,
+              "explanation": "Bizon je preživar."
+            },
+            {
+              "text": "Pas",
+              "correct": false,
+              "explanation": "Pas je mesojed i ne preživa."
+            },
+            {
+              "text": "Mačka",
+              "correct": false,
+              "explanation": "Mačka je mesojed i ne preživa."
+            },
+            {
+              "text": "Konj",
+              "correct": false,
+              "explanation": "Konj jede travu, ali nije preživar – ne vraća hranu u usta i nema želudac sa odeljcima kao krava."
+            },
+            {
+              "text": "Čovek",
+              "correct": false,
+              "explanation": "Čovek ne preživa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mistake",
+      "label": "Pronađi grešku",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Pronađi grešku: „Krava ima četiri odvojena želuca.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Krava ima dva odvojena želuca.",
+                "Krava ima jedan složen želudac koji se sastoji od četiri odeljka.",
+                "Krava nema želudac, već samo burag."
+              ],
+              "explanation": "Krava ima jedan složen želudac sa četiri odeljka. Najveći je burag. (Za radoznale: odeljci se zovu burag, kapura, listavac i sirište.)",
+              "correct": 1
+            },
+            {
+              "question": "Pronađi grešku: „Preživari progutanu hranu više nikada ne vraćaju u usta.“ Šta je tačno?",
+              "options": [
+                "Preživari vraćaju hranu iz buraga u usta i ponovo je žvaću.",
+                "Preživari uopšte ne žvaću hranu.",
+                "Preživari vraćaju hranu iz creva."
+              ],
+              "explanation": "Upravo to vraćanje i ponovno žvakanje zove se preživanje.",
+              "correct": 0
+            },
+            {
+              "question": "Pronađi grešku: „Konj je preživar jer jede travu.“ Šta je tačno?",
+              "options": [
+                "Svaka životinja koja jede travu je preživar.",
+                "Konj je mesojed.",
+                "Konj jede travu, ali nije preživar."
+              ],
+              "explanation": "Biljojed nije uvek preživar. Konj ne vraća hranu u usta i nema želudac sa odeljcima kao krava.",
+              "correct": 2
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "exerciseId": "BIO_12_14",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 14 – Varenje kod ptica i uloga voljke",
+  "instructions": "Ptice nemaju zube. Otkrij kako golub ipak usitnjava hranu.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "pathway",
+          "image": "images/bird-digestion.svg",
+          "state": "labeled",
+          "alt": "Golub sa strane sa natpisima: kljun, jednjak, voljka, želudac sa kamenčićima, creva i kloaka. Kuglice pokazuju put hrane.",
+          "restartButton": true,
+          "wide": true,
+          "interval": 4500,
+          "routes": [
+            {
+              "id": "food",
+              "label": "Put hrane kroz goluba",
+              "steps": [
+                {
+                  "id": "beak",
+                  "target": "beak",
+                  "title": "Kljun",
+                  "text": "Ptice nemaju zube. Kljunom uzimaju hranu i gutaju je cele ili u većim komadima."
+                },
+                {
+                  "id": "crop",
+                  "target": [
+                    "esophagus",
+                    "crop"
+                  ],
+                  "title": "Voljka",
+                  "text": "Voljka je proširenje jednjaka u kojem se hrana privremeno zadržava, bubri i omekšava. Nemaju sve ptice voljku – ima je, na primer, golub."
+                },
+                {
+                  "id": "stomach",
+                  "target": "stomach",
+                  "title": "Želudac",
+                  "text": "Želudac ptice ima žlezdani i mišićni deo. Ptice nemaju zube. Kod nekih ptica progutani kamenčići pomažu usitnjavanju hrane u mišićnom delu želuca."
+                },
+                {
+                  "id": "intestine",
+                  "target": "intestine",
+                  "title": "Creva",
+                  "text": "U crevima se završava varenje i usvajaju se hranljive materije."
+                },
+                {
+                  "id": "cloaca",
+                  "target": "cloaca",
+                  "title": "Kloaka",
+                  "text": "Nesvareni ostaci izlaze kroz kloaku – zajednički otvor u koji se kod ptica završavaju i creva i mokraćovodi."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "label": "Obeleži",
+      "parts": [
+        {
+          "type": "image-labeling",
+          "instructions": "Za svaki broj izaberi naziv dela.",
+          "image": {
+            "src": "images/bird-digestion.svg",
+            "alt": "Golub bez natpisa, sa brojevima 1 do 6",
+            "width": 640,
+            "height": 380
+          },
+          "labels": [
+            {
+              "number": 1,
+              "answer": "Kljun",
+              "marker": {
+                "x": 30,
+                "y": 190
+              },
+              "anchor": {
+                "x": 50,
+                "y": 141
+              },
+              "explanation": "Kljun – ptice nemaju zube."
+            },
+            {
+              "number": 2,
+              "answer": "Voljka",
+              "marker": {
+                "x": 60,
+                "y": 260
+              },
+              "anchor": {
+                "x": 124,
+                "y": 220
+              },
+              "explanation": "Voljka je proširenje jednjaka."
+            },
+            {
+              "number": 3,
+              "answer": "Jednjak",
+              "marker": {
+                "x": 170,
+                "y": 80
+              },
+              "anchor": {
+                "x": 104,
+                "y": 160
+              },
+              "explanation": "Jednjak vodi hranu od kljuna ka želucu."
+            },
+            {
+              "number": 4,
+              "answer": "Želudac",
+              "marker": {
+                "x": 300,
+                "y": 350
+              },
+              "anchor": {
+                "x": 330,
+                "y": 280
+              },
+              "explanation": "Mišićni deo želuca sa kamenčićima."
+            },
+            {
+              "number": 5,
+              "answer": "Creva",
+              "marker": {
+                "x": 470,
+                "y": 350
+              },
+              "anchor": {
+                "x": 462,
+                "y": 272
+              },
+              "explanation": "Creva."
+            },
+            {
+              "number": 6,
+              "answer": "Kloaka",
+              "marker": {
+                "x": 600,
+                "y": 320
+              },
+              "anchor": {
+                "x": 530,
+                "y": 280
+              },
+              "explanation": "Kloaka je zajednički završni otvor."
+            }
+          ],
+          "distractors": [
+            "Zubi",
+            "Analni otvor"
+          ],
+          "showSolution": true,
+          "text": {
+            "placeholder": "Izaberi naziv"
+          }
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "label": "Pronađi na slici",
+      "intro": "Odgovori klikom na odgovarajući deo slike.",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "image": "images/bird-digestion.svg",
+          "alt": "Golub bez natpisa. Delovi sistema za varenje su dugmad.",
+          "shuffle": true,
+          "hotspots": [
+            {
+              "id": "beak",
+              "target": "beak",
+              "label": "kljun"
+            },
+            {
+              "id": "esophagus",
+              "target": "esophagus",
+              "label": "jednjak"
+            },
+            {
+              "id": "crop",
+              "target": "crop",
+              "label": "voljka"
+            },
+            {
+              "id": "stomach",
+              "target": "stomach",
+              "label": "želudac"
+            },
+            {
+              "id": "intestine",
+              "target": "intestine",
+              "label": "creva"
+            },
+            {
+              "id": "cloaca",
+              "target": "cloaca",
+              "label": "kloaka"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Pronađi voljku.",
+              "answer": "crop",
+              "explanation": "Voljka je proširenje jednjaka u kojem hrana bubri i omekšava.",
+              "hint": "Proširenje na jednjaku, u predelu vrata."
+            },
+            {
+              "question": "Pronađi želudac.",
+              "answer": "stomach",
+              "explanation": "U mišićnom delu želuca su kamenčići koji pomažu usitnjavanju hrane.",
+              "hint": "Traži kamenčiće."
+            },
+            {
+              "question": "Čime ptica uzima hranu, kad nema zube?",
+              "answer": "beak",
+              "explanation": "Kljunom.",
+              "hint": "Na glavi."
+            },
+            {
+              "question": "Kroz koji otvor izlaze nesvareni ostaci?",
+              "answer": "cloaca",
+              "explanation": "Kroz kloaku.",
+              "hint": "Na zadnjem kraju tela."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "Uporedi sa čovekom",
+      "parts": [
+        {
+          "type": "venn-diagram",
+          "instructions": "Postavi delove u Venov dijagram: šta ima samo čovek, šta samo golub, a šta oboje.",
+          "diagramLabel": "Venov dijagram sa dva kruga: Čovek i Golub.",
+          "sets": [
+            {
+              "id": "human",
+              "label": "Čovek",
+              "color": "#5b8def"
+            },
+            {
+              "id": "bird",
+              "label": "Golub",
+              "color": "#e8913a"
+            }
+          ],
+          "items": [
+            {
+              "id": "esophagus",
+              "label": "Jednjak",
+              "sets": [
+                "human",
+                "bird"
+              ],
+              "explanation": "I čovek i golub imaju jednjak."
+            },
+            {
+              "id": "stomach",
+              "label": "Želudac",
+              "sets": [
+                "human",
+                "bird"
+              ],
+              "explanation": "Oboje imaju želudac; kod ptice ima i mišićni deo."
+            },
+            {
+              "id": "intestine",
+              "label": "Creva",
+              "sets": [
+                "human",
+                "bird"
+              ],
+              "explanation": "Oboje imaju creva."
+            },
+            {
+              "id": "liver",
+              "label": "Jetra",
+              "sets": [
+                "human",
+                "bird"
+              ],
+              "explanation": "I ptice imaju jetru."
+            },
+            {
+              "id": "teeth",
+              "label": "Zubi",
+              "sets": [
+                "human"
+              ],
+              "explanation": "Ptice nemaju zube; čovek hranu usitnjava zubima."
+            },
+            {
+              "id": "anus",
+              "label": "Analni otvor",
+              "sets": [
+                "human"
+              ],
+              "explanation": "Kod čoveka nesvareni ostaci izlaze kroz analni otvor, a kod ptice kroz kloaku."
+            },
+            {
+              "id": "beak",
+              "label": "Kljun",
+              "sets": [
+                "bird"
+              ],
+              "explanation": "Kljun ima ptica."
+            },
+            {
+              "id": "crop",
+              "label": "Voljka",
+              "sets": [
+                "bird"
+              ],
+              "explanation": "Golub ima voljku (ali je nemaju sve ptice)."
+            },
+            {
+              "id": "stones",
+              "label": "Kamenčići u želucu",
+              "sets": [
+                "bird"
+              ],
+              "explanation": "Neke ptice gutaju kamenčiće koji pomažu usitnjavanju hrane."
+            },
+            {
+              "id": "cloaca",
+              "label": "Kloaka",
+              "sets": [
+                "bird"
+              ],
+              "explanation": "Ptice imaju kloaku."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Proveri razumevanje",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Zašto neke ptice gutaju kamenčiće?",
+              "options": [
+                "Kamenčići su im hrana.",
+                "Kamenčići u mišićnom delu želuca pomažu usitnjavanju hrane, jer ptice nemaju zube.",
+                "Kamenčići im pomažu da lete."
+              ],
+              "explanation": "Ptice nemaju zube. Kod nekih ptica progutani kamenčići pomažu usitnjavanju hrane u mišićnom delu želuca.",
+              "correct": 1
+            },
+            {
+              "question": "Šta je voljka?",
+              "options": [
+                "Proširenje jednjaka u kojem se hrana zadržava, bubri i omekšava.",
+                "Deo creva u kojem se usvaja voda.",
+                "Žlezda koja luči žuč."
+              ],
+              "explanation": "Voljka je proširenje jednjaka.",
+              "correct": 0
+            },
+            {
+              "question": "Da li sve ptice imaju voljku?",
+              "options": [
+                "Da, sve ptice imaju voljku.",
+                "Voljku imaju samo ptice grabljivice.",
+                "Ne – voljku imaju neke ptice, na primer golub i kokoška."
+              ],
+              "explanation": "Nemaju sve ptice voljku.",
+              "correct": 2
+            },
+            {
+              "question": "Po čemu se mehanička obrada hrane kod ptice razlikuje od one kod čoveka?",
+              "options": [
+                "Ptica usitnjava hranu zubima, a čovek u želucu.",
+                "Čovek usitnjava hranu zubima, a ptica u mišićnom delu želuca.",
+                "Nema nikakve razlike."
+              ],
+              "explanation": "Ptice nemaju zube, pa se hrana usitnjava u mišićnom delu želuca.",
+              "correct": 1
+            },
+            {
+              "question": "Čime golubovi hrane svoje mladunce?",
+              "options": [
+                "Hranljivom izlučevinom koja se stvara u voljci.",
+                "Mlekom iz mlečnih žlezda.",
+                "Samo kamenčićima."
+              ],
+              "explanation": "Kod golubova se u voljci stvara hranljiva izlučevina kojom hrane mladunce.",
+              "correct": 0
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}

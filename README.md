@@ -42,7 +42,8 @@ assets/js/lib/                  shared helpers (DOM, theme, question set, inline
 content/catalog.json            lessons and exercises shown on the index page
 content/grade-06/biology/BIO_12/ organs, quiz, food-journey, teeth, salivary-glands,
                                 swallowing, tongue, accessory-organs, blood-sugar, villi,
-                                large-intestine
+                                large-intestine, mechanical-chemical, ruminants, bird-digestion,
+                                digestive-types, feeding-adaptations
 content/grade-06/biology/BIO_13/ respiratory-organs, air-path, animal-respiration,
                                 breathing-simulation, gas-exchange, venn-diagram, quiz
 content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy,
@@ -213,7 +214,7 @@ drawings can share a page; scripts and event attributes are removed), so CSS ins
 must select parts by class, never by `#id`. Every hotspot also gets a
 button, so nothing depends on clicking the picture. A scene's `data` becomes data-* attributes on the
 drawing (a shared drawing can show one stage). When an element belongs to several hotspots
-(a skin layer and its cells), clicking it picks the most specific one (the hotspot with fewest targets).
+(a skin layer and its cells), clicking it picks the most specific one (the hotspot with fewest targets). `"wide": true` puts a wide drawing above the buttons.
 
 ### `pathway`
 

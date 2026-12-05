@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Golub sa strane i njegov sistem za varenje: kljun, jednjak sa proširenjem (voljkom), želudac sa mišićnim delom u kojem su kamenčići, creva i kloaka.</title>
+  <defs><path id="p-beak" d="M30,140 L92,142"/><path id="p-crop" d="M96,146 C110,170 120,196 150,214 C170,224 176,236 170,246"/><path id="p-stomach" d="M170,246 C200,250 240,246 266,240 C290,236 306,246 318,256"/><path id="p-grind" d="M318,256 C334,240 352,250 346,266 C340,282 320,276 318,256"/><path id="p-gut" d="M340,272 C380,286 420,270 440,250 C460,230 430,214 410,236 C392,256 440,280 470,266 C490,258 500,262 512,270"/></defs>
+  <style>
+    .lbl { font-size: 16px; font-weight: 700; fill: #2b2b2b; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .small { font-size: 13px; fill: #333; }
+    .leader { fill: none; stroke: #444; stroke-width: 1.4; }
+    .labels { display: none; }
+    svg[data-state="labeled"] .labels { display: inline; }
+    .hit { fill: none; stroke: transparent; stroke-width: 22; stroke-linecap: round; pointer-events: stroke; }
+    .flow { display: none; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none !important; } .anim { animation: none !important; } }
+
+    svg[data-step="beak"] .f-beak, svg[data-step="crop"] .f-crop, svg[data-step="stomach"] .f-stomach, svg[data-step="stomach"] .f-grind,
+    svg[data-step="intestine"] .f-gut, svg[data-step="cloaca"] .f-out { display: inline; }
+    .crop-fill { transform-box: fill-box; transform-origin: center; }
+    svg[data-step="crop"] .crop-fill { animation: swell 1.6s ease-in-out infinite alternate; }
+    @keyframes swell { from { transform: scale(.9); } to { transform: scale(1.06); } }
+    .grind { transform-box: fill-box; transform-origin: center; }
+    svg[data-step="stomach"] .grind { animation: grind .5s ease-in-out infinite alternate; }
+    @keyframes grind { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+    @media (prefers-reduced-motion: reduce) { .crop-fill, .grind { animation: none !important; } }
+  </style>
+  <!-- body -->
+  <path d="M120,120 C140,170 190,180 240,170 C330,150 440,150 520,190 L620,220 L606,236 L520,232 C490,280 420,310 330,310 C240,310 180,280 150,240 C120,210 100,170 110,130 Z" fill="#c9cdd8" stroke="#5c6274" stroke-width="3"/>
+  <path d="M260,190 C330,170 430,180 500,214 C450,236 360,240 280,226 Z" fill="#a9aebd" stroke="#5c6274" stroke-width="2"/>
+  <circle cx="112" cy="122" r="44" fill="#c9cdd8" stroke="#5c6274" stroke-width="3"/>
+  <path d="M118,150 C130,168 150,176 170,176" fill="none" stroke="#7aa88f" stroke-width="10" opacity=".6"/>
+  <circle cx="100" cy="112" r="6" fill="#d9662b"/><circle cx="100" cy="112" r="3" fill="#222"/>
+  <path d="M300,304 L294,356 M294,356 L278,366 M294,356 L308,366" stroke="#c0504d" stroke-width="5" stroke-linecap="round"/><path d="M350,304 L344,356 M344,356 L328,366 M344,356 L358,366" stroke="#c0504d" stroke-width="5" stroke-linecap="round"/>
+  <g id="beak"><path d="M72,130 L32,140 L72,150 Z" fill="#e3b04a" stroke="#8a6110" stroke-width="2"/><path class="hit" d="M70,140 L36,140"/></g>
+  <g id="esophagus"><path d="M92,144 C110,170 120,196 150,214 C170,224 176,236 170,246 C200,250 240,246 266,240" fill="none" stroke="#e9a98f" stroke-width="9" stroke-linecap="round"/><path class="hit" d="M92,144 C110,170 120,196 150,214"/></g>
+  <g id="crop"><ellipse class="crop-fill anim" cx="146" cy="214" rx="28" ry="20" fill="#f0c4a8" stroke="#b96a4e" stroke-width="2.5"/>
+    <circle cx="136" cy="210" r="3" fill="#d9a441" stroke="#7a5310" stroke-width=".8"/><circle cx="146" cy="218" r="3" fill="#d9a441" stroke="#7a5310" stroke-width=".8"/><circle cx="156" cy="210" r="3" fill="#d9a441" stroke="#7a5310" stroke-width=".8"/><circle cx="144" cy="204" r="3" fill="#d9a441" stroke="#7a5310" stroke-width=".8"/><circle cx="154" cy="222" r="3" fill="#d9a441" stroke="#7a5310" stroke-width=".8"/></g>
+  <g id="stomach">
+    <ellipse cx="280" cy="242" rx="20" ry="13" fill="#f2b49a" stroke="#b96a4e" stroke-width="2.5"/>
+    <g class="grind anim"><ellipse cx="334" cy="258" rx="30" ry="26" fill="#c45c48" stroke="#7a2c1c" stroke-width="3"/><ellipse cx="334" cy="258" rx="17" ry="14" fill="#f2c1a6"/>
+      <g id="stones"><circle cx="324" cy="258" r="4" fill="#9a9a9a" stroke="#555" stroke-width="1"/><circle cx="334" cy="266" r="3.5" fill="#9a9a9a" stroke="#555" stroke-width="1"/><circle cx="340" cy="254" r="3" fill="#9a9a9a" stroke="#555" stroke-width="1"/><circle cx="330" cy="248" r="3" fill="#9a9a9a" stroke="#555" stroke-width="1"/><circle cx="346" cy="262" r="3" fill="#9a9a9a" stroke="#555" stroke-width="1"/></g></g>
+  </g>
+  <g id="intestine"><path d="M340,272 C380,286 420,270 440,250 C460,230 430,214 410,236 C392,256 440,280 470,266 C490,258 500,262 512,270" fill="none" stroke="#c98b5a" stroke-width="11" stroke-linecap="round"/><path d="M340,272 C380,286 420,270 440,250 C460,230 430,214 410,236 C392,256 440,280 470,266 C490,258 500,262 512,270" fill="none" stroke="#f3cfa3" stroke-width="7" stroke-linecap="round"/><path class="hit" d="M340,272 C380,286 420,270 440,250 C460,230 430,214 410,236 C392,256 440,280 470,266 C490,258 500,262 512,270"/></g>
+  <g id="cloaca"><ellipse cx="522" cy="272" rx="14" ry="11" fill="#b38bd9" stroke="#5b3d8c" stroke-width="2.5"/><path d="M534,276 L552,284" stroke="#5b3d8c" stroke-width="4" stroke-linecap="round"/></g>
+  <g class="moving flow f-beak"><circle r="4" fill="#d9a441" stroke="#7a5310" stroke-width="1"><animateMotion dur="1.6s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-beak"/></animateMotion></circle><circle r="4" fill="#d9a441" stroke="#7a5310" stroke-width="1"><animateMotion dur="1.6s" begin="-0.53s" repeatCount="indefinite"><mpath href="#p-beak"/></animateMotion></circle><circle r="4" fill="#d9a441" stroke="#7a5310" stroke-width="1"><animateMotion dur="1.6s" begin="-1.07s" repeatCount="indefinite"><mpath href="#p-beak"/></animateMotion></circle></g>
+  <g class="moving flow f-crop"><circle r="6" fill="#d9a441" stroke="#7a5310" stroke-width="1.5"><animateMotion dur="3.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-crop"/></animateMotion></circle><circle r="6" fill="#d9a441" stroke="#7a5310" stroke-width="1.5"><animateMotion dur="3.0s" begin="-1.50s" repeatCount="indefinite"><mpath href="#p-crop"/></animateMotion></circle></g>
+  <g class="moving flow f-stomach"><circle r="6" fill="#d9a441" stroke="#7a5310" stroke-width="1.5"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-stomach"/></animateMotion></circle><circle r="6" fill="#d9a441" stroke="#7a5310" stroke-width="1.5"><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#p-stomach"/></animateMotion></circle></g>
+  <g class="moving flow f-grind"><circle r="3" fill="#d9a441" stroke="#7a5310" stroke-width="1"><animateMotion dur="1.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-grind"/></animateMotion></circle><circle r="3" fill="#d9a441" stroke="#7a5310" stroke-width="1"><animateMotion dur="1.0s" begin="-0.33s" repeatCount="indefinite"><mpath href="#p-grind"/></animateMotion></circle><circle r="3" fill="#d9a441" stroke="#7a5310" stroke-width="1"><animateMotion dur="1.0s" begin="-0.67s" repeatCount="indefinite"><mpath href="#p-grind"/></animateMotion></circle></g>
+  <g class="moving flow f-gut"><circle r="4" fill="#c9a46a" stroke="#7a5310" stroke-width="1.5"><animateMotion dur="3.6s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-gut"/></animateMotion></circle><circle r="4" fill="#c9a46a" stroke="#7a5310" stroke-width="1.5"><animateMotion dur="3.6s" begin="-1.20s" repeatCount="indefinite"><mpath href="#p-gut"/></animateMotion></circle><circle r="4" fill="#c9a46a" stroke="#7a5310" stroke-width="1.5"><animateMotion dur="3.6s" begin="-2.40s" repeatCount="indefinite"><mpath href="#p-gut"/></animateMotion></circle></g>
+  <g class="moving flow f-out"><circle r="5" fill="#8b5a2b" stroke="#4a2c10" stroke-width="1.5"><animateMotion dur="3.6s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-gut"/></animateMotion></circle><circle r="5" fill="#8b5a2b" stroke="#4a2c10" stroke-width="1.5"><animateMotion dur="3.6s" begin="-1.80s" repeatCount="indefinite"><mpath href="#p-gut"/></animateMotion></circle></g>
+  <g class="labels">
+    <text class="lbl" x="20" y="186">kljun</text><path class="leader" d="M40,172 L52,146"/>
+    <text class="lbl" x="150" y="96">jednjak</text><path class="leader" d="M170,102 L104,160"/>
+    <text class="lbl" x="40" y="250">voljka</text><path class="leader" d="M92,244 L120,222"/>
+    <text class="lbl" x="214" y="352">želudac</text><path class="leader" d="M260,340 L284,256 M260,340 L316,280"/>
+    <text class="lbl" x="380" y="134" text-anchor="middle">kamenčići u mišićnom delu želuca</text><path class="leader" d="M380,140 L338,252"/>
+    <text class="lbl" x="460" y="352">creva</text><path class="leader" d="M480,338 L462,272"/>
+    <text class="lbl" x="620" y="312" text-anchor="end">kloaka</text><path class="leader" d="M580,300 L530,280"/>
+  </g>
+</svg>

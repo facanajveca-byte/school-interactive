@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Usta sa gustim nizom tankih pločica nalik češlju, u vodi punoj sitnih organizama.</title>
+  <style>
+    .lbl { font-size: 16px; font-weight: 700; fill: #2b2b2b; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .title { font-size: 17px; font-weight: 800; fill: #2b2b2b; }
+    .small { font-size: 13px; fill: #333; }
+    .leader { fill: none; stroke: #444; stroke-width: 1.4; }
+    .labels { display: none; }
+    svg[data-state="labeled"] .labels { display: inline; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none !important; } .anim { animation: none !important; } }
+</style>
+  <rect width="300" height="200" rx="14" fill="#fbf7ef"/><rect width="300" height="200" rx="14" fill="#d6edf7"/><path d="M30,60 C120,40 220,50 280,80 L280,90 L30,90 Z" fill="#5a6f88"/><path d="M30,150 C120,170 220,160 280,130 L280,120 L30,120 Z" fill="#5a6f88"/><path d="M50,90 L50,120" stroke="#e8dcc0" stroke-width="3"/><path d="M60,90 L60,120" stroke="#e8dcc0" stroke-width="3"/><path d="M70,90 L70,120" stroke="#e8dcc0" stroke-width="3"/><path d="M80,90 L80,120" stroke="#e8dcc0" stroke-width="3"/><path d="M90,90 L90,120" stroke="#e8dcc0" stroke-width="3"/><path d="M100,90 L100,120" stroke="#e8dcc0" stroke-width="3"/><path d="M110,90 L110,120" stroke="#e8dcc0" stroke-width="3"/><path d="M120,90 L120,120" stroke="#e8dcc0" stroke-width="3"/><path d="M130,90 L130,120" stroke="#e8dcc0" stroke-width="3"/><path d="M140,90 L140,120" stroke="#e8dcc0" stroke-width="3"/><path d="M150,90 L150,120" stroke="#e8dcc0" stroke-width="3"/><path d="M160,90 L160,120" stroke="#e8dcc0" stroke-width="3"/><path d="M170,90 L170,120" stroke="#e8dcc0" stroke-width="3"/><path d="M180,90 L180,120" stroke="#e8dcc0" stroke-width="3"/><path d="M190,90 L190,120" stroke="#e8dcc0" stroke-width="3"/><path d="M200,90 L200,120" stroke="#e8dcc0" stroke-width="3"/><path d="M210,90 L210,120" stroke="#e8dcc0" stroke-width="3"/><path d="M220,90 L220,120" stroke="#e8dcc0" stroke-width="3"/><path d="M230,90 L230,120" stroke="#e8dcc0" stroke-width="3"/><path d="M240,90 L240,120" stroke="#e8dcc0" stroke-width="3"/><path d="M250,90 L250,120" stroke="#e8dcc0" stroke-width="3"/><path d="M260,90 L260,120" stroke="#e8dcc0" stroke-width="3"/><circle cx="20" cy="104" r="2.5" fill="#4a8a3a"/><circle cx="36" cy="110" r="2.5" fill="#4a8a3a"/><circle cx="12" cy="96" r="2.5" fill="#4a8a3a"/><circle cx="28" cy="30" r="2.5" fill="#4a8a3a"/><circle cx="60" cy="180" r="2.5" fill="#4a8a3a"/><circle cx="150" cy="26" r="2.5" fill="#4a8a3a"/>
+</svg>

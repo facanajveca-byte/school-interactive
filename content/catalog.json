@@ -49,6 +49,26 @@
         {
           "id": "grade-06/biology/BIO_12/large-intestine",
           "title": "Vežba 11 – Debelo crevo i crevne bakterije"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/mechanical-chemical",
+          "title": "Vežba 12 – Mehaničko i hemijsko varenje"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/ruminants",
+          "title": "Vežba 13 – Kako preživari vare hranu?"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/bird-digestion",
+          "title": "Vežba 14 – Varenje kod ptica i uloga voljke"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/digestive-types",
+          "title": "Vežba 15 – Tri tipa sistema za varenje"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/feeding-adaptations",
+          "title": "Vežba 16 – Prilagođenost organa načinu ishrane"
         }
       ]
     },
