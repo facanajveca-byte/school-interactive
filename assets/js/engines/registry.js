@@ -12,4 +12,5 @@ export const ENGINES = {
   modes: () => import('./modes.js'),
   pathway: () => import('./pathway.js'),
   measurement: () => import('./measurement.js'),
+  'picture-quiz': () => import('./picture-quiz.js'),
 };

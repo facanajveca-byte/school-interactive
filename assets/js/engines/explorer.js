@@ -4,6 +4,8 @@
 //
 // A hotspot points at elements of the SVG by their id: "target": "plasma" or ["layer", "cell"].
 // Drawings may contain their own CSS animations (they respect prefers-reduced-motion there).
+// A scene may set "state" (data-state on the drawing, e.g. "labeled" to show its labels).
+// When an element belongs to several hotspots, a click picks the most specific one (fewest targets).
 
 import { h, assert, exerciseHeader, uniqueId } from '../lib/dom.js';
 import { loadInlineSvg } from '../lib/svg-inline.js';
@@ -78,8 +80,10 @@ export async function mount(root, config, { baseUrl } = {}) {
 
   function select(scene, spot) {
     active = spot;
-    for (const [id, elements] of targets) {
-      for (const el of elements) el.classList.toggle('is-active', spot?.id === id);
+    // A part may belong to several hotspots (a layer and its cells), so collect the active ones first.
+    const on = new Set(spot ? targets.get(spot.id) : []);
+    for (const elements of targets.values()) {
+      for (const el of elements) el.classList.toggle('is-active', on.has(el));
     }
     drawing?.classList.toggle('has-active', Boolean(spot));
     for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(spot?.id === id));
@@ -95,6 +99,7 @@ export async function mount(root, config, { baseUrl } = {}) {
     svgEl.classList.add('xp-svg');
     svgEl.setAttribute('role', 'img');
     if (scene.alt) svgEl.setAttribute('aria-label', scene.alt);
+    if (scene.state) svgEl.dataset.state = scene.state;
     drawing = svgEl;
     figure.replaceChildren(svgEl);
 
@@ -105,7 +110,10 @@ export async function mount(root, config, { baseUrl } = {}) {
       const elements = ids.flatMap((id) => [...svgEl.querySelectorAll(`[data-source-id="${CSS.escape(id)}"]`)]);
       for (const el of elements) {
         el.classList.add('xp-target');
-        if (!el.dataset.hotspot) el.dataset.hotspot = spot.id;
+        if (!el.dataset.hotspot || Number(el.dataset.hotspotSize) > ids.length) {
+          el.dataset.hotspot = spot.id;
+          el.dataset.hotspotSize = String(ids.length);
+        }
       }
       targets.set(spot.id, elements);
       buttons.set(spot.id, h('button', {

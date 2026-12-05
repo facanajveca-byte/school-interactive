@@ -1,0 +1,120 @@
+{
+  "exerciseId": "BIO_15_02",
+  "type": "modes",
+  "subtitle": "BIO_15 · Izlučivanje kod čoveka i životinja",
+  "title": "Vežba 2 – Put mokraće",
+  "instructions": "Prati kojim putem mokraća prolazi kroz organizam, a zatim proveri da li ga znaš.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "pathway",
+          "image": "images/urinary-system.svg",
+          "state": "labeled",
+          "alt": "Mokraćni sistem čoveka sa natpisima. Žute kuglice pokazuju kretanje mokraće kroz mokraćovode i mokraćnu cev, a bešika se puni i prazni.",
+          "restartButton": true,
+          "interval": 4000,
+          "routes": [
+            {
+              "id": "urine",
+              "label": "Put mokraće",
+              "intro": "Bubrezi → mokraćovodi → mokraćna bešika → mokraćna cev → spoljašnja sredina.",
+              "steps": [
+                { "id": "kidneys", "target": "kidneys", "title": "Bubrezi",
+                  "text": "U bubrezima se filtrira krv i stvara mokraća." },
+                { "id": "ureters", "target": "ureters", "title": "Mokraćovodi",
+                  "text": "Mokraćovodi odvode mokraću iz bubrega u mokraćnu bešiku." },
+                { "id": "bladder", "target": "bladder", "title": "Mokraćna bešika",
+                  "text": "Mokraća se privremeno sakuplja u mokraćnoj bešici, pa se bešika puni." },
+                { "id": "urethra", "target": "urethra", "title": "Mokraćna cev",
+                  "text": "Kroz mokraćnu cev mokraća se izbacuje iz organizma." },
+                { "id": "outside", "target": ["kidneys", "ureters", "bladder", "urethra"], "title": "Spoljašnja sredina",
+                  "text": "Mokraća je izašla iz organizma. Ceo put: bubrezi → mokraćovodi → mokraćna bešika → mokraćna cev." }
+              ]
+            }
+          ],
+          "text": { "routes": "Prikaz" }
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Poređaj",
+      "parts": [
+        {
+          "type": "ordering",
+          "instructions": "Poređaj korake pravilnim redosledom, od mesta gde mokraća nastaje do izlaska iz organizma.",
+          "items": [
+            { "id": "kidneys", "label": "Bubrezi" },
+            { "id": "ureters", "label": "Mokraćovodi" },
+            { "id": "bladder", "label": "Mokraćna bešika" },
+            { "id": "urethra", "label": "Mokraćna cev" },
+            { "id": "outside", "label": "Spoljašnja sredina" }
+          ],
+          "correctOrder": ["kidneys", "ureters", "bladder", "urethra", "outside"],
+          "shuffleOnStart": true,
+          "feedback": "Mokraća nastaje u bubrezima, mokraćovodima odlazi u bešiku, gde se sakuplja, a kroz mokraćnu cev izlazi u spoljašnju sredinu."
+        }
+      ]
+    },
+    {
+      "id": "follow",
+      "label": "Prati put",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "instructions": "Klikni delove mokraćnog sistema redom kojim mokraća prolazi kroz njih.",
+          "image": "images/urinary-system.svg",
+          "alt": "Mokraćni sistem bez natpisa. Delovi slike su dugmad.",
+          "keepFound": true,
+          "stepOnCorrect": true,
+          "hotspots": [
+            { "id": "kidneys", "target": "kidneys", "label": "bubrezi" },
+            { "id": "ureters", "target": "ureters", "label": "mokraćovodi" },
+            { "id": "bladder", "target": "bladder", "label": "mokraćna bešika" },
+            { "id": "urethra", "target": "urethra", "label": "mokraćna cev" },
+            { "id": "blood-vessels", "target": "blood-vessels", "label": "krvni sudovi" }
+          ],
+          "questions": [
+            { "question": "1. korak: gde nastaje mokraća?", "answer": "kidneys",
+              "explanation": "Mokraća nastaje u bubrezima.", "hint": "Mokraća ne nastaje u bešici, već u parnim organima gore." },
+            { "question": "2. korak: kojim putem mokraća odlazi iz bubrega?", "answer": "ureters",
+              "explanation": "Iz bubrega mokraća odlazi mokraćovodima.", "hint": "Traži dve cevčice koje polaze od bubrega." },
+            { "question": "3. korak: gde se mokraća sakuplja?", "answer": "bladder",
+              "explanation": "Mokraćovodi se ulivaju u mokraćnu bešiku, gde se mokraća sakuplja.", "hint": "Gde se ulivaju obe cevčice?" },
+            { "question": "4. korak: kroz šta mokraća izlazi iz organizma?", "answer": "urethra",
+              "explanation": "Kroz mokraćnu cev mokraća izlazi u spoljašnju sredinu.", "hint": "Traži cev ispod bešike." }
+          ],
+          "text": { "allCorrect": "Odlično! Ceo put mokraće si pronašla iz prvog pokušaja." }
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "label": "Šta nedostaje?",
+      "intro": "Mokraćovod vodi od bubrega do bešike, a mokraćna cev od bešike napolje – ne mešaj ih!",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            { "question": "Bubrezi → ? → Mokraćna bešika → Mokraćna cev",
+              "options": ["Mokraćna cev", "Mokraćovodi", "Jetra"], "correct": 1,
+              "explanation": "Između bubrega i bešike su mokraćovodi." },
+            { "question": "Bubrezi → Mokraćovodi → ? → Mokraćna cev",
+              "options": ["Mokraćna bešika", "Bubrezi", "Pluća"], "correct": 0,
+              "explanation": "Mokraćovodi se ulivaju u mokraćnu bešiku." },
+            { "question": "Bubrezi → Mokraćovodi → Mokraćna bešika → ?",
+              "options": ["Mokraćovodi", "Krvni sudovi", "Mokraćna cev"], "correct": 2,
+              "explanation": "Iz bešike mokraća izlazi kroz mokraćnu cev." },
+            { "question": "? → Mokraćovodi → Mokraćna bešika → Mokraćna cev",
+              "options": ["Mokraćna bešika", "Bubrezi", "Želudac"], "correct": 1,
+              "explanation": "Put mokraće počinje u bubrezima, gde mokraća nastaje." }
+          ],
+          "text": { "finish": "Završi", "restart": "Ponovi vežbu" }
+        }
+      ]
+    }
+  ]
+}

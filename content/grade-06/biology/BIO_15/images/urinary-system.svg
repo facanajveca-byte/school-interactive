@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 570" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Mokraćni sistem čoveka spreda: dva bubrega sa obe strane kičme, dva mokraćovoda, mokraćna bešika i mokraćna cev, uz krvne sudove bubrega</title>
+  <defs>
+    <path id="path-ul" d="M168,180 C176,270 182,350 194,428"/>
+    <path id="path-ur" d="M292,180 C284,270 278,350 266,428"/>
+    <path id="path-urethra" d="M230,470 L230,552"/>
+    <clipPath id="bladder-inside"><path d="M184,432 C178,408 200,398 230,398 C260,398 282,408 276,432 C272,462 252,482 230,482 C208,482 188,462 184,432 Z"/></clipPath>
+  </defs>
+  <style>
+    .lbl { font-size: 16px; font-weight: 700; fill: #2b2b2b; }
+    .leader { fill: none; stroke: #555; stroke-width: 1.5; }
+    .labels { display: none; }
+    svg[data-state="labeled"] .labels { display: inline; }
+    .hit { fill: none; stroke: transparent; stroke-width: 28; stroke-linecap: round; pointer-events: stroke; }
+    .urine-fill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(.45); transition: transform 2.5s ease-in-out; }
+    svg[data-step="kidneys"] .urine-fill { transform: scaleY(.2); }
+    svg[data-step="ureters"] .urine-fill { transform: scaleY(.45); }
+    svg[data-step="bladder"] .urine-fill { transform: scaleY(.95); }
+    svg[data-step="urethra"] .urine-fill, svg[data-step="outside"] .urine-fill { transform: scaleY(.2); }
+    .flow, .out-arrow { display: none; }
+    svg[data-step="ureters"] .flow-ureters, svg[data-step="bladder"] .flow-ureters,
+    svg[data-step="outside"] .flow-ureters, svg[data-step="urethra"] .flow-urethra,
+    svg[data-step="outside"] .flow-urethra { display: inline; }
+    svg[data-step="urethra"] .out-arrow, svg[data-step="outside"] .out-arrow { display: inline; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none !important; } .urine-fill { transition: none; } }
+  </style>
+
+  <!-- Orientation: faint torso outline and spine -->
+  <path d="M110,20 C70,80 62,200 76,300 C88,380 120,450 170,500 L290,500 C340,450 372,380 384,300 C398,200 390,80 350,20"
+        fill="#f6efe6" stroke="#e2d5c3" stroke-width="2"/>
+  <g fill="#e9dfd0" stroke="#d3c4ad" stroke-width="1.5">
+    <rect x="214" y="30" width="32" height="26" rx="6"/><rect x="214" y="60" width="32" height="26" rx="6"/><rect x="214" y="90" width="32" height="26" rx="6"/><rect x="214" y="120" width="32" height="26" rx="6"/><rect x="214" y="150" width="32" height="26" rx="6"/><rect x="214" y="180" width="32" height="26" rx="6"/><rect x="214" y="210" width="32" height="26" rx="6"/><rect x="214" y="240" width="32" height="26" rx="6"/><rect x="214" y="270" width="32" height="26" rx="6"/><rect x="214" y="300" width="32" height="26" rx="6"/><rect x="214" y="330" width="32" height="26" rx="6"/><rect x="214" y="360" width="32" height="26" rx="6"/><rect x="214" y="390" width="32" height="26" rx="6"/>
+  </g>
+
+  <!-- Blood vessels: aorta (red) and vena cava (blue) with the renal vessels -->
+  <g id="blood-vessels">
+    <path d="M248,24 L248,360 M248,150 L292,154 M248,158 L164,160" fill="none" stroke="#9a2a30" stroke-width="12" stroke-linecap="round"/>
+    <path d="M248,24 L248,360 M248,150 L292,154 M248,158 L164,160" fill="none" stroke="#d4505a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M212,24 L212,360 M212,146 L164,148 M212,166 L296,166" fill="none" stroke="#2f5597" stroke-width="12" stroke-linecap="round"/>
+    <path d="M212,24 L212,360 M212,146 L164,148 M212,166 L296,166" fill="none" stroke="#5b82c9" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Kidneys (the right kidney of the body is on the viewer's left) -->
+  <g id="kidneys">
+    <g id="kidney-left"><g transform="translate(150,162)"><path d="M0,-54 C-30,-54 -36,-22 -36,0 C-36,28 -26,54 2,54 C18,54 24,40 17,27 C10,14 8,-12 17,-25 C24,-38 19,-54 0,-54 Z" fill="#a9544c" stroke="#6f2f29" stroke-width="3"/><path d="M-24,-30 C-30,-10 -30,12 -22,32" fill="none" stroke="#c97a70" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M4,-20 C12,-22 22,-8 22,0 C22,8 12,22 4,20 C10,8 10,-8 4,-20 Z" fill="#f0cf73" stroke="#b8901f" stroke-width="2"/></g></g>
+    <g id="kidney-right"><g transform="translate(310,162) scale(-1,1)"><path d="M0,-54 C-30,-54 -36,-22 -36,0 C-36,28 -26,54 2,54 C18,54 24,40 17,27 C10,14 8,-12 17,-25 C24,-38 19,-54 0,-54 Z" fill="#a9544c" stroke="#6f2f29" stroke-width="3"/><path d="M-24,-30 C-30,-10 -30,12 -22,32" fill="none" stroke="#c97a70" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M4,-20 C12,-22 22,-8 22,0 C22,8 12,22 4,20 C10,8 10,-8 4,-20 Z" fill="#f0cf73" stroke="#b8901f" stroke-width="2"/></g></g>
+  </g>
+
+  <!-- Ureters: one from each kidney to the bladder -->
+  <g id="ureters">
+    <path class="hit" d="M168,180 C176,270 182,350 194,428"/><path class="hit" d="M292,180 C284,270 278,350 266,428"/>
+    <path d="M168,180 C176,270 182,350 194,428" fill="none" stroke="#a87a12" stroke-width="9" stroke-linecap="round"/>
+    <path d="M168,180 C176,270 182,350 194,428" fill="none" stroke="#e7b93c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M292,180 C284,270 278,350 266,428" fill="none" stroke="#a87a12" stroke-width="9" stroke-linecap="round"/>
+    <path d="M292,180 C284,270 278,350 266,428" fill="none" stroke="#e7b93c" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bladder with urine inside -->
+  <g id="bladder">
+    <path d="M180,432 C172,404 198,392 230,392 C262,392 288,404 280,432 C276,466 254,488 230,488 C206,488 184,466 180,432 Z"
+          fill="#e7b3ad" stroke="#9c5a52" stroke-width="4"/>
+    <g clip-path="url(#bladder-inside)"><rect class="urine-fill" x="176" y="396" width="108" height="88" fill="#f2cf5b" opacity=".9"/></g>
+  </g>
+
+  <!-- Urethra: from the bladder out of the body -->
+  <g id="urethra">
+    <path class="hit" d="M230,486 L230,532"/>
+    <path d="M230,486 L230,532" fill="none" stroke="#8a4f12" stroke-width="12" stroke-linecap="round"/>
+    <path d="M230,486 L230,532" fill="none" stroke="#d98a2b" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g class="out-arrow"><path d="M230,538 L230,552 M222,544 L230,554 L238,544" fill="none" stroke="#8a4f12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+  <g class="moving flow flow-ureters"><circle r="5" fill="#f2c230" stroke="#8a6200" stroke-width="1.5"><animateMotion dur="2.6s" begin="-0.00s" repeatCount="indefinite"><mpath href="#path-ul"/></animateMotion></circle><circle r="5" fill="#f2c230" stroke="#8a6200" stroke-width="1.5"><animateMotion dur="2.6s" begin="-0.87s" repeatCount="indefinite"><mpath href="#path-ul"/></animateMotion></circle><circle r="5" fill="#f2c230" stroke="#8a6200" stroke-width="1.5"><animateMotion dur="2.6s" begin="-1.73s" repeatCount="indefinite"><mpath href="#path-ul"/></animateMotion></circle></g>
+  <g class="moving flow flow-ureters"><circle r="5" fill="#f2c230" stroke="#8a6200" stroke-width="1.5"><animateMotion dur="2.6s" begin="-0.00s" repeatCount="indefinite"><mpath href="#path-ur"/></animateMotion></circle><circle r="5" fill="#f2c230" stroke="#8a6200" stroke-width="1.5"><animateMotion dur="2.6s" begin="-0.87s" repeatCount="indefinite"><mpath href="#path-ur"/></animateMotion></circle><circle r="5" fill="#f2c230" stroke="#8a6200" stroke-width="1.5"><animateMotion dur="2.6s" begin="-1.73s" repeatCount="indefinite"><mpath href="#path-ur"/></animateMotion></circle></g>
+  <g class="moving flow flow-urethra"><circle r="5" fill="#f2c230" stroke="#8a6200" stroke-width="1.5"><animateMotion dur="1.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#path-urethra"/></animateMotion></circle><circle r="5" fill="#f2c230" stroke="#8a6200" stroke-width="1.5"><animateMotion dur="1.4s" begin="-0.70s" repeatCount="indefinite"><mpath href="#path-urethra"/></animateMotion></circle></g>
+
+  <!-- Labels (shown only in the learning view) -->
+  <g class="labels">
+    <text class="lbl" x="10" y="96">bubreg</text><path class="leader" d="M66,100 L118,130"/>
+    <text class="lbl" x="450" y="96" text-anchor="end">bubreg</text><path class="leader" d="M394,100 L342,130"/>
+    <text class="lbl" x="10" y="300">mokraćovod</text><path class="leader" d="M104,304 L178,300"/>
+    <text class="lbl" x="450" y="300" text-anchor="end">mokraćovod</text><path class="leader" d="M356,304 L282,300"/>
+    <text class="lbl" x="450" y="440" text-anchor="end">mokraćna</text><text class="lbl" x="450" y="458" text-anchor="end">bešika</text><path class="leader" d="M372,444 L282,440"/>
+    <text class="lbl" x="450" y="530" text-anchor="end">mokraćna cev</text><path class="leader" d="M342,526 L240,516"/>
+    <text x="10" y="548" font-size="13" fill="#666">krvni sudovi: aorta (crveno),</text><text x="10" y="564" font-size="13" fill="#666">šuplja vena (plavo)</text>
+  </g>
+</svg>

@@ -820,3 +820,27 @@ select:disabled { cursor: default; opacity: 1; color: var(--text); }
 .ms-bar { display: flex; align-items: center; justify-content: flex-end; min-height: 34px; border-radius: 8px; background: var(--accent); color: var(--accent-contrast); transition: width .4s; }
 .ms-bar-value { padding: 0 10px; font-weight: 800; white-space: nowrap; }
 .ms-bar-empty { padding: 0 10px; color: var(--muted); font-size: .88rem; }
+
+/* ---------- Picture quiz (answer by clicking a part of the drawing) ---------- */
+.pq-layout { display: grid; gap: 20px; align-items: start; }
+@media (min-width: 780px) { .pq-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.pq-figure { width: 100%; max-width: 560px; margin: 0 auto; background: var(--figure-bg); border-radius: var(--radius); padding: 8px; }
+.pq-svg { display: block; width: 100%; height: auto; }
+.pq-svg .pq-target { cursor: pointer; transition: filter .2s; outline: none; }
+.pq-svg .pq-target.is-hover, .pq-svg .pq-target:focus-visible { filter: drop-shadow(0 0 3px #6b6a64) drop-shadow(0 0 6px #6b6a64); }
+.pq-svg .pq-target.is-found { filter: drop-shadow(0 0 3px #f2a900) drop-shadow(0 0 7px #f2a900); }
+.pq-svg .pq-target.is-correct { filter: drop-shadow(0 0 3px #20804a) drop-shadow(0 0 8px #20804a); }
+.pq-svg .pq-target.is-wrong { filter: drop-shadow(0 0 3px #c23636) drop-shadow(0 0 8px #c23636); }
+.pq-question { margin: 14px 0 4px; font-size: 1.2rem; }
+.pq-instruction { margin: 0 0 12px; font-size: .92rem; }
+.pq-feedback { padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--border); }
+.pq-feedback.is-correct { background: var(--correct-soft); border-color: var(--correct); }
+.pq-feedback.is-wrong { background: var(--wrong-soft); border-color: var(--wrong); }
+.pq-feedback.is-revealed { background: var(--accent-soft); border-color: var(--accent); }
+.pq-icon { font-weight: 800; margin-right: 6px; }
+.pq-feedback.is-correct .pq-icon { color: var(--correct); }
+.pq-feedback.is-wrong .pq-icon { color: var(--wrong); }
+.pq-side .result h3 { margin: 0 0 6px; }
+
+/* Explorer / highlight: a part selected together with its parent group stays fully visible */
+.xp-svg.has-active .xp-target.is-active .xp-target { opacity: 1; }

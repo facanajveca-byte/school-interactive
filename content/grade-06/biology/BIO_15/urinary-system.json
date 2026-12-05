@@ -1,0 +1,147 @@
+{
+  "exerciseId": "BIO_15_01",
+  "type": "modes",
+  "subtitle": "BIO_15 · Izlučivanje kod čoveka i životinja",
+  "title": "Vežba 1 – Građa mokraćnog sistema",
+  "instructions": "Upoznaj organe mokraćnog sistema u delu „Učenje“, a zatim ih pronađi i obeleži.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Klikni na organ na slici ili na dugme sa njegovim nazivom.",
+          "scenes": [
+            {
+              "id": "urinary",
+              "image": "images/urinary-system.svg",
+              "state": "labeled",
+              "alt": "Mokraćni sistem čoveka spreda: dva bubrega sa obe strane kičme, od svakog bubrega mokraćovod do mokraćne bešike, a iz bešike mokraćna cev. Uz bubrege su aorta i šuplja vena.",
+              "intro": "Mokraćni sistem čine dva bubrega, dva mokraćovoda, mokraćna bešika i mokraćna cev.",
+              "hotspots": [
+                { "id": "kidneys", "target": "kidneys", "title": "Bubrezi",
+                  "text": ["Parni organi u kojima se filtrira krv i stvara mokraća.", "Imaju oblik zrna pasulja i nalaze se sa obe strane kičmenog stuba, ispod dijafragme."] },
+                { "id": "ureters", "target": "ureters", "title": "Mokraćovodi",
+                  "text": ["Dve cevčice koje odvode mokraću iz bubrega u mokraćnu bešiku.", "Svaki bubreg ima svoj mokraćovod."] },
+                { "id": "bladder", "target": "bladder", "title": "Mokraćna bešika",
+                  "text": ["Organ u kojem se privremeno sakuplja mokraća.", "Mokraća ne nastaje u bešici – ona se u nju samo sliva iz bubrega."] },
+                { "id": "urethra", "target": "urethra", "title": "Mokraćna cev",
+                  "text": "Cev kroz koju se mokraća izbacuje iz organizma. Postoji samo jedna mokraćna cev, i ona počinje od bešike." },
+                { "id": "blood-vessels", "target": "blood-vessels", "title": "Krvni sudovi bubrega",
+                  "text": "Krv iz aorte dolazi u bubrege, tamo se filtrira, a prečišćena se venom vraća u šuplju venu." }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Ne mešaj!",
+              "tone": "info",
+              "list": [
+                "Mokraćovodi (dva): bubreg → mokraćna bešika.",
+                "Mokraćna cev (jedna): mokraćna bešika → spoljašnja sredina."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "label": "Obeleži organe",
+      "parts": [
+        {
+          "type": "image-labeling",
+          "instructions": "Za svaki broj izaberi naziv organa.",
+          "image": {
+            "src": "images/urinary-system.svg",
+            "alt": "Mokraćni sistem bez natpisa, sa brojevima od 1 do 4",
+            "width": 460,
+            "height": 570
+          },
+          "labels": [
+            { "number": 1, "answer": "Bubrezi", "marker": { "x": 24, "y": 110 }, "anchor": { "x": 128, "y": 150 },
+              "explanation": "Bubrezi su dva organa oblika zrna pasulja, sa obe strane kičme. U njima nastaje mokraća." },
+            { "number": 2, "answer": "Mokraćovodi", "marker": { "x": 24, "y": 300 }, "anchor": { "x": 180, "y": 300 },
+              "explanation": "Mokraćovodi su dve tanke cevčice od bubrega do bešike." },
+            { "number": 3, "answer": "Mokraćna bešika", "marker": { "x": 436, "y": 440 }, "anchor": { "x": 272, "y": 440 },
+              "explanation": "U mokraćnoj bešici se privremeno sakuplja mokraća." },
+            { "number": 4, "answer": "Mokraćna cev", "marker": { "x": 436, "y": 524 }, "anchor": { "x": 238, "y": 516 },
+              "explanation": "Mokraćna cev polazi od bešike i kroz nju mokraća izlazi iz organizma." }
+          ],
+          "showSolution": true,
+          "text": { "placeholder": "Izaberi organ" }
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "label": "Pronađi organ",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "image": "images/urinary-system.svg",
+          "alt": "Mokraćni sistem bez natpisa. Delovi slike su dugmad.",
+          "shuffle": true,
+          "hotspots": [
+            { "id": "kidneys", "target": "kidneys", "label": "bubrezi" },
+            { "id": "ureters", "target": "ureters", "label": "mokraćovodi" },
+            { "id": "bladder", "target": "bladder", "label": "mokraćna bešika" },
+            { "id": "urethra", "target": "urethra", "label": "mokraćna cev" },
+            { "id": "blood-vessels", "target": "blood-vessels", "label": "krvni sudovi" }
+          ],
+          "questions": [
+            { "question": "Pronađi organe u kojima nastaje mokraća.", "answer": "kidneys",
+              "explanation": "Mokraća nastaje u bubrezima, kada se u njima filtrira krv.",
+              "hint": "Mokraća nastaje u parnim organima oblika zrna pasulja." },
+            { "question": "Pronađi cevčice koje povezuju bubrege sa bešikom.", "answer": "ureters",
+              "explanation": "To su mokraćovodi – po jedan od svakog bubrega do bešike.",
+              "hint": "Traži dve tanke cevčice, po jednu od svakog bubrega." },
+            { "question": "Pronađi organ u kojem se sakuplja mokraća.", "answer": "bladder",
+              "explanation": "Mokraća se privremeno sakuplja u mokraćnoj bešici.",
+              "hint": "Mokraća nastaje u bubrezima, a sakuplja se u jednom organu ispod njih." },
+            { "question": "Pronađi cev kroz koju mokraća napušta organizam.", "answer": "urethra",
+              "explanation": "Kroz mokraćnu cev mokraća iz bešike izlazi napolje.",
+              "hint": "Ova cev polazi od bešike, a ne od bubrega." },
+            { "question": "Pronađi krvne sudove koji dovode krv do bubrega i odvode je.", "answer": "blood-vessels",
+              "explanation": "Aorta i šuplja vena su povezane sa bubrezima krvnim sudovima bubrega.",
+              "hint": "Traži crvene i plave sudove uz kičmu." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "function",
+      "label": "Prepoznaj funkciju",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "instructions": "Na slici je istaknut jedan organ. Izaberi njegovu ulogu.",
+          "figure": {
+            "image": "images/urinary-system.svg",
+            "alt": "Mokraćni sistem bez natpisa; istaknut je organ na koji se odnosi pitanje."
+          },
+          "questions": [
+            { "highlight": ["kidneys"], "question": "Koja je uloga istaknutih organa?",
+              "options": ["U njima se privremeno sakuplja mokraća.", "U njima se filtrira krv i stvara mokraća.", "Kroz njih mokraća izlazi iz organizma.", "U njima se vari hrana."],
+              "correct": 1,
+              "explanation": "To su bubrezi. U njima se filtrira krv i nastaje mokraća; bešika je samo sakuplja." },
+            { "highlight": ["ureters"], "question": "Koja je uloga istaknutih cevčica?",
+              "options": ["Odvode mokraću iz bubrega u mokraćnu bešiku.", "Izbacuju mokraću iz organizma.", "Dovode krv u bubrege."],
+              "correct": 0,
+              "explanation": "To su mokraćovodi. Oni vode mokraću od bubrega do bešike, a ne napolje." },
+            { "highlight": ["bladder"], "question": "Koja je uloga istaknutog organa?",
+              "options": ["U njemu nastaje mokraća.", "Prečišćava krv.", "U njemu se privremeno sakuplja mokraća."],
+              "correct": 2,
+              "explanation": "To je mokraćna bešika. Mokraća u njoj ne nastaje – nastaje u bubrezima, a u bešici se sakuplja." },
+            { "highlight": ["urethra"], "question": "Koja je uloga istaknute cevi?",
+              "options": ["Odvodi mokraću iz bubrega u bešiku.", "Kroz nju se mokraća izbacuje iz organizma.", "Sakuplja mokraću."],
+              "correct": 1,
+              "explanation": "To je mokraćna cev. Ona vodi mokraću iz bešike napolje; od bubrega do bešike vode mokraćovodi." }
+          ],
+          "text": { "finish": "Završi", "restart": "Ponovi vežbu" }
+        }
+      ]
+    }
+  ]
+}

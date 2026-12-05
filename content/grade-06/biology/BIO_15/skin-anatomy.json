@@ -1,0 +1,213 @@
+{
+  "exerciseId": "BIO_15_04",
+  "type": "modes",
+  "subtitle": "BIO_15 · Izlučivanje kod čoveka i životinja",
+  "title": "Vežba 4 – Građa kože",
+  "instructions": "Upoznaj slojeve i delove kože, a zatim ih obeleži i pronađi prema ulozi.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Klikni na deo kože na slici ili na dugme sa njegovim nazivom.",
+          "scenes": [
+            {
+              "id": "skin",
+              "image": "images/skin.svg",
+              "state": "labeled",
+              "alt": "Presek kože sa natpisima: pokožica sa mrtvim i živim ćelijama, krzno sa dlakom, lojnom žlezdom, znojnom žlezdom, porom, krvnim sudovima i čulnim ćelijama, i potkožni sloj sa masnim tkivom.",
+              "intro": "Koža ima tri sloja: pokožicu, krzno i potkožni sloj. Klikni na deo slike.",
+              "hotspots": [
+                { "id": "epidermis", "target": ["epidermis", "dead-cells", "living-cells"], "title": "Pokožica",
+                  "text": "Spoljašnji sloj kože koji ima zaštitnu ulogu. Gore su mrtve, a ispod njih žive ćelije." },
+                { "id": "dead-cells", "target": "dead-cells", "title": "Mrtve ćelije",
+                  "text": "Ćelije na površini pokožice koje doprinose zaštiti kože. Stalno se ljušte i zamenjuju novim." },
+                { "id": "living-cells", "target": "living-cells", "title": "Žive ćelije",
+                  "text": "Ćelije koje omogućavaju obnavljanje pokožice: dele se i potiskuju nove ćelije ka površini." },
+                { "id": "dermis", "target": "dermis", "title": "Krzno",
+                  "text": "Sloj u kojem se nalaze krvni sudovi, žlezde, koren dlake i čulne strukture." },
+                { "id": "hypodermis", "target": ["hypodermis", "fat"], "title": "Potkožni sloj",
+                  "text": "Sloj ispod kože koji sadrži masno tkivo." },
+                { "id": "fat", "target": "fat", "title": "Masno tkivo",
+                  "text": "Štiti telo i smanjuje gubitak toplote." },
+                { "id": "hair", "target": "hair", "title": "Dlaka",
+                  "text": "Struktura koja raste iz kože. Njen koren je duboko u krznu." },
+                { "id": "sebaceous-gland", "target": "sebaceous-gland", "title": "Lojna žlezda",
+                  "text": "Luči loj koji podmazuje kožu i dlake. Uliva se u koren dlake." },
+                { "id": "sweat-gland", "target": "sweat-gland", "title": "Znojna žlezda",
+                  "text": "Stvara znoj. To je uvijena cevčica čiji se izvodni kanal otvara porom na površini kože." },
+                { "id": "pore", "target": "pore", "title": "Pora",
+                  "text": "Otvor na površini kože kroz koji može da izlazi znoj." },
+                { "id": "blood-vessels", "target": "blood-vessels", "title": "Krvni sudovi",
+                  "text": "Dopremaju materije do ćelija kože i učestvuju u regulaciji temperature. Nalaze se u krznu i potkožnom sloju, a ne u pokožici." },
+                { "id": "sensory-cells", "target": "sensory-cells", "title": "Čulne ćelije",
+                  "text": "Omogućavaju primanje nadražaja, npr. dodira, pritiska, toplote i bola." }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Lojna ili znojna žlezda?",
+              "tone": "info",
+              "list": [
+                "Lojna žlezda (žuta, u režnjevima): luči loj i uliva se u koren dlake.",
+                "Znojna žlezda (plava, uvijena cevčica): stvara znoj koji izlazi kroz poru."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "label": "Slojevi",
+      "parts": [
+        {
+          "type": "image-labeling",
+          "instructions": "Za svaki broj izaberi naziv sloja kože.",
+          "image": { "src": "images/skin.svg", "alt": "Presek kože bez natpisa, sa brojevima 1 do 3 kod slojeva", "width": 720, "height": 470 },
+          "labels": [
+            { "number": 1, "answer": "Pokožica", "marker": { "x": 560, "y": 96 }, "anchor": { "x": 492, "y": 96 },
+              "explanation": "Pokožica je tanak spoljašnji sloj, sa mrtvim ćelijama na površini." },
+            { "number": 2, "answer": "Krzno", "marker": { "x": 560, "y": 210 }, "anchor": { "x": 492, "y": 210 },
+              "explanation": "Krzno je srednji sloj, sa krvnim sudovima, žlezdama i korenom dlake." },
+            { "number": 3, "answer": "Potkožni sloj", "marker": { "x": 560, "y": 370 }, "anchor": { "x": 492, "y": 370 },
+              "explanation": "Potkožni sloj je najdublji i sadrži masno tkivo." }
+          ],
+          "showSolution": true,
+          "text": { "placeholder": "Izaberi sloj" }
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "label": "Obeleži delove",
+      "intro": "Delovi kože se obeležavaju u dva kruga.",
+      "parts": [
+        {
+          "type": "image-labeling",
+          "title": "Krug 1",
+          "image": { "src": "images/skin.svg", "alt": "Presek kože bez natpisa, sa brojevima 1 do 5", "width": 720, "height": 470 },
+          "labels": [
+            { "number": 1, "answer": "Dlaka", "marker": { "x": 24, "y": 30 }, "anchor": { "x": 214, "y": 33 },
+              "explanation": "Dlaka raste iz kože; njen koren je duboko u krznu." },
+            { "number": 2, "answer": "Mrtve ćelije", "marker": { "x": 24, "y": 76 }, "anchor": { "x": 158, "y": 76 },
+              "explanation": "Mrtve ćelije su na samoj površini pokožice." },
+            { "number": 3, "answer": "Žive ćelije", "marker": { "x": 24, "y": 116 }, "anchor": { "x": 162, "y": 104 },
+              "explanation": "Žive ćelije su ispod mrtvih i obnavljaju pokožicu." },
+            { "number": 4, "answer": "Lojna žlezda", "marker": { "x": 24, "y": 180 }, "anchor": { "x": 192, "y": 178 },
+              "explanation": "Lojna žlezda je žuta, u režnjevima, i uliva se u koren dlake." },
+            { "number": 5, "answer": "Masno tkivo", "marker": { "x": 24, "y": 380 }, "anchor": { "x": 168, "y": 380 },
+              "explanation": "Masno tkivo je u potkožnom sloju." }
+          ],
+          "distractors": ["Znojna žlezda"],
+          "showSolution": true,
+          "text": { "placeholder": "Izaberi deo kože" }
+        },
+        {
+          "type": "image-labeling",
+          "title": "Krug 2",
+          "image": { "src": "images/skin.svg", "alt": "Presek kože bez natpisa, sa brojevima 1 do 4", "width": 720, "height": 470 },
+          "labels": [
+            { "number": 1, "answer": "Pora", "marker": { "x": 560, "y": 40 }, "anchor": { "x": 428, "y": 62 },
+              "explanation": "Pora je otvor na površini kože kroz koji izlazi znoj." },
+            { "number": 2, "answer": "Čulne ćelije", "marker": { "x": 560, "y": 140 }, "anchor": { "x": 478, "y": 138 },
+              "explanation": "Čulne ćelije primaju nadražaje, npr. dodir i pritisak." },
+            { "number": 3, "answer": "Znojna žlezda", "marker": { "x": 560, "y": 326 }, "anchor": { "x": 446, "y": 326 },
+              "explanation": "Znojna žlezda je plava uvijena cevčica; njen kanal vodi do pore." },
+            { "number": 4, "answer": "Krvni sudovi", "marker": { "x": 24, "y": 288 }, "anchor": { "x": 156, "y": 288 },
+              "explanation": "Krvni sudovi (crveni i plavi) su u krznu i potkožnom sloju." }
+          ],
+          "distractors": ["Lojna žlezda"],
+          "showSolution": true,
+          "text": { "placeholder": "Izaberi deo kože" }
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "label": "Pronađi po ulozi",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "image": "images/skin.svg",
+          "viewBox": "140 10 380 460",
+          "alt": "Presek kože bez natpisa. Delovi slike su dugmad.",
+          "shuffle": true,
+          "hotspots": [
+            { "id": "epidermis", "target": "epidermis", "label": "pokožica" },
+            { "id": "dead-cells", "target": "dead-cells", "label": "mrtve ćelije" },
+            { "id": "living-cells", "target": "living-cells", "label": "žive ćelije" },
+            { "id": "dermis", "target": "dermis", "label": "krzno" },
+            { "id": "hypodermis", "target": "hypodermis", "label": "potkožni sloj" },
+            { "id": "fat", "target": "fat", "label": "masno tkivo" },
+            { "id": "hair", "target": "hair", "label": "dlaka" },
+            { "id": "sebaceous-gland", "target": "sebaceous-gland", "label": "lojna žlezda" },
+            { "id": "sweat-gland", "target": "sweat-gland", "label": "znojna žlezda" },
+            { "id": "pore", "target": "pore", "label": "pora" },
+            { "id": "blood-vessels", "target": "blood-vessels", "label": "krvni sudovi" },
+            { "id": "sensory-cells", "target": "sensory-cells", "label": "čulne ćelije" }
+          ],
+          "questions": [
+            { "question": "Gde nastaje znoj?", "answer": "sweat-gland",
+              "explanation": "Znoj nastaje u znojnoj žlezdi – plavoj uvijenoj cevčici duboko u koži.",
+              "hint": "Znoj ne nastaje u lojnoj žlezdi; traži uvijenu cevčicu." },
+            { "question": "Koja žlezda luči loj?", "answer": "sebaceous-gland",
+              "explanation": "Loj luči lojna žlezda, koja se uliva u koren dlake.",
+              "hint": "Ova žlezda je pored dlake." },
+            { "question": "Kroz koji otvor znoj izlazi na površinu kože?", "answer": "pore",
+              "explanation": "Znoj izlazi kroz poru na površini kože.",
+              "hint": "Prati kanal znojne žlezde do površine." },
+            { "question": "Koji sloj sadrži masno tkivo?", "answer": "hypodermis", "accept": ["fat"],
+              "explanation": "Masno tkivo je u potkožnom sloju, najdubljem delu slike.",
+              "hint": "Traži najdublji sloj." },
+            { "question": "Gde se nalaze mrtve ćelije?", "answer": "dead-cells",
+              "explanation": "Mrtve ćelije su na samoj površini pokožice.",
+              "hint": "Traži najspoljašnji red ćelija." },
+            { "question": "Koje strukture omogućavaju primanje nadražaja?", "answer": "sensory-cells",
+              "explanation": "Čulne ćelije primaju nadražaje, npr. dodir, pritisak i toplotu.",
+              "hint": "Traži male ovalne strukture povezane žutim nervnim vlaknom." },
+            { "question": "Gde se nalaze ćelije koje obnavljaju pokožicu?", "answer": "living-cells",
+              "explanation": "Žive ćelije pokožice dele se i obnavljaju je.",
+              "hint": "One su odmah ispod mrtvih ćelija." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glands",
+      "label": "Znojna ili lojna?",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Za svaku rečenicu izaberi o kojoj žlezdi je reč.",
+          "categories": [
+            { "id": "sweat", "label": "Znojna žlezda" },
+            { "id": "sebaceous", "label": "Lojna žlezda" }
+          ],
+          "items": [
+            { "id": "makes-sweat", "label": "Stvara znoj.", "answer": "sweat", "explanation": "Znoj stvara znojna žlezda." },
+            { "id": "excretion", "label": "Učestvuje u izlučivanju.", "answer": "sweat",
+              "explanation": "Znojem se iz organizma odstranjuju voda, soli i male količine otpadnih materija." },
+            { "id": "cooling", "label": "Učestvuje u rashlađivanju tela.", "answer": "sweat",
+              "explanation": "Isparavanjem znoja telo se rashlađuje." },
+            { "id": "makes-sebum", "label": "Stvara loj.", "answer": "sebaceous", "explanation": "Loj stvara lojna žlezda." },
+            { "id": "lubricates", "label": "Podmazuje kožu i dlake.", "answer": "sebaceous",
+              "explanation": "Loj podmazuje kožu i dlake." },
+            { "id": "drying", "label": "Pomaže u zaštiti kože od isušivanja.", "answer": "sebaceous",
+              "explanation": "Loj stvara tanak sloj koji štiti kožu od isušivanja." }
+          ],
+          "shuffle": true,
+          "text": {
+            "itemsHeading": "Rečenice",
+            "categoriesHeading": "Žlezde",
+            "placeholder": "Izaberi žlezdu",
+            "hint": "Izaberi rečenicu sa leve strane, a zatim žlezdu sa desne strane. Rečenicu možeš i da prevučeš."
+          }
+        }
+      ]
+    }
+  ]
+}

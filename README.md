@@ -27,6 +27,7 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   modes.js                      tabs such as Učenje / Vežbanje, each holding other exercise configs
   pathway.js                    follow a route step by step on an SVG (play, pause, next, previous)
   measurement.js                real-life experiment: timer, number inputs, × multiplier, bar chart
+  picture-quiz.js               "Pronađi na slici": answer each question by clicking a part of an SVG
   registry.js                   map of "type" → engine module
 assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
@@ -189,6 +190,7 @@ are checked.
   "scenes": [{
     "id": "tube", "label": "only shown when there are several scenes",
     "image": "images/blood-composition.svg", "alt": "…", "intro": "text before anything is selected",
+    "state": "optional → data-state on the drawing, e.g. \"labeled\" to show its labels",
     "hotspots": [{ "id": "plasma", "target": ["plasma", "plasma-label"], "title": "Krvna plazma",
                    "text": ["paragraph", "paragraph"], "facts": [{ "label": "Komore", "value": "2" }] }]
   }],
@@ -198,7 +200,8 @@ are checked.
 
 `target` names element ids inside the SVG. The drawing is inlined (ids are prefixed so several
 drawings can share a page; scripts and event attributes are removed). Every hotspot also gets a
-button, so nothing depends on clicking the picture.
+button, so nothing depends on clicking the picture. When an element belongs to several hotspots
+(a skin layer and its cells), clicking it picks the most specific one (the hotspot with fewest targets).
 
 ### `pathway`
 
@@ -206,6 +209,7 @@ button, so nothing depends on clicking the picture.
 {
   "type": "pathway",
   "image": "images/circulation.svg", "alt": "…", "initialRoute": "both", "interval": 4000,
+  "state": "optional data-state", "restartButton": true,
   "routes": [
     { "id": "small", "label": "Prikaži mali krvotok", "intro": "…",
       "steps": [{ "id": "rv", "target": "rv", "title": "Desna komora", "text": "…" }] },
@@ -215,7 +219,26 @@ button, so nothing depends on clicking the picture.
 ```
 
 The drawing's root gets `data-route="<route id>"` (its own CSS can fade the other route) and the
-current step's `target` elements are highlighted. SMIL animations run until "Pauziraj".
+current step's `target` elements are highlighted; it also gets `data-step="<step id>"` (e.g. the
+bladder fills). SMIL animations run until "Pauziraj". `restartButton` adds "Vrati na početak".
+
+### `picture-quiz`
+
+```json
+{
+  "type": "picture-quiz",
+  "image": "images/urinary-system.svg", "alt": "…", "state": "optional", "viewBox": "optional crop",
+  "hotspots": [{ "id": "kidneys", "target": "kidneys", "label": "bubrezi" }],
+  "questions": [{ "question": "Pronađi organe u kojima nastaje mokraća.", "answer": "kidneys",
+                  "accept": ["other ids"], "explanation": "…", "hint": "shown after a wrong pick" }],
+  "shuffle": true, "keepFound": false, "stepOnCorrect": false
+}
+```
+
+A wrong pick says what was picked plus the hint, and the student tries again. The score counts only
+first-try answers; "Prikaži rešenje" is never counted as correct. Parts are keyboard buttons with
+neutral names ("Deo slike 3"). `keepFound` keeps found parts marked (following a path), and
+`stepOnCorrect` sets `data-step="<answer>"` on the drawing after each correct answer.
 
 ### `measurement`
 

@@ -14,6 +14,8 @@
 // The SVG root gets data-route="<route id>", so the drawing's own CSS can fade parts that do not
 // belong to the route. The current step's targets get "is-active" (others are dimmed).
 // SMIL animations in the drawing run until "Pauziraj" and resume with "Pokreni animaciju".
+// The drawing also gets data-step="<step id>" (its CSS can animate each step, e.g. a filling bladder).
+// Optional "state" sets data-state on the drawing; "restartButton": true adds "Vrati na početak".
 
 import { h, assert, format, exerciseHeader, liveRegion, uniqueId, prefersReducedMotion } from '../lib/dom.js';
 import { loadInlineSvg } from '../lib/svg-inline.js';
@@ -24,6 +26,7 @@ const DEFAULT_TEXT = {
   pause: 'Pauziraj',
   next: 'Sledeći korak',
   previous: 'Prethodni korak',
+  restart: 'Vrati na početak',
   step: 'Korak {current} od {total}',
   steps: 'Koraci',
   controls: 'Kontrole animacije',
@@ -66,6 +69,9 @@ export async function mount(root, config, { baseUrl } = {}) {
   const pauseButton = h('button', { type: 'button', class: 'btn btn-secondary', onclick: pause }, text.pause);
   const prevButton = h('button', { type: 'button', class: 'btn btn-secondary', onclick: () => { pause(); go(-1); } }, `← ${text.previous}`);
   const nextButton = h('button', { type: 'button', class: 'btn btn-secondary', onclick: () => { pause(); go(1); } }, `${text.next} →`);
+  const restartButton = config.restartButton
+    ? h('button', { type: 'button', class: 'btn btn-secondary', onclick: () => { pause(); index = 0; render(true); } }, text.restart)
+    : null;
   const counter = h('p', { class: 'pw-counter' });
   const info = h('div', { class: 'pw-info' });
   const stepList = h('ol', { class: 'pw-steps', 'aria-label': text.steps });
@@ -81,7 +87,7 @@ export async function mount(root, config, { baseUrl } = {}) {
     h('div', { class: 'pw-layout' },
       figure,
       h('div', { class: 'pw-side' },
-        h('div', { class: 'pw-controls', role: 'group', 'aria-label': text.controls }, playButton, pauseButton, prevButton, nextButton),
+        h('div', { class: 'pw-controls', role: 'group', 'aria-label': text.controls }, playButton, pauseButton, prevButton, nextButton, restartButton),
         counter,
         info,
         stepList)),
@@ -112,7 +118,10 @@ export async function mount(root, config, { baseUrl } = {}) {
         'aria-current': i === index ? 'step' : null,
         onclick: () => { pause(); index = i; render(true); },
       }, s.title))));
-    if (drawing) drawing.dataset.route = route.id;
+    if (drawing) {
+      drawing.dataset.route = route.id;
+      drawing.dataset.step = step.id ?? '';
+    }
     highlight(step);
     if (announce) live.textContent = `${counter.textContent}: ${step.title}. ${step.text ?? ''}`;
   }
@@ -155,6 +164,7 @@ export async function mount(root, config, { baseUrl } = {}) {
   svgEl.classList.add('hl-svg');
   svgEl.setAttribute('role', 'img');
   if (config.alt) svgEl.setAttribute('aria-label', config.alt);
+  if (config.state) svgEl.dataset.state = config.state;
   drawing = svgEl;
   figure.replaceChildren(svgEl);
   targets = new Map();

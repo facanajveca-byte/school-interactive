@@ -83,6 +83,26 @@
           "title": "Vežba 6 – Merenje pulsa"
         }
       ]
+    },
+    {
+      "grade": "6. razred",
+      "subject": "Biologija",
+      "code": "BIO_15",
+      "title": "Izlučivanje kod čoveka i životinja",
+      "exercises": [
+        {
+          "id": "grade-06/biology/BIO_15/urinary-system",
+          "title": "Vežba 1 – Građa mokraćnog sistema"
+        },
+        {
+          "id": "grade-06/biology/BIO_15/urine-pathway",
+          "title": "Vežba 2 – Put mokraće"
+        },
+        {
+          "id": "grade-06/biology/BIO_15/skin-anatomy",
+          "title": "Vežba 4 – Građa kože"
+        }
+      ]
     }
   ]
 }
