@@ -37,6 +37,18 @@
         {
           "id": "grade-06/biology/BIO_12/accessory-organs",
           "title": "Vežba 8 – Jetra, pankreas i dvanaestopalačno crevo"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/blood-sugar",
+          "title": "Vežba 9 – Insulin i glukagon"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/villi",
+          "title": "Vežba 10 – Crevne resice i usvajanje hranljivih materija"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/large-intestine",
+          "title": "Vežba 11 – Debelo crevo i crevne bakterije"
         }
       ]
     },

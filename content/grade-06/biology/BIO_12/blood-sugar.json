@@ -1,0 +1,232 @@
+{
+  "exerciseId": "BIO_12_09",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 9 – Insulin i glukagon",
+  "instructions": "Pankreas luči dva hormona koji imaju suprotno dejstvo na nivo šećera (glukoze) u krvi. Isprobaj šta se dešava posle obroka, a šta između obroka.",
+  "modes": [
+    {
+      "id": "simulation",
+      "label": "Simulacija",
+      "parts": [
+        {
+          "type": "scenario",
+          "instructions": "Izaberi situaciju, posmatraj nivo šećera u krvi i odgovori na pitanje.",
+          "image": "images/blood-sugar.svg",
+          "alt": "Šema: tanko crevo, jetra sa rezervama glukoze, pankreas, krvni sud i ćelije organizma. Narandžasti šestouglovi su glukoza, plavi rombovi insulin, a zeleni trouglovi glukagon.",
+          "indicator": {
+            "label": "Nivo šećera u krvi",
+            "levels": [
+              "Nizak",
+              "Uobičajen",
+              "Povišen"
+            ]
+          },
+          "start": {
+            "state": "start",
+            "level": 1,
+            "text": "U krvi uvek ima glukoze – ćelije je koriste kao izvor energije. Izaberi situaciju."
+          },
+          "scenarios": [
+            {
+              "id": "meal",
+              "button": "Pojeo/la si obrok",
+              "state": "meal",
+              "level": 2,
+              "text": "Svarena hrana se usvaja u tankom crevu i glukoza ulazi u krv. Nivo šećera u krvi raste. Pankreas to „primećuje“.",
+              "question": "Koji hormon pomaže da se nivo šećera u krvi smanji?",
+              "options": [
+                {
+                  "label": "Insulin",
+                  "correct": true
+                },
+                {
+                  "label": "Glukagon",
+                  "feedback": "Glukagon povećava nivo šećera u krvi, a sada ga treba smanjiti."
+                }
+              ],
+              "result": {
+                "state": "insulin",
+                "level": 1,
+                "text": "Insulin snižava nivo šećera u krvi tako što pomaže ćelijama da preuzmu glukozu i podstiče njeno skladištenje. Deo glukoze ulazi u ćelije, a deo se skladišti u jetri."
+              }
+            },
+            {
+              "id": "fasting",
+              "button": "Prošlo je nekoliko sati od obroka",
+              "state": "fasting",
+              "level": 0,
+              "text": "Ćelije stalno troše glukozu, a nova hrana nije stigla. Nivo šećera u krvi opada. Pankreas to „primećuje“.",
+              "question": "Koji hormon pomaže da se nivo šećera u krvi poveća?",
+              "options": [
+                {
+                  "label": "Insulin",
+                  "feedback": "Insulin snižava nivo šećera u krvi, a sada ga treba povećati."
+                },
+                {
+                  "label": "Glukagon",
+                  "correct": true
+                }
+              ],
+              "result": {
+                "state": "glucagon",
+                "level": 1,
+                "text": "Glukagon povećava nivo šećera u krvi tako što podstiče oslobađanje glukoze iz rezervi u jetri."
+              }
+            }
+          ],
+          "cards": [
+            {
+              "title": "Zapamti",
+              "tone": "info",
+              "list": [
+                "INSULIN ↓ šećer u krvi",
+                "GLUKAGON ↑ šećer u krvi"
+              ]
+            },
+            {
+              "title": "Oba hormona luči pankreas",
+              "text": "Insulin i glukagon su hormoni: pankreas ih luči u krv, a ne u crevo. Zajedno održavaju nivo šećera u krvi uobičajenim. Ovo je pojednostavljen model, ne merenje."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "label": "Insulin ili glukagon?",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Za svaku tvrdnju izaberi na koji hormon se odnosi.",
+          "categories": [
+            {
+              "id": "insulin",
+              "label": "Insulin"
+            },
+            {
+              "id": "glucagon",
+              "label": "Glukagon"
+            },
+            {
+              "id": "both",
+              "label": "Oba hormona"
+            }
+          ],
+          "items": [
+            {
+              "id": "lowers",
+              "label": "Snižava nivo šećera u krvi.",
+              "answer": "insulin",
+              "explanation": "Insulin snižava nivo šećera u krvi."
+            },
+            {
+              "id": "raises",
+              "label": "Povećava nivo šećera u krvi.",
+              "answer": "glucagon",
+              "explanation": "Glukagon povećava nivo šećera u krvi."
+            },
+            {
+              "id": "pancreas",
+              "label": "Luči ga pankreas.",
+              "answer": "both",
+              "explanation": "I insulin i glukagon luči pankreas."
+            },
+            {
+              "id": "cells",
+              "label": "Podstiče preuzimanje glukoze u ćelije.",
+              "answer": "insulin",
+              "explanation": "Insulin pomaže ćelijama da preuzmu glukozu iz krvi."
+            },
+            {
+              "id": "liver",
+              "label": "Podstiče oslobađanje glukoze iz rezervi u jetri.",
+              "answer": "glucagon",
+              "explanation": "Glukagon podstiče jetru da oslobodi glukozu iz rezervi u krv."
+            },
+            {
+              "id": "blood",
+              "label": "Odlazi u krv.",
+              "answer": "both",
+              "explanation": "Oba su hormoni, pa ih pankreas luči u krv."
+            },
+            {
+              "id": "after-meal",
+              "label": "Važan je posle obroka, kada je šećera u krvi mnogo.",
+              "answer": "insulin",
+              "explanation": "Posle obroka nivo šećera raste, pa pankreas luči insulin."
+            },
+            {
+              "id": "between",
+              "label": "Važan je između obroka, kada šećera u krvi ima malo.",
+              "answer": "glucagon",
+              "explanation": "Između obroka nivo šećera opada, pa pankreas luči glukagon."
+            }
+          ],
+          "shuffle": true,
+          "text": {
+            "itemsHeading": "Tvrdnje",
+            "categoriesHeading": "Hormon",
+            "placeholder": "Izaberi hormon",
+            "hint": "Izaberi tvrdnju sa leve strane, a zatim hormon sa desne strane. Tvrdnju možeš i da prevučeš."
+          }
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Proveri razumevanje",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Ana je upravo ručala. Koji hormon će pankreas lučiti više?",
+              "options": [
+                "Glukagon",
+                "Insulin",
+                "Nijedan"
+              ],
+              "explanation": "Posle obroka nivo šećera u krvi raste, a insulin ga snižava.",
+              "correct": 1
+            },
+            {
+              "question": "Ana nije jela nekoliko sati. Odakle telo dobija glukozu?",
+              "options": [
+                "Iz rezervi u jetri – glukagon podstiče njihovo oslobađanje.",
+                "Iz pljuvačke.",
+                "Iz pluća."
+              ],
+              "explanation": "Glukagon podstiče jetru da oslobodi glukozu iz rezervi u krv.",
+              "correct": 0
+            },
+            {
+              "question": "Gde pankreas luči insulin i glukagon?",
+              "options": [
+                "U dvanaestopalačno crevo",
+                "U želudac",
+                "U krv"
+              ],
+              "explanation": "Hormoni odlaze u krv. U crevo pankreas luči sokove za varenje.",
+              "correct": 2
+            },
+            {
+              "question": "Kakvo dejstvo imaju insulin i glukagon na nivo šećera u krvi?",
+              "options": [
+                "Isto: oba ga povećavaju.",
+                "Suprotno: insulin ga snižava, a glukagon povećava.",
+                "Isto: oba ga snižavaju."
+              ],
+              "explanation": "Zapamti: INSULIN ↓ šećer u krvi, GLUKAGON ↑ šećer u krvi.",
+              "correct": 1
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}

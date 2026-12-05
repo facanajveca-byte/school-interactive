@@ -1,0 +1,306 @@
+{
+  "exerciseId": "BIO_12_10",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 10 – Crevne resice i usvajanje hranljivih materija",
+  "instructions": "Uvećavaj tanko crevo korak po korak i otkrij kako hranljive materije iz creva stižu u krv.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Dugmićima iznad slike uvećavaš prikaz. Klikni na deo slike ili na dugme sa njegovim nazivom.",
+          "scenes": [
+            {
+              "id": "organ",
+              "label": "1. Tanko crevo",
+              "image": "images/digestive-tract.svg",
+              "state": "labeled",
+              "alt": "Sistem organa za varenje sa natpisima; tanko crevo je dugačka vijugava cev u trbušnoj duplji.",
+              "intro": "Tanko crevo je najduži deo cevi za varenje. U njemu se završava varenje i usvajaju se hranljive materije.",
+              "hotspots": [
+                {
+                  "id": "small-intestine",
+                  "target": "small-intestine",
+                  "title": "Tanko crevo",
+                  "text": [
+                    "U tankom crevu završava se varenje hrane. Svarene hranljive materije prolaze kroz zid creva u krv. Pogledaj zid uvećano (dugme „2. Zid creva“)."
+                  ]
+                },
+                {
+                  "id": "duodenum",
+                  "target": "duodenum",
+                  "title": "Dvanaestopalačno crevo",
+                  "text": [
+                    "Početni deo tankog creva, u koji se ulivaju žuč i sokovi pankreasa."
+                  ]
+                },
+                {
+                  "id": "large-intestine",
+                  "target": "large-intestine",
+                  "title": "Debelo crevo",
+                  "text": [
+                    "Ovde se upija voda. Hranljive materije su već usvojene u tankom crevu."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "wall",
+              "label": "2. Zid creva",
+              "image": "images/intestine-wall.svg",
+              "state": "labeled",
+              "alt": "Uvećan zid tankog creva sa brojnim izduženim crevnim resicama koje štrče u šupljinu creva.",
+              "intro": "Unutrašnjost tankog creva nije glatka: prekrivena je ogromnim brojem sitnih, izduženih crevnih resica.",
+              "hotspots": [
+                {
+                  "id": "villi",
+                  "target": "villi",
+                  "title": "Crevne resice",
+                  "text": [
+                    "Izdužena ispupčenja zida tankog creva. Zbog njih je površina preko koje se usvajaju hranljive materije mnogo veća."
+                  ]
+                },
+                {
+                  "id": "lumen",
+                  "target": "lumen",
+                  "title": "Šupljina creva",
+                  "text": [
+                    "Ovde su svarene hranljive materije: glukoza, aminokiseline i sastojci masti. One su dovoljno sitne da prođu kroz površinu resica."
+                  ]
+                },
+                {
+                  "id": "wall",
+                  "target": "wall",
+                  "title": "Zid creva",
+                  "text": [
+                    "Zid creva ima i mišiće, koji mešaju sadržaj i guraju ga dalje kroz crevo."
+                  ]
+                },
+                {
+                  "id": "zoom",
+                  "target": "zoom",
+                  "title": "Jedna resica",
+                  "text": [
+                    "Pogledaj jednu resicu uvećano (dugme „3. Jedna resica“)."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "villus",
+              "label": "3. Jedna resica",
+              "image": "images/villus.svg",
+              "state": "labeled",
+              "alt": "Jedna crevna resica: površina od sloja ćelija, krvni sudovi i limfni sud. Glukoza i aminokiseline ulaze u krvne sudove, a masti uglavnom u limfni sud.",
+              "intro": "Crevne resice povećavaju površinu tankog creva preko koje se usvajaju hranljive materije. Krv i limfa zatim učestvuju u njihovom transportu kroz organizam.",
+              "hotspots": [
+                {
+                  "id": "surface",
+                  "target": "surface",
+                  "title": "Površina crevne resice",
+                  "text": [
+                    "Tanak sloj ćelija. Kroz njega hranljive materije prelaze iz šupljine creva u resicu."
+                  ]
+                },
+                {
+                  "id": "blood-vessels",
+                  "target": "blood-vessels",
+                  "title": "Krvni sudovi",
+                  "text": [
+                    "U svakoj resici je gusta mreža sitnih krvnih sudova. Glukoza i aminokiseline ulaze u krv, a krv ih nosi do svih ćelija organizma."
+                  ]
+                },
+                {
+                  "id": "lymph",
+                  "target": "lymph-vessel",
+                  "title": "Limfni sud (za radoznale)",
+                  "text": [
+                    "U sredini resice je limfni sud. Većina usvojenih masti prvo ulazi u limfu, a limfa se kasnije uliva u krv."
+                  ]
+                },
+                {
+                  "id": "nutrients",
+                  "target": "nutrients",
+                  "title": "Hranljive materije",
+                  "text": [
+                    "Svarena hrana: glukoza (narandžasti šestouglovi), aminokiseline (plave kuglice) i masti (žute kapljice)."
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Iz sistema za varenje u sistem za transport",
+              "tone": "info",
+              "text": "Hranljive materije iz tankog creva preko crevnih resica prelaze u krv. Krv ih zatim, kroz krvne sudove, prenosi do svih ćelija organizma."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "Ravna površina ili resice?",
+      "parts": [
+        {
+          "type": "simulation",
+          "renderer": "svg-states",
+          "instructions": "Oba modela zida creva su iste širine. Pritisni „Uporedi površine“ i posmatraj narandžasto označenu površinu.",
+          "initialState": "models",
+          "autoControls": false,
+          "states": [
+            {
+              "id": "models",
+              "label": "Dva modela",
+              "description": "Levo je zamišljeno crevo sa ravnim zidom, a desno zid sa crevnim resicama. Široki su isto.",
+              "values": {
+                "flat": "?",
+                "villi": "?"
+              }
+            },
+            {
+              "id": "compare",
+              "label": "Uporedi površine",
+              "description": "Crevne resice povećavaju površinu za usvajanje hranljivih materija. Svaka narandžasta tačka je mesto gde hranljive materije mogu da prođu – kod resica ih ima mnogo više, iako je širina ista.",
+              "values": {
+                "flat": "Mala površina",
+                "villi": "Mnogo veća površina"
+              }
+            }
+          ],
+          "infoFields": [
+            {
+              "id": "flat",
+              "label": "Ravna površina"
+            },
+            {
+              "id": "villi",
+              "label": "Površina sa crevnim resicama"
+            }
+          ],
+          "speeds": [
+            {
+              "id": "normal",
+              "label": "Normalno",
+              "duration": 900
+            }
+          ],
+          "rendererOptions": {
+            "image": "images/villi-compare.svg",
+            "alt": "Dva modela zida creva iste širine: ravna površina i površina sa crevnim resicama. Posle poređenja narandžasto su označene površine i mesta za usvajanje."
+          }
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Put hranljivih materija",
+      "parts": [
+        {
+          "type": "ordering",
+          "instructions": "Poređaj korake kojima hranljiva materija (na primer glukoza) stiže do ćelija organizma.",
+          "items": [
+            {
+              "id": "lumen",
+              "label": "Svarena hrana u šupljini tankog creva"
+            },
+            {
+              "id": "surface",
+              "label": "Prolazak kroz površinu crevne resice"
+            },
+            {
+              "id": "capillary",
+              "label": "Ulazak u krvni sud u resici"
+            },
+            {
+              "id": "blood",
+              "label": "Prenošenje krvlju kroz telo"
+            },
+            {
+              "id": "cells",
+              "label": "Ćelije organizma"
+            }
+          ],
+          "correctOrder": [
+            "lumen",
+            "surface",
+            "capillary",
+            "blood",
+            "cells"
+          ],
+          "shuffleOnStart": true,
+          "feedback": "Tačno! Hranljive materije iz creva prolaze kroz površinu resica u krv, a krv ih nosi do ćelija."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Proveri razumevanje",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Gde se nalaze crevne resice?",
+              "options": [
+                "Na unutrašnjem zidu tankog creva",
+                "U želucu",
+                "Na jeziku"
+              ],
+              "explanation": "Crevne resice su izdužena ispupčenja unutrašnjeg zida tankog creva.",
+              "correct": 0
+            },
+            {
+              "question": "Koja je osnovna funkcija crevnih resica?",
+              "options": [
+                "Usitnjavanje hrane",
+                "Stvaranje žuči",
+                "Usvajanje hranljivih materija"
+              ],
+              "explanation": "Preko crevnih resica hranljive materije prelaze iz creva u krv.",
+              "correct": 2
+            },
+            {
+              "question": "Zašto crevne resice imaju izdužen oblik?",
+              "options": [
+                "Da bi hrana brže prošla kroz crevo bez usvajanja.",
+                "Tako je površina za usvajanje mnogo veća.",
+                "Da bi crevo bilo kraće."
+              ],
+              "explanation": "Izduženi oblik i veliki broj resica povećavaju površinu preko koje se usvajaju hranljive materije.",
+              "correct": 1
+            },
+            {
+              "question": "Kako hranljive materije dospevaju do ćelija organizma?",
+              "options": [
+                "Kroz površinu resica ulaze u krv, a krv ih nosi do ćelija.",
+                "Ostaju u crevu dok ih ćelije ne pozovu.",
+                "Kroz jednjak se vraćaju u usta."
+              ],
+              "explanation": "Iz creva preko resica u krv, a krvlju do svih ćelija.",
+              "correct": 0
+            },
+            {
+              "question": "Koji sistem prenosi hranljive materije kroz telo?",
+              "options": [
+                "Sistem organa za disanje",
+                "Sistem organa za izlučivanje",
+                "Sistem organa za transport (krv i krvni sudovi)"
+              ],
+              "explanation": "Krv i krvni sudovi (uz limfu) prenose hranljive materije do ćelija.",
+              "correct": 2
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}

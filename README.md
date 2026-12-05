@@ -32,6 +32,7 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   conditions.js                 independent controls (e.g. temperature + activity) → drawing + Malo/Umereno/Mnogo
   multi-select.js               "Označi sve tačne tvrdnje": checkboxes, each statement explained
   assessment.js                 final check: question bank, session covers all topics, results after submit
+  scenario.js                   situation → question → result, with a qualitative indicator
   registry.js                   map of "type" → engine module
 assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
@@ -40,7 +41,8 @@ assets/js/simulations/          renderers used by simulation.js
 assets/js/lib/                  shared helpers (DOM, theme, question set, inline SVG loader)
 content/catalog.json            lessons and exercises shown on the index page
 content/grade-06/biology/BIO_12/ organs, quiz, food-journey, teeth, salivary-glands,
-                                swallowing, tongue, accessory-organs
+                                swallowing, tongue, accessory-organs, blood-sugar, villi,
+                                large-intestine
 content/grade-06/biology/BIO_13/ respiratory-organs, air-path, animal-respiration,
                                 breathing-simulation, gas-exchange, venn-diagram, quiz
 content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy,
@@ -335,6 +337,30 @@ already right) and count as answered only after a move; `label` shows `pick` num
 score, correct/wrong counts, percent, "Oblasti koje si savladala" / "Oblasti koje treba
 ponoviti" (by topic) and a review with explanations. "Ponovi pogrešne odgovore" starts a
 session of only the wrong questions; `lessonLink` gets the current `theme` added.
+
+### `scenario`
+
+A situation changes a drawing and a qualitative indicator, then a question asks what happens
+next; only the correct answer plays the result (BIO_12 insulin and glucagon).
+
+```json
+{
+  "type": "scenario",
+  "image": "images/blood-sugar.svg", "alt": "…",
+  "indicator": { "label": "Nivo šećera u krvi", "levels": ["Nizak", "Uobičajen", "Povišen"] },
+  "start": { "state": "start", "level": 1, "text": "…" },
+  "scenarios": [{
+    "id": "meal", "button": "Pojeo/la si obrok", "state": "meal", "level": 2, "text": "…",
+    "question": "Koji hormon …?",
+    "options": [{ "label": "Insulin", "correct": true }, { "label": "Glukagon", "feedback": "…" }],
+    "result": { "state": "insulin", "level": 1, "text": "…" }
+  }],
+  "cards": [{ "title": "Zapamti", "list": ["INSULIN ↓ šećer u krvi"], "tone": "info" }]
+}
+```
+
+The drawing gets `data-state` and `data-level`; its own CSS shows each state. A wrong option is
+disabled and explained; the situation stays until the right one is chosen. Not scored.
 
 ### `question-set`
 

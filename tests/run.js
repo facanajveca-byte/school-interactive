@@ -1682,6 +1682,149 @@ await test('BIO_12_08 bile demo, find the organ, matching and checks', async () 
   expect(answerPanelQuiz(panel, mc.map((q) => q.correct)) === `${mc.length}/${mc.length}`, 'accessory quiz');
 });
 
+// ---------------------------------------------------------------- BIO_12 extension, phase 1c
+await test('BIO_12_09 insulin and glucagon: situation, wrong answer explained, result only after the right hormone', async () => {
+  const p = await open(`${B12}/blood-sugar`);
+  await waitFor(() => p.$('.cd-svg') && p.$$('.sc-scenario').length === 2);
+  const svgEl = p.$('.cd-svg');
+  const level = () => p.text('.cd-value');
+  const shown = (sel) => [...svgEl.querySelectorAll(sel)].some((g) => p.win.getComputedStyle(g).display !== 'none');
+  expect(svgEl.dataset.state === 'start' && level() === 'Uobičajen', 'starts at the usual level');
+  expect(p.text('.xp-cards').includes('INSULIN ↓ šećer u krvi') && p.text('.xp-cards').includes('GLUKAGON ↑ šećer u krvi'), 'memory aid');
+  expect(!/\d/.test(p.text('.cd-indicator')), 'no numbers in the indicator');
+
+  p.click(byText(p.$$('.sc-scenario'), 'Pojeo/la si obrok'));
+  expect(svgEl.dataset.state === 'meal' && level() === 'Povišen' && shown('.f-meal'), 'after a meal the level rises');
+  expect(p.text('.sc-q') === 'Koji hormon pomaže da se nivo šećera u krvi smanji?', p.text('.sc-q'));
+  p.click(byText(p.$$('.sc-option'), 'Glukagon'));
+  expect(p.$('.pq-feedback.is-wrong') && svgEl.dataset.state === 'meal' && level() === 'Povišen', 'wrong answer keeps the situation');
+  p.click(byText(p.$$('.sc-option'), 'Insulin'));
+  expect(svgEl.dataset.state === 'insulin' && level() === 'Uobičajen' && shown('.f-ins') && shown('.cell-glu'), 'insulin: glucose into cells');
+  expect(p.text('.pq-feedback.is-correct').includes('pomaže ćelijama da preuzmu glukozu'), 'insulin explanation');
+
+  p.click(byText(p.$$('.sc-scenario'), 'Prošlo je nekoliko sati od obroka'));
+  expect(svgEl.dataset.state === 'fasting' && level() === 'Nizak' && !p.$('.pq-feedback:not([hidden])'), 'between meals the level falls');
+  p.click(byText(p.$$('.sc-option'), 'Glukagon'));
+  expect(svgEl.dataset.state === 'glucagon' && level() === 'Uobičajen' && shown('.f-gcg'), 'glucagon: the liver releases glucose');
+  expect(p.$$('.sc-scenario.is-done').length === 2, 'both situations done');
+  p.click(byText(p.$$('.sc-buttons .btn'), 'Vrati na početak'));
+  expect(svgEl.dataset.state === 'start' && level() === 'Uobičajen' && !p.$('.sc-q'), 'restart');
+});
+
+await test('BIO_12_09 insulin, glucagon or both; checks', async () => {
+  const p = await open(`${B12}/blood-sugar`);
+  const json = await loadJson(`${B12}/blood-sugar`);
+  p.click(tab(p, 'Insulin ili glukagon?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 8);
+  let panel = visiblePanel(p);
+  const m = partOf(json, 'sort');
+  expect(m.items.find((i) => i.label === 'Luči ga pankreas.').answer === 'both', 'both hormones come from the pancreas');
+  for (const item of m.items) tapMatch(panel, item.label, m.categories.find((c) => c.id === item.answer).label);
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovore').click();
+  expect(panel.querySelector('.result .score').textContent.includes('8/8'), panel.querySelector('.result .score').textContent);
+
+  p.click(tab(p, 'Proveri razumevanje'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  const mc = partOf(json, 'check').questions;
+  expect(answerPanelQuiz(panel, mc.map((q) => q.correct)) === `${mc.length}/${mc.length}`, 'hormone quiz');
+});
+
+await test('BIO_12_10 villi: three zoom levels, nutrients into blood (fats into lymph), surface comparison', async () => {
+  const p = await open(`${B12}/villi`);
+  await waitFor(() => p.$('.xp-svg') && p.$$('.xp-hotspot').length === 3);
+  const scenes = p.$$('.xp-scenes .seg');
+  expect(scenes.length === 3, '3 zoom levels');
+  byText(p.$$('.xp-hotspot'), 'Tanko crevo').click();
+  expect(p.$('.xp-svg [data-source-id="small-intestine"].is-active'), 'small intestine highlighted');
+  p.click(scenes[1]);
+  await waitFor(() => p.$('.xp-svg [data-source-id="villi"]'));
+  byText(p.$$('.xp-hotspot'), 'Crevne resice').click();
+  expect(p.text('.xp-info').includes('površina'), 'villi enlarge the surface');
+  p.click(scenes[2]);
+  await waitFor(() => p.$('.xp-svg [data-source-id="lymph-vessel"]'));
+  expect(p.text('.xp-info').includes('Krv i limfa zatim učestvuju u njihovom transportu'), 'villus intro');
+  const svgEl = p.$('.xp-svg');
+  const motionInto = (pid) => svgEl.querySelector(`[data-source-id="${pid}"]`).getAttribute('d');
+  expect(motionInto('p-blood').startsWith('M350') && motionInto('p-lymph').startsWith('M300'), 'blood and lymph paths');
+  const kinds = (pid) => [...svgEl.querySelectorAll('animateMotion')].filter((a) => a.querySelector('mpath').getAttribute('href').endsWith(`-${pid}`)).map((a) => a.parentElement.getAttribute('fill'));
+  expect(kinds('p-lymph').every((f) => f === '#f7e36a') && !kinds('p-blood').includes('#f7e36a'), 'fats into lymph, glucose and amino acids into blood');
+
+  p.click(tab(p, 'Ravna površina ili resice?'));
+  await waitFor(() => p.$('.md-panel:not([hidden]) .ss-svg'));
+  const panel = visiblePanel(p);
+  const ss = panel.querySelector('.ss-svg');
+  const visibleSpots = (cls) => [...ss.querySelectorAll(`.${cls}`)];
+  expect(ss.dataset.state === 'models', 'models first');
+  byText([...panel.querySelectorAll('.sim-state')], 'Uporedi površine').click();
+  expect(ss.dataset.state === 'compare' && panel.querySelector('.sim-description').textContent.startsWith('Crevne resice povećavaju površinu'), 'compare');
+  expect(visibleSpots('spot-villi').length > 3 * visibleSpots('spot-flat').length, 'many more absorption spots on the villi model');
+  expect(!/\d/.test(panel.querySelector('.sim-info').textContent), 'no invented numbers');
+});
+
+await test('BIO_12_10 villi practice: path of nutrients, five questions', async () => {
+  const p = await open(`${B12}/villi`);
+  const json = await loadJson(`${B12}/villi`);
+  p.click(tab(p, 'Put hranljivih materija'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.ord-item').length === 5);
+  const panel0 = visiblePanel(p);
+  const part = partOf(json, 'order');
+  part.correctOrder.map((id) => part.items.find((i) => i.id === id).label).forEach((label, t) => {
+    for (let guard = 0; guard < 10; guard += 1) {
+      const items = [...panel0.querySelectorAll('.ord-item')];
+      const idx = items.findIndex((el) => el.textContent.includes(label));
+      if (idx <= t) break;
+      items[idx].querySelectorAll('.ord-move')[0].click();
+    }
+  });
+  panel0.querySelector('.actions .btn-primary').click();
+  expect(panel0.querySelector('.result .score').textContent === 'Tačno postavljeno: 5/5', panel0.querySelector('.result .score').textContent);
+
+  p.click(tab(p, 'Proveri razumevanje'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const mc = partOf(json, 'check').questions;
+  expect(mc.length === 5 && answerPanelQuiz(visiblePanel(p), mc.map((q) => q.correct)) === '5/5', 'villi quiz');
+});
+
+await test('BIO_12_11 large intestine: water absorbed, feces formed, E. coli, not all bacteria harmful', async () => {
+  const p = await open(`${B12}/large-intestine`);
+  await waitFor(() => p.$('.pw-figure .hl-svg'));
+  const svgEl = p.$('.pw-figure .hl-svg');
+  const shown = (sel) => [...svgEl.querySelectorAll(sel)].some((g) => p.win.getComputedStyle(g).display !== 'none');
+  const next = () => p.click(byText(p.$$('.pw-controls .btn'), 'Sledeći korak →'));
+  expect(svgEl.dataset.step === 'enter' && shown('.f-in'), 'contents enter');
+  next();
+  expect(svgEl.dataset.step === 'water' && shown('.f-water') && p.text('.pw-info').includes('voda'), 'water absorbed');
+  next();
+  expect(svgEl.dataset.step === 'bacteria' && p.text('.pw-info').includes('vitamina'), 'bacteria and vitamins');
+  next();
+  expect(svgEl.dataset.step === 'feces' && shown('.f-out') && p.text('.pw-info').includes('U debelom crevu upija se voda, a od nesvarenih ostataka hrane formira se izmet.'), 'feces');
+
+  p.click(tab(p, 'Bakterije pod lupom'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.xp-hotspot').length === 3);
+  let panel = visiblePanel(p);
+  byText([...panel.querySelectorAll('.xp-hotspot')], 'Ešerihija koli — Escherichia coli').click();
+  expect(panel.querySelector('.xp-info').textContent.includes('neki sojevi mogu izazvati bolest'), 'E. coli');
+  expect(panel.querySelector('.xp-cards').textContent.includes('Nisu sve bakterije štetne'), 'not all bacteria are harmful');
+
+  const json = await loadJson(`${B12}/large-intestine`);
+  p.click(tab(p, 'Tačno ili netačno?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.msel-input').length === 6);
+  panel = visiblePanel(p);
+  const statements = partOf(json, 'truths').statements;
+  expect(!statements.find((s) => s.text.startsWith('Sve bakterije')).correct, '"all bacteria are harmful" is false');
+  [...panel.querySelectorAll('.msel-row')].forEach((row) => {
+    if (statements.find((x) => row.textContent.includes(x.text)).correct) row.querySelector('.msel-input').click();
+  });
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno označeno: 6/6', panel.querySelector('.result .score').textContent);
+
+  p.click(tab(p, 'Proveri razumevanje'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const mc = partOf(json, 'check').questions;
+  expect(answerPanelQuiz(visiblePanel(p), mc.map((q) => q.correct)) === `${mc.length}/${mc.length}`, 'large intestine quiz');
+});
+
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 
@@ -1788,7 +1931,7 @@ await test('Progress: the final assessment continues after reload and only full 
 await test('All catalog exercises load; no Cyrillic in content', async () => {
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
   const ids = catalog.lessons.flatMap((l) => l.exercises.map((e) => e.id));
-  expect(ids.length >= 30, 'catalog lists BIO_12 to BIO_15');
+  expect(ids.length >= 33, 'catalog lists BIO_12 to BIO_15');
   for (const id of ids) {
     const raw = await (await fetch(new URL(`content/${id}.json`, BASE))).text();
     expect(!/[Ѐ-ӿ]/.test(raw), `Cyrillic text in ${id}`);

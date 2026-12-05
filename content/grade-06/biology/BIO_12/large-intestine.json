@@ -1,0 +1,237 @@
+{
+  "exerciseId": "BIO_12_11",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 11 – Debelo crevo i crevne bakterije",
+  "instructions": "Prati šta se dešava sa ostacima hrane u debelom crevu i upoznaj bakterije koje tamo žive.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "pathway",
+          "image": "images/large-intestine.svg",
+          "state": "labeled",
+          "alt": "Debelo crevo prikazano kao cev: levo ulazi tečni sadržaj iz tankog creva, voda se upija u krvne sudove, a desno se formira čvrst izmet. U sadržaju žive bakterije.",
+          "restartButton": true,
+          "interval": 5000,
+          "legend": [
+            {
+              "symbol": "●",
+              "color": "#4a90d9",
+              "label": "voda"
+            },
+            {
+              "symbol": "●",
+              "color": "#a0703f",
+              "label": "nesvareni ostaci hrane"
+            },
+            {
+              "symbol": "▬",
+              "color": "#7fb24a",
+              "label": "bakterije"
+            },
+            {
+              "symbol": "●",
+              "color": "#7a4d22",
+              "label": "izmet"
+            }
+          ],
+          "routes": [
+            {
+              "id": "colon",
+              "label": "Debelo crevo",
+              "steps": [
+                {
+                  "id": "enter",
+                  "target": [
+                    "small-intestine",
+                    "large-intestine"
+                  ],
+                  "title": "Iz tankog u debelo crevo",
+                  "text": "Iz tankog creva u debelo crevo stiže tečan sadržaj: voda i nesvareni ostaci hrane. Hranljive materije su već usvojene u tankom crevu."
+                },
+                {
+                  "id": "water",
+                  "target": [
+                    "large-intestine",
+                    "blood-vessels"
+                  ],
+                  "title": "Upijanje vode",
+                  "text": "Kroz zid debelog creva voda (i deo soli) se upija u krv. Zato sadržaj postaje sve gušći i čvršći."
+                },
+                {
+                  "id": "bacteria",
+                  "target": "bacteria",
+                  "title": "Crevne bakterije",
+                  "text": "U debelom crevu žive brojne bakterije. Neke od njih učestvuju u stvaranju pojedinih vitamina. Pogledaj ih uvećane u delu „Bakterije pod lupom“."
+                },
+                {
+                  "id": "feces",
+                  "target": [
+                    "contents",
+                    "anus"
+                  ],
+                  "title": "Formiranje izmeta",
+                  "text": "U debelom crevu upija se voda, a od nesvarenih ostataka hrane formira se izmet. Izmet se izbacuje kroz analni otvor."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bacteria",
+      "label": "Bakterije pod lupom",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Ovako bi izgledao sadržaj debelog creva pod mikroskopom. Klikni na deo slike ili na dugme.",
+          "scenes": [
+            {
+              "id": "zoom",
+              "image": "images/gut-bacteria.svg",
+              "state": "labeled",
+              "alt": "Uvećan sadržaj debelog creva: nesvareni ostaci hrane i mnogo bakterija različitih oblika; istaknuta je Ešerihija koli.",
+              "intro": "U debelom crevu žive brojne bakterije. Mnogi sojevi bakterije Ešerihija koli normalno žive u crevima, dok neki sojevi mogu izazvati bolest.",
+              "hotspots": [
+                {
+                  "id": "ecoli",
+                  "target": "ecoli",
+                  "title": "Ešerihija koli — Escherichia coli",
+                  "text": [
+                    "U debelom crevu žive brojne bakterije. Mnogi sojevi bakterije Ešerihija koli normalno žive u crevima, dok neki sojevi mogu izazvati bolest.",
+                    "Ešerihija koli je štapićasta bakterija. Bičevima može da se kreće."
+                  ]
+                },
+                {
+                  "id": "bacteria",
+                  "target": "bacteria",
+                  "title": "Druge crevne bakterije",
+                  "text": [
+                    "U crevima žive bakterije mnogo različitih vrsta i oblika. Većina nam ne škodi, a mnoge su korisne – neke učestvuju u stvaranju pojedinih vitamina."
+                  ]
+                },
+                {
+                  "id": "remains",
+                  "target": "remains",
+                  "title": "Nesvareni ostaci hrane",
+                  "text": [
+                    "Delovi hrane koje naš organizam ne može da svari, na primer biljna vlakna. Od njih se formira izmet."
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Nisu sve bakterije štetne",
+              "tone": "info",
+              "text": "Većina bakterija u našim crevima je bezopasna ili korisna. Samo neke vrste i neki sojevi mogu izazvati bolest – zato je važno prati ruke i čuvati hranu na pravi način."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "truths",
+      "label": "Tačno ili netačno?",
+      "parts": [
+        {
+          "type": "multi-select",
+          "question": "Označi sve tačne tvrdnje o debelom crevu.",
+          "shuffle": true,
+          "statements": [
+            {
+              "text": "U debelom crevu upija se voda.",
+              "correct": true,
+              "explanation": "Voda se kroz zid debelog creva upija u krv."
+            },
+            {
+              "text": "U debelom crevu formira se izmet.",
+              "correct": true,
+              "explanation": "Od nesvarenih ostataka hrane formira se izmet."
+            },
+            {
+              "text": "U debelom crevu žive brojne bakterije.",
+              "correct": true,
+              "explanation": "Debelo crevo je dom ogromnog broja bakterija."
+            },
+            {
+              "text": "Neke crevne bakterije učestvuju u stvaranju pojedinih vitamina.",
+              "correct": true,
+              "explanation": "Tačno – neke bakterije stvaraju vitamine koje telo može da iskoristi."
+            },
+            {
+              "text": "Sve bakterije u crevima su štetne.",
+              "correct": false,
+              "explanation": "Netačno – većina crevnih bakterija je bezopasna ili korisna."
+            },
+            {
+              "text": "Glukoza se uglavnom usvaja u debelom crevu.",
+              "correct": false,
+              "explanation": "Netačno – hranljive materije se usvajaju u tankom crevu, preko crevnih resica."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Proveri razumevanje",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "U kom organu se od nesvarenih ostataka formira izmet?",
+              "options": [
+                "U tankom crevu",
+                "U debelom crevu",
+                "U želucu"
+              ],
+              "explanation": "U debelom crevu se upija voda, pa od nesvarenih ostataka nastaje izmet.",
+              "correct": 1
+            },
+            {
+              "question": "Šta se upija u debelom crevu?",
+              "options": [
+                "Voda (i deo soli)",
+                "Većina glukoze",
+                "Žuč"
+              ],
+              "explanation": "U debelom crevu upija se voda, pa sadržaj postaje čvršći.",
+              "correct": 0
+            },
+            {
+              "question": "Da li su sve bakterije u crevima štetne?",
+              "options": [
+                "Jesu – sve izazivaju bolest.",
+                "U crevima nema bakterija.",
+                "Nisu – mnoge su bezopasne ili korisne, a samo neke mogu izazvati bolest."
+              ],
+              "explanation": "Mnogi sojevi Ešerihije koli i drugih bakterija normalno žive u crevima.",
+              "correct": 2
+            },
+            {
+              "question": "Kako se zove bakterija koja je pomenuta u svesci?",
+              "options": [
+                "Salmonela",
+                "Ešerihija koli (Escherichia coli)",
+                "Kvasac"
+              ],
+              "explanation": "Ešerihija koli — Escherichia coli normalno živi u crevima, a neki njeni sojevi mogu izazvati bolest.",
+              "correct": 1
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}
