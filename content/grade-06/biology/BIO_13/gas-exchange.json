@@ -1,0 +1,107 @@
+{
+  "exerciseId": "BIO_13_05",
+  "type": "interactive-diagram",
+  "subtitle": "BIO_13 · Disanje kod čoveka i životinja",
+  "title": "Vežba 5 – Put kiseonika i ugljen-dioksida",
+  "instructions": "Istraži kako kiseonik stiže do ćelija i kako se ugljen-dioksid izbacuje iz organizma.",
+  "diagramLabel": "Dijagram u tri nivoa: alveole, krv i ćelije. Kiseonik (O₂, plave strelice) ide od alveola u krv i od krvi u ćelije. Ugljen-dioksid (CO₂, crvene strelice) ide od ćelija u krv i od krvi u alveole.",
+  "width": 600,
+  "height": 630,
+  "nodes": [
+    { "id": "alveoli", "label": "Alveole", "x": 40, "y": 20, "w": 520, "h": 150, "image": "images/alveoli.svg" },
+    { "id": "blood", "label": "Krv", "x": 40, "y": 250, "w": 520, "h": 130, "image": "images/blood.svg" },
+    { "id": "cells", "label": "Ćelije", "x": 40, "y": 460, "w": 520, "h": 150, "image": "images/cells.svg" }
+  ],
+  "flows": [
+    { "id": "o2-external", "from": "alveoli", "to": "blood", "x": 250, "label": "O₂", "labelSide": "left", "color": "#2f6fdf" },
+    { "id": "co2-external", "from": "blood", "to": "alveoli", "x": 350, "label": "CO₂", "color": "#e0553a" },
+    { "id": "o2-internal", "from": "blood", "to": "cells", "x": 250, "label": "O₂", "labelSide": "left", "color": "#2f6fdf" },
+    { "id": "co2-internal", "from": "cells", "to": "blood", "x": 350, "label": "CO₂", "color": "#e0553a" }
+  ],
+  "annotations": [
+    { "x": 418, "y": 202, "text": ["Spoljašnja", "razmena gasova"] },
+    { "x": 418, "y": 412, "text": ["Unutrašnja", "razmena gasova"] }
+  ],
+  "legend": [
+    { "color": "#2f6fdf", "label": "kiseonik (O₂)" },
+    { "color": "#e0553a", "label": "ugljen-dioksid (CO₂)" }
+  ],
+  "views": [
+    {
+      "id": "oxygen",
+      "label": "Prati kiseonik",
+      "flows": ["o2-external", "o2-internal"],
+      "animate": ["o2-external", "o2-internal"],
+      "explanation": "Kiseonik iz vazduha prelazi u krv, koja ga prenosi do ćelija. Ćelije ga koriste za oslobađanje energije iz hranljivih materija.",
+      "path": "Put kiseonika: spoljašnja sredina → pluća → alveole → krv → ćelije"
+    },
+    {
+      "id": "carbon-dioxide",
+      "label": "Prati ugljen-dioksid",
+      "flows": ["co2-external", "co2-internal"],
+      "animate": ["co2-internal", "co2-external"],
+      "explanation": "Ugljen-dioksid nastaje u ćelijama, prelazi u krv i prenosi se do pluća, odakle se izbacuje izdisajem.",
+      "path": "Put ugljen-dioksida: ćelije → krv → alveole → pluća → spoljašnja sredina"
+    },
+    {
+      "id": "external",
+      "label": "Spoljašnja razmena",
+      "nodes": ["alveoli", "blood"],
+      "flows": ["o2-external", "co2-external"],
+      "animate": ["o2-external", "co2-external"],
+      "explanation": "Spoljašnja razmena gasova odvija se između alveola i krvi: kiseonik prelazi iz alveola u krv, a ugljen-dioksid iz krvi u alveole."
+    },
+    {
+      "id": "internal",
+      "label": "Unutrašnja razmena",
+      "nodes": ["blood", "cells"],
+      "flows": ["o2-internal", "co2-internal"],
+      "animate": ["o2-internal", "co2-internal"],
+      "explanation": "Unutrašnja razmena gasova odvija se između krvi i ćelija: kiseonik prelazi iz krvi u ćelije, a ugljen-dioksid iz ćelija u krv."
+    },
+    {
+      "id": "all",
+      "label": "Prikaži sve",
+      "explanation": "Plave strelice prikazuju kiseonik (O₂), a crvene ugljen-dioksid (CO₂). Boje označavaju gasove, a ne boju krvi. Spoljašnja razmena odvija se između alveola i krvi, a unutrašnja između krvi i ćelija."
+    }
+  ],
+  "defaultView": "all",
+  "assessment": {
+    "questions": [
+      {
+        "question": "Kuda prelazi kiseonik pri spoljašnjoj razmeni?",
+        "options": ["Alveole → krv", "Krv → alveole"],
+        "correct": 0
+      },
+      {
+        "question": "Kuda prelazi ugljen-dioksid pri spoljašnjoj razmeni?",
+        "options": ["Alveole → krv", "Krv → alveole"],
+        "correct": 1
+      },
+      {
+        "question": "Kuda prelazi kiseonik pri unutrašnjoj razmeni?",
+        "options": ["Krv → ćelije", "Ćelije → krv"],
+        "correct": 0
+      },
+      {
+        "question": "Kuda prelazi ugljen-dioksid pri unutrašnjoj razmeni?",
+        "options": ["Krv → ćelije", "Ćelije → krv"],
+        "correct": 1
+      },
+      {
+        "question": "Gde se odvija spoljašnja razmena gasova?",
+        "options": ["Između alveola i krvi", "Između krvi i ćelija"],
+        "correct": 0
+      },
+      {
+        "question": "Gde se odvija unutrašnja razmena gasova?",
+        "options": ["Između alveola i krvi", "Između krvi i ćelija"],
+        "correct": 1
+      }
+    ],
+    "text": {
+      "allCorrect": "Svi odgovori su tačni! Na dijagramu su sada prikazani pravi smerovi.",
+      "someWrong": "Pogledaj tačne smerove strelica na dijagramu i pokušaj ponovo."
+    }
+  }
+}

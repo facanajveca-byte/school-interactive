@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 80" role="img" aria-label="Krvni sud sa crvenim krvnim zrncima">
+<rect x="4" y="8" width="452" height="64" rx="32" fill="#f8d9d5" stroke="#c0504d" stroke-width="4"/>
+<rect x="14" y="18" width="432" height="44" rx="22" fill="#fdeeec"/>
+<g transform="translate(40 40) rotate(-8)"><ellipse rx="15" ry="9" fill="#d94b45" stroke="#a8322e" stroke-width="1.5"/><ellipse rx="6" ry="3" fill="#b83a35"/></g>
+<g transform="translate(80 50) rotate(-20)"><ellipse rx="15" ry="9" fill="#d94b45" stroke="#a8322e" stroke-width="1.5"/><ellipse rx="6" ry="3" fill="#b83a35"/></g>
+<g transform="translate(115 50) rotate(-20)"><ellipse rx="15" ry="9" fill="#d94b45" stroke="#a8322e" stroke-width="1.5"/><ellipse rx="6" ry="3" fill="#b83a35"/></g>
+<g transform="translate(154 50) rotate(-20)"><ellipse rx="15" ry="9" fill="#d94b45" stroke="#a8322e" stroke-width="1.5"/><ellipse rx="6" ry="3" fill="#b83a35"/></g>
+<g transform="translate(196 30) rotate(-20)"><ellipse rx="15" ry="9" fill="#d94b45" stroke="#a8322e" stroke-width="1.5"/><ellipse rx="6" ry="3" fill="#b83a35"/></g>
+<g transform="translate(231 40) rotate(10)"><ellipse rx="15" ry="9" fill="#d94b45" stroke="#a8322e" stroke-width="1.5"/><ellipse rx="6" ry="3" fill="#b83a35"/></g>
+<g transform="translate(266 30) rotate(-20)"><ellipse rx="15" ry="9" fill="#d94b45" stroke="#a8322e" stroke-width="1.5"/><ellipse rx="6" ry="3" fill="#b83a35"/></g>
+<g transform="translate(308 40) rotate(-20)"><ellipse rx="15" ry="9" fill="#d94b45" stroke="#a8322e" stroke-width="1.5"/><ellipse rx="6" ry="3" fill="#b83a35"/></g>
+<g transform="translate(351 30) rotate(-8)"><ellipse rx="15" ry="9" fill="#d94b45" stroke="#a8322e" stroke-width="1.5"/><ellipse rx="6" ry="3" fill="#b83a35"/></g>
+<g transform="translate(395 50) rotate(25)"><ellipse rx="15" ry="9" fill="#d94b45" stroke="#a8322e" stroke-width="1.5"/><ellipse rx="6" ry="3" fill="#b83a35"/></g>
+<g transform="translate(429 50) rotate(25)"><ellipse rx="15" ry="9" fill="#d94b45" stroke="#a8322e" stroke-width="1.5"/><ellipse rx="6" ry="3" fill="#b83a35"/></g>
+</svg>

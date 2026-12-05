@@ -7,6 +7,11 @@ import { applyTheme } from './lib/theme.js';
 const ENGINES = {
   'image-labeling': () => import('./engines/image-labeling.js'),
   'multiple-choice': () => import('./engines/multiple-choice.js'),
+  ordering: () => import('./engines/ordering.js'),
+  matching: () => import('./engines/matching.js'),
+  'venn-diagram': () => import('./engines/venn-diagram.js'),
+  simulation: () => import('./engines/simulation.js'),
+  'interactive-diagram': () => import('./engines/interactive-diagram.js'),
 };
 
 // Only plain path segments, so the id can never point outside content/.
@@ -31,7 +36,7 @@ async function main() {
 
     document.title = config.title;
     const engine = await loadEngine();
-    engine.mount(root, config, { baseUrl: url });
+    await engine.mount(root, config, { baseUrl: url });
   } catch (error) {
     console.error(error);
     root.replaceChildren(

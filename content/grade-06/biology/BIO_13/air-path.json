@@ -1,0 +1,19 @@
+{
+  "exerciseId": "BIO_13_02",
+  "type": "ordering",
+  "subtitle": "BIO_13 · Disanje kod čoveka i životinja",
+  "title": "Vežba 2 – Kojim putem prolazi vazduh?",
+  "instructions": "Poređaj delove sistema organa za disanje pravilnim redosledom kojim vazduh prolazi pri udisaju.",
+  "items": [
+    { "id": "nasal-cavity", "label": "Nosna šupljina" },
+    { "id": "pharynx", "label": "Ždrelo" },
+    { "id": "larynx", "label": "Grkljan" },
+    { "id": "trachea", "label": "Dušnik (traheja)" },
+    { "id": "bronchi", "label": "Dušnice (bronhije)" },
+    { "id": "bronchioles", "label": "Bronhiole" },
+    { "id": "alveoli", "label": "Alveole" }
+  ],
+  "correctOrder": ["nasal-cavity", "pharynx", "larynx", "trachea", "bronchi", "bronchioles", "alveoli"],
+  "shuffleOnStart": true,
+  "feedback": "Vazduh prolazi kroz nosnu šupljinu, ždrelo, grkljan, dušnik, bronhije i bronhiole, sve do alveola, gde se obavlja razmena gasova."
+}

@@ -1,0 +1,39 @@
+{
+  "exerciseId": "BIO_13_01",
+  "type": "image-labeling",
+  "subtitle": "BIO_13 · Disanje kod čoveka i životinja",
+  "title": "Vežba 1 – Prepoznaj organe za disanje",
+  "instructions": "Posmatraj ilustraciju sistema organa za disanje i poveži svaki broj sa odgovarajućim nazivom.",
+  "image": {
+    "src": "images/respiratory-system.svg",
+    "alt": "Crtež glave u preseku i grudnog koša sa sistemom organa za disanje, uvećanim alveolama i numerisanim oznakama od 1 do 9",
+    "width": 460,
+    "height": 600
+  },
+  "labels": [
+    { "number": 1, "answer": "Nosna šupljina", "marker": { "x": 24, "y": 96 }, "anchor": { "x": 160, "y": 96 },
+      "explanation": "Nosna šupljina prečišćava, zagreva i vlaži vazduh." },
+    { "number": 2, "answer": "Ždrelo", "marker": { "x": 24, "y": 152 }, "anchor": { "x": 214, "y": 152 },
+      "explanation": "Ždrelo je zajednički prolaz za vazduh i hranu." },
+    { "number": 3, "answer": "Grkljan", "marker": { "x": 24, "y": 200 }, "anchor": { "x": 192, "y": 198 },
+      "explanation": "U grkljanu se nalaze glasne žice." },
+    { "number": 4, "answer": "Dušnik (traheja)", "marker": { "x": 436, "y": 262 }, "anchor": { "x": 200, "y": 262 },
+      "explanation": "Dušnik sprovodi vazduh prema bronhijama." },
+    { "number": 5, "answer": "Dušnice (bronhije)", "marker": { "x": 24, "y": 330 }, "anchor": { "x": 180, "y": 331 },
+      "explanation": "Bronhije dovode vazduh u plućna krila." },
+    { "number": 6, "answer": "Bronhiole", "marker": { "x": 436, "y": 384 }, "anchor": { "x": 292, "y": 384 },
+      "explanation": "Bronhiole su sitne grane koje sprovode vazduh do alveola." },
+    { "number": 7, "answer": "Alveole", "marker": { "x": 436, "y": 52 }, "anchor": { "x": 398, "y": 120 },
+      "explanation": "U alveolama se odvija razmena gasova između vazduha i krvi." },
+    { "number": 8, "answer": "Pluća", "marker": { "x": 24, "y": 420 }, "anchor": { "x": 112, "y": 420 },
+      "explanation": "Pluća su glavni organi za disanje kod čoveka." },
+    { "number": 9, "answer": "Dijafragma", "marker": { "x": 436, "y": 500 }, "anchor": { "x": 300, "y": 468 },
+      "explanation": "Dijafragma je mišić koji omogućava promenu zapremine grudne duplje tokom disanja." }
+  ],
+  "text": {
+    "placeholder": "Izaberi organ",
+    "score": "{score}/{total} tačnih odgovora",
+    "allCorrect": "Svi organi su tačno prepoznati!",
+    "someWrong": "Ponovi organe kod kojih si pogrešila."
+  }
+}

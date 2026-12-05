@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 600" role="img" aria-labelledby="title">
+  <title id="title">Sistem organa za disanje čoveka: glava u preseku, grudni koš i uvećane alveole (bez naziva organa)</title>
+  <defs>
+    <linearGradient id="skin" x1="0" x2="1">
+      <stop offset="0" stop-color="#efcdb4"/>
+      <stop offset="0.5" stop-color="#f8e2d1"/>
+      <stop offset="1" stop-color="#efcdb4"/>
+    </linearGradient>
+    <radialGradient id="lung" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#fbd0d9"/>
+      <stop offset="1" stop-color="#f0a3b4"/>
+    </radialGradient>
+    <clipPath id="inset-clip"><circle cx="382" cy="148" r="60"/></clipPath>
+  </defs>
+
+  <!-- Torso (front view) -->
+  <path fill="url(#skin)" stroke="#d4a98d" stroke-width="2"
+        d="M168,188 Q120,196 76,214 Q52,226 50,262 L58,400 Q62,470 70,520 L72,590 L328,590 L330,520 Q338,470 342,400 L350,262 Q348,226 324,214 Q280,196 238,188 Z"/>
+
+  <!-- Head and neck (side view, facing left) -->
+  <path fill="#f3d6c1" stroke="#d4a98d" stroke-width="2"
+        d="M238,196 L238,150 C262,140 270,100 262,72 C252,30 214,14 182,18 C150,22 128,44 126,70 L124,84 C116,92 108,100 104,110 L104,112 C108,118 116,120 124,120 C124,126 122,130 124,134 C122,138 122,142 126,146 C128,156 132,164 146,168 C158,170 166,172 168,178 L168,196 Z"/>
+  <path fill="#6b4a35" d="M128,62 C132,30 170,10 206,14 C244,18 268,44 264,84 C262,100 256,110 250,118 C248,96 240,80 222,72 C196,62 160,58 128,62 Z"/>
+  <ellipse cx="236" cy="100" rx="9" ry="15" fill="#efcdb4" stroke="#d4a98d" stroke-width="2"/>
+  <path d="M130,80 Q138,76 146,80 Q138,84 130,80 Z" fill="#4a3a2e"/>
+
+  <!-- Oral cavity and tongue -->
+  <path d="M124,124 C150,116 186,116 202,122 L202,142 C182,148 150,148 126,140 Z" fill="#a94848"/>
+  <path d="M130,138 C150,124 186,124 200,132 C202,146 192,156 178,160 C160,158 140,150 130,138 Z" fill="#e57d7d"/>
+
+  <!-- Nasal cavity -->
+  <path d="M110,106 C120,90 150,80 186,84 C200,86 206,94 206,104 L206,112 C186,114 140,114 116,113 Z"
+        fill="#f6b3b0" stroke="#c9706b" stroke-width="2"/>
+  <g fill="none" stroke="#d6847f" stroke-width="3" stroke-linecap="round">
+    <path d="M140,92 Q160,88 184,92"/>
+    <path d="M134,100 Q160,96 190,100"/>
+    <path d="M130,107 Q160,104 194,108"/>
+  </g>
+
+  <!-- Pharynx -->
+  <path d="M204,86 C216,84 226,92 226,106 L226,184 L200,184 L202,112 Z" fill="#f3a8a3" stroke="#c9706b" stroke-width="2"/>
+
+  <!-- Larynx -->
+  <path d="M180,172 L204,172 L206,210 L184,210 Q176,192 180,172 Z" fill="#a9d3ef" stroke="#4f8fbf" stroke-width="2.5"/>
+  <path d="M184,190 L203,190" stroke="#4f8fbf" stroke-width="3" stroke-linecap="round"/>
+  <path d="M199,168 Q206,160 210,170" fill="none" stroke="#c9706b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Lungs -->
+  <path fill="url(#lung)" stroke="#cf7f92" stroke-width="2.5"
+        d="M188,262 C182,240 162,234 146,250 C120,276 96,330 90,400 C86,440 92,466 106,472 C132,462 162,452 190,460 C192,420 190,380 190,340 Z"/>
+  <path fill="url(#lung)" stroke="#cf7f92" stroke-width="2.5"
+        d="M212,262 C218,240 238,234 254,250 C280,276 304,330 310,400 C314,440 308,466 294,472 C270,462 244,452 222,456 C232,432 238,410 224,398 C214,388 212,360 212,340 Z"/>
+  <g fill="none" stroke="#d9909f" stroke-width="2" stroke-linecap="round" opacity="0.8">
+    <path d="M100,380 Q140,360 186,330"/>
+    <path d="M300,360 Q262,380 230,420"/>
+  </g>
+
+  <!-- Trachea -->
+  <path d="M194,210 C197,232 200,242 200,262 L200,318" fill="none" stroke="#4f8fbf" stroke-width="21" stroke-linecap="round"/>
+  <path d="M194,210 C197,232 200,242 200,262 L200,318" fill="none" stroke="#a9d3ef" stroke-width="16" stroke-linecap="round"/>
+  <path d="M195,214 C197,232 200,242 200,262 L200,312" fill="none" stroke="#ffffff" stroke-width="16" stroke-dasharray="2.5 6" opacity="0.75"/>
+
+  <!-- Bronchi (main) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M200,316 Q186,326 166,342 M200,316 Q214,326 236,340" stroke="#4f8fbf" stroke-width="15"/>
+    <path d="M200,316 Q186,326 166,342 M200,316 Q214,326 236,340" stroke="#a9d3ef" stroke-width="10"/>
+  </g>
+
+  <!-- Bronchial branches and bronchioles -->
+  <g fill="none" stroke="#6fa9d6" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="6">
+      <path d="M166,342 L146,316 L134,292"/>
+      <path d="M166,342 L136,372 L116,388"/>
+      <path d="M166,342 L156,404 L146,438"/>
+      <path d="M236,340 L256,314 L268,290"/>
+      <path d="M236,340 L264,370 L286,386"/>
+      <path d="M236,340 L246,402 L256,436"/>
+    </g>
+    <g stroke-width="3.5">
+      <path d="M146,316 L124,318"/>
+      <path d="M136,372 L128,410"/>
+      <path d="M156,404 L174,430"/>
+      <path d="M256,314 L278,318"/>
+      <path d="M264,370 L272,408"/>
+      <path d="M246,402 L228,428"/>
+    </g>
+    <g stroke-width="2">
+      <path d="M134,292 L124,280 M134,292 L142,278"/>
+      <path d="M124,318 L110,312 M124,318 L112,328"/>
+      <path d="M116,388 L102,384 M116,388 L106,400"/>
+      <path d="M128,410 L116,420 M128,410 L134,424"/>
+      <path d="M146,438 L134,450 M146,438 L154,452"/>
+      <path d="M174,430 L182,444"/>
+      <path d="M268,290 L278,280 M268,290 L262,278"/>
+      <path d="M278,318 L292,302 M278,318 L290,328"/>
+      <path d="M286,386 L300,382 M286,386 L296,400"/>
+      <path d="M272,408 L284,420 M272,408 L266,424"/>
+      <path d="M256,436 L268,450 M256,436 L248,452"/>
+      <path d="M228,428 L220,442"/>
+    </g>
+  </g>
+  <g fill="#e48ea2">
+    <circle cx="124" cy="280" r="3"/><circle cx="142" cy="278" r="3"/><circle cx="110" cy="312" r="3"/>
+    <circle cx="112" cy="328" r="3"/><circle cx="102" cy="384" r="3"/><circle cx="106" cy="400" r="3"/>
+    <circle cx="116" cy="420" r="3"/><circle cx="134" cy="424" r="3"/><circle cx="134" cy="450" r="3"/>
+    <circle cx="154" cy="452" r="3"/><circle cx="182" cy="444" r="3"/><circle cx="278" cy="280" r="3"/>
+    <circle cx="262" cy="278" r="3"/><circle cx="292" cy="302" r="3.5"/><circle cx="290" cy="328" r="3"/>
+    <circle cx="300" cy="382" r="3"/><circle cx="296" cy="400" r="3"/><circle cx="284" cy="420" r="3"/>
+    <circle cx="266" cy="424" r="3"/><circle cx="268" cy="450" r="3"/><circle cx="248" cy="452" r="3"/>
+    <circle cx="220" cy="442" r="3"/>
+  </g>
+
+  <!-- Diaphragm -->
+  <path d="M76,490 C108,446 160,452 200,468 C240,452 292,446 324,490" fill="none" stroke="#b85f1d" stroke-width="15" stroke-linecap="round"/>
+  <path d="M76,490 C108,446 160,452 200,468 C240,452 292,446 324,490" fill="none" stroke="#ec8a33" stroke-width="11" stroke-linecap="round"/>
+  <path d="M90,476 C116,450 160,456 200,470 M200,470 C240,456 284,450 310,476" fill="none" stroke="#f6b06d" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- Magnified detail: alveoli at the end of a bronchiole -->
+  <circle cx="292" cy="302" r="11" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="300" y1="294" x2="342" y2="194" stroke="#555" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="382" cy="148" r="62" fill="#ffffff" stroke="#555" stroke-width="2"/>
+  <g clip-path="url(#inset-clip)">
+    <rect x="320" y="86" width="124" height="124" fill="#fff6f7"/>
+    <path d="M322,200 C340,186 352,176 368,160" fill="none" stroke="#4f8fbf" stroke-width="13" stroke-linecap="round"/>
+    <path d="M322,200 C340,186 352,176 368,160" fill="none" stroke="#a9d3ef" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#f4a7b5" stroke="#c76b80" stroke-width="2">
+      <circle cx="372" cy="124" r="13"/>
+      <circle cx="390" cy="112" r="12"/>
+      <circle cx="410" cy="122" r="12"/>
+      <circle cx="386" cy="134" r="14"/>
+      <circle cx="408" cy="146" r="13"/>
+      <circle cx="394" cy="162" r="13"/>
+      <circle cx="372" cy="150" r="12"/>
+      <circle cx="414" cy="168" r="11"/>
+      <circle cx="400" cy="184" r="10"/>
+    </g>
+    <g fill="none" stroke-width="2.5" stroke-linecap="round">
+      <path d="M346,118 C368,100 400,96 428,110 C436,128 430,150 432,176" stroke="#d64b45"/>
+      <path d="M350,170 C372,186 396,196 420,190 C428,170 424,150 422,132" stroke="#3f74d1"/>
+      <path d="M372,124 C384,140 396,150 408,146 M386,112 C396,124 404,134 408,146" stroke="#d64b45" stroke-width="1.5"/>
+    </g>
+  </g>
+  <circle cx="382" cy="148" r="62" fill="none" stroke="#555" stroke-width="2"/>
+</svg>

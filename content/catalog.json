@@ -6,8 +6,50 @@
       "code": "BIO_12",
       "title": "Ishrana kod čoveka i životinja",
       "exercises": [
-        { "id": "grade-06/biology/BIO_12/organs", "title": "Vežba 1 – Prepoznavanje organa za varenje" },
-        { "id": "grade-06/biology/BIO_12/quiz", "title": "Vežba 2 – Brzi test" }
+        {
+          "id": "grade-06/biology/BIO_12/organs",
+          "title": "Vežba 1 – Prepoznavanje organa za varenje"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/quiz",
+          "title": "Vežba 2 – Brzi test"
+        }
+      ]
+    },
+    {
+      "grade": "6. razred",
+      "subject": "Biologija",
+      "code": "BIO_13",
+      "title": "Disanje kod čoveka i životinja",
+      "exercises": [
+        {
+          "id": "grade-06/biology/BIO_13/respiratory-organs",
+          "title": "Vežba 1 – Prepoznaj organe za disanje"
+        },
+        {
+          "id": "grade-06/biology/BIO_13/air-path",
+          "title": "Vežba 2 – Kojim putem prolazi vazduh?"
+        },
+        {
+          "id": "grade-06/biology/BIO_13/animal-respiration",
+          "title": "Vežba 3 – Kako dišu životinje?"
+        },
+        {
+          "id": "grade-06/biology/BIO_13/breathing-simulation",
+          "title": "Vežba 4 – Kako dišemo? (simulacija)"
+        },
+        {
+          "id": "grade-06/biology/BIO_13/gas-exchange",
+          "title": "Vežba 5 – Razmena gasova"
+        },
+        {
+          "id": "grade-06/biology/BIO_13/venn-diagram",
+          "title": "Vežba 6 – Venov dijagram"
+        },
+        {
+          "id": "grade-06/biology/BIO_13/quiz",
+          "title": "Vežba 7 – Provera znanja"
+        }
       ]
     }
   ]

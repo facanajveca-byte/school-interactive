@@ -1,0 +1,70 @@
+{
+  "exerciseId": "BIO_13_04",
+  "type": "simulation",
+  "renderer": "breathing",
+  "subtitle": "BIO_13 · Disanje kod čoveka i životinja",
+  "title": "Vežba 4 – Kako dišemo?",
+  "instructions": "Menjaj udisaj i izdisaj i posmatraj šta se događa sa dijafragmom, grudnim košem i plućima.",
+  "initialState": "exhale",
+  "states": [
+    {
+      "id": "inhale",
+      "label": "Udisaj",
+      "description": "Dijafragma se grči i spušta. Grudni koš se širi, pluća se povećavaju i vazduh ulazi.",
+      "values": { "diaphragm": "Grči se i spušta", "chest": "Širi se", "volume": "Povećava se", "air": "Ulazi" }
+    },
+    {
+      "id": "exhale",
+      "label": "Izdisaj",
+      "description": "Dijafragma se opušta i podiže. Grudni koš se sužava, pluća se smanjuju i vazduh izlazi.",
+      "values": { "diaphragm": "Opušta se i podiže", "chest": "Sužava se", "volume": "Smanjuje se", "air": "Izlazi" }
+    }
+  ],
+  "infoFields": [
+    { "id": "diaphragm", "label": "Dijafragma" },
+    { "id": "chest", "label": "Grudni koš" },
+    { "id": "volume", "label": "Zapremina pluća" },
+    { "id": "air", "label": "Vazduh" }
+  ],
+  "speeds": [
+    { "id": "slow", "label": "Sporo", "duration": 3200 },
+    { "id": "normal", "label": "Normalno", "duration": 1700 }
+  ],
+  "defaultSpeed": "normal",
+  "autoPause": 600,
+  "text": { "auto": "Automatsko disanje", "stop": "Zaustavi" },
+  "rendererOptions": {
+    "alt": "Grudni koš spreda: dušnik, bronhije, dva plućna krila, rebra i dijafragma. Strelice pokazuju kretanje vazduha, dijafragme i rebara.",
+    "labels": {
+      "trachea": "dušnik",
+      "lungs": "pluća",
+      "diaphragm": "dijafragma",
+      "ribs": "rebra",
+      "airIn": "vazduh ulazi",
+      "airOut": "vazduh izlazi"
+    }
+  },
+  "knowledgeCheck": {
+    "title": "Proveri znanje",
+    "questions": [
+      {
+        "question": "Šta se događa sa dijafragmom pri udisaju?",
+        "options": ["Opušta se i podiže.", "Grči se i spušta.", "Ne menja položaj."],
+        "correct": 1,
+        "explanation": "Pri udisaju se dijafragma grči i spušta, pa se grudna duplja povećava."
+      },
+      {
+        "question": "Kada se zapremina pluća smanjuje?",
+        "options": ["Pri izdisaju.", "Pri udisaju.", "Nikada."],
+        "correct": 0,
+        "explanation": "Pri izdisaju se grudni koš sužava, pluća se smanjuju i vazduh izlazi."
+      },
+      {
+        "question": "Ako se dijafragma opušta i podiže, koji proces se odvija?",
+        "options": ["Udisaj.", "Gutanje.", "Izdisaj."],
+        "correct": 2,
+        "explanation": "Opuštanje i podizanje dijafragme dešava se pri izdisaju."
+      }
+    ]
+  }
+}

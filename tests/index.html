@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tests: running…</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 20px; }
+    .pass { color: #1d7a42; }
+    .fail { color: #b3261e; font-weight: 700; }
+    iframe { width: 1000px; height: 1400px; border: 1px solid #ccc; display: block; margin-top: 16px; }
+    li { margin: 2px 0; }
+  </style>
+  <script type="module" src="run.js"></script>
+</head>
+<body>
+  <h1>Exercise tests</h1>
+  <p>Open via a local server (<code>python3 -m http.server</code>) or on GitHub Pages: <code>/tests/</code>.
+     Each test loads an exercise in a hidden frame and drives it like a user would.</p>
+  <p id="summary">Running…</p>
+  <ol id="results"></ol>
+</body>
+</html>

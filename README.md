@@ -17,12 +17,19 @@ assets/js/exercise.js           loads the JSON and picks the engine by "type"
 assets/js/engines/              reusable exercise engines (no subject-specific logic)
   image-labeling.js             numbered markers on an image + dropdowns
   multiple-choice.js            one-question-at-a-time quiz with explanations
-assets/js/lib/                  small shared helpers
+  ordering.js                   put cards in order (drag and drop, ▲▼ buttons, keyboard)
+  matching.js                   connect items to categories (one-to-one or many-to-one)
+  venn-diagram.js               place cards into exact regions of a 2- or 3-set Venn diagram
+  simulation.js                 state buttons, auto play, speed, info panel, knowledge check
+  interactive-diagram.js        boxes + colour-coded flows; explore views and assessment mode
+assets/js/simulations/          lesson-specific renderers used by simulation.js
+  breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
+assets/js/lib/                  shared helpers (DOM, theme, question set)
 content/catalog.json            lessons and exercises shown on the index page
-content/grade-06/biology/BIO_12/
-  organs.json                   image-labeling exercise
-  quiz.json                     multiple-choice exercise
-  images/digestive-system.svg
+content/grade-06/biology/BIO_12/ organs, quiz
+content/grade-06/biology/BIO_13/ respiratory-organs, air-path, animal-respiration,
+                                breathing-simulation, gas-exchange, venn-diagram, quiz
+tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
 ## Exercise URL
@@ -71,7 +78,97 @@ Optional `&theme=light` or `&theme=dark` forces a theme (default: follows the de
 Coordinates use the image's own `width`/`height` units. `marker` is where the numbered circle sits;
 `anchor` (optional) is the point on the image the leader line points to.
 
+Optional per label: `"explanation"` (shown under a wrong answer). `text.score` is a template,
+e.g. `"{score}/{total} tačnih odgovora"`.
+
+`multiple-choice` also accepts `"results": [{ "minScore": 12, "message": "…" }, …]`
+(first entry whose `minScore` is reached wins).
+
+### `ordering`
+
+```json
+{
+  "type": "ordering",
+  "items": [{ "id": "a", "label": "…", "image": "images/optional.svg" }],
+  "correctOrder": ["a", "b", "c"],
+  "shuffleOnStart": true,
+  "feedback": "shown when the order is correct"
+}
+```
+
+### `matching`
+
+```json
+{
+  "type": "matching",
+  "categories": [{ "id": "lungs", "label": "Pluća" }],
+  "items": [{ "id": "birds", "label": "Ptice", "answer": "lungs", "explanation": "…", "icon": "optional emoji", "image": "optional" }],
+  "shuffle": true
+}
+```
+
+Several items may share one category (many-to-one). Wide screens: tap an item, then a category;
+narrow screens: one dropdown per item.
+
+### `venn-diagram`
+
+```json
+{
+  "type": "venn-diagram",
+  "sets": [{ "id": "human", "label": "Čovek", "color": "#5b8def" }],
+  "items": [{ "id": "lungs", "label": "Pluća", "sets": ["human", "frog"], "explanation": "…" }],
+  "summary": { "columns": ["…"], "rows": [["…"]] }
+}
+```
+
+`sets` has 2 or 3 entries. An item is correct only in the exact region of its `sets`
+(`[]` = outside all circles). `summary` (optional table) appears after a correct answer.
+
+### `simulation`
+
+```json
+{
+  "type": "simulation",
+  "renderer": "breathing",
+  "states": [{ "id": "inhale", "label": "Udisaj", "description": "…", "values": { "air": "Ulazi" } }],
+  "infoFields": [{ "id": "air", "label": "Vazduh" }],
+  "speeds": [{ "id": "normal", "label": "Normalno", "duration": 1700 }],
+  "rendererOptions": {},
+  "knowledgeCheck": { "title": "…", "questions": [{ "question": "…", "options": ["…"], "correct": 0 }] }
+}
+```
+
+A new simulation needs a renderer in `assets/js/simulations/` (it exports
+`createRenderer(container, { states, initialState, options })` returning `setState(id, { duration })`
+and `stop()`) and one line in the `RENDERERS` map in `engines/simulation.js`.
+
+### `interactive-diagram`
+
+```json
+{
+  "type": "interactive-diagram",
+  "width": 600, "height": 630,
+  "nodes": [{ "id": "blood", "label": "Krv", "x": 40, "y": 250, "w": 520, "h": 130, "image": "images/blood.svg" }],
+  "flows": [{ "id": "o2", "from": "alveoli", "to": "blood", "x": 250, "label": "O₂", "color": "#2f6fdf" }],
+  "views": [{ "id": "oxygen", "label": "Prati kiseonik", "nodes": ["…"], "flows": ["o2"], "animate": ["o2"], "explanation": "…" }],
+  "assessment": { "questions": [{ "question": "…", "options": ["…"], "correct": 0 }] }
+}
+```
+
+Flows are vertical arrows between boxes. In assessment mode directions are hidden until the answers
+are checked.
+
 Every engine accepts a `text` object to override its default Serbian UI strings.
+
+## Tests
+
+Open `/tests/` (locally or on GitHub Pages). Each test loads an exercise in a frame and drives it
+like a user; the page title ends with `PASS n/n` or `FAIL …`. Headless run:
+
+```
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+  --virtual-time-budget=120000 --dump-dom http://localhost:8000/tests/ | grep -o '<title>[^<]*'
+```
 
 ## Local preview
 

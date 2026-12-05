@@ -14,16 +14,26 @@ const DEFAULT_TEXT = {
   finish: 'Završi test',
   restart: 'Ponovi test',
   resultTitle: 'Tvoj rezultat',
-  resultPerfect: 'Odlično! Svi odgovori su tačni.',
-  resultGood: 'Bravo! Pogledaj još jednom pitanja sa netačnim odgovorom.',
-  resultLow: 'Pročitaj lekciju još jednom i pokušaj ponovo.',
+  percent: '{percent}% tačnih odgovora',
   reviewTitle: 'Pitanja za ponavljanje',
   correctAnswer: 'Tačan odgovor:',
   shortcutHint: 'Možeš da odgovaraš i tasterima A, B, C, a strelicama da ideš napred i nazad.',
 };
 
 const LETTERS = 'ABCDEFGHIJ';
-const GOOD_SCORE_RATIO = 0.7;
+
+// Default result messages by share of correct answers; a lesson can override them with
+// "results": [{ "minScore": 15, "message": "…" }, …] (absolute number of correct answers).
+const DEFAULT_RESULTS = [
+  { minRatio: 1, message: 'Odlično! Svi odgovori su tačni.' },
+  { minRatio: 0.7, message: 'Bravo! Pogledaj još jednom pitanja sa netačnim odgovorom.' },
+  { minRatio: 0, message: 'Pročitaj lekciju još jednom i pokušaj ponovo.' },
+];
+
+function resultMessage(results, score, total) {
+  const match = results.find((r) => (r.minScore !== undefined ? score >= r.minScore : score / total >= r.minRatio));
+  return match ? match.message : '';
+}
 
 function validate(config) {
   assert(Array.isArray(config.questions) && config.questions.length > 0, 'questions must be a non-empty array');
@@ -174,10 +184,8 @@ export function mount(root, config) {
 
   function resultView() {
     const score = correctCount();
-    const ratio = score / total;
-    const message = score === total ? text.resultPerfect
-      : ratio >= GOOD_SCORE_RATIO ? text.resultGood
-        : text.resultLow;
+    const percent = Math.round((score / total) * 100);
+    const message = resultMessage(config.results ?? DEFAULT_RESULTS, score, total);
 
     const mistakes = questions
       .map((q, i) => ({ q, i }))
@@ -195,6 +203,7 @@ export function mount(root, config) {
       { class: 'mc-result' },
       h('h2', { tabindex: '-1', 'data-focus': 'result' }, text.resultTitle),
       h('p', { class: 'mc-score' }, `${score}/${total}`),
+      h('p', { class: 'mc-percent' }, format(text.percent, { percent })),
       h('p', { class: 'mc-message' }, message),
       mistakes.length
         ? h('div', { class: 'mc-review' }, h('h3', {}, text.reviewTitle), h('ol', {}, mistakes))
@@ -203,9 +212,12 @@ export function mount(root, config) {
     );
   }
 
-  // Keyboard shortcuts: letters/digits answer, arrows navigate.
+  // Keyboard shortcuts: letters/digits answer, arrows navigate. Only when focus is in this
+  // quiz (or nowhere), so the quiz can share a page with other interactive parts.
   document.addEventListener('keydown', (event) => {
     if (finished || event.altKey || event.ctrlKey || event.metaKey) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && !root.contains(active)) return;
     if (event.target.closest?.('input, select, textarea')) return;
     const key = event.key.toUpperCase();
     const letterIndex = LETTERS.indexOf(key);

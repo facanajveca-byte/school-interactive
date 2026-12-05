@@ -1,0 +1,35 @@
+{
+  "exerciseId": "BIO_13_06",
+  "type": "venn-diagram",
+  "subtitle": "BIO_13 · Disanje kod čoveka i životinja",
+  "title": "Vežba 6 – Šta je zajedničko čoveku, žabi i kišnoj glisti?",
+  "instructions": "Postavi organe za disanje u odgovarajuće delove Venovog dijagrama. Koža se ovde posmatra samo kao organ za disanje.",
+  "diagramLabel": "Venov dijagram sa tri kruga koji se preklapaju: Čovek, Odrasla žaba i Kišna glista.",
+  "sets": [
+    { "id": "human", "label": "Čovek", "color": "#5b8def" },
+    { "id": "frog", "label": "Odrasla žaba", "color": "#3fb37f" },
+    { "id": "earthworm", "label": "Kišna glista", "color": "#e8913a" }
+  ],
+  "items": [
+    {
+      "id": "lungs",
+      "label": "Pluća",
+      "sets": ["human", "frog"],
+      "explanation": "Čovek i odrasla žaba dišu plućima. Kišna glista nema pluća."
+    },
+    {
+      "id": "skin",
+      "label": "Koža",
+      "sets": ["frog", "earthworm"],
+      "explanation": "Odrasla žaba i kišna glista razmenjuju gasove preko vlažne kože. Kod čoveka koža nije organ za disanje."
+    }
+  ],
+  "summary": {
+    "columns": ["Živo biće", "Pluća", "Koža kao organ za disanje"],
+    "rows": [
+      ["Čovek", "Da", "Ne"],
+      ["Odrasla žaba", "Da", "Da"],
+      ["Kišna glista", "Ne", "Da"]
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 // Image labeling exercise: numbered markers on an illustration, one dropdown per marker.
 // Generic: all subject-specific text (placeholder, messages) comes from the exercise JSON.
 
-import { h, svg, assert, exerciseHeader, liveRegion } from '../lib/dom.js';
+import { h, svg, assert, format, exerciseHeader, liveRegion } from '../lib/dom.js';
 
 const DEFAULT_TEXT = {
   placeholder: 'Izaberi odgovor',
@@ -10,7 +10,7 @@ const DEFAULT_TEXT = {
   allCorrect: 'Svi odgovori su tačni!',
   someWrong: 'Ponovi pojmove kod kojih je odgovor netačan.',
   correctAnswer: 'Tačno je:',
-  score: 'Rezultat:',
+  score: 'Rezultat: {score}/{total}',
   markerLabel: 'Broj',
   correct: 'tačno',
   wrong: 'netačno',
@@ -142,14 +142,16 @@ export function mount(root, config, { baseUrl }) {
         h('span', { 'aria-hidden': 'true' }, correct ? '✓' : '✗'),
         h('span', { class: 'visually-hidden' }, correct ? text.correct : text.wrong),
       );
-      if (!correct) {
-        item.hint.textContent = `${text.correctAnswer} ${item.label.answer}`;
-        item.hint.hidden = false;
-      }
+      // Wrong answers show the correct one; the explanation (if any) teaches why.
+      const hint = [];
+      if (!correct) hint.push(`${text.correctAnswer} ${item.label.answer}.`);
+      if (!correct && item.label.explanation) hint.push(item.label.explanation);
+      item.hint.textContent = hint.join(' ');
+      item.hint.hidden = hint.length === 0;
     }
 
     const allCorrect = score === items.length;
-    const scoreText = `${text.score} ${score}/${items.length}`;
+    const scoreText = format(text.score, { score, total: items.length });
     const message = allCorrect ? text.allCorrect : text.someWrong;
     result.className = `result ${allCorrect ? 'is-success' : 'is-partial'}`;
     result.replaceChildren(h('p', { class: 'score' }, scoreText), h('p', {}, message));

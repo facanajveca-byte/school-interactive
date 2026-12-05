@@ -1,0 +1,49 @@
+{
+  "exerciseId": "BIO_13_03",
+  "type": "matching",
+  "subtitle": "BIO_13 · Disanje kod čoveka i životinja",
+  "title": "Vežba 3 – Poveži životinje sa organima za disanje",
+  "instructions": "Za svaku životinju izaberi odgovarajući organ ili način disanja.",
+  "categories": [
+    { "id": "lungs", "label": "Pluća" },
+    { "id": "lungs-air-sacs", "label": "Pluća uz pomoć vazdušnih kesa" },
+    { "id": "lungs-skin", "label": "Pluća i vlažna koža" },
+    { "id": "gills", "label": "Škrge" },
+    { "id": "moist-skin", "label": "Vlažna koža" },
+    { "id": "tracheae", "label": "Traheje" },
+    { "id": "body-surface", "label": "Cela površina tela" },
+    { "id": "simple-gills", "label": "Jednostavne škrge ili druge strukture za disanje" }
+  ],
+  "items": [
+    { "id": "mammals-reptiles", "label": "Sisari i gmizavci", "answer": "lungs",
+      "explanation": "Sisari i gmizavci dišu plućima." },
+    { "id": "birds", "label": "Ptice", "answer": "lungs-air-sacs",
+      "explanation": "Vazdušne kese ptica pomažu strujanju vazduha, dok se razmena gasova odvija u plućima." },
+    { "id": "adult-frogs", "label": "Odrasle žabe", "answer": "lungs-skin",
+      "explanation": "Odrasle žabe dišu plućima i preko vlažne kože." },
+    { "id": "tadpoles", "label": "Punoglavci", "answer": "gills",
+      "explanation": "Punoglavci dišu škrgama, dok odrasle žabe dišu plućima i preko vlažne kože." },
+    { "id": "earthworms", "label": "Kišne gliste", "answer": "moist-skin",
+      "explanation": "Kišna glista mora imati vlažnu kožu da bi mogla da razmenjuje gasove." },
+    { "id": "insects", "label": "Insekti", "answer": "tracheae",
+      "explanation": "Traheje insekata dopremaju kiseonik direktno do tkiva i ćelija." },
+    { "id": "fish-crustaceans-bivalves", "label": "Ribe, rakovi i školjke", "answer": "gills",
+      "explanation": "Ribe, rakovi i školjke dišu škrgama i koriste kiseonik rastvoren u vodi." },
+    { "id": "whales-dolphins", "label": "Kitovi i delfini", "answer": "lungs",
+      "explanation": "Kitovi i delfini žive u vodi, ali su sisari i dišu plućima." },
+    { "id": "hydras-jellyfish-sponges", "label": "Hidre, meduze i sunđeri", "answer": "body-surface",
+      "explanation": "Hidre, meduze i sunđeri nemaju posebno razvijene organe za disanje." },
+    { "id": "sea-urchins-starfish", "label": "Morski ježevi i morske zvezde", "answer": "simple-gills",
+      "explanation": "Morski ježevi i morske zvezde dišu jednostavnim škrgama ili drugim strukturama za disanje." }
+  ],
+  "shuffle": true,
+  "text": {
+    "itemsHeading": "Životinje",
+    "categoriesHeading": "Organi i načini disanja",
+    "placeholder": "Izaberi način disanja",
+    "hint": "Izaberi životinju, a zatim način disanja. Isti način disanja može da važi za više životinja.",
+    "selectItemFirst": "Prvo izaberi životinju.",
+    "allCorrect": "Sve životinje su tačno povezane!",
+    "someWrong": "Pročitaj objašnjenja kod netačnih odgovora i pokušaj ponovo."
+  }
+}

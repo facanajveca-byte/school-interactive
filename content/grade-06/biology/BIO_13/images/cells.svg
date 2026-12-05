@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 100" role="img" aria-label="Ćelije tela sa jedrima">
+<path d="M70.3,60.7 Q64.3,75.4 48.9,80.4 Q33.4,85.4 21.9,73.7 Q10.4,62.0 9.4,45.5 Q8.3,29.0 20.9,17.9 Q33.5,6.8 49.8,10.6 Q66.0,14.3 71.2,30.2 Q76.4,46.0 70.3,60.7 Z" fill="#f5e6bd" stroke="#c9a65a" stroke-width="2.5"/>
+<circle cx="46" cy="44" r="12" fill="#9b7bc8" stroke="#6f4fa3" stroke-width="2"/>
+<circle cx="49" cy="41" r="3.5" fill="#6f4fa3"/>
+<ellipse cx="26" cy="62" rx="7" ry="3.5" fill="#f0a35a" transform="rotate(-25 26 62)"/>
+<ellipse cx="60" cy="64" rx="6" ry="3" fill="#f0a35a" transform="rotate(20 60 64)"/>
+<path d="M122.1,92.6 Q105.3,95.2 95.3,81.8 Q85.2,68.4 85.2,51.6 Q85.1,34.8 99.4,26.9 Q113.7,19.0 128.0,24.5 Q142.4,29.9 149.9,45.1 Q157.5,60.3 148.1,75.1 Q138.8,90.0 122.1,92.6 Z" fill="#f5e6bd" stroke="#c9a65a" stroke-width="2.5"/>
+<circle cx="122" cy="54" r="12" fill="#9b7bc8" stroke="#6f4fa3" stroke-width="2"/>
+<circle cx="125" cy="51" r="3.5" fill="#6f4fa3"/>
+<ellipse cx="102" cy="72" rx="7" ry="3.5" fill="#f0a35a" transform="rotate(-25 102 72)"/>
+<ellipse cx="136" cy="74" rx="6" ry="3" fill="#f0a35a" transform="rotate(20 136 74)"/>
+<path d="M167.1,69.3 Q156.2,55.9 160.0,38.8 Q163.9,21.8 178.6,13.8 Q193.3,5.8 209.1,12.4 Q224.9,19.0 227.9,36.5 Q230.9,54.1 221.8,69.4 Q212.7,84.8 195.3,83.8 Q178.0,82.8 167.1,69.3 Z" fill="#f5e6bd" stroke="#c9a65a" stroke-width="2.5"/>
+<circle cx="198" cy="44" r="12" fill="#9b7bc8" stroke="#6f4fa3" stroke-width="2"/>
+<circle cx="201" cy="41" r="3.5" fill="#6f4fa3"/>
+<ellipse cx="178" cy="62" rx="7" ry="3.5" fill="#f0a35a" transform="rotate(-25 178 62)"/>
+<ellipse cx="212" cy="64" rx="6" ry="3" fill="#f0a35a" transform="rotate(20 212 64)"/>
+<path d="M238.6,45.8 Q243.8,30.1 258.4,24.5 Q272.9,18.9 288.2,25.7 Q303.4,32.5 303.2,49.7 Q303.0,67.0 293.0,79.3 Q283.0,91.7 266.9,91.0 Q250.8,90.4 242.1,75.9 Q233.5,61.5 238.6,45.8 Z" fill="#f5e6bd" stroke="#c9a65a" stroke-width="2.5"/>
+<circle cx="274" cy="54" r="12" fill="#9b7bc8" stroke="#6f4fa3" stroke-width="2"/>
+<circle cx="277" cy="51" r="3.5" fill="#6f4fa3"/>
+<ellipse cx="254" cy="72" rx="7" ry="3.5" fill="#f0a35a" transform="rotate(-25 254 72)"/>
+<ellipse cx="288" cy="74" rx="6" ry="3" fill="#f0a35a" transform="rotate(20 288 74)"/>
+<path d="M337.5,12.0 Q352.9,7.2 366.6,17.0 Q380.3,26.9 379.0,43.7 Q377.7,60.5 366.8,72.5 Q355.9,84.6 340.5,80.2 Q325.1,75.9 317.2,61.7 Q309.3,47.5 315.6,32.2 Q322.0,16.8 337.5,12.0 Z" fill="#f5e6bd" stroke="#c9a65a" stroke-width="2.5"/>
+<circle cx="350" cy="44" r="12" fill="#9b7bc8" stroke="#6f4fa3" stroke-width="2"/>
+<circle cx="353" cy="41" r="3.5" fill="#6f4fa3"/>
+<ellipse cx="330" cy="62" rx="7" ry="3.5" fill="#f0a35a" transform="rotate(-25 330 62)"/>
+<ellipse cx="364" cy="64" rx="6" ry="3" fill="#f0a35a" transform="rotate(20 364 64)"/>
+<path d="M445.2,27.7 Q456.6,41.2 457.5,59.3 Q458.3,77.4 443.0,84.7 Q427.6,91.9 411.9,88.9 Q396.2,85.9 389.0,69.6 Q381.8,53.3 390.3,37.2 Q398.8,21.1 416.3,17.7 Q433.8,14.2 445.2,27.7 Z" fill="#f5e6bd" stroke="#c9a65a" stroke-width="2.5"/>
+<circle cx="426" cy="54" r="12" fill="#9b7bc8" stroke="#6f4fa3" stroke-width="2"/>
+<circle cx="429" cy="51" r="3.5" fill="#6f4fa3"/>
+<ellipse cx="406" cy="72" rx="7" ry="3.5" fill="#f0a35a" transform="rotate(-25 406 72)"/>
+<ellipse cx="440" cy="74" rx="6" ry="3" fill="#f0a35a" transform="rotate(20 440 74)"/>
+</svg>

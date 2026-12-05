@@ -1,0 +1,116 @@
+{
+  "exerciseId": "BIO_13_07",
+  "type": "multiple-choice",
+  "subtitle": "BIO_13 · Disanje kod čoveka i životinja",
+  "title": "Vežba 7 – Koliko dobro znaš lekciju o disanju?",
+  "results": [
+    { "minScore": 15, "message": "Odlično! U potpunosti si savladala lekciju." },
+    { "minScore": 12, "message": "Veoma dobro! Ponovi pitanja kod kojih si pogrešila." },
+    { "minScore": 9, "message": "Dobro napreduješ. Ponovi najvažnije delove lekcije." },
+    { "minScore": 0, "message": "Ponovo pročitaj lekciju i pokušaj još jednom." }
+  ],
+  "questions": [
+    {
+      "question": "Zašto je organizmu potreban kiseonik?",
+      "options": [
+        "Da bi ćelije mogle da oslobađaju energiju iz hranljivih materija.",
+        "Da bi ćelije proizvodile hranu.",
+        "Da bi se povećala količina ugljen-dioksida u krvi."
+      ],
+      "correct": 0,
+      "explanation": "Ćelije koriste kiseonik za oslobađanje energije potrebne za životne procese."
+    },
+    {
+      "question": "Koji organ pripada i sistemu za disanje i sistemu za varenje?",
+      "options": ["Dušnik", "Ždrelo", "Pluća"],
+      "correct": 1,
+      "explanation": "Kroz ždrelo prolaze i vazduh i hrana."
+    },
+    {
+      "question": "Gde se nalaze glasne žice?",
+      "options": ["U bronhijama.", "U nosnoj šupljini.", "U grkljanu."],
+      "correct": 2,
+      "explanation": "Glasne žice se nalaze u grkljanu i svojim treperenjem stvaraju glas."
+    },
+    {
+      "question": "Na šta se grana dušnik?",
+      "options": ["Na dve bronhije.", "Direktno na alveole.", "Na dve dijafragme."],
+      "correct": 0,
+      "explanation": "Dušnik se grana na levu i desnu bronhiju, koje ulaze u odgovarajuća plućna krila."
+    },
+    {
+      "question": "Šta su alveole?",
+      "options": [
+        "Mišići koji omogućavaju disanje.",
+        "Sitni plućni mehurići u kojima se odvija razmena gasova.",
+        "Otvori na površini tela insekata."
+      ],
+      "correct": 1,
+      "explanation": "Alveole su okružene kapilarima i omogućavaju razmenu gasova između vazduha i krvi."
+    },
+    {
+      "question": "Gde se odvija spoljašnja razmena gasova?",
+      "options": ["Između krvi i ćelija.", "U želucu.", "Između alveola i krvi."],
+      "correct": 2,
+      "explanation": "Kiseonik prelazi iz alveola u krv, a ugljen-dioksid iz krvi u alveole."
+    },
+    {
+      "question": "U kom smeru se kreće kiseonik pri unutrašnjoj razmeni gasova?",
+      "options": ["Iz krvi u ćelije.", "Iz ćelija u krv.", "Iz krvi u alveole."],
+      "correct": 0,
+      "explanation": "Krv doprema kiseonik do ćelija, koje ga koriste za oslobađanje energije."
+    },
+    {
+      "question": "Šta se događa sa dijafragmom pri udisaju?",
+      "options": ["Opušta se i podiže.", "Grči se i spušta.", "Ostaje nepomična."],
+      "correct": 1,
+      "explanation": "Spuštanjem dijafragme povećava se zapremina grudne duplje i vazduh ulazi u pluća."
+    },
+    {
+      "question": "Šta se događa sa grudnim košem pri mirnom izdisaju?",
+      "options": ["Širi se.", "Ne menja se.", "Sužava se."],
+      "correct": 2,
+      "explanation": "Dijafragma se opušta i podiže, zapremina grudne duplje se smanjuje i vazduh izlazi."
+    },
+    {
+      "question": "Koje životinje imaju pluća i vazdušne kese?",
+      "options": ["Ptice", "Ribe", "Insekti"],
+      "correct": 0,
+      "explanation": "Vazdušne kese omogućavaju efikasno strujanje vazduha kroz pluća ptica."
+    },
+    {
+      "question": "Kako diše odrasla žaba?",
+      "options": ["Samo škrgama.", "Plućima i preko vlažne kože.", "Pomoću traheja."],
+      "correct": 1,
+      "explanation": "Odrasle žabe dišu plućima i preko kože, dok punoglavci dišu škrgama."
+    },
+    {
+      "question": "Zašto koža kišne gliste mora da bude vlažna?",
+      "options": [
+        "Da bi glista mogla da vidi.",
+        "Da bi glista proizvodila hranu.",
+        "Da bi se preko kože odvijala razmena gasova."
+      ],
+      "correct": 2,
+      "explanation": "Kišna glista diše preko vlažne kože i nema druge posebno razvijene organe za disanje."
+    },
+    {
+      "question": "Kako kiseonik dospeva do ćelija insekata?",
+      "options": ["Direktno kroz sistem traheja.", "Pomoću pluća.", "Pomoću škrga."],
+      "correct": 0,
+      "explanation": "Traheje su razgranate cevčice koje dopremaju kiseonik direktno do tkiva i ćelija."
+    },
+    {
+      "question": "Zašto delfini i kitovi moraju da izranjaju na površinu vode?",
+      "options": ["Zato što imaju škrge.", "Zato što dišu plućima.", "Zato što dišu preko kože."],
+      "correct": 1,
+      "explanation": "Delfini i kitovi su sisari koji koriste kiseonik iz vazduha."
+    },
+    {
+      "question": "Kako dišu hidre, meduze i sunđeri?",
+      "options": ["Pomoću pluća.", "Pomoću traheja.", "Neposrednom razmenom gasova sa okolnom vodom."],
+      "correct": 2,
+      "explanation": "Nemaju posebno razvijene organe za disanje, već njihove ćelije razmenjuju gasove sa vodom."
+    }
+  ]
+}

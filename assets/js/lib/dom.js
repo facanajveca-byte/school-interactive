@@ -62,3 +62,44 @@ export function exerciseHeader(config) {
 export function liveRegion() {
   return h('p', { class: 'visually-hidden', 'aria-live': 'polite' });
 }
+
+/** Correct/incorrect mark that does not rely on color alone (icon + hidden text). */
+export function resultMark(correct, labels = { correct: 'tačno', wrong: 'netačno' }) {
+  return h(
+    'span',
+    { class: `mark ${correct ? 'is-correct' : 'is-wrong'}` },
+    h('span', { 'aria-hidden': 'true' }, correct ? '✓' : '✗'),
+    h('span', { class: 'visually-hidden' }, correct ? labels.correct : labels.wrong),
+  );
+}
+
+/** Fisher–Yates shuffle (returns a new array). */
+export function shuffle(list) {
+  const result = [...list];
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+/** Shuffle, retrying so the result differs from `avoid` (when that is possible). */
+export function shuffleAvoiding(list, avoid, key = (x) => x) {
+  if (list.length < 2) return [...list];
+  const same = (a) => a.every((x, i) => key(x) === key(avoid[i]));
+  let result;
+  do { result = shuffle(list); } while (same(result));
+  return result;
+}
+
+let idCounter = 0;
+/** Unique id prefix, so several exercises can live on one page. */
+export function uniqueId(prefix) {
+  idCounter += 1;
+  return `${prefix}${idCounter}`;
+}
+
+/** True when the user asked the system to reduce motion. */
+export function prefersReducedMotion() {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+}
