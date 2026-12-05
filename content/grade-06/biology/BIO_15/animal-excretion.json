@@ -1,0 +1,220 @@
+{
+  "exerciseId": "BIO_15_07",
+  "type": "modes",
+  "subtitle": "BIO_15 · Izlučivanje kod čoveka i životinja",
+  "title": "Vežba 7 – Izlučivanje kod životinja",
+  "instructions": "Uporedi kako izlučuju kičmenjaci i beskičmenjaci. Posebno zapamti metanefridije i Malpigijeve sudove.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Životinje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Izaberi životinju, pa klikni na delove slike ili na dugmad.",
+          "scenes": [
+            {
+              "id": "human", "label": "Čovek", "image": "images/urinary-system.svg", "state": "labeled", "data": { "step": "outside" },
+              "alt": "Mokraćni sistem čoveka: bubrezi, mokraćovodi, mokraćna bešika i mokraćna cev; žute kuglice pokazuju put mokraće.",
+              "intro": "Čovek ima bubrege. Mokraća ide putem: bubrezi → mokraćovodi → mokraćna bešika → mokraćna cev.",
+              "hotspots": [
+                { "id": "kidneys", "target": "kidneys", "title": "Bubrezi", "text": "U bubrezima se filtrira krv i nastaje mokraća." },
+                { "id": "ureters", "target": "ureters", "title": "Mokraćovodi", "text": "Odvode mokraću iz bubrega u mokraćnu bešiku." },
+                { "id": "bladder", "target": "bladder", "title": "Mokraćna bešika", "text": "U njoj se mokraća privremeno sakuplja." },
+                { "id": "urethra", "target": "urethra", "title": "Mokraćna cev", "text": "Kroz nju mokraća izlazi iz organizma." }
+              ]
+            },
+            {
+              "id": "fish", "label": "Riba", "image": "images/fish.svg", "state": "labeled",
+              "alt": "Riba sa strane: bubrezi duž leđa, mokraćovod, škrge i crevo.",
+              "intro": "Ribe imaju parne bubrege i mokraćovode. Kod mnogih riba mokraćni putevi povezani su sa sistemom organa za razmnožavanje.",
+              "hotspots": [
+                { "id": "kidneys", "target": "kidneys", "title": "Bubrezi", "text": ["Ribe imaju parne bubrege, smeštene duž leđnog dela tela.", "Građa se razlikuje među grupama riba – ovo je pojednostavljen prikaz."] },
+                { "id": "ureters", "target": "ureters", "title": "Mokraćovodi", "text": "Odvode mokraću iz bubrega napolje. Kod mnogih riba mokraćni putevi povezani su sa sistemom organa za razmnožavanje." },
+                { "id": "gills", "target": "gills", "title": "Škrge (za orijentaciju)", "text": "Škrge su organi za disanje. Na slici pomažu da vidiš gde je prednji deo tela." },
+                { "id": "intestine", "target": "intestine", "title": "Crevo (za orijentaciju)", "text": "Crevo je deo sistema za varenje." }
+              ]
+            },
+            {
+              "id": "frog", "label": "Žaba", "image": "images/frog.svg", "state": "labeled",
+              "alt": "Žaba sa strane: bubrezi, mokraćovod, crevo i kloaka.",
+              "intro": "Kod vodozemaca, gmizavaca i ptica sistem za izlučivanje završava se kloakom.",
+              "hotspots": [
+                { "id": "kidneys", "target": "kidneys", "title": "Bubrezi", "text": "Žaba ima parne bubrege u kojima nastaje mokraća." },
+                { "id": "ureters", "target": "ureters", "title": "Mokraćni putevi", "text": "Mokraćovodi odvode mokraću iz bubrega." },
+                { "id": "cloaca", "target": "cloaca", "title": "Kloaka", "text": "Zajednički završni deo u koji se ulivaju kanali sistema za varenje, izlučivanje i razmnožavanje." },
+                { "id": "intestine", "target": "intestine", "title": "Crevo", "text": "I crevo se završava u kloaki." }
+              ]
+            },
+            {
+              "id": "lizard", "label": "Gušter", "image": "images/lizard.svg", "state": "labeled",
+              "alt": "Gušter sa strane: bubrezi, mokraćovod, crevo i kloaka.",
+              "intro": "Kod vodozemaca, gmizavaca i ptica sistem za izlučivanje završava se kloakom.",
+              "hotspots": [
+                { "id": "kidneys", "target": "kidneys", "title": "Bubrezi", "text": "Gušter ima parne bubrege." },
+                { "id": "ureters", "target": "ureters", "title": "Mokraćni putevi", "text": "Mokraćovodi vode iz bubrega u kloaku." },
+                { "id": "cloaca", "target": "cloaca", "title": "Kloaka", "text": "Kod gmizavaca se sistem za izlučivanje završava kloakom." },
+                { "id": "intestine", "target": "intestine", "title": "Crevo", "text": "I crevo se završava u kloaki." }
+              ]
+            },
+            {
+              "id": "bird", "label": "Ptica", "image": "images/bird.svg", "state": "labeled",
+              "alt": "Ptica sa strane: bubrezi, mokraćovod, crevo i kloaka.",
+              "intro": "Kod vodozemaca, gmizavaca i ptica sistem za izlučivanje završava se kloakom. Kod ptica izlučevine sadrže gustu, polučvrstu beličastu masu koja se izbacuje zajedno sa izmetom.",
+              "hotspots": [
+                { "id": "kidneys", "target": "kidneys", "title": "Bubrezi", "text": "Ptica ima parne bubrege." },
+                { "id": "ureters", "target": "ureters", "title": "Mokraćni putevi", "text": "Mokraćovodi se ulivaju u kloaku. Ptice nemaju mokraćnu bešiku." },
+                { "id": "cloaca", "target": "cloaca", "title": "Kloaka", "text": "Kod ptica izlučevine sadrže gustu, polučvrstu beličastu masu koja se izbacuje zajedno sa izmetom." },
+                { "id": "intestine", "target": "intestine", "title": "Crevo", "text": "I crevo se završava u kloaki, pa izmet i beličasta masa izlaze zajedno." }
+              ]
+            },
+            {
+              "id": "earthworm", "label": "Kišna glista", "image": "images/earthworm-excretion.svg", "state": "labeled",
+              "alt": "Kišna glista i uvećana dva susedna članka: crevo, leđni i trbušni krvni sud i metanefridija sa levkastim proširenjem i otvorom napolje. Narandžasti trouglovi su otpadne materije.",
+              "intro": "Kišna glista ima izuvijane cevčice za izlučivanje koje se nazivaju metanefridije. Cevčica počinje levkastim proširenjem u jednom članku, nastavlja se u sledećem i otvara se u spoljašnju sredinu.",
+              "hotspots": [
+                { "id": "metanephridium", "target": ["metanephridium", "funnel", "pore"], "title": "Metanefridija",
+                  "text": ["Izuvijana cevčica za izlučivanje. U svakom članku su po dve.", "Telesna tečnost sa otpadnim materijama ulazi u levak, prolazi kroz cevčicu i izlazi napolje."] },
+                { "id": "funnel", "target": "funnel", "title": "Levkasto proširenje", "text": "Početak metanefridije, u jednom članku. Kroz njega ulazi telesna tečnost sa otpadnim materijama." },
+                { "id": "pore", "target": "pore", "title": "Otvor napolje", "text": "Metanefridija se otvara u spoljašnju sredinu – u sledećem članku." },
+                { "id": "segment", "target": "segment", "title": "Članci", "text": "Telo kišne gliste je podeljeno na članke. Metanefridija počinje u jednom članku i nastavlja se u sledećem." },
+                { "id": "intestine", "target": "intestine", "title": "Crevo", "text": "Crevo prolazi kroz celo telo." },
+                { "id": "dorsal-vessel", "target": "dorsal-vessel", "title": "Leđni krvni sud", "text": "Glavni krvni sud na leđnoj strani." },
+                { "id": "ventral-vessel", "target": "ventral-vessel", "title": "Trbušni krvni sud", "text": "Glavni krvni sud na trbušnoj strani." }
+              ]
+            },
+            {
+              "id": "insect", "label": "Skakavac", "image": "images/insect-excretion.svg", "state": "labeled",
+              "alt": "Skakavac i uvećano crevo sa šest tankih Malpigijevih sudova: slobodni krajevi su zatvoreni, a drugi krajevi se ulivaju u crevo. Narandžasti trouglovi su otpadne materije.",
+              "intro": "Insekti imaju cevčice za izlučivanje koje se nazivaju Malpigijevi sudovi. Na jednom kraju su zatvorene, a drugim se ulivaju u crevo.",
+              "hotspots": [
+                { "id": "malpighian", "target": "malpighian", "title": "Malpigijevi sudovi",
+                  "text": ["Tanke cevčice koje se pružaju kroz telesnu tečnost.", "Na jednom kraju su zatvorene, a drugim se ulivaju u crevo. Otpadne materije iz telesne tečnosti prelaze u njih, pa u crevo."] },
+                { "id": "intestine", "target": "intestine", "title": "Crevo", "text": "U crevo se ulivaju Malpigijevi sudovi, pa otpadne materije izlaze zajedno sa ostacima hrane." },
+                { "id": "body-fluid", "target": "body-fluid", "title": "Telesna tečnost", "text": "Tečnost koja okružuje organe insekta. Iz nje otpadne materije prelaze u Malpigijeve sudove." },
+                { "id": "grasshopper", "target": "grasshopper", "title": "Skakavac", "text": "Skakavac je insekt. Uvećani deo pokazuje crevo unutar tela." }
+              ]
+            },
+            {
+              "id": "hydra", "label": "Hidra", "image": "images/hydra-excretion.svg", "state": "labeled",
+              "alt": "Hidra i uvećan zid tela: spoljašnji sloj ćelija prema vodi i unutrašnji sloj prema unutrašnjoj duplji; otpadne materije izlaze iz ćelija.",
+              "intro": "Hidra nema posebne organe za izlučivanje. Zbog jednostavne građe tela njene ćelije mogu direktno da razmenjuju materije sa vodom.",
+              "hotspots": [
+                { "id": "outer-cells", "target": "outer-cells", "title": "Spoljašnji sloj ćelija", "text": "Ove ćelije otpadne materije izbacuju direktno u vodu." },
+                { "id": "inner-cells", "target": "inner-cells", "title": "Unutrašnji sloj ćelija", "text": "Ove ćelije otpadne materije izbacuju u unutrašnju duplju, odakle odlaze u vodu." },
+                { "id": "water", "target": "water", "title": "Voda", "text": "Svaka ćelija je blizu vode, pa nisu potrebni posebni organi za izlučivanje." },
+                { "id": "cavity", "target": "cavity", "title": "Unutrašnja duplja", "text": "I ona je ispunjena vodom." },
+                { "id": "hydra-body", "target": "hydra", "title": "Hidra", "text": "Telo hidre ima samo dva sloja ćelija." }
+              ]
+            },
+            {
+              "id": "sponge", "label": "Sunđer", "image": "images/sponge-excretion.svg", "state": "labeled",
+              "alt": "Sunđer: voda (plave kuglice) ulazi kroz pore, prolazi kroz unutrašnju šupljinu i izlazi kroz veliki otvor na vrhu, noseći otpadne materije (narandžasti trouglovi).",
+              "intro": "Sunđeri nemaju posebne organe za izlučivanje. Otpadne materije izbacuju direktno u vodu.",
+              "hotspots": [
+                { "id": "pores", "target": "pores", "title": "Pore", "text": "Kroz brojne pore u zidu tela voda ulazi u sunđer." },
+                { "id": "cavity", "target": "cavity", "title": "Unutrašnja šupljina", "text": "Ćelije otpadne materije izbacuju direktno u vodu koja protiče kroz šupljinu." },
+                { "id": "osculum", "target": "osculum", "title": "Veliki otvor", "text": "Kroz njega voda izlazi i odnosi otpadne materije." },
+                { "id": "wall", "target": "wall", "title": "Zid tela", "text": "Zid tela je izgrađen od ćelija; nema posebnih organa za izlučivanje." }
+              ]
+            }
+          ],
+          "cards": [
+            { "title": "Zapamti", "tone": "info",
+              "list": ["Kičmenjaci (čovek, riba, žaba, gušter, ptica): bubrezi.", "Kišna glista: metanefridije.", "Insekti (skakavac): Malpigijevi sudovi.", "Hidra i sunđer: nemaju posebne organe za izlučivanje."] }
+          ],
+          "text": { "scenes": "Izaberi životinju" }
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "label": "Poveži i razvrstaj",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Poveži svaku životinju sa njenim organima za izlučivanje. Na desnoj strani vidiš koliko je životinja u kojoj grupi.",
+          "categories": [
+            { "id": "kidneys", "label": "Bubrezi" },
+            { "id": "metanephridia", "label": "Metanefridije" },
+            { "id": "malpighian", "label": "Malpigijevi sudovi" },
+            { "id": "none", "label": "Nema posebne organe za izlučivanje" }
+          ],
+          "items": [
+            { "id": "human", "label": "Čovek", "answer": "kidneys", "explanation": "Čovek ima bubrege." },
+            { "id": "fish", "label": "Riba", "answer": "kidneys", "explanation": "Ribe imaju parne bubrege i mokraćovode." },
+            { "id": "frog", "label": "Žaba", "answer": "kidneys", "explanation": "Žaba ima bubrege; mokraćni putevi završavaju se kloakom." },
+            { "id": "bird", "label": "Ptica", "answer": "kidneys", "explanation": "Ptice imaju bubrege; mokraćovodi se ulivaju u kloaku." },
+            { "id": "lizard", "label": "Gušter", "answer": "kidneys", "explanation": "Gušter ima bubrege." },
+            { "id": "earthworm", "label": "Kišna glista", "answer": "metanephridia", "explanation": "Kišna glista ima metanefridije – izuvijane cevčice sa levkastim proširenjem." },
+            { "id": "grasshopper", "label": "Skakavac", "answer": "malpighian", "explanation": "Skakavac je insekt, pa ima Malpigijeve sudove koji se ulivaju u crevo." },
+            { "id": "hydra", "label": "Hidra", "answer": "none", "explanation": "Ćelije hidre otpadne materije izbacuju direktno u vodu." },
+            { "id": "sponge", "label": "Sunđer", "answer": "none", "explanation": "Sunđer otpadne materije izbacuje direktno u vodu koja protiče kroz njega." }
+          ],
+          "shuffle": true,
+          "text": { "itemsHeading": "Životinje", "categoriesHeading": "Organi za izlučivanje", "placeholder": "Izaberi",
+            "hint": "Izaberi životinju sa leve strane, a zatim organe sa desne strane. Karticu možeš i da prevučeš." }
+        }
+      ]
+    },
+    {
+      "id": "recognize",
+      "label": "Prepoznaj na slici",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "instructions": "Pogledaj sliku bez natpisa. Koja životinja ili grupa ima ovakav sistem za izlučivanje?",
+          "shuffle": true,
+          "questions": [
+            { "image": { "src": "images/earthworm-excretion.svg", "alt": "Dva susedna članka sa izuvijanom cevčicom koja počinje levkom u jednom članku i otvara se napolje u sledećem." },
+              "question": "Čiji je ovo sistem za izlučivanje?",
+              "options": ["Kišna glista – metanefridije", "Skakavac – Malpigijevi sudovi", "Čovek – bubrezi", "Hidra – bez posebnih organa"], "correct": 0,
+              "explanation": "Levkasto proširenje i cevčica koja prolazi u sledeći članak – to su metanefridije kišne gliste." },
+            { "image": { "src": "images/insect-excretion.svg", "alt": "Crevo sa šest tankih cevčica zatvorenih na slobodnim krajevima." },
+              "question": "Čiji je ovo sistem za izlučivanje?",
+              "options": ["Kišna glista – metanefridije", "Insekt (skakavac) – Malpigijevi sudovi", "Riba – bubrezi", "Sunđer – bez posebnih organa"], "correct": 1,
+              "explanation": "Tanke cevčice zatvorene na jednom kraju, koje se ulivaju u crevo, jesu Malpigijevi sudovi insekata." },
+            { "image": { "src": "images/urinary-system.svg", "alt": "Dva organa oblika zrna pasulja, cevčice do kesastog organa i jedna cev napolje." },
+              "question": "Čiji je ovo sistem za izlučivanje?",
+              "options": ["Hidra – bez posebnih organa", "Skakavac – Malpigijevi sudovi", "Čovek – bubrezi i mokraćni putevi", "Kišna glista – metanefridije"], "correct": 2,
+              "explanation": "Bubrezi, mokraćovodi, mokraćna bešika i mokraćna cev – mokraćni sistem čoveka." },
+            { "image": { "src": "images/hydra-excretion.svg", "alt": "Dva sloja ćelija između vode i unutrašnje duplje; otpadne materije izlaze direktno iz ćelija." },
+              "question": "Čiji je ovo način izlučivanja?",
+              "options": ["Čovek – bubrezi", "Hidra – direktna razmena materija sa vodom", "Skakavac – Malpigijevi sudovi", "Kišna glista – metanefridije"], "correct": 1,
+              "explanation": "Hidra nema posebne organe za izlučivanje: ćelije otpadne materije izbacuju direktno u vodu." }
+          ],
+          "text": { "finish": "Završi", "restart": "Ponovi vežbu" }
+        }
+      ]
+    },
+    {
+      "id": "which",
+      "label": "Metanefridije ili Malpigijevi sudovi?",
+      "intro": "Ovo je važno razlikovati! Metanefridije – kišna glista. Malpigijevi sudovi – insekti.",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "instructions": "Za svaku tvrdnju izaberi na šta se odnosi.",
+          "shuffle": true,
+          "questions": [
+            { "question": "Nalaze se kod kišne gliste.", "options": ["Metanefridije", "Malpigijevi sudovi"], "correct": 0,
+              "explanation": "Kišna glista ima metanefridije." },
+            { "question": "Počinju levkastim proširenjem.", "options": ["Metanefridije", "Malpigijevi sudovi"], "correct": 0,
+              "explanation": "Metanefridija počinje levkom kroz koji ulazi telesna tečnost." },
+            { "question": "Povezane su sa člancima tela.", "options": ["Metanefridije", "Malpigijevi sudovi"], "correct": 0,
+              "explanation": "Metanefridija počinje u jednom članku i nastavlja se u sledećem." },
+            { "question": "Otvaraju se u spoljašnju sredinu.", "options": ["Metanefridije", "Malpigijevi sudovi"], "correct": 0,
+              "explanation": "Metanefridije izbacuju otpadne materije direktno napolje. Malpigijevi sudovi se ulivaju u crevo." },
+            { "question": "Nalaze se kod insekata.", "options": ["Metanefridije", "Malpigijevi sudovi"], "correct": 1,
+              "explanation": "Insekti imaju Malpigijeve sudove." },
+            { "question": "Na jednom kraju su zatvoreni.", "options": ["Metanefridije", "Malpigijevi sudovi"], "correct": 1,
+              "explanation": "Slobodni krajevi Malpigijevih sudova su zatvoreni." },
+            { "question": "Drugim krajem se ulivaju u crevo.", "options": ["Metanefridije", "Malpigijevi sudovi"], "correct": 1,
+              "explanation": "Malpigijevi sudovi se ulivaju u crevo, pa otpadne materije izlaze sa ostacima hrane." }
+          ],
+          "text": { "finish": "Završi", "restart": "Ponovi vežbu" }
+        }
+      ]
+    }
+  ]
+}

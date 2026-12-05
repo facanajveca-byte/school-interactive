@@ -1,0 +1,135 @@
+{
+  "exerciseId": "BIO_15_08",
+  "type": "modes",
+  "subtitle": "BIO_15 · Izlučivanje kod čoveka i životinja",
+  "title": "Vežba 8 – Šta je kloaka?",
+  "instructions": "Saznaj šta je kloaka i koje životinje je imaju.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Klikni na sistem organa (na slici ili na dugme) i posmatraj kako njegov kanal vodi u kloaku.",
+          "scenes": [
+            {
+              "id": "cloaca",
+              "image": "images/cloaca.svg",
+              "state": "labeled",
+              "alt": "Šema: kanali sistema za varenje, sistema za izlučivanje i sistema za razmnožavanje ulivaju se u zajedničku komoru – kloaku – koja ima jedan otvor prema spoljašnjoj sredini.",
+              "intro": "Kloaka je zajednički završni deo u koji se ulivaju izvodni kanali sistema za varenje, izlučivanje i razmnožavanje.",
+              "hotspots": [
+                { "id": "digestive", "target": "digestive", "title": "Sistem za varenje", "text": "Ostaci nesvarene hrane (izmet) idu u kloaku." },
+                { "id": "excretory", "target": "excretory", "title": "Sistem za izlučivanje", "text": "Mokraćovodi odvode izlučevine iz bubrega u kloaku." },
+                { "id": "reproductive", "target": "reproductive", "title": "Sistem za razmnožavanje", "text": "I polne ćelije (ili jaja) izlaze kroz kloaku." },
+                { "id": "cloaca", "target": "cloaca", "title": "Kloaka",
+                  "text": "Kloaka je zajednički završni deo u koji se ulivaju izvodni kanali sistema za varenje, izlučivanje i razmnožavanje." },
+                { "id": "outlet", "target": "outlet", "title": "Jedan otvor", "text": "Kloaka ima samo jedan otvor prema spoljašnjoj sredini." }
+              ]
+            }
+          ],
+          "cards": [
+            { "title": "Napomena", "tone": "info",
+              "text": "Ovo je pojednostavljena šema, a ne detaljan crtež organa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "label": "Dopuni dijagram",
+      "parts": [
+        {
+          "type": "image-labeling",
+          "instructions": "Za svaki broj izaberi šta je to.",
+          "image": { "src": "images/cloaca.svg", "alt": "Šema kloake bez natpisa, sa brojevima od 1 do 4", "width": 600, "height": 420 },
+          "labels": [
+            { "number": 1, "answer": "Sistem za varenje", "marker": { "x": 34, "y": 40 }, "anchor": { "x": 120, "y": 82 },
+              "explanation": "Ostaci hrane iz creva ulaze u kloaku." },
+            { "number": 2, "answer": "Sistem za izlučivanje", "marker": { "x": 34, "y": 180 }, "anchor": { "x": 140, "y": 220 },
+              "explanation": "Izlučevine iz bubrega mokraćovodima ulaze u kloaku." },
+            { "number": 3, "answer": "Sistem za razmnožavanje", "marker": { "x": 34, "y": 400 }, "anchor": { "x": 120, "y": 360 },
+              "explanation": "Kanali sistema za razmnožavanje takođe se ulivaju u kloaku." },
+            { "number": 4, "answer": "Kloaka", "marker": { "x": 420, "y": 330 }, "anchor": { "x": 420, "y": 258 },
+              "explanation": "Kloaka je zajednička komora u koju se sve uliva i koja ima jedan otvor." }
+          ],
+          "showSolution": true,
+          "text": { "placeholder": "Izaberi" }
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "label": "Ko ima kloaku?",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Razvrstaj životinje: ima kloaku ili nema kloaku?",
+          "categories": [
+            { "id": "yes", "label": "Ima kloaku" },
+            { "id": "no", "label": "Nema kloaku" }
+          ],
+          "items": [
+            { "id": "frog", "label": "Žaba", "answer": "yes", "explanation": "Žaba je vodozemac; vodozemci imaju kloaku." },
+            { "id": "bird", "label": "Ptica", "answer": "yes", "explanation": "Ptice imaju kloaku." },
+            { "id": "lizard", "label": "Gušter", "answer": "yes", "explanation": "Gušter je gmizavac; gmizavci imaju kloaku." },
+            { "id": "turtle", "label": "Kornjača", "answer": "yes", "explanation": "Kornjača je gmizavac i ima kloaku." },
+            { "id": "crocodile", "label": "Krokodil", "answer": "yes", "explanation": "Krokodil je gmizavac i ima kloaku." },
+            { "id": "human", "label": "Čovek", "answer": "no", "explanation": "Čovek ima odvojene otvore: mokraćna cev, analni otvor i polni otvor." },
+            { "id": "earthworm", "label": "Kišna glista", "answer": "no", "explanation": "Kišna glista izlučuje metanefridijama, koje se otvaraju napolje; nema kloaku." },
+            { "id": "grasshopper", "label": "Skakavac", "answer": "no", "explanation": "Skakavac ima Malpigijeve sudove koji se ulivaju u crevo; nema kloaku." },
+            { "id": "hydra", "label": "Hidra", "answer": "no", "explanation": "Hidra nema posebne organe za izlučivanje, pa ni kloaku." }
+          ],
+          "shuffle": true,
+          "text": { "itemsHeading": "Životinje", "categoriesHeading": "Kloaka", "placeholder": "Izaberi",
+            "hint": "Izaberi životinju sa leve strane, a zatim grupu sa desne strane. Karticu možeš i da prevučeš." }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "Čovek i ptica",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Uporedi kraj sistema za izlučivanje kod čoveka i ptice.",
+          "scenes": [
+            {
+              "id": "compare",
+              "image": "images/human-bird.svg",
+              "state": "labeled",
+              "alt": "Levo čovek: bubrezi, mokraćovodi, mokraćna bešika i mokraćna cev. Desno ptica: bubrezi, mokraćovodi i crevo ulivaju se u kloaku; ispod je beličasta masa sa izmetom.",
+              "intro": "Čovek: mokraća se sakuplja u bešici i izlazi kroz mokraćnu cev. Ptica: mokraćovodi se ulivaju u kloaku.",
+              "hotspots": [
+                { "id": "human-bladder", "target": "human-bladder", "title": "Čovek: mokraćna bešika", "text": "Mokraća se sakuplja u mokraćnoj bešici." },
+                { "id": "human-urethra", "target": "human-urethra", "title": "Čovek: mokraćna cev", "text": "Mokraćni sistem čoveka završava se mokraćnom cevi." },
+                { "id": "bird-ureters", "target": "bird-ureters", "title": "Ptica: mokraćovodi", "text": "Kod ptice se mokraćovodi ulivaju u kloaku. Ptice nemaju mokraćnu bešiku." },
+                { "id": "bird-cloaca", "target": "bird-cloaca", "title": "Ptica: kloaka", "text": "Izlučevine se odstranjuju kroz zajednički završni deo – kloaku." },
+                { "id": "bird-waste", "target": "bird-waste", "title": "Ptica: beličasta masa", "text": "Izlučevine ptica sadrže gustu, polučvrstu beličastu masu koja se izbacuje zajedno sa izmetom." }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instructions": "Na koga se odnosi tvrdnja – na čoveka ili na pticu?",
+          "categories": [
+            { "id": "human", "label": "Čovek" },
+            { "id": "bird", "label": "Ptica" }
+          ],
+          "items": [
+            { "id": "urethra", "label": "Mokraćni sistem završava se mokraćnom cevi.", "answer": "human", "explanation": "Kod čoveka mokraća izlazi kroz mokraćnu cev." },
+            { "id": "bladder", "label": "Mokraća se sakuplja u mokraćnoj bešici.", "answer": "human", "explanation": "Čovek ima mokraćnu bešiku; ptice je nemaju." },
+            { "id": "into-cloaca", "label": "Mokraćovodi se ulivaju u kloaku.", "answer": "bird", "explanation": "Kod ptica mokraćovodi vode u kloaku." },
+            { "id": "common", "label": "Izlučevine se odstranjuju kroz zajednički završni deo.", "answer": "bird", "explanation": "Taj zajednički završni deo je kloaka." },
+            { "id": "white", "label": "Izlučevine sadrže beličastu masu koja izlazi zajedno sa izmetom.", "answer": "bird", "explanation": "To je karakteristično za ptice." }
+          ],
+          "shuffle": true,
+          "text": { "itemsHeading": "Tvrdnje", "categoriesHeading": "Na koga se odnosi?", "placeholder": "Izaberi",
+            "hint": "Izaberi tvrdnju sa leve strane, a zatim čoveka ili pticu sa desne strane." }
+        }
+      ]
+    }
+  ]
+}

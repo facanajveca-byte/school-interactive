@@ -72,7 +72,9 @@ For a `modes` exercise, `&mode=<id>` opens that tab first (e.g. `&mode=practice`
 }
 ```
 
-`correct` is the zero-based index of the right option.
+`correct` is the zero-based index of the right option. Optional: `"shuffle": true` (new question
+order on every start), a picture per question `"image": { "src": "images/x.svg", "alt": "…" }`, and a
+shared drawing `"figure": { "image", "alt", "state" }` with `"highlight": ["svg-id"]` per question.
 
 ### `image-labeling`
 
@@ -193,6 +195,7 @@ are checked.
     "id": "tube", "label": "only shown when there are several scenes",
     "image": "images/blood-composition.svg", "alt": "…", "intro": "text before anything is selected",
     "state": "optional → data-state on the drawing, e.g. \"labeled\" to show its labels",
+    "data": { "step": "outside" },
     "hotspots": [{ "id": "plasma", "target": ["plasma", "plasma-label"], "title": "Krvna plazma",
                    "text": ["paragraph", "paragraph"], "facts": [{ "label": "Komore", "value": "2" }] }]
   }],
@@ -202,7 +205,8 @@ are checked.
 
 `target` names element ids inside the SVG. The drawing is inlined (ids are prefixed so several
 drawings can share a page; scripts and event attributes are removed). Every hotspot also gets a
-button, so nothing depends on clicking the picture. When an element belongs to several hotspots
+button, so nothing depends on clicking the picture. A scene's `data` becomes data-* attributes on the
+drawing (a shared drawing can show one stage). When an element belongs to several hotspots
 (a skin layer and its cells), clicking it picks the most specific one (the hotspot with fewest targets).
 
 ### `pathway`

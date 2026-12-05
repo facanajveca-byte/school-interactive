@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Žaba sa strane: bubrezi, mokraćovodi, crevo i kloaka</title>
+  <style>
+    .lbl { font-size: 15px; font-weight: 700; fill: #2b2b2b; paint-order: stroke; stroke: #fdfaf5; stroke-width: 4px; }
+    .leader { fill: none; stroke: #555; stroke-width: 1.3; }
+    .labels { display: none; }
+    svg[data-state="labeled"] .labels { display: inline; }
+    .hit { fill: none; stroke: transparent; stroke-width: 22; stroke-linecap: round; pointer-events: stroke; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none; } }
+  </style>
+  <g id="body">
+    <path d="M70,190 C64,140 110,104 170,100 C250,94 360,110 430,150 C470,172 490,210 470,240 C440,280 330,290 220,282 C140,276 76,244 70,190 Z" fill="#8fc27a" stroke="#3f7a35" stroke-width="3"/>
+    <path d="M150,262 C146,290 140,310 128,326 M128,326 L104,332 M128,326 L120,340 M128,326 L146,338" fill="none" stroke="#3f7a35" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="120" cy="118" r="16" fill="#8fc27a" stroke="#3f7a35" stroke-width="3"/><circle cx="122" cy="116" r="7" fill="#222"/>
+    <path d="M72,186 C100,196 130,198 160,192" fill="none" stroke="#3f7a35" stroke-width="2.5"/>
+    <path d="M330,300 C380,306 440,310 480,312 L522,318 L490,322 L516,330 L470,326 C420,326 360,320 326,314 Z" fill="#7fb56a" stroke="#3f7a35" stroke-width="3"/>
+    <ellipse cx="392" cy="276" rx="74" ry="27" transform="rotate(-10 392 276)" fill="#86bb70" stroke="#3f7a35" stroke-width="3"/></g>
+  <defs><path id="pfr" d="M400,164 C424,190 432,214 430,232"/></defs>
+  <g id="intestine"><path class="hit" d="M180,190 C220,230 270,200 320,226 C360,246 390,232 412,240"/><path d="M180,190 C220,230 270,200 320,226 C360,246 390,232 412,240" fill="none" stroke="#9a6a35" stroke-width="14" stroke-linecap="round"/><path d="M180,190 C220,230 270,200 320,226 C360,246 390,232 412,240" fill="none" stroke="#d9a56a" stroke-width="10" stroke-linecap="round"/></g>
+  <g id="kidneys"><path d="M300,150 C333.0,132 399.0,135.6 410,150 C399.0,164.4 333.0,168 300,150 Z" fill="#7f3a33" stroke="#5a241f" stroke-width="2.5"/><path d="M290,160 C323.0,140 389.0,144.0 400,160 C389.0,176.0 323.0,180 290,160 Z" fill="#a9544c" stroke="#6f2f29" stroke-width="2.5"/></g>
+  <g id="ureters"><path class="hit" d="M400,164 C424,190 432,214 430,232"/><path d="M400,164 C424,190 432,214 430,232" fill="none" stroke="#a87a12" stroke-width="10" stroke-linecap="round"/><path d="M400,164 C424,190 432,214 430,232" fill="none" stroke="#e7b93c" stroke-width="6" stroke-linecap="round"/></g>
+  <g id="cloaca"><ellipse cx="436" cy="244" rx="22" ry="16" fill="#b58ad8" stroke="#5e3a85" stroke-width="3"/><path d="M456,248 L474,256" fill="none" stroke="#5e3a85" stroke-width="6" stroke-linecap="round"/></g>
+  <g class="moving"><circle r="4" fill="#f2c230" stroke="#8a6200" stroke-width="1.2"><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#pfr"/></animateMotion></circle><circle r="4" fill="#f2c230" stroke="#8a6200" stroke-width="1.2"><animateMotion dur="2.4s" begin="-0.80s" repeatCount="indefinite"><mpath href="#pfr"/></animateMotion></circle><circle r="4" fill="#f2c230" stroke="#8a6200" stroke-width="1.2"><animateMotion dur="2.4s" begin="-1.60s" repeatCount="indefinite"><mpath href="#pfr"/></animateMotion></circle></g>
+  <g class="labels">
+    <text class="lbl" x="250" y="70" text-anchor="start">bubrezi</text><path class="leader" d="M300,76 L340,150"/>
+    <text class="lbl" x="470" y="150" text-anchor="start">mokraćovod</text><path class="leader" d="M480,158 L428,200"/>
+    <text class="lbl" x="140" y="340" text-anchor="start">crevo</text><path class="leader" d="M180,326 L250,222"/>
+    <text class="lbl" x="500" y="220" text-anchor="start">kloaka</text><path class="leader" d="M500,226 L456,242"/>
+  </g>
+</svg>

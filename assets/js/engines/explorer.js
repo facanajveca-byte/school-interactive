@@ -100,6 +100,8 @@ export async function mount(root, config, { baseUrl } = {}) {
     svgEl.setAttribute('role', 'img');
     if (scene.alt) svgEl.setAttribute('aria-label', scene.alt);
     if (scene.state) svgEl.dataset.state = scene.state;
+    // "data": { "step": "outside" } → data-step="outside" (lets a shared drawing show a stage).
+    for (const [key, value] of Object.entries(scene.data ?? {})) svgEl.setAttribute(`data-${key}`, value);
     drawing = svgEl;
     figure.replaceChildren(svgEl);
 

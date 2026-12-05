@@ -3,8 +3,10 @@
 // Optional "figure": { "image": "images/x.svg", "alt": "…", "state": "…" } shows an inline SVG next
 // to the questions; each question may name SVG ids in "highlight" to point at a part of it.
 // "state" (optional) is set as data-state on the drawing (e.g. a colourless variant).
+// A question may carry its own picture: "image": { "src": "images/x.svg", "alt": "…" }.
+// "shuffle": true mixes the question order on every start.
 
-import { h, assert, format, exerciseHeader, liveRegion, uniqueId } from '../lib/dom.js';
+import { h, assert, format, exerciseHeader, liveRegion, uniqueId, shuffle } from '../lib/dom.js';
 import { loadInlineSvg } from '../lib/svg-inline.js';
 
 const DEFAULT_TEXT = {
@@ -54,7 +56,8 @@ function validate(config) {
 export function mount(root, config, { baseUrl } = {}) {
   validate(config);
   const text = { ...DEFAULT_TEXT, ...config.text };
-  const { questions } = config;
+  const order = () => (config.shuffle ? shuffle(config.questions) : config.questions);
+  let questions = order();
   const total = questions.length;
 
   let current = 0;
@@ -123,6 +126,7 @@ export function mount(root, config, { baseUrl } = {}) {
   }
 
   function restart() {
+    questions = order();
     current = 0;
     answers = new Array(total).fill(null);
     finished = false;
@@ -197,6 +201,7 @@ export function mount(root, config, { baseUrl } = {}) {
         },
         h('div', { class: 'progress-fill', style: `width: ${(done / total) * 100}%` }),
       ),
+      q.image ? h('img', { class: 'mc-qimage', src: new URL(q.image.src, baseUrl).href, alt: q.image.alt ?? '' }) : null,
       h('h2', { class: 'mc-question', tabindex: '-1', 'data-focus': 'question' }, q.question),
       h('div', { class: 'mc-options', role: 'group', 'aria-label': q.question }, options),
       feedback,

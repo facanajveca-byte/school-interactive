@@ -892,3 +892,4 @@ select:disabled { cursor: default; opacity: 1; color: var(--text); }
   .cd-indicator { grid-template-columns: auto minmax(0, 1fr); }
   .cd-ind-label { grid-column: 1 / -1; }
 }
+.mc-qimage { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto 14px; border-radius: var(--radius); background: var(--figure-bg); }

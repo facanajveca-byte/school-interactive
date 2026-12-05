@@ -1030,6 +1030,7 @@ await test('BIO_15_05 human and dog cooling', async () => {
   expect(panel.querySelector('.xp-info h3').textContent === 'Pas: dahtanje' && panel.querySelector('.xp-info').textContent.includes('sa jezika'), 'panting explained');
   byText([...panel.querySelectorAll('.xp-hotspot')], 'Pas: jastučići šapa').click();
   expect(panel.querySelector('.xp-info').textContent.includes('glavni način je dahtanje'), 'dogs have some sweat glands, panting is main');
+  await waitFor(() => panel.querySelector('.mc-option'));
   for (const answer of [1, 1]) {
     panel.querySelectorAll('.mc-option')[answer].click();
     expect(panel.querySelector('.mc-feedback.is-correct'), `dog answer ${answer}`);
@@ -1100,11 +1101,141 @@ await test('BIO_15_06 pathways and organ systems', async () => {
   expect(rowOf('Sistem za izlučivanje').querySelector('select').selectedOptions[0].textContent.startsWith('Odstranjuje otpadne materije'), 'excretory system function');
 });
 
+// ---------------------------------------------------------------- BIO_15 phase 3: animals, cloaca
+await test('BIO_15_07 animal scenes: human flow, metanephridia, Malpighian tubules, hydra, sponge', async () => {
+  const p = await open(`${B15}/animal-excretion`);
+  await waitFor(() => p.$('.xp-svg') && p.$$('.xp-hotspot').length === 4);
+  expect(p.$$('.xp-scenes .seg').length === 9, '9 animals to choose from');
+  expect(p.$('.xp-svg').dataset.step === 'outside', 'human drawing shows the urine flow');
+  const scene = async (label, hotspots) => {
+    p.click(byText(p.$$('.xp-scenes .seg'), label));
+    await waitFor(() => p.$$('.xp-hotspot').length === hotspots && p.$('.xp-svg')?.dataset.state === 'labeled'
+      && byText(p.$$('.xp-scenes .seg'), label).getAttribute('aria-pressed') === 'true');
+  };
+  await scene('Riba', 4);
+  expect(p.text('.xp-info').includes('sistemom organa za razmnožavanje'), 'fish explanation');
+  await scene('Ptica', 4);
+  p.click(byText(p.$$('.xp-hotspot'), 'Kloaka'));
+  expect(p.text('.xp-info').includes('beličastu masu'), 'bird white mass');
+  await scene('Kišna glista', 7);
+  expect(p.text('.xp-info').includes('levkastim proširenjem'), 'earthworm intro');
+  svgClick(p, p.$('.xp-svg [data-source-id="funnel"] path'));
+  expect(p.text('.xp-info h3') === 'Levkasto proširenje', `funnel click → ${p.text('.xp-info h3')}`);
+  p.click(byText(p.$$('.xp-hotspot'), 'Metanefridija'));
+  expect(p.$$('.xp-svg .is-active').length === 3, 'metanephridium highlights tube, funnel and pore');
+  await scene('Skakavac', 4);
+  expect(p.text('.xp-info').includes('Na jednom kraju su zatvorene, a drugim se ulivaju u crevo'), 'insect intro');
+  expect(p.$$('.xp-svg [data-source-id="malpighian"] circle').length === 6, 'six closed tubule ends');
+  await scene('Hidra', 5);
+  expect(p.text('.xp-info').includes('nema posebne organe'), 'hydra');
+  await scene('Sunđer', 4);
+  expect(p.text('.xp-info').includes('direktno u vodu'), 'sponge');
+});
+
+await test('BIO_15_07 match animals to excretory organs 9/9, counts per group', async () => {
+  const p = await open(`${B15}/animal-excretion`);
+  p.click(tab(p, 'Poveži i razvrstaj'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 9);
+  const panel = visiblePanel(p);
+  const answers = { Čovek: 'Bubrezi', Riba: 'Bubrezi', Žaba: 'Bubrezi', Ptica: 'Bubrezi', Gušter: 'Bubrezi',
+    'Kišna glista': 'Metanefridije', Skakavac: 'Malpigijevi sudovi', Hidra: 'Nema posebne organe za izlučivanje', Sunđer: 'Nema posebne organe za izlučivanje' };
+  for (const [animal, organ] of Object.entries(answers)) tapMatch(panel, animal, organ);
+  const count = [...panel.querySelectorAll('.mt-category')].find((b) => b.firstChild.textContent === 'Bubrezi').querySelector('.mt-count').textContent;
+  expect(count.includes('5'), `5 animals with kidneys, got ${count}`);
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovore').click();
+  expect(panel.querySelectorAll('.mt-row.is-correct').length === 9, '9/9');
+});
+
+await test('BIO_15_07 recognise the system on a picture; metanephridia vs Malpighian', async () => {
+  const p = await open(`${B15}/animal-excretion`);
+  const json = await loadJson(`${B15}/animal-excretion`);
+  p.click(tab(p, 'Prepoznaj na slici'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-qimage'));
+  let panel = visiblePanel(p);
+  const answerAll = async (questions, count) => {
+    for (let i = 0; i < count; i += 1) {
+      const img = panel.querySelector('.mc-qimage')?.getAttribute('src') ?? '';
+      const text = panel.querySelector('.mc-question').textContent;
+      const q = questions.find((x) => (x.image ? img.endsWith(x.image.src) : x.question === text));
+      expect(q, `question not found for ${img || text}`);
+      panel.querySelectorAll('.mc-option')[q.correct].click();
+      expect(panel.querySelector('.mc-feedback.is-correct'), `correct: ${q.question} ${q.image?.src ?? ''}`);
+      panel.querySelector('.mc-nav .btn-primary').click();
+    }
+  };
+  const rec = partOf(json, 'recognize').questions;
+  expect(!panel.querySelector('.mc-qimage').closest('svg') && panel.querySelector('.mc-qimage').alt.length > 10, 'picture with a description');
+  await answerAll(rec, 4);
+  expect(panel.querySelector('.mc-score').textContent === '4/4', panel.querySelector('.mc-score').textContent);
+
+  p.click(tab(p, 'Metanefridije ili Malpigijevi sudovi?'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  const which = partOf(json, 'which').questions;
+  const first = panel.querySelector('.mc-question').textContent;
+  await answerAll(which, 7);
+  expect(panel.querySelector('.mc-score').textContent === '7/7', panel.querySelector('.mc-score').textContent);
+  // Shuffled: over a few restarts the first statement changes.
+  let changed = false;
+  for (let i = 0; i < 6 && !changed; i += 1) {
+    byText([...panel.querySelectorAll('.btn')], 'Ponovi vežbu').click();
+    changed = panel.querySelector('.mc-question').textContent !== first;
+  }
+  expect(changed, 'question order is shuffled');
+});
+
+await test('BIO_15_08 cloaca: each system shows its own flow; labeling 4/4', async () => {
+  const p = await open(`${B15}/cloaca`);
+  await waitFor(() => p.$('.xp-svg') && p.$$('.xp-hotspot').length === 5);
+  const svgEl = p.$('.xp-svg');
+  const flowShown = (id) => p.win.getComputedStyle(svgEl.querySelector(`[data-source-id="${id}"] .flow`)).display !== 'none';
+  expect(['digestive', 'excretory', 'reproductive'].every(flowShown), 'all flows before a choice');
+  p.click(byText(p.$$('.xp-hotspot'), 'Sistem za izlučivanje'));
+  expect(flowShown('excretory') && !flowShown('digestive') && !flowShown('reproductive'), 'only the excretory flow');
+  p.click(byText(p.$$('.xp-hotspot'), 'Kloaka'));
+  expect(['digestive', 'excretory', 'reproductive'].every(flowShown), 'cloaca shows all three flows');
+  expect(p.text('.xp-info').includes('zajednički završni deo'), 'definition');
+
+  p.click(tab(p, 'Dopuni dijagram'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.il-row select').length === 4);
+  const panel = visiblePanel(p);
+  ['Sistem za varenje', 'Sistem za izlučivanje', 'Sistem za razmnožavanje', 'Kloaka']
+    .forEach((answer, i) => p.choose(panel.querySelectorAll('.il-row select')[i], answer));
+  panel.querySelector('.il-panel .btn-primary').click();
+  expect(panel.querySelector('.result .score').textContent.includes('4/4'), panel.querySelector('.result .score').textContent);
+});
+
+await test('BIO_15_08 who has a cloaca (no fish card); human vs bird', async () => {
+  const p = await open(`${B15}/cloaca`);
+  p.click(tab(p, 'Ko ima kloaku?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 9);
+  let panel = visiblePanel(p);
+  expect(![...panel.querySelectorAll('.mt-item-label')].some((l) => l.textContent === 'Riba'), 'no generic fish card');
+  for (const a of ['Žaba', 'Ptica', 'Gušter', 'Kornjača', 'Krokodil']) tapMatch(panel, a, 'Ima kloaku');
+  for (const a of ['Čovek', 'Kišna glista', 'Skakavac']) tapMatch(panel, a, 'Nema kloaku');
+  tapMatch(panel, 'Hidra', 'Ima kloaku'); // wrong on purpose
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovore').click();
+  expect(panel.querySelectorAll('.mt-row.is-correct').length === 8 && panel.querySelector('.mt-row.is-wrong .mt-feedback').textContent.includes('Tačno je: Nema kloaku'), '8/9 with explanation');
+
+  p.click(tab(p, 'Čovek i ptica'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.xp-hotspot').length === 5);
+  panel = visiblePanel(p);
+  byText([...panel.querySelectorAll('.xp-hotspot')], 'Ptica: mokraćovodi').click();
+  expect(panel.querySelector('.xp-info').textContent.includes('nemaju mokraćnu bešiku'), 'birds have no bladder');
+  tapMatch(panel, 'Mokraćni sistem završava se mokraćnom cevi.', 'Čovek');
+  tapMatch(panel, 'Mokraća se sakuplja u mokraćnoj bešici.', 'Čovek');
+  tapMatch(panel, 'Mokraćovodi se ulivaju u kloaku.', 'Ptica');
+  tapMatch(panel, 'Izlučevine se odstranjuju kroz zajednički završni deo.', 'Ptica');
+  tapMatch(panel, 'Izlučevine sadrže beličastu masu koja izlazi zajedno sa izmetom.', 'Ptica');
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovore').click();
+  expect(panel.querySelectorAll('.mt-row.is-correct').length === 5, '5/5');
+});
+
 // ---------------------------------------------------------------- content-wide checks
 await test('All catalog exercises load; no Cyrillic in content', async () => {
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
   const ids = catalog.lessons.flatMap((l) => l.exercises.map((e) => e.id));
-  expect(ids.length >= 21, 'catalog lists BIO_12 to BIO_15');
+  expect(ids.length >= 23, 'catalog lists BIO_12 to BIO_15');
   for (const id of ids) {
     const raw = await (await fetch(new URL(`content/${id}.json`, BASE))).text();
     expect(!/[Ѐ-ӿ]/.test(raw), `Cyrillic text in ${id}`);
