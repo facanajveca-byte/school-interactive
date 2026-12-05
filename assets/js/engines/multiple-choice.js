@@ -1,0 +1,224 @@
+// Multiple choice quiz: one question at a time, instant feedback with explanation,
+// navigation that keeps earlier answers, final score with a review of mistakes.
+
+import { h, assert, format, exerciseHeader, liveRegion } from '../lib/dom.js';
+
+const DEFAULT_TEXT = {
+  progress: 'Pitanje {current} od {total}',
+  correctCount: 'Tačnih: {count}',
+  progressLabel: 'Napredak kroz test',
+  correct: 'Tačno!',
+  wrong: 'Netačno.',
+  previous: 'Prethodno',
+  next: 'Sledeće',
+  finish: 'Završi test',
+  restart: 'Ponovi test',
+  resultTitle: 'Tvoj rezultat',
+  resultPerfect: 'Odlično! Svi odgovori su tačni.',
+  resultGood: 'Bravo! Pogledaj još jednom pitanja sa netačnim odgovorom.',
+  resultLow: 'Pročitaj lekciju još jednom i pokušaj ponovo.',
+  reviewTitle: 'Pitanja za ponavljanje',
+  correctAnswer: 'Tačan odgovor:',
+  shortcutHint: 'Možeš da odgovaraš i tasterima A, B, C, a strelicama da ideš napred i nazad.',
+};
+
+const LETTERS = 'ABCDEFGHIJ';
+const GOOD_SCORE_RATIO = 0.7;
+
+function validate(config) {
+  assert(Array.isArray(config.questions) && config.questions.length > 0, 'questions must be a non-empty array');
+  config.questions.forEach((q, i) => {
+    const n = i + 1;
+    assert(typeof q.question === 'string' && q.question, `question ${n} needs text`);
+    assert(Array.isArray(q.options) && q.options.length >= 2 && q.options.length <= LETTERS.length,
+      `question ${n} needs 2–${LETTERS.length} options`);
+    assert(Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length,
+      `question ${n} has an invalid "correct" index`);
+  });
+}
+
+export function mount(root, config) {
+  validate(config);
+  const text = { ...DEFAULT_TEXT, ...config.text };
+  const { questions } = config;
+  const total = questions.length;
+
+  let current = 0;
+  let answers = new Array(total).fill(null);
+  let finished = false;
+
+  const body = h('div', { class: 'mc-body' });
+  const live = liveRegion();
+  root.replaceChildren(h('div', { class: 'card' }, exerciseHeader(config), body, live));
+
+  const isCorrect = (i) => answers[i] === questions[i].correct;
+  const correctCount = () => answers.filter((_, i) => isCorrect(i)).length;
+  const answeredCount = () => answers.filter((a) => a !== null).length;
+
+  function choose(index) {
+    if (finished || answers[current] !== null) return;
+    answers[current] = index;
+    const q = questions[current];
+    live.textContent = `${isCorrect(current) ? text.correct : text.wrong} ${q.explanation ?? ''}`;
+    render('[data-focus="next"]');
+  }
+
+  function go(delta) {
+    const target = current + delta;
+    if (delta > 0 && answers[current] === null) return;
+    if (target < 0) return;
+    if (target >= total) {
+      finished = true;
+      live.textContent = '';
+      render('[data-focus="result"]');
+      return;
+    }
+    current = target;
+    live.textContent = '';
+    render('[data-focus="question"]');
+  }
+
+  function restart() {
+    current = 0;
+    answers = new Array(total).fill(null);
+    finished = false;
+    live.textContent = '';
+    render('[data-focus="question"]');
+  }
+
+  function render(focusSelector) {
+    body.replaceChildren(finished ? resultView() : questionView());
+    if (focusSelector) body.querySelector(focusSelector)?.focus({ preventScroll: true });
+  }
+
+  function questionView() {
+    const q = questions[current];
+    const answer = answers[current];
+    const answered = answer !== null;
+    const isLast = current === total - 1;
+    const done = answeredCount();
+
+    const options = q.options.map((option, i) => {
+      let state = '';
+      let mark = null;
+      if (answered) {
+        if (i === q.correct) {
+          state = 'is-correct';
+          mark = '✓';
+        } else if (i === answer) {
+          state = 'is-wrong';
+          mark = '✗';
+        } else {
+          state = 'is-dim';
+        }
+      }
+      return h(
+        'button',
+        { type: 'button', class: `mc-option ${state}`, disabled: answered, onclick: () => choose(i) },
+        h('span', { class: 'mc-letter', 'aria-hidden': 'true' }, LETTERS[i]),
+        h('span', { class: 'visually-hidden' }, `${LETTERS[i]}: `),
+        h('span', { class: 'mc-text' }, option),
+        mark ? h('span', { class: 'mc-mark', 'aria-hidden': 'true' }, mark) : null,
+      );
+    });
+
+    const feedback = answered
+      ? h(
+        'div',
+        { class: `mc-feedback ${isCorrect(current) ? 'is-correct' : 'is-wrong'}` },
+        h('strong', {}, isCorrect(current) ? text.correct : text.wrong),
+        q.explanation ? ` ${q.explanation}` : null,
+      )
+      : null;
+
+    return h(
+      'div',
+      { class: 'mc-question-view' },
+      h(
+        'div',
+        { class: 'mc-top' },
+        h('span', {}, format(text.progress, { current: current + 1, total })),
+        h('span', { class: 'mc-count' }, format(text.correctCount, { count: correctCount() })),
+      ),
+      h(
+        'div',
+        {
+          class: 'progress',
+          role: 'progressbar',
+          'aria-label': text.progressLabel,
+          'aria-valuemin': 0,
+          'aria-valuemax': total,
+          'aria-valuenow': done,
+        },
+        h('div', { class: 'progress-fill', style: `width: ${(done / total) * 100}%` }),
+      ),
+      h('h2', { class: 'mc-question', tabindex: '-1', 'data-focus': 'question' }, q.question),
+      h('div', { class: 'mc-options', role: 'group', 'aria-label': q.question }, options),
+      feedback,
+      h(
+        'div',
+        { class: 'mc-nav' },
+        h('button', { type: 'button', class: 'btn btn-secondary', disabled: current === 0, onclick: () => go(-1) },
+          `← ${text.previous}`),
+        h('button', {
+          type: 'button',
+          class: 'btn btn-primary',
+          disabled: !answered,
+          'data-focus': 'next',
+          onclick: () => go(1),
+        }, isLast ? text.finish : `${text.next} →`),
+      ),
+      h('p', { class: 'mc-hint' }, text.shortcutHint),
+    );
+  }
+
+  function resultView() {
+    const score = correctCount();
+    const ratio = score / total;
+    const message = score === total ? text.resultPerfect
+      : ratio >= GOOD_SCORE_RATIO ? text.resultGood
+        : text.resultLow;
+
+    const mistakes = questions
+      .map((q, i) => ({ q, i }))
+      .filter(({ i }) => !isCorrect(i))
+      .map(({ q, i }) => h(
+        'li',
+        {},
+        h('p', { class: 'mc-review-q' }, `${i + 1}. ${q.question}`),
+        h('p', {}, `${text.correctAnswer} ${LETTERS[q.correct]}. ${q.options[q.correct]}`),
+        q.explanation ? h('p', { class: 'muted' }, q.explanation) : null,
+      ));
+
+    return h(
+      'div',
+      { class: 'mc-result' },
+      h('h2', { tabindex: '-1', 'data-focus': 'result' }, text.resultTitle),
+      h('p', { class: 'mc-score' }, `${score}/${total}`),
+      h('p', { class: 'mc-message' }, message),
+      mistakes.length
+        ? h('div', { class: 'mc-review' }, h('h3', {}, text.reviewTitle), h('ol', {}, mistakes))
+        : null,
+      h('button', { type: 'button', class: 'btn btn-primary', onclick: restart }, text.restart),
+    );
+  }
+
+  // Keyboard shortcuts: letters/digits answer, arrows navigate.
+  document.addEventListener('keydown', (event) => {
+    if (finished || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.closest?.('input, select, textarea')) return;
+    const key = event.key.toUpperCase();
+    const letterIndex = LETTERS.indexOf(key);
+    const digitIndex = /^[1-9]$/.test(key) ? Number(key) - 1 : -1;
+    const index = letterIndex >= 0 ? letterIndex : digitIndex;
+    if (index >= 0 && index < questions[current].options.length) {
+      choose(index);
+    } else if (event.key === 'ArrowRight') {
+      go(1);
+    } else if (event.key === 'ArrowLeft') {
+      go(-1);
+    }
+  });
+
+  render();
+}

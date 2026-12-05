@@ -1,0 +1,14 @@
+{
+  "lessons": [
+    {
+      "grade": "6. razred",
+      "subject": "Biologija",
+      "code": "BIO_12",
+      "title": "Ishrana kod čoveka i životinja",
+      "exercises": [
+        { "id": "grade-06/biology/BIO_12/organs", "title": "Vežba 1 – Prepoznavanje organa za varenje" },
+        { "id": "grade-06/biology/BIO_12/quiz", "title": "Vežba 2 – Brzi test" }
+      ]
+    }
+  ]
+}

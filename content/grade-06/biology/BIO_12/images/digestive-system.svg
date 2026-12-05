@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" role="img" aria-labelledby="title">
+  <title id="title">Sistem organa za varenje čoveka (bez naziva organa)</title>
+  <defs>
+    <linearGradient id="skin" x1="0" x2="1">
+      <stop offset="0" stop-color="#efcdb4"/>
+      <stop offset="0.5" stop-color="#f8e2d1"/>
+      <stop offset="1" stop-color="#efcdb4"/>
+    </linearGradient>
+    <linearGradient id="liver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8584a"/>
+      <stop offset="1" stop-color="#8e3427"/>
+    </linearGradient>
+    <linearGradient id="stomach" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3a597"/>
+      <stop offset="1" stop-color="#df7b6d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Body silhouette -->
+  <path fill="url(#skin)" stroke="#d4a98d" stroke-width="2"
+        d="M175,122 L175,165 Q120,168 85,190 Q65,205 68,240 L80,330 Q85,420 100,470 Q95,520 110,575 L290,575 Q305,520 300,470 Q315,420 320,330 L332,240 Q335,205 315,190 Q280,168 225,165 L225,122 Z"/>
+  <ellipse cx="150" cy="76" rx="8" ry="14" fill="#efcdb4" stroke="#d4a98d" stroke-width="2"/>
+  <ellipse cx="250" cy="76" rx="8" ry="14" fill="#efcdb4" stroke="#d4a98d" stroke-width="2"/>
+  <ellipse cx="200" cy="72" rx="50" ry="60" fill="url(#skin)" stroke="#d4a98d" stroke-width="2"/>
+  <path d="M150,58 Q152,14 200,12 Q248,14 250,58 Q240,30 200,28 Q160,30 150,58 Z" fill="#6b4a35"/>
+
+  <!-- Face -->
+  <g fill="none" stroke="#a87b60" stroke-width="2" stroke-linecap="round">
+    <path d="M174,50 Q182,46 190,50"/>
+    <path d="M210,50 Q218,46 226,50"/>
+    <path d="M200,62 Q197,76 193,82 Q200,86 207,82"/>
+  </g>
+  <ellipse cx="182" cy="60" rx="4.5" ry="3.5" fill="#4a3a2e"/>
+  <ellipse cx="218" cy="60" rx="4.5" ry="3.5" fill="#4a3a2e"/>
+
+  <!-- Pharynx (behind the mouth, down into the neck) -->
+  <path d="M184,104 Q187,128 193,146 L207,146 Q213,128 216,104 Z" fill="#e8988f" stroke="#b25c53" stroke-width="2"/>
+
+  <!-- Esophagus -->
+  <path d="M200,143 L200,232 Q202,256 226,268" fill="none" stroke="#b25c53" stroke-width="16" stroke-linecap="round"/>
+  <path d="M200,143 L200,232 Q202,256 226,268" fill="none" stroke="#eda69c" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Small intestine (duodenum + coils) -->
+  <path id="small-intestine-path" fill="none" stroke-linecap="round" stroke-linejoin="round"
+        d="M208,342 C196,352 186,362 188,380 C190,398 200,416 214,418 L246,418 Q258,425 246,432 L172,432 Q160,439 172,446 L246,446 Q258,453 246,460 L172,460 Q160,467 172,474 L246,474 Q258,481 246,488 L172,488 Q160,495 172,502 L236,502 Q252,508 240,516 Q220,524 152,522"
+        stroke="#c5766c" stroke-width="15"/>
+  <path fill="none" stroke-linecap="round" stroke-linejoin="round"
+        d="M208,342 C196,352 186,362 188,380 C190,398 200,416 214,418 L246,418 Q258,425 246,432 L172,432 Q160,439 172,446 L246,446 Q258,453 246,460 L172,460 Q160,467 172,474 L246,474 Q258,481 246,488 L172,488 Q160,495 172,502 L236,502 Q252,508 240,516 Q220,524 152,522"
+        stroke="#f4b4aa" stroke-width="10"/>
+
+  <!-- Pancreas -->
+  <path d="M184,372 C198,356 230,358 250,358 C270,357 288,348 298,344 C307,350 302,362 288,367 C268,375 248,378 228,380 C210,383 190,385 184,372 Z"
+        fill="#f4c56e" stroke="#c4922f" stroke-width="2"/>
+  <path d="M200,370 Q215,366 230,369 M240,366 Q258,362 276,360" fill="none" stroke="#d9a647" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Large intestine (cecum, appendix, colon, rectum) -->
+  <path d="M132,532 Q124,546 132,556" fill="none" stroke="#94573d" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="139" cy="522" r="16" fill="#d59470" stroke="#94573d" stroke-width="2.5"/>
+  <path d="M138,515 L134,412 Q134,398 148,398 L262,398 Q280,398 281,414 L283,500 Q284,528 252,534 Q218,540 207,550 L205,565"
+        fill="none" stroke="#94573d" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138,515 L134,412 Q134,398 148,398 L262,398 Q280,398 281,414 L283,500 Q284,528 252,534 Q218,540 207,550 L205,565"
+        fill="none" stroke="#d59470" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138,515 L134,412 Q134,398 148,398 L262,398 Q280,398 281,414 L283,500 Q284,528 252,534 Q218,540 207,550"
+        fill="none" stroke="#a8684a" stroke-width="22" stroke-dasharray="2 10" opacity="0.55"/>
+
+  <!-- Anus -->
+  <ellipse cx="205" cy="569" rx="8" ry="4" fill="#5a2f22"/>
+
+  <!-- Gallbladder -->
+  <ellipse cx="168" cy="304" rx="8" ry="13" fill="#7cb45b" stroke="#4f7f37" stroke-width="2"/>
+
+  <!-- Stomach -->
+  <path d="M220,258 C235,240 270,238 285,258 C300,280 300,325 270,343 C250,355 222,352 208,342 L212,328 C235,332 255,320 256,300 C257,285 245,276 226,276 Z"
+        fill="url(#stomach)" stroke="#b0564a" stroke-width="2"/>
+  <g fill="none" stroke="#cf6e61" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+    <path d="M268,266 Q284,292 276,322"/>
+    <path d="M258,334 Q246,344 228,343"/>
+    <path d="M276,262 Q292,290 286,318"/>
+  </g>
+
+  <!-- Liver -->
+  <path d="M96,262 C100,236 140,226 185,230 C215,233 238,238 246,248 C236,258 220,266 206,274 C185,292 160,306 132,306 C110,306 96,290 96,262 Z"
+        fill="url(#liver)" stroke="#6e271d" stroke-width="2"/>
+  <path d="M184,232 Q180,258 174,288" fill="none" stroke="#7a2e23" stroke-width="1.5"/>
+  <path d="M112,252 Q140,240 170,240" fill="none" stroke="#c97464" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Mouth (open, front view) -->
+  <ellipse cx="200" cy="103" rx="23" ry="12" fill="#c0504d"/>
+  <ellipse cx="200" cy="103" rx="18" ry="8.5" fill="#6e1c1c"/>
+  <rect x="186" y="95" width="28" height="4" rx="2" fill="#ffffff"/>
+  <rect x="188" y="107" width="24" height="3.5" rx="1.75" fill="#ffffff"/>
+  <ellipse cx="200" cy="105" rx="10" ry="3" fill="#e57373"/>
+</svg>

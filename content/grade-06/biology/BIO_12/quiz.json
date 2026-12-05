@@ -1,0 +1,67 @@
+{
+  "type": "multiple-choice",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 2 – Brzi test",
+  "questions": [
+    {
+      "question": "Gde počinje hemijsko varenje hrane?",
+      "options": ["U želucu", "U usnoj duplji", "U tankom crevu"],
+      "correct": 1,
+      "explanation": "Enzimi u pljuvački započinju razlaganje skroba."
+    },
+    {
+      "question": "Koji organ proizvodi žuč?",
+      "options": ["Žučna kesa", "Pankreas", "Jetra"],
+      "correct": 2,
+      "explanation": "Jetra proizvodi žuč, a žučna kesa je skladišti."
+    },
+    {
+      "question": "Koji hormon snižava nivo šećera u krvi?",
+      "options": ["Insulin", "Glukagon", "Pepsin"],
+      "correct": 0,
+      "explanation": "Insulin snižava, a glukagon povećava nivo glukoze u krvi."
+    },
+    {
+      "question": "Gde se završava varenje hrane?",
+      "options": ["U želucu", "U debelom crevu", "U tankom crevu"],
+      "correct": 2,
+      "explanation": "U tankom crevu završava se varenje i usvajaju se hranljive supstance."
+    },
+    {
+      "question": "Koja je uloga crevnih resica?",
+      "options": ["Proizvodnja žuči", "Povećavanje površine za apsorpciju", "Usitnjavanje hrane"],
+      "correct": 1,
+      "explanation": "Crevne resice povećavaju površinu za usvajanje hranljivih supstanci."
+    },
+    {
+      "question": "Šta je voljka?",
+      "options": ["Proširenje jednjaka", "Deo debelog creva", "Deo želuca preživara"],
+      "correct": 0,
+      "explanation": "Voljka služi za privremeno skladištenje i omekšavanje hrane."
+    },
+    {
+      "question": "Zašto neke ptice gutaju kamenčiće?",
+      "options": ["Da bi lakše letele", "Da bi dobile energiju", "Da bi usitnile hranu u želucu"],
+      "correct": 2,
+      "explanation": "Kamenčići pomažu mišićnom želucu da usitni hranu, jer ptice nemaju zube."
+    },
+    {
+      "question": "Šta je burag?",
+      "options": ["Proširenje jednjaka ptice", "Odeljak želuca preživara", "Duplja za varenje hidre"],
+      "correct": 1,
+      "explanation": "Burag je prvi i najveći odeljak želuca preživara."
+    },
+    {
+      "question": "Koliko otvora ima duplja za varenje hidre?",
+      "options": ["Jedan", "Dva", "Nijedan"],
+      "correct": 0,
+      "explanation": "Kroz isti otvor hidra unosi hranu i izbacuje nesvarene ostatke."
+    },
+    {
+      "question": "Gde sunđeri vare hranu?",
+      "options": ["U želucu", "U duplji za varenje", "Unutar ćelija"],
+      "correct": 2,
+      "explanation": "Sunđeri nemaju organe za varenje. Hranu vare unutar ćelija."
+    }
+  ]
+}

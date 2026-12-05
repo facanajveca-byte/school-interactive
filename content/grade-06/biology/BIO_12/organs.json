@@ -1,0 +1,28 @@
+{
+  "type": "image-labeling",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 1 – Prepoznavanje organa za varenje",
+  "instructions": "Pogledaj sliku i za svaki broj izaberi naziv organa.",
+  "image": {
+    "src": "images/digestive-system.svg",
+    "alt": "Crtež čoveka sa sistemom organa za varenje i numerisanim oznakama od 1 do 9",
+    "width": 400,
+    "height": 640
+  },
+  "labels": [
+    { "number": 1, "answer": "Usna duplja",  "marker": { "x": 30,  "y": 103 }, "anchor": { "x": 200, "y": 103 } },
+    { "number": 2, "answer": "Ždrelo",       "marker": { "x": 370, "y": 128 }, "anchor": { "x": 200, "y": 128 } },
+    { "number": 3, "answer": "Jednjak",      "marker": { "x": 370, "y": 205 }, "anchor": { "x": 200, "y": 205 } },
+    { "number": 4, "answer": "Jetra",        "marker": { "x": 30,  "y": 270 }, "anchor": { "x": 140, "y": 270 } },
+    { "number": 5, "answer": "Želudac",      "marker": { "x": 370, "y": 300 }, "anchor": { "x": 278, "y": 300 } },
+    { "number": 6, "answer": "Pankreas",     "marker": { "x": 370, "y": 362 }, "anchor": { "x": 275, "y": 362 } },
+    { "number": 7, "answer": "Tanko crevo",  "marker": { "x": 30,  "y": 460 }, "anchor": { "x": 200, "y": 460 } },
+    { "number": 8, "answer": "Debelo crevo", "marker": { "x": 370, "y": 470 }, "anchor": { "x": 282, "y": 470 } },
+    { "number": 9, "answer": "Analni otvor", "marker": { "x": 30,  "y": 590 }, "anchor": { "x": 205, "y": 569 } }
+  ],
+  "text": {
+    "placeholder": "Izaberi organ",
+    "allCorrect": "Svi organi su tačno prepoznati!",
+    "someWrong": "Ponovi organe kod kojih si pogrešila."
+  }
+}
