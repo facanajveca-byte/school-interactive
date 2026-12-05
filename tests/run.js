@@ -124,20 +124,20 @@ async function answerQuiz(p, correct, wrongAt = []) {
   }
 }
 
-await test('BIO_12 quiz: score, kept answers on back navigation, restart', async () => {
-  const correct = [1, 2, 0, 2, 1, 0, 2, 1, 0, 2];
-  const p = await open(`${B12}/quiz`);
-  p.click(p.$$('.mc-option')[1]);
+await test('Multiple choice (BIO_13_07): kept answers on back navigation, one mistake, restart', async () => {
+  const correct = [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2];
+  const p = await open(`${B13}/quiz`);
+  p.click(p.$$('.mc-option')[0]);
   p.click(p.$('.mc-nav .btn-primary'));
   p.click(p.$('.mc-nav .btn-secondary'));
-  expect(p.$('.mc-option.is-correct') && p.$$('.mc-option:disabled').length === 3, 'previous answer kept and locked');
+  expect(p.$('.mc-option.is-correct') && p.$$('.mc-option:disabled').length === p.$$('.mc-option').length, 'previous answer kept and locked');
   p.click(p.$('.mc-nav .btn-primary'));
   await answerQuiz(p, correct.slice(1), [2]);
-  expect(p.text('.mc-score') === '9/10', `score ${p.text('.mc-score')}`);
-  expect(p.text('.mc-percent').startsWith('90%'), 'percentage shown');
+  expect(p.text('.mc-score') === '14/15', `score ${p.text('.mc-score')}`);
+  expect(p.text('.mc-percent').startsWith('93%'), 'percentage shown');
   expect(p.$$('.mc-review li').length === 1, 'one mistake listed');
   p.click(p.$('.mc-result .btn-primary'));
-  expect(p.text('.mc-top').includes('Pitanje 1 od 10') && p.text('.mc-count') === 'Tačnih: 0', 'restart resets');
+  expect(p.text('.mc-top').includes('Pitanje 1 od 15') && p.text('.mc-count') === 'Tačnih: 0', 'restart resets');
 });
 
 await test('BIO_13_07 quiz: 15 questions, messages by score, no double counting', async () => {
@@ -1994,6 +1994,90 @@ await test('BIO_12_16 feeding adaptations: eight animals, matching, structure to
   expect(answerPanelQuiz(visiblePanel(p), mc.map((q) => q.correct)) === `${mc.length}/${mc.length}`, 'challenge');
 });
 
+// ---------------------------------------------------------------- BIO_12 extension, phase 3
+await test('BIO_12_02 final check: 18 questions, every area, food path and labeling always in, no repeats', async () => {
+  const p = await open(`${B12}/quiz`);
+  const bank = await loadJson(`${B12}/quiz`);
+  expect(bank.type === 'assessment' && bank.questions.length >= 45, `bank of ${bank.questions.length}`);
+  expect(new Set(bank.questions.map((q) => q.question)).size === bank.questions.length, 'question texts are unique');
+  const old = ['chem-start', 'bile-maker', 'insulin', 'digestion-end', 'villi', 'crop', 'gizzard-stones', 'rumen', 'hydra', 'sponge'];
+  expect(old.every((id) => bank.questions.some((q) => q.id === id)), 'the ten earlier questions are kept');
+  expect(bank.topics.every((t) => bank.questions.filter((q) => q.topic === t.id).length >= 2), 'each area has a choice of questions');
+  p.click(byText(p.$$('.btn'), 'Započni proveru'));
+  for (let round = 0; round < 3; round += 1) {
+    await waitFor(() => p.$('.as-dots'));
+    expect(p.$$('.as-dot').length === 18, `18 questions, got ${p.$$('.as-dot').length}`);
+    const seen = [];
+    for (let i = 0; i < 18; i += 1) {
+      seen.push(await assessmentAnswer(p, bank, true));
+      if (i < 17) p.click(p.$('.mc-nav .btn-primary'));
+    }
+    expect(new Set(seen.map((q) => q.id)).size === 18, 'no repeated question');
+    const topics = new Set(seen.map((q) => q.topic));
+    expect(bank.topics.every((t) => topics.has(t.id)), `all areas covered, missing ${bank.topics.filter((t) => !topics.has(t.id)).map((t) => t.id)}`);
+    expect(seen.some((q) => q.id === 'food-order') && seen.some((q) => q.id === 'organs-label'), 'food path and labeling included');
+    p.click(byText(p.$$('.btn'), 'Predaj proveru'));
+    expect(p.text('.result .score') === 'Ukupan rezultat: 18/18', p.text('.result .score'));
+    p.click(byText(p.$$('.btn'), 'Ponovi celu proveru'));
+  }
+});
+
+await test('BIO_12_02 final check: labeling uses the organ drawing, weak areas and retry of wrong answers', async () => {
+  const p = await open(`${B12}/quiz`);
+  const bank = await loadJson(`${B12}/quiz`);
+  p.click(byText(p.$$('.btn'), 'Započni proveru'));
+  await waitFor(() => p.$('.as-dots'));
+  const wrongIds = [];
+  const wrongTopics = new Set();
+  for (let i = 0; i < 18; i += 1) {
+    const q = bank.questions.find((x) => x.question === p.text('.mc-question'));
+    if (q.kind === 'label') {
+      const names = [...p.$$('.as-select')[0].querySelectorAll('option')].map((o) => o.textContent);
+      expect(p.$$('.as-select').length === 6 && ['Želudac', 'Jetra', 'Tanko crevo', 'Jednjak'].every((n) => names.includes(n)), `label task: ${names}`);
+      expect(p.$('.as-label-svg image').getAttribute('href').endsWith('images/digestive-system.svg'), 'organ drawing shown');
+    }
+    const right = !(i === 1 || i === 9 || i === 15);
+    await assessmentAnswer(p, bank, right);
+    if (!right) { wrongIds.push(q.id); wrongTopics.add(q.topic); }
+    if (i < 17) p.click(p.$('.mc-nav .btn-primary'));
+  }
+  p.click(byText(p.$$('.btn'), 'Predaj proveru'));
+  expect(p.text('.result .score') === 'Ukupan rezultat: 15/18', p.text('.result .score'));
+  const weak = p.$$('.as-area.is-weak li').map((li) => li.textContent);
+  expect(weak.join() === bank.topics.filter((t) => wrongTopics.has(t.id)).map((t) => t.label).join(), `weak areas ${weak}`);
+  const back = p.$$('a.btn').find((a) => a.textContent === 'Vrati se na lekciju');
+  expect(back && back.href.endsWith('#BIO_12'), `back link ${back?.href}`);
+  p.click(byText(p.$$('.btn'), 'Ponovi pogrešne odgovore'));
+  await waitFor(() => p.$('.as-dots'));
+  expect(p.$$('.as-dot').length === 3, 'retry has only the 3 wrong questions');
+  const again = [];
+  for (let i = 0; i < 3; i += 1) {
+    again.push((await assessmentAnswer(p, bank, true)).id);
+    if (i < 2) p.click(p.$('.mc-nav .btn-primary'));
+  }
+  expect(again.sort().join() === wrongIds.sort().join(), 'same questions as the wrong ones');
+  p.click(byText(p.$$('.btn'), 'Predaj proveru'));
+  expect(p.text('.result .score') === 'Ukupan rezultat: 3/3', p.text('.result .score'));
+});
+
+await test('BIO_12_17 detective: eight cases and twelve mistakes with corrections', async () => {
+  const p = await open(`${B12}/detective`);
+  const json = await loadJson(`${B12}/detective`);
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const cases = partOf(json, 'cases').questions;
+  expect(cases.length === 8, '8 cases');
+  expect(cases[5].options[cases[5].correct] === 'Insulin', 'case 6 is insulin');
+  expect(answerPanelQuiz(visiblePanel(p), cases.map((q) => q.correct)) === '8/8', 'cases');
+
+  p.click(tab(p, 'Pronađi grešku'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const mistakes = partOf(json, 'mistake').questions;
+  expect(mistakes.length === 12 && mistakes.every((q) => q.explanation), '12 mistakes, each explained');
+  const bile = mistakes.find((q) => q.question.includes('Žuč stvara žučna kesa'));
+  expect(bile.options[bile.correct].startsWith('Žuč stvara jetra'), 'bile correction');
+  expect(answerPanelQuiz(visiblePanel(p), mistakes.map((q) => q.correct)) === '12/12', 'mistakes');
+});
+
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 
@@ -2100,7 +2184,7 @@ await test('Progress: the final assessment continues after reload and only full 
 await test('All catalog exercises load; no Cyrillic in content', async () => {
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
   const ids = catalog.lessons.flatMap((l) => l.exercises.map((e) => e.id));
-  expect(ids.length >= 38, 'catalog lists BIO_12 to BIO_15');
+  expect(ids.length >= 39, 'catalog lists BIO_12 to BIO_15');
   for (const id of ids) {
     const raw = await (await fetch(new URL(`content/${id}.json`, BASE))).text();
     expect(!/[Ѐ-ӿ]/.test(raw), `Cyrillic text in ${id}`);

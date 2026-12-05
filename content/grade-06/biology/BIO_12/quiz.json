@@ -1,67 +1,861 @@
 {
-  "type": "multiple-choice",
+  "exerciseId": "BIO_12_02",
+  "type": "assessment",
   "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
-  "title": "Vežba 2 – Brzi test",
+  "title": "Vežba 2 – Završna provera znanja",
+  "perSession": 18,
+  "required": [
+    "food-order",
+    "organs-label"
+  ],
+  "lessonLink": {
+    "href": "index.html#BIO_12",
+    "label": "Vrati se na lekciju"
+  },
+  "topics": [
+    {
+      "id": "basics",
+      "label": "Hrana i organi za varenje"
+    },
+    {
+      "id": "mech-chem",
+      "label": "Mehaničko i hemijsko varenje"
+    },
+    {
+      "id": "teeth",
+      "label": "Zubi"
+    },
+    {
+      "id": "mouth",
+      "label": "Pljuvačne žlezde i jezik"
+    },
+    {
+      "id": "swallow",
+      "label": "Ždrelo, grkljanski poklopac i jednjak"
+    },
+    {
+      "id": "stomach",
+      "label": "Želudac"
+    },
+    {
+      "id": "liver",
+      "label": "Jetra, žuč i žučna kesa"
+    },
+    {
+      "id": "pancreas",
+      "label": "Pankreas, insulin i glukagon"
+    },
+    {
+      "id": "small",
+      "label": "Tanko crevo i resice"
+    },
+    {
+      "id": "large",
+      "label": "Debelo crevo i bakterije"
+    },
+    {
+      "id": "ruminants",
+      "label": "Preživari"
+    },
+    {
+      "id": "birds",
+      "label": "Varenje kod ptica"
+    },
+    {
+      "id": "feeding",
+      "label": "Usni organi i prilagođenost ishrani"
+    },
+    {
+      "id": "types",
+      "label": "Tipovi varenja kod životinja"
+    }
+  ],
   "questions": [
     {
-      "question": "Gde počinje hemijsko varenje hrane?",
-      "options": ["U želucu", "U usnoj duplji", "U tankom crevu"],
+      "id": "food-need",
+      "topic": "basics",
+      "kind": "choice",
+      "question": "Zašto je organizmu potrebna hrana?",
+      "options": [
+        "Hrana daje kiseonik ćelijama.",
+        "Hrana daje energiju i materije za rast i obnovu tela.",
+        "Hrana je potrebna samo da ne osećamo glad.",
+        "Hrana je potrebna samo za rast zuba."
+      ],
       "correct": 1,
+      "explanation": "Iz hrane organizam dobija energiju i materije od kojih gradi i obnavlja ćelije."
+    },
+    {
+      "id": "system-roles",
+      "topic": "basics",
+      "kind": "multi",
+      "question": "Šta radi sistem organa za varenje? Označi sve tačne.",
+      "options": [
+        "Usitnjava hranu.",
+        "Unosi kiseonik u telo.",
+        "Razlaže hranu na jednostavnije materije.",
+        "Raznosi krv po telu.",
+        "Usvaja hranljive materije.",
+        "Izbacuje nesvarene ostatke hrane."
+      ],
+      "correct": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "explanation": "Sistem za varenje obrađuje i razlaže hranu, usvaja hranljive materije i izbacuje nesvarene ostatke. Kiseonik unose pluća, a krv raznosi srce."
+    },
+    {
+      "id": "food-order",
+      "topic": "basics",
+      "kind": "order",
+      "question": "Poređaj delove sistema za varenje prema putu hrane.",
+      "items": [
+        "Usna duplja",
+        "Ždrelo",
+        "Jednjak",
+        "Želudac",
+        "Tanko crevo",
+        "Debelo crevo",
+        "Analni otvor"
+      ],
+      "explanation": "Usna duplja → ždrelo → jednjak → želudac → tanko crevo → debelo crevo → analni otvor. Jetra i pankreas nisu na putu hrane."
+    },
+    {
+      "id": "organs-label",
+      "topic": "basics",
+      "kind": "label",
+      "question": "Obeleži organe za varenje.",
+      "image": {
+        "src": "images/digestive-system.svg",
+        "alt": "Sistem organa za varenje bez natpisa, sa numerisanim organima",
+        "width": 400,
+        "height": 640
+      },
+      "pick": 6,
+      "mustInclude": [
+        "Želudac",
+        "Jetra",
+        "Tanko crevo",
+        "Jednjak"
+      ],
+      "labels": [
+        {
+          "answer": "Usna duplja",
+          "marker": {
+            "x": 30,
+            "y": 103
+          },
+          "anchor": {
+            "x": 200,
+            "y": 103
+          }
+        },
+        {
+          "answer": "Ždrelo",
+          "marker": {
+            "x": 370,
+            "y": 128
+          },
+          "anchor": {
+            "x": 200,
+            "y": 128
+          }
+        },
+        {
+          "answer": "Jednjak",
+          "marker": {
+            "x": 370,
+            "y": 205
+          },
+          "anchor": {
+            "x": 200,
+            "y": 205
+          }
+        },
+        {
+          "answer": "Jetra",
+          "marker": {
+            "x": 30,
+            "y": 270
+          },
+          "anchor": {
+            "x": 140,
+            "y": 270
+          }
+        },
+        {
+          "answer": "Želudac",
+          "marker": {
+            "x": 370,
+            "y": 300
+          },
+          "anchor": {
+            "x": 278,
+            "y": 300
+          }
+        },
+        {
+          "answer": "Pankreas",
+          "marker": {
+            "x": 370,
+            "y": 362
+          },
+          "anchor": {
+            "x": 275,
+            "y": 362
+          }
+        },
+        {
+          "answer": "Tanko crevo",
+          "marker": {
+            "x": 30,
+            "y": 460
+          },
+          "anchor": {
+            "x": 200,
+            "y": 460
+          }
+        },
+        {
+          "answer": "Debelo crevo",
+          "marker": {
+            "x": 370,
+            "y": 470
+          },
+          "anchor": {
+            "x": 282,
+            "y": 470
+          }
+        },
+        {
+          "answer": "Analni otvor",
+          "marker": {
+            "x": 30,
+            "y": 590
+          },
+          "anchor": {
+            "x": 205,
+            "y": 569
+          }
+        }
+      ],
+      "explanation": "Jednjak vodi u želudac; jetra je velika, desno ispod dijafragme; tanko crevo je dugo i vijugavo, a debelo crevo ga uokviruje."
+    },
+    {
+      "id": "mech-def",
+      "topic": "mech-chem",
+      "kind": "choice",
+      "question": "Šta je mehanička obrada hrane?",
+      "options": [
+        "Razlaganje hrane enzimima na nove materije",
+        "Usvajanje hrane u krv",
+        "Izbacivanje nesvarenih ostataka",
+        "Usitnjavanje i mešanje hrane bez stvaranja novih materija"
+      ],
+      "correct": 3,
+      "explanation": "Mehanička obrada samo usitnjava i meša hranu: komadi su manji, ali od iste materije."
+    },
+    {
+      "id": "chem-def",
+      "topic": "mech-chem",
+      "kind": "choice",
+      "question": "Šta se dešava pri hemijskoj obradi hrane?",
+      "options": [
+        "Zubi usitnjavaju hranu na manje komade.",
+        "Enzimi razlažu složene materije na nove, jednostavnije materije.",
+        "Hrana samo menja oblik.",
+        "Hrana se meša sa vazduhom."
+      ],
+      "correct": 1,
+      "explanation": "Hemijska obrada pomoću enzima razlaže složene materije na jednostavnije, koje mogu da se usvoje."
+    },
+    {
+      "id": "chem-start",
+      "topic": "mech-chem",
+      "kind": "choice",
+      "question": "Gde počinje hemijsko varenje hrane?",
+      "options": [
+        "U želucu",
+        "U tankom crevu",
+        "U usnoj duplji"
+      ],
+      "correct": 2,
       "explanation": "Enzimi u pljuvački započinju razlaganje skroba."
     },
     {
-      "question": "Koji organ proizvodi žuč?",
-      "options": ["Žučna kesa", "Pankreas", "Jetra"],
-      "correct": 2,
-      "explanation": "Jetra proizvodi žuč, a žučna kesa je skladišti."
+      "id": "mech-examples",
+      "topic": "mech-chem",
+      "kind": "multi",
+      "question": "Šta je mehanička obrada hrane? Označi sve tačne.",
+      "options": [
+        "Žvakanje hrane zubima",
+        "Razlaganje skroba enzimom iz pljuvačke",
+        "Mešanje hrane mišićima želuca",
+        "Razlaganje hrane sokom pankreasa"
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Žvakanje i mešanje su mehanička obrada. Razlaganje enzimima (iz pljuvačke ili pankreasa) je hemijska obrada."
     },
     {
+      "id": "teeth-cut",
+      "topic": "teeth",
+      "kind": "choice",
+      "question": "Kojim zubima odgrizamo komade hrane?",
+      "options": [
+        "Kutnjacima",
+        "Sekutićima",
+        "Pretkutnjacima",
+        "Očnjacima"
+      ],
+      "correct": 1,
+      "explanation": "Sekutići su napred i imaju oštru ivicu kao dleto – njima odgrizamo hranu."
+    },
+    {
+      "id": "teeth-tear",
+      "topic": "teeth",
+      "kind": "choice",
+      "question": "Koji zubi su šiljati i služe za kidanje hrane?",
+      "options": [
+        "Sekutići",
+        "Kutnjaci",
+        "Pretkutnjaci",
+        "Očnjaci"
+      ],
+      "correct": 3,
+      "explanation": "Očnjaci su šiljati, po jedan sa svake strane, iza sekutića."
+    },
+    {
+      "id": "teeth-grind",
+      "topic": "teeth",
+      "kind": "choice",
+      "question": "Koji zubi drobe i melju hranu?",
+      "options": [
+        "Sekutići",
+        "Pretkutnjaci i kutnjaci",
+        "Očnjaci",
+        "Sekutići i očnjaci"
+      ],
+      "correct": 1,
+      "explanation": "Pretkutnjaci i kutnjaci imaju široku površinu kojom drobe i melju hranu."
+    },
+    {
+      "id": "teeth-milk",
+      "topic": "teeth",
+      "kind": "choice",
+      "question": "Koliko mlečnih zuba ima dete?",
+      "options": [
+        "32",
+        "12",
+        "28",
+        "20"
+      ],
+      "correct": 3,
+      "explanation": "Mlečnih zuba je 20 (nemaju pretkutnjake), a stalnih do 32."
+    },
+    {
+      "id": "glands-three",
+      "topic": "mouth",
+      "kind": "choice",
+      "question": "Koja su tri para velikih pljuvačnih žlezda?",
+      "options": [
+        "Doušne, jetra i pankreas",
+        "Doušne, podvilične i podjezične",
+        "Podjezične, štitne i suzne",
+        "Podvilične, želudačne i crevne"
+      ],
+      "correct": 1,
+      "explanation": "Tri para velikih pljuvačnih žlezda su doušne, podvilične i podjezične. Pljuvačka kanalima stiže u usnu duplju."
+    },
+    {
+      "id": "saliva-roles",
+      "topic": "mouth",
+      "kind": "multi",
+      "question": "Čemu služi pljuvačka? Označi sve tačne.",
+      "options": [
+        "Vlaži hranu.",
+        "Stvara hlorovodoničnu kiselinu.",
+        "Olakšava oblikovanje zalogaja i gutanje.",
+        "Usvaja hranljive materije.",
+        "Započinje razlaganje skroba."
+      ],
+      "correct": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Pljuvačka vlaži hranu i olakšava gutanje, a njen enzim započinje razlaganje skroba. Kiselina se stvara u želucu."
+    },
+    {
+      "id": "tongue-role",
+      "topic": "mouth",
+      "kind": "choice",
+      "question": "Koja je uloga jezika?",
+      "options": [
+        "Stvara pljuvačku.",
+        "Usitnjava hranu umesto zuba.",
+        "Usvaja hranljive materije.",
+        "Meša hranu, pomaže oblikovanje zalogaja i gutanje i služi kao čulo ukusa."
+      ],
+      "correct": 3,
+      "explanation": "Jezik je mišićni organ: meša hranu sa pljuvačkom, oblikuje zalogaj, gura ga ka ždrelu, a čulni pupoljci na njemu služe za ukus."
+    },
+    {
+      "id": "epiglottis",
+      "topic": "swallow",
+      "kind": "choice",
+      "question": "Šta radi grkljanski poklopac pri gutanju?",
+      "options": [
+        "Otvara put hrani ka dušniku.",
+        "Zatvara ulaz u grkljan, pa hrana ne ulazi u dušnik.",
+        "Usitnjava zalogaj.",
+        "Stvara pljuvačku."
+      ],
+      "correct": 1,
+      "explanation": "Pri gutanju grkljanski poklopac pokrije ulaz u grkljan, pa zalogaj ide u jednjak."
+    },
+    {
+      "id": "pharynx",
+      "topic": "swallow",
+      "kind": "choice",
+      "question": "Zašto je ždrelo „raskršće“?",
+      "options": [
+        "U njemu se hrana potpuno vari.",
+        "U njemu se usvajaju hranljive materije.",
+        "U njemu se stvara žuč.",
+        "Kroz njega prolaze i hrana i vazduh."
+      ],
+      "correct": 3,
+      "explanation": "Ždrelo je zajednički put: vazduh iz njega ide u grkljan, a hrana u jednjak."
+    },
+    {
+      "id": "esophagus",
+      "topic": "swallow",
+      "kind": "choice",
+      "question": "Kako zalogaj prolazi kroz jednjak?",
+      "options": [
+        "Samo pada pod uticajem sile teže.",
+        "Mišići jednjaka ga talasastim pokretima potiskuju ka želucu.",
+        "Enzimi ga razlažu i usvajaju u jednjaku.",
+        "Gura ga vazduh iz pluća."
+      ],
+      "correct": 1,
+      "explanation": "Zid jednjaka ima mišiće koji se talasasto skupljaju i potiskuju zalogaj – zato možemo gutati i kad ležimo."
+    },
+    {
+      "id": "stomach-acid",
+      "topic": "stomach",
+      "kind": "choice",
+      "question": "Šta radi hlorovodonična kiselina u želucu?",
+      "options": [
+        "Stvara žuč.",
+        "Usvaja vodu.",
+        "Snižava nivo šećera u krvi.",
+        "Pomaže varenju i uništava mnoge mikroorganizme."
+      ],
+      "correct": 3,
+      "explanation": "Hlorovodonična kiselina se luči u želucu; pomaže varenju i uništava mnoge mikroorganizme."
+    },
+    {
+      "id": "stomach-role",
+      "topic": "stomach",
+      "kind": "choice",
+      "question": "Šta se dešava sa hranom u želucu?",
+      "options": [
+        "Potpuno se vari i usvaja u krv.",
+        "Meša se sa želudačnim sokom i mehanički i hemijski se obrađuje.",
+        "Iz nje se upija voda i nastaje izmet.",
+        "Samo se privremeno čuva, bez ikakve obrade."
+      ],
+      "correct": 1,
+      "explanation": "Mišići želuca mešaju hranu, a želudačni sok je hemijski obrađuje. Varenje se završava tek u tankom crevu."
+    },
+    {
+      "id": "bile-maker",
+      "topic": "liver",
+      "kind": "choice",
+      "question": "Koji organ stvara žuč?",
+      "options": [
+        "Žučna kesa",
+        "Pankreas",
+        "Jetra"
+      ],
+      "correct": 2,
+      "explanation": "Jetra stvara žuč, a žučna kesa je skladišti."
+    },
+    {
+      "id": "gallbladder",
+      "topic": "liver",
+      "kind": "choice",
+      "question": "Koja je uloga žučne kese?",
+      "options": [
+        "Stvara žuč.",
+        "Skladišti i koncentriše žuč.",
+        "Luči insulin.",
+        "Usvaja hranljive materije."
+      ],
+      "correct": 1,
+      "explanation": "Žučna kesa ne stvara žuč – ona je skladišti i otpušta u dvanaestopalačno crevo kada stigne hrana."
+    },
+    {
+      "id": "bile-path",
+      "topic": "liver",
+      "kind": "choice",
+      "question": "Kuda žuč teče iz jetre i žučne kese?",
+      "options": [
+        "U želudac",
+        "U debelo crevo",
+        "Direktno u krv",
+        "Žučnim putevima u dvanaestopalačno crevo"
+      ],
+      "correct": 3,
+      "explanation": "Žuč teče žučnim putevima do dvanaestopalačnog creva, početnog dela tankog creva."
+    },
+    {
+      "id": "bile-fat",
+      "topic": "liver",
+      "kind": "choice",
+      "question": "Varenju kojih materija pomaže žuč?",
+      "options": [
+        "Vode",
+        "Masti",
+        "Vitamina",
+        "Soli"
+      ],
+      "correct": 1,
+      "explanation": "Žuč pomaže varenju masti."
+    },
+    {
+      "id": "insulin",
+      "topic": "pancreas",
+      "kind": "choice",
       "question": "Koji hormon snižava nivo šećera u krvi?",
-      "options": ["Insulin", "Glukagon", "Pepsin"],
-      "correct": 0,
+      "options": [
+        "Glukagon",
+        "Insulin",
+        "Pepsin"
+      ],
+      "correct": 1,
       "explanation": "Insulin snižava, a glukagon povećava nivo glukoze u krvi."
     },
     {
+      "id": "glucagon",
+      "topic": "pancreas",
+      "kind": "choice",
+      "question": "Kada pankreas luči glukagon?",
+      "options": [
+        "Kada je nivo šećera u krvi visok",
+        "Kada je nivo šećera u krvi nizak",
+        "Samo dok žvaćemo hranu",
+        "Kada je želudac pun"
+      ],
+      "correct": 1,
+      "explanation": "Glukagon podiže nizak nivo šećera u krvi, na primer kada dugo nismo jeli."
+    },
+    {
+      "id": "pancreas-roles",
+      "topic": "pancreas",
+      "kind": "multi",
+      "question": "Šta radi pankreas? Označi sve tačne.",
+      "options": [
+        "Luči sok za varenje u dvanaestopalačno crevo.",
+        "Skladišti žuč.",
+        "Luči hormone insulin i glukagon u krv.",
+        "Usvaja hranljive materije."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "Pankreas ima dve uloge: sok za varenje odlazi kanalom u crevo, a hormoni odlaze u krv."
+    },
+    {
+      "id": "digestion-end",
+      "topic": "small",
+      "kind": "choice",
       "question": "Gde se završava varenje hrane?",
-      "options": ["U želucu", "U debelom crevu", "U tankom crevu"],
+      "options": [
+        "U želucu",
+        "U debelom crevu",
+        "U tankom crevu"
+      ],
       "correct": 2,
       "explanation": "U tankom crevu završava se varenje i usvajaju se hranljive supstance."
     },
     {
-      "question": "Koja je uloga crevnih resica?",
-      "options": ["Proizvodnja žuči", "Povećavanje površine za apsorpciju", "Usitnjavanje hrane"],
+      "id": "villi",
+      "topic": "small",
+      "kind": "choice",
+      "question": "Čemu služe resice u tankom crevu?",
+      "options": [
+        "Usitnjavaju hranu",
+        "Povećavaju površinu za usvajanje hranljivih materija",
+        "Stvaraju žuč",
+        "Upijaju samo vodu"
+      ],
       "correct": 1,
-      "explanation": "Crevne resice povećavaju površinu za usvajanje hranljivih supstanci."
+      "explanation": "Resice višestruko povećavaju površinu creva, pa se hranljive materije brže usvajaju."
     },
     {
-      "question": "Šta je voljka?",
-      "options": ["Proširenje jednjaka", "Deo debelog creva", "Deo želuca preživara"],
-      "correct": 0,
-      "explanation": "Voljka služi za privremeno skladištenje i omekšavanje hrane."
+      "id": "duodenum",
+      "topic": "small",
+      "kind": "choice",
+      "question": "Šta se uliva u dvanaestopalačno crevo?",
+      "options": [
+        "Pljuvačka i želudačni sok",
+        "Krv i limfa",
+        "Mokraća",
+        "Žuč i sok pankreasa"
+      ],
+      "correct": 3,
+      "explanation": "U dvanaestopalačno crevo, početni deo tankog creva, ulivaju se žuč i sok pankreasa."
     },
     {
-      "question": "Zašto neke ptice gutaju kamenčiće?",
-      "options": ["Da bi lakše letele", "Da bi dobile energiju", "Da bi usitnile hranu u želucu"],
-      "correct": 2,
-      "explanation": "Kamenčići pomažu mišićnom želucu da usitni hranu, jer ptice nemaju zube."
+      "id": "absorb-where",
+      "topic": "small",
+      "kind": "choice",
+      "question": "Kuda odlaze hranljive materije usvojene u resicama?",
+      "options": [
+        "U debelo crevo",
+        "U krv, koja ih raznosi do svih ćelija",
+        "Nazad u želudac",
+        "U jetru, gde se stvara izmet"
+      ],
+      "correct": 1,
+      "explanation": "Hranljive materije prelaze u krvne sudove resica, a krv ih raznosi po celom telu."
     },
     {
+      "id": "colon-water",
+      "topic": "large",
+      "kind": "choice",
+      "question": "Šta se uglavnom upija u debelom crevu?",
+      "options": [
+        "Većina hranljivih materija",
+        "Žuč",
+        "Kiseonik",
+        "Voda"
+      ],
+      "correct": 3,
+      "explanation": "U debelom crevu upija se voda, a od nesvarenih ostataka formira se izmet."
+    },
+    {
+      "id": "colon-bacteria",
+      "topic": "large",
+      "kind": "choice",
+      "question": "Šta je tačno za bakterije u debelom crevu, kao što je Escherichia coli?",
+      "options": [
+        "Sve su štetne i izazivaju bolest.",
+        "Većina nam ne škodi, a neke učestvuju u stvaranju pojedinih vitamina.",
+        "U debelom crevu nema bakterija.",
+        "Bakterije stvaraju žuč."
+      ],
+      "correct": 1,
+      "explanation": "U crevima žive brojne bakterije. Većina nam ne škodi, a mnoge su korisne."
+    },
+    {
+      "id": "anus",
+      "topic": "large",
+      "kind": "choice",
+      "question": "Kroz koji otvor čovek izbacuje izmet?",
+      "options": [
+        "Kroz kloaku",
+        "Kroz usta",
+        "Kroz mokraćnu cev",
+        "Kroz analni otvor"
+      ],
+      "correct": 3,
+      "explanation": "Izmet se iz debelog creva izbacuje kroz analni otvor. Kloaku imaju ptice, gmizavci i vodozemci, a ne čovek."
+    },
+    {
+      "id": "rumen",
+      "topic": "ruminants",
+      "kind": "choice",
       "question": "Šta je burag?",
-      "options": ["Proširenje jednjaka ptice", "Odeljak želuca preživara", "Duplja za varenje hidre"],
+      "options": [
+        "Deo tankog creva ptica",
+        "Odeljak želuca preživara",
+        "Pljuvačna žlezda krave",
+        "Proširenje jednjaka ptica"
+      ],
       "correct": 1,
-      "explanation": "Burag je prvi i najveći odeljak želuca preživara."
+      "explanation": "Burag je najveći odeljak složenog želuca preživara."
     },
     {
-      "question": "Koliko otvora ima duplja za varenje hidre?",
-      "options": ["Jedan", "Dva", "Nijedan"],
-      "correct": 0,
-      "explanation": "Kroz isti otvor hidra unosi hranu i izbacuje nesvarene ostatke."
+      "id": "ruminant-return",
+      "topic": "ruminants",
+      "kind": "choice",
+      "question": "Zašto se kod preživara hrana vraća u usta?",
+      "options": [
+        "Zato što je životinja bolesna",
+        "Da bi se izbacila iz tela",
+        "Da bi se ohladila",
+        "Da bi se ponovo žvakala i dodatno usitnila"
+      ],
+      "correct": 3,
+      "explanation": "Delimično obrađena hrana iz buraga vraća se u usta, ponovo se žvaće i meša sa pljuvačkom, pa se opet guta."
     },
     {
-      "question": "Gde sunđeri vare hranu?",
-      "options": ["U želucu", "U duplji za varenje", "Unutar ćelija"],
+      "id": "ruminant-which",
+      "topic": "ruminants",
+      "kind": "multi",
+      "question": "Koje životinje su preživari? Označi sve tačne.",
+      "options": [
+        "Krava",
+        "Konj",
+        "Ovca",
+        "Pas",
+        "Koza",
+        "Jelen"
+      ],
+      "correct": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "explanation": "Krava, ovca, koza i jelen su preživari. Konj jede travu, ali ne vraća hranu u usta i nema želudac sa odeljcima."
+    },
+    {
+      "id": "ruminant-stomach",
+      "topic": "ruminants",
+      "kind": "choice",
+      "question": "Kakav želudac ima krava?",
+      "options": [
+        "Četiri odvojena želuca",
+        "Jedan složen želudac sa četiri odeljka",
+        "Nema želudac",
+        "Jednostavan želudac kao čovek"
+      ],
+      "correct": 1,
+      "explanation": "Želudac preživara je jedan, ali složen – ima četiri odeljka."
+    },
+    {
+      "id": "crop",
+      "topic": "birds",
+      "kind": "choice",
+      "question": "Šta je voljka?",
+      "options": [
+        "Deo želuca",
+        "Deo debelog creva",
+        "Žlezda za varenje",
+        "Proširenje jednjaka"
+      ],
+      "correct": 3,
+      "explanation": "Voljka je proširenje jednjaka u kome se hrana privremeno čuva i omekšava."
+    },
+    {
+      "id": "gizzard-stones",
+      "topic": "birds",
+      "kind": "choice",
+      "question": "Čemu služe kamenčići koje ptice gutaju?",
+      "options": [
+        "Hemijskom razlaganju hrane",
+        "Usitnjavanju hrane u želucu",
+        "Održavanju ravnoteže pri letu",
+        "Skladištenju vode"
+      ],
+      "correct": 1,
+      "explanation": "Kamenčići u mišićnom želucu pomažu da se hrana mehanički usitni, jer ptice nemaju zube."
+    },
+    {
+      "id": "cloaca",
+      "topic": "birds",
+      "kind": "choice",
+      "question": "Šta je kloaka kod ptica?",
+      "options": [
+        "Drugo ime za voljku",
+        "Deo kljuna",
+        "Odeljak želuca",
+        "Zajednički završni otvor sistema za varenje, izlučivanje i razmnožavanje"
+      ],
+      "correct": 3,
+      "explanation": "Kod ptica se sistem za varenje završava kloakom, u koju se otvaraju i sistem za izlučivanje i polni sistem. Čovek ima poseban analni otvor."
+    },
+    {
+      "id": "butterfly",
+      "topic": "feeding",
+      "kind": "choice",
+      "question": "Kakav usni aparat ima leptir?",
+      "options": [
+        "Snažne vilice za grickanje lišća",
+        "Dugačku surlicu za sisanje nektara",
+        "Usni aparat za probadanje kože",
+        "Zube za mlevenje"
+      ],
+      "correct": 1,
+      "explanation": "Leptirova surlica je u mirovanju smotana, a pri hranjenju se odmotava do cveta."
+    },
+    {
+      "id": "mosquito",
+      "topic": "feeding",
+      "kind": "choice",
+      "question": "Čemu je prilagođen usni aparat ženke komarca?",
+      "options": [
+        "Sisanju nektara iz dubokih cvetova",
+        "Grickanju lišća",
+        "Lovljenju sitnih životinja pipcima",
+        "Probadanju kože i sisanju krvi"
+      ],
+      "correct": 3,
+      "explanation": "Ženke mnogih vrsta komaraca imaju usni aparat prilagođen probadanju kože i sisanju krvi."
+    },
+    {
+      "id": "carnivore-teeth",
+      "topic": "feeding",
+      "kind": "choice",
+      "question": "Koji zubi su posebno veliki kod vuka?",
+      "options": [
+        "Kutnjaci, za mlevenje trave",
+        "Očnjaci, za hvatanje i kidanje plena",
+        "Sekutići, za glodanje",
+        "Vuk nema zube"
+      ],
+      "correct": 1,
+      "explanation": "Mesojedi kao vuk imaju velike, šiljate očnjake. Biljojedi kao krava imaju široke kutnjake za mlevenje."
+    },
+    {
+      "id": "hydra",
+      "topic": "types",
+      "kind": "choice",
+      "question": "Koliko otvora ima duplja za varenje kod hidre?",
+      "options": [
+        "Dva",
+        "Jedan",
+        "Nijedan"
+      ],
+      "correct": 1,
+      "explanation": "Hidra ima jedan otvor kroz koji unosi hranu i izbacuje nesvarene ostatke."
+    },
+    {
+      "id": "sponge",
+      "topic": "types",
+      "kind": "choice",
+      "question": "Gde se vari hrana kod sunđera?",
+      "options": [
+        "U želucu",
+        "Unutar ćelija",
+        "U tankom crevu",
+        "U duplji za varenje"
+      ],
+      "correct": 1,
+      "explanation": "Sunđeri nemaju organe za varenje; ćelije hvataju čestice hrane i vare ih unutar sebe."
+    },
+    {
+      "id": "tube",
+      "topic": "types",
+      "kind": "choice",
+      "question": "Koja životinja ima cevasti sistem za varenje sa dva otvora?",
+      "options": [
+        "Hidra",
+        "Sunđer",
+        "Kišna glista"
+      ],
       "correct": 2,
-      "explanation": "Sunđeri nemaju organe za varenje. Hranu vare unutar ćelija."
+      "explanation": "Kišna glista, kao i čovek, ima cevasti sistem: hrana ulazi na jedan, a ostaci izlaze na drugi otvor."
     }
   ]
 }

@@ -1,0 +1,249 @@
+{
+  "exerciseId": "BIO_12_17",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 17 – Biološki detektiv (za peticu)",
+  "instructions": "Reši slučajeve i pronađi greške u rečenicama. Ovde treba povezati ono što si naučila u svim vežbama o ishrani.",
+  "modes": [
+    {
+      "id": "cases",
+      "label": "Slučajevi",
+      "parts": [
+        {
+          "instructions": "Pročitaj slučaj i izaberi najbolje objašnjenje.",
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Slučaj 1: Ana je jela vrlo brzo i gutala velike, slabo sažvakane zalogaje. Posle jela ju je bolelo u stomaku. Koji korak obrade hrane je preskočila?",
+              "options": [
+                "Usvajanje hranljivih materija u tankom crevu.",
+                "Mehaničku obradu hrane u usnoj duplji.",
+                "Upijanje vode u debelom crevu.",
+                "Stvaranje žuči u jetri."
+              ],
+              "correct": 1,
+              "explanation": "Žvakanjem zubi usitnjavaju hranu (mehanička obrada). Veliki, nesažvakani zalogaji teže se vare."
+            },
+            {
+              "question": "Slučaj 2: Suv keks se teško guta, ali posle malo žvakanja postaje mekan i lako se proguta. Šta je pomoglo?",
+              "options": [
+                "Želudačna kiselina je stigla u usnu duplju.",
+                "Žuč je omekšala keks u usnoj duplji.",
+                "Jezik je razložio keks na jednostavne materije.",
+                "Pljuvačka vlaži hranu i olakšava oblikovanje i gutanje zalogaja."
+              ],
+              "correct": 3,
+              "explanation": "Pljuvačne žlezde luče pljuvačku. Ona vlaži hranu, pa jezik lakše oblikuje zalogaj koji se zatim proguta."
+            },
+            {
+              "question": "Slučaj 3: Unutrašnji zid tankog creva nije gladak – prekriven je ogromnim brojem sitnih resica. Zašto?",
+              "options": [
+                "Da bi hrana brže prošla do debelog creva.",
+                "Da bi se povećala površina za usvajanje hranljivih materija.",
+                "Da bi resice žvakale hranu.",
+                "Da bi se u njima skladištila žuč."
+              ],
+              "correct": 1,
+              "explanation": "Resice višestruko povećavaju površinu zida creva, pa se hranljive materije brže i potpunije usvajaju u krv."
+            },
+            {
+              "question": "Slučaj 4: Krava je pasla ujutru, a sada leži i polako žvaće, iako ne uzima novu travu. Zašto se hrana vratila u usta?",
+              "options": [
+                "Zato što je krava bolesna i povraća.",
+                "Zato što krava nema želudac.",
+                "Da bi se trava osušila u usnoj duplji.",
+                "Da bi se ponovo žvakala, dodatno usitnila i pomešala sa pljuvačkom."
+              ],
+              "correct": 3,
+              "explanation": "Krava je preživar. Delimično obrađena hrana iz buraga vraća se u usta, ponovo se žvaće, pa se ponovo guta."
+            },
+            {
+              "question": "Slučaj 5: U želucu kokoške pronađeni su sitni kamenčići. Kako su dospeli tamo i čemu služe?",
+              "options": [
+                "Nastali su u želucu od ostataka hrane.",
+                "Ptica ih guta, a kamenčići pomažu mehaničkom usitnjavanju hrane u želucu.",
+                "Ptica ih je progutala slučajno i oni joj samo smetaju.",
+                "Kamenčići hemijski razlažu hranu umesto enzima."
+              ],
+              "correct": 1,
+              "explanation": "Ptice nemaju zube. Mišićni deo želuca, uz progutane kamenčiće, melje hranu – to je mehanička obrada."
+            },
+            {
+              "question": "Slučaj 6: Posle obroka sa mnogo slatkiša nivo šećera u krvi je visok. Koji hormon će ga vratiti na normalu?",
+              "options": [
+                "Glukagon",
+                "Žuč",
+                "Pljuvačka",
+                "Insulin"
+              ],
+              "correct": 3,
+              "explanation": "Insulin iz pankreasa snižava povišen nivo šećera u krvi. Glukagon radi suprotno – podiže nizak nivo šećera."
+            },
+            {
+              "question": "Slučaj 7: Sunđer nema usta, želudac ni creva, a ipak se hrani. Kako?",
+              "options": [
+                "Hranu vari u duplji za varenje kao hidra.",
+                "Pojedinačne ćelije hvataju čestice hrane i vare ih unutar ćelije.",
+                "Hrani se fotosintezom kao biljke.",
+                "Ima skriven cevasti sistem za varenje."
+              ],
+              "correct": 1,
+              "explanation": "Sunđer nema organe za varenje. Voda prolazi kroz njegovo telo, a ćelije hvataju čestice hrane i vare ih unutar sebe."
+            },
+            {
+              "question": "Slučaj 8: Jetra i pankreas su organi za varenje, ali hrana nikada ne prolazi kroz njih. Kako onda učestvuju u varenju?",
+              "options": [
+                "Hrana ipak prolazi kroz jetru posle želuca.",
+                "Oni samo skladište hranu za kasnije.",
+                "Ne učestvuju u varenju – oni pripadaju drugom sistemu organa.",
+                "Jetra i pankreas stvaraju materije koje učestvuju u varenju i izlučuju ih u digestivni trakt."
+              ],
+              "correct": 3,
+              "explanation": "Jetra stvara žuč, a pankreas sok za varenje. Ti sokovi odlaze u dvanaestopalačno crevo, gde pomažu varenju hrane."
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mistake",
+      "label": "Pronađi grešku",
+      "parts": [
+        {
+          "instructions": "Svaka rečenica sadrži grešku. Izaberi ispravljenu rečenicu.",
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Pronađi grešku: „Žuč stvara žučna kesa.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Žuč stvara pankreas.",
+                "Žuč stvara želudac.",
+                "Žuč stvara jetra, a žučna kesa je skladišti."
+              ],
+              "correct": 2,
+              "explanation": "Jetra stvara žuč. Žučna kesa je samo skladišti i otpušta je u dvanaestopalačno crevo."
+            },
+            {
+              "question": "Pronađi grešku: „Insulin povećava nivo šećera u krvi.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Insulin ne utiče na nivo šećera.",
+                "Insulin smanjuje (snižava) nivo šećera u krvi.",
+                "Insulin stvara žuč."
+              ],
+              "correct": 1,
+              "explanation": "Insulin snižava povišen nivo šećera u krvi; glukagon ga podiže."
+            },
+            {
+              "question": "Pronađi grešku: „Glukagon smanjuje nivo šećera u krvi.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Glukagon povećava (podiže) nivo šećera u krvi.",
+                "Glukagon razlaže masti u crevu.",
+                "Glukagon se stvara u jetri."
+              ],
+              "correct": 0,
+              "explanation": "Glukagon iz pankreasa podiže nizak nivo šećera u krvi – suprotno od insulina."
+            },
+            {
+              "question": "Pronađi grešku: „Hrana iz želuca prelazi u jetru.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Hrana iz želuca prelazi u pankreas.",
+                "Hrana iz želuca prelazi u debelo crevo.",
+                "Hrana iz želuca prelazi u dvanaestopalačno crevo, početni deo tankog creva."
+              ],
+              "correct": 2,
+              "explanation": "Jetra je organ za varenje, ali hrana ne prolazi kroz nju. Iz želuca hrana ide u dvanaestopalačno crevo."
+            },
+            {
+              "question": "Pronađi grešku: „Hranljive materije se prvenstveno usvajaju u želucu.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Hranljive materije se prvenstveno usvajaju u debelom crevu.",
+                "Hranljive materije se prvenstveno usvajaju u tankom crevu.",
+                "Hranljive materije se prvenstveno usvajaju u jednjaku."
+              ],
+              "correct": 1,
+              "explanation": "Resice tankog creva imaju ogromnu površinu – tu se usvaja najveći deo hranljivih materija."
+            },
+            {
+              "question": "Pronađi grešku: „Hidra ima poseban analni otvor.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Hidra ima samo jedan otvor, kroz koji unosi hranu i izbacuje nesvarene ostatke.",
+                "Hidra ima tri otvora.",
+                "Hidra nema nijedan otvor."
+              ],
+              "correct": 0,
+              "explanation": "Hidra ima duplju za varenje sa jednim otvorom koji služi i kao usta i kao izlaz za ostatke."
+            },
+            {
+              "question": "Pronađi grešku: „Sunđer ima želudac.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Sunđer ima želudac i creva.",
+                "Sunđer ima duplju za varenje kao hidra.",
+                "Sunđer nema organe za varenje; hranu vare pojedinačne ćelije."
+              ],
+              "correct": 2,
+              "explanation": "Kod sunđera varenje se odvija unutar ćelija – nema želuca ni creva."
+            },
+            {
+              "question": "Pronađi grešku: „Ptice žvaću hranu zubima.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Ptice žvaću hranu kljunom kao zubima.",
+                "Ptice nemaju zube; hranu uzimaju kljunom, a usitnjava se u mišićnom želucu.",
+                "Ptice uopšte ne usitnjavaju hranu."
+              ],
+              "correct": 1,
+              "explanation": "Ptice nemaju zube. Mišićni želudac, često uz progutane kamenčiće, melje hranu."
+            },
+            {
+              "question": "Pronađi grešku: „Voljka je isto što i želudac.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Voljka je proširenje jednjaka u kome se hrana privremeno čuva i omekšava.",
+                "Voljka je deo tankog creva.",
+                "Voljka je drugo ime za kloaku."
+              ],
+              "correct": 0,
+              "explanation": "Voljka je proširenje jednjaka kod mnogih ptica, a ne želudac. Nemaju sve ptice voljku."
+            },
+            {
+              "question": "Pronađi grešku: „Grkljanski poklopac usmerava hranu u dušnik.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Grkljanski poklopac usmerava hranu u nosnu duplju.",
+                "Grkljanski poklopac usitnjava hranu.",
+                "Grkljanski poklopac zatvara ulaz u grkljan, pa hrana ide u jednjak, a ne u dušnik."
+              ],
+              "correct": 2,
+              "explanation": "Pri gutanju grkljanski poklopac pokrije ulaz u grkljan, pa zalogaj ne ulazi u disajne puteve."
+            },
+            {
+              "question": "Pronađi grešku: „Sve bakterije u debelom crevu su štetne.“ Kako glasi tačna rečenica?",
+              "options": [
+                "U debelom crevu nema bakterija.",
+                "Većina bakterija u crevima nam ne škodi, a mnoge su korisne.",
+                "Bakterije u crevu stvaraju žuč."
+              ],
+              "correct": 1,
+              "explanation": "U debelom crevu žive brojne bakterije (npr. Escherichia coli). Neke učestvuju u stvaranju pojedinih vitamina."
+            },
+            {
+              "question": "Pronađi grešku: „Krava ima četiri odvojena želuca.“ Kako glasi tačna rečenica?",
+              "options": [
+                "Krava ima jedan složen želudac koji se sastoji od četiri odeljka.",
+                "Krava ima dva želuca.",
+                "Krava nema želudac, već samo burag."
+              ],
+              "correct": 0,
+              "explanation": "Želudac preživara je jedan, ali složen: ima četiri odeljka, a najveći je burag."
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}

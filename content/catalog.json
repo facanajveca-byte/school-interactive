@@ -12,7 +12,7 @@
         },
         {
           "id": "grade-06/biology/BIO_12/quiz",
-          "title": "Vežba 2 – Brzi test"
+          "title": "Vežba 2 – Završna provera znanja"
         },
         {
           "id": "grade-06/biology/BIO_12/food-journey",
@@ -69,6 +69,10 @@
         {
           "id": "grade-06/biology/BIO_12/feeding-adaptations",
           "title": "Vežba 16 – Prilagođenost organa načinu ishrane"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/detective",
+          "title": "Vežba 17 – Biološki detektiv (za peticu)"
         }
       ]
     },

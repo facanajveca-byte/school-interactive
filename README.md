@@ -43,7 +43,7 @@ content/catalog.json            lessons and exercises shown on the index page
 content/grade-06/biology/BIO_12/ organs, quiz, food-journey, teeth, salivary-glands,
                                 swallowing, tongue, accessory-organs, blood-sugar, villi,
                                 large-intestine, mechanical-chemical, ruminants, bird-digestion,
-                                digestive-types, feeding-adaptations
+                                digestive-types, feeding-adaptations, detective
 content/grade-06/biology/BIO_13/ respiratory-organs, air-path, animal-respiration,
                                 breathing-simulation, gas-exchange, venn-diagram, quiz
 content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy,
