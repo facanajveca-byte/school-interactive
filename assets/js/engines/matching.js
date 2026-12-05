@@ -6,6 +6,7 @@
 // "Prikaži rešenje" fills in everything, "Započni ispočetka" shuffles and clears.
 
 import { h, assert, format, exerciseHeader, liveRegion, shuffle, uniqueId, resultMark } from '../lib/dom.js';
+import { reportResult } from '../lib/progress.js';
 
 const DEFAULT_TEXT = {
   itemsHeading: 'Pojmovi',
@@ -279,10 +280,11 @@ export function mount(root, config, { baseUrl } = {}) {
     retryButton.hidden = allCorrect;
     update();
     (allCorrect ? restartButton : retryButton).focus({ preventScroll: true });
+    return score;
   }
 
   function check() {
-    mark(false);
+    reportResult(result, mark(false), total);
   }
 
   function showSolution() {

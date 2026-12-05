@@ -3,6 +3,7 @@
 // Optional "showSolution": true adds a "Prikaži rešenje" button.
 
 import { h, svg, assert, format, exerciseHeader, liveRegion } from '../lib/dom.js';
+import { reportResult } from '../lib/progress.js';
 
 const DEFAULT_TEXT = {
   placeholder: 'Izaberi odgovor',
@@ -163,6 +164,7 @@ export function mount(root, config, { baseUrl }) {
     result.replaceChildren(h('p', { class: 'score' }, scoreText), h('p', {}, message));
     result.hidden = false;
     live.textContent = `${scoreText}. ${message}`;
+    reportResult(result, score, items.length);
 
     checkButton.hidden = true;
     retryButton.hidden = false;

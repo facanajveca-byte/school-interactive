@@ -8,6 +8,7 @@
 
 import { h, assert, format, exerciseHeader, liveRegion, uniqueId, shuffle } from '../lib/dom.js';
 import { loadInlineSvg } from '../lib/svg-inline.js';
+import { reportResult } from '../lib/progress.js';
 
 const DEFAULT_TEXT = {
   progress: 'Pitanje {current} od {total}',
@@ -118,6 +119,7 @@ export function mount(root, config, { baseUrl } = {}) {
       finished = true;
       live.textContent = '';
       render('[data-focus="result"]');
+      reportResult(body, correctCount(), total);
       return;
     }
     current = target;

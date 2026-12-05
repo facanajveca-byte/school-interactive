@@ -42,8 +42,8 @@ export async function mount(root, config, context = {}) {
     panels.set(mode.id, panel);
     body.append(panel);
     if (mode.intro) panel.append(h('p', { class: 'md-intro' }, mode.intro));
-    for (const part of mode.parts) {
-      const slot = h('div', { class: 'md-part' });
+    for (const [i, part] of mode.parts.entries()) {
+      const slot = h('div', { class: 'md-part', 'data-part': `${mode.id}.${i}` });
       panel.append(slot);
       const engine = await ENGINES[part.type]();
       await engine.mount(slot, { ...part, headingLevel: 2 }, context);

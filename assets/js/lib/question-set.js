@@ -2,6 +2,7 @@
 // Used as the "knowledge check" part of other engines (simulation, interactive diagram).
 
 import { h, assert, format, uniqueId, resultMark, liveRegion } from './dom.js';
+import { reportResult } from './progress.js';
 
 const DEFAULT_TEXT = {
   check: 'Proveri odgovore',
@@ -126,6 +127,7 @@ export function createQuestionSet(config, hooks = {}) {
     checkButton.hidden = true;
     retryButton.hidden = false;
     retryButton.focus({ preventScroll: true });
+    reportResult(element, score, total);
     const outcome = { score, total };
     hooks.onCheck?.(outcome);
     return outcome;

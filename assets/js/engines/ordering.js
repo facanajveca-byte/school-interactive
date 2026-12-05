@@ -3,6 +3,7 @@
 // up/down buttons, and the keyboard (focus the handle, then ArrowUp / ArrowDown).
 
 import { h, assert, format, exerciseHeader, liveRegion, shuffleAvoiding, resultMark } from '../lib/dom.js';
+import { reportResult } from '../lib/progress.js';
 
 const DEFAULT_TEXT = {
   check: 'Proveri redosled',
@@ -203,7 +204,9 @@ export function mount(root, config, { baseUrl } = {}) {
 
   function check() {
     clearMarks();
-    showResult(markAll(), false);
+    const score = markAll();
+    showResult(score, false);
+    reportResult(result, score, total);
   }
 
   function showSolution() {

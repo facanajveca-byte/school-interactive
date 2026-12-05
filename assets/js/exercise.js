@@ -4,6 +4,7 @@
 import { h } from './lib/dom.js';
 import { applyTheme } from './lib/theme.js';
 import { ENGINES } from './engines/registry.js';
+import { exerciseStore, scoredParts } from './lib/progress.js';
 
 
 // Only plain path segments, so the id can never point outside content/.
@@ -27,8 +28,16 @@ async function main() {
     if (!loadEngine) throw new Error(`Nepoznat tip vežbe: ${config.type}`);
 
     document.title = config.title;
+    // Progress in the browser: opened, and every reported check (per tab part).
+    const store = exerciseStore(id);
+    store.visit(scoredParts(config).length);
+    root.addEventListener('exercise-result', (event) => {
+      const part = event.target.closest('[data-part]')?.dataset.part ?? 'main';
+      store.record(part, event.detail.score, event.detail.total);
+    });
+
     const engine = await loadEngine();
-    await engine.mount(root, config, { baseUrl: url });
+    await engine.mount(root, config, { baseUrl: url, store });
   } catch (error) {
     console.error(error);
     root.replaceChildren(

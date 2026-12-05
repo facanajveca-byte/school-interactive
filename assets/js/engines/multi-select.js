@@ -9,6 +9,7 @@
 // }
 
 import { h, assert, format, exerciseHeader, liveRegion, shuffle, uniqueId } from '../lib/dom.js';
+import { reportResult } from '../lib/progress.js';
 
 const DEFAULT_TEXT = {
   hint: 'Može biti više tačnih odgovora.',
@@ -106,6 +107,7 @@ export function mount(root, config) {
     }
     if (firstTry === null) firstTry = score;
     showResult(score);
+    reportResult(result, score, total);
   }
 
   function showResult(score) {

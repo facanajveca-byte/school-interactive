@@ -19,10 +19,15 @@ async function waitFor(fn, timeout = 4000) {
   }
 }
 
-async function open(id, ready = '.card .actions, .card .mc-nav, .card .sim-controls, .card .dg-views, .card .md-tabs') {
+// Exercises save progress under ?store=test, so the tests never touch real progress.
+// open() starts from empty progress unless fresh is false (to test reloading).
+const TEST_STORE = 'school-interactive.progress.test';
+
+async function open(id, ready = '.card .actions, .card .mc-nav, .card .sim-controls, .card .dg-views, .card .md-tabs', fresh = true) {
   document.querySelector('iframe')?.remove();
+  if (fresh) localStorage.removeItem(TEST_STORE);
   const frame = document.createElement('iframe');
-  frame.src = new URL(`exercise.html?theme=light&id=${id}`, BASE).href;
+  frame.src = new URL(`exercise.html?theme=light&store=test&id=${id}`, BASE).href;
   document.body.append(frame);
   await new Promise((r) => { frame.onload = r; });
   const win = frame.contentWindow;
@@ -1352,6 +1357,108 @@ await test('BIO_15 lesson has all nine exercises in order; lesson anchor on the 
   document.body.append(frame);
   await new Promise((r) => { frame.onload = r; });
   await waitFor(() => frame.contentDocument.getElementById('BIO_15'));
+});
+
+// ---------------------------------------------------------------- progress saved in the browser
+const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
+
+await test('Progress: a check is saved (best kept), parts counted per tab, index and progress page show it', async () => {
+  // Single-part exercise: ordering.
+  let p = await open(`${B13}/air-path`);
+  p.click(p.$('.actions .btn-primary')); // shuffled → not 7/7
+  const first = savedProgress().exercises[`${B13}/air-path`];
+  expect(first.parts === 1 && first.results.main.attempts === 1 && first.results.main.last.total === 7, `first check saved ${JSON.stringify(first)}`);
+  p.click(p.$$('.actions .btn-secondary')[1]); // retry
+  AIR_PATH.forEach((label, target) => {
+    while (orderOf(p).indexOf(label) > target) p.click(p.$$('.ord-item')[orderOf(p).indexOf(label)].querySelectorAll('.ord-move')[0]);
+  });
+  p.click(p.$('.actions .btn-primary'));
+  let entry = savedProgress().exercises[`${B13}/air-path`];
+  expect(entry.results.main.attempts === 2 && entry.results.main.best.score === 7, 'best 7/7 kept');
+  // "Prikaži rešenje" is not saved as a result.
+  p.click(p.$$('.actions .btn-secondary')[1]);
+  p.click(byText(p.$$('.btn'), 'Prikaži rešenje'));
+  entry = savedProgress().exercises[`${B13}/air-path`];
+  expect(entry.results.main.attempts === 2, 'solution not counted');
+
+  // Exercise with tabs: excretion-functions has 4 scored parts; one check → started 1/4.
+  p = await open(`${B15}/excretion-functions`, '.card .md-tabs', false);
+  p.click(tab(p, '1. Organ i funkcija'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 4);
+  const panel = visiblePanel(p);
+  tapMatch(panel, 'Bubrezi', 'Filtriraju krv i stvaraju mokraću.');
+  tapMatch(panel, 'Koža', 'Izlučuje znoj preko znojnih žlezda.');
+  tapMatch(panel, 'Pluća', 'Izbacuju ugljen-dioksid iz organizma.');
+  tapMatch(panel, 'Jetra', 'Prerađuje mnoge štetne materije.');
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovore').click();
+  entry = savedProgress().exercises[`${B15}/excretion-functions`];
+  const keys = Object.keys(entry.results);
+  expect(entry.parts === 4 && keys.length === 1 && keys[0].endsWith('.0') && entry.results[keys[0]].best.score === 4, `per part ${JSON.stringify(entry)}`);
+
+  // Progress page and index (same test store).
+  for (const page of ['index.html', 'progress.html']) {
+    document.querySelector('iframe')?.remove();
+    const frame = document.createElement('iframe');
+    frame.src = new URL(`${page}?theme=light&store=test`, BASE).href;
+    document.body.append(frame);
+    await new Promise((r) => { frame.onload = r; });
+    const doc = frame.contentDocument;
+    await waitFor(() => doc.getElementById('BIO_15'));
+    const badge = (id) => [...doc.querySelectorAll('.exercise-row')].find((row) => row.querySelector(`a[href*="${id}"]`))?.querySelector('.pg-badge')?.textContent;
+    expect(badge('BIO_13/air-path') === '✓ Urađeno · 100%', `${page} air-path: ${badge('BIO_13/air-path')}`);
+    expect(badge('BIO_15/excretion-functions') === 'Započeto · provere 1/4 · 100%', `${page} functions: ${badge('BIO_15/excretion-functions')}`);
+    expect(badge('BIO_15/cloaca') === 'Nije započeto', `${page} cloaca: ${badge('BIO_15/cloaca')}`);
+    expect(doc.querySelector('#BIO_13 .pg-lesson-summary').textContent === 'Urađeno 1/7 vežbi', `${page} lesson summary`);
+    if (page === 'progress.html') {
+      expect(doc.querySelector('a[href*="air-path"]').href.includes('store=test'), 'links keep the test store');
+      frame.contentWindow.confirm = () => true;
+      byText([...doc.querySelectorAll('.btn')], 'Obriši napredak').click();
+      expect(savedProgress() === null && doc.querySelectorAll('.pg-badge.is-new').length === doc.querySelectorAll('.pg-badge').length, 'cleared');
+    }
+  }
+});
+
+await test('Progress: the final assessment continues after reload and only full sessions are saved as results', async () => {
+  const id = `${B15}/final-assessment`;
+  const bank = await loadJson(id);
+  let p = await open(id);
+  p.click(byText(p.$$('.btn'), 'Započni proveru'));
+  await waitFor(() => p.$('.as-dots'));
+  const order = [];
+  for (let i = 0; i < 5; i += 1) {
+    order.push((await assessmentAnswer(p, bank, true)).id);
+    p.click(p.$('.mc-nav .btn-primary'));
+  }
+  const question6 = p.text('.mc-question');
+  // Reload: same question, same answers, same order and labels.
+  p = await open(id, '.card .mc-nav', false);
+  expect(p.text('.mc-question') === question6 && p.$$('.as-dot.is-answered').length === 5, 'continues at question 6 with 5 answers');
+  p.click(p.$$('.as-dot')[0]);
+  expect(p.text('.mc-question') === bank.questions.find((q) => q.id === order[0]).question, 'same questions in the same order');
+  p.click(p.$$('.as-dot')[5]);
+  for (let i = 5; i < 15; i += 1) {
+    await assessmentAnswer(p, bank, i !== 9);
+    if (i < 14) p.click(p.$('.mc-nav .btn-primary'));
+  }
+  p.click(byText(p.$$('.btn'), 'Predaj proveru'));
+  expect(p.text('.result .score') === 'Ukupan rezultat: 14/15', p.text('.result .score'));
+  let entry = savedProgress().exercises[id];
+  expect(entry.results.main.last.score === 14 && entry.results.main.attempts === 1, 'full session saved');
+  // Reload shows the result again, retry of wrong answers still possible.
+  p = await open(id, '.card .result', false);
+  expect(p.text('.result .score') === 'Ukupan rezultat: 14/15' && byText(p.$$('.btn'), 'Ponovi pogrešne odgovore'), 'result after reload');
+  p.click(byText(p.$$('.btn'), 'Ponovi pogrešne odgovore'));
+  await waitFor(() => p.$('.as-dots'));
+  await assessmentAnswer(p, bank, true);
+  p.click(byText(p.$$('.btn'), 'Predaj proveru'));
+  entry = savedProgress().exercises[id];
+  expect(entry.results.main.attempts === 1 && entry.results.main.last.score === 14, 'retry of wrong answers not saved as a result');
+  // A damaged saved session is ignored.
+  const data = savedProgress();
+  data.exercises[id].state.session.items[0].id = 'no-such-question';
+  localStorage.setItem(TEST_STORE, JSON.stringify(data));
+  p = await open(id, '.card .actions', false);
+  expect(byText(p.$$('.btn'), 'Započni proveru'), 'starts fresh');
 });
 
 // ---------------------------------------------------------------- content-wide checks

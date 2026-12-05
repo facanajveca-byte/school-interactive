@@ -1,6 +1,8 @@
 // Assessment ("Završna provera"): a session of questions drawn from a bank so that every topic is
 // covered. Nothing is revealed before "Predaj proveru"; afterwards every answer is explained, the
 // result is shown per topic, and the wrong questions can be repeated on their own.
+// With context.store (exercise.html) the session is saved after every answer, so reloading the
+// page continues the same session (or shows its result); only full sessions are reported.
 //
 // config: {
 //   topics: [{ id, label }],
@@ -18,6 +20,7 @@
 // }
 
 import { h, svg, assert, format, exerciseHeader, liveRegion, shuffle, uniqueId } from '../lib/dom.js';
+import { reportResult } from '../lib/progress.js';
 
 const DEFAULT_TEXT = {
   intro: 'Provera ima {count} pitanja iz svih oblasti lekcije. Odgovori na sva pitanja, pa predaj proveru. Tačni odgovori i objašnjenja prikazuju se tek posle predaje.',
@@ -72,7 +75,7 @@ function validate(config) {
   for (const t of config.topics) assert(config.questions.some((q) => q.topic === t.id), `topic "${t.id}" has no questions`);
 }
 
-export function mount(root, config, { baseUrl } = {}) {
+export function mount(root, config, { baseUrl, store } = {}) {
   validate(config);
   const text = { ...DEFAULT_TEXT, ...config.text };
   const topicLabel = new Map(config.topics.map((t) => [t.id, t.label]));
@@ -134,6 +137,65 @@ export function mount(root, config, { baseUrl } = {}) {
     });
     session = { items, index: 0, submitted: false, retry };
     renderQuestion('[data-focus="question"]');
+  }
+
+  // ---------------------------------------------------------------- saving the session
+  function persist() {
+    if (!store) return;
+    if (!session) { store.set('session', undefined); return; }
+    store.set('session', {
+      index: session.index,
+      submitted: session.submitted,
+      retry: session.retry,
+      wrongIds,
+      items: session.items.map((item) => ({
+        id: item.q.id,
+        touched: item.touched,
+        answer: item.answer instanceof Set ? [...item.answer] : item.answer,
+        order: item.prepared.order,
+        labels: item.prepared.labels?.map((l) => l.answer),
+        options: item.prepared.options,
+      })),
+    });
+  }
+
+  // A saved session is used only if it still fits the questions (the content may have changed).
+  function restore() {
+    const saved = store?.get('session');
+    if (!saved || !Array.isArray(saved.items) || !saved.items.length) return false;
+    try {
+      const items = saved.items.map((s) => {
+        const q = bank.get(s.id);
+        assert(q, 'question removed');
+        const item = { q, touched: Boolean(s.touched) };
+        if (q.kind === 'choice') {
+          assert(s.answer === null || q.options[s.answer] !== undefined, 'choice');
+          item.prepared = {};
+          item.answer = s.answer;
+        } else if (q.kind === 'multi') {
+          assert(Array.isArray(s.answer) && s.answer.every((i) => q.options[i] !== undefined), 'multi');
+          item.prepared = {};
+          item.answer = new Set(s.answer);
+        } else if (q.kind === 'order') {
+          const ok = (list) => Array.isArray(list) && list.length === q.items.length && [...list].sort((a, b) => a - b).every((v, i) => v === i);
+          assert(ok(s.order) && ok(s.answer), 'order');
+          item.prepared = { order: s.order };
+          item.answer = s.answer;
+        } else {
+          const labels = (s.labels ?? []).map((answer) => q.labels.find((l) => l.answer === answer));
+          assert(labels.length && labels.every(Boolean) && Array.isArray(s.answer) && s.answer.length === labels.length, 'label');
+          item.prepared = { labels, options: s.options };
+          item.answer = s.answer;
+        }
+        return item;
+      });
+      session = { items, index: Math.min(Math.max(0, saved.index | 0), items.length - 1), submitted: Boolean(saved.submitted), retry: Boolean(saved.retry) };
+      wrongIds = Array.isArray(saved.wrongIds) ? saved.wrongIds.filter((id) => bank.has(id)) : [];
+      return true;
+    } catch {
+      store.set('session', undefined);
+      return false;
+    }
   }
 
   // ---------------------------------------------------------------- answers
@@ -208,6 +270,7 @@ export function mount(root, config, { baseUrl } = {}) {
         isLast && !allAnswered ? ` ${text.submitHint}` : ''),
     );
     if (focusSelector) body.querySelector(focusSelector)?.focus({ preventScroll: true });
+    persist();
   }
 
   function changed(focusSelector) {
@@ -286,6 +349,7 @@ export function mount(root, config, { baseUrl } = {}) {
     session.submitted = true;
     wrongIds = session.items.filter((it) => !isCorrect(it)).map((it) => it.q.id);
     renderResult();
+    if (!session.retry) reportResult(body, session.items.length - wrongIds.length, session.items.length);
   }
 
   function renderResult() {
@@ -335,7 +399,10 @@ export function mount(root, config, { baseUrl } = {}) {
     );
     live.textContent = `${text.total}: ${right}/${total}, ${percent}%`;
     body.querySelector('[data-focus="result"]')?.focus({ preventScroll: true });
+    persist();
   }
 
-  renderStart();
+  if (!restore()) renderStart();
+  else if (session.submitted) renderResult();
+  else renderQuestion();
 }

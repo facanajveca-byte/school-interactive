@@ -16,6 +16,7 @@
 
 import { h, assert, format, exerciseHeader, liveRegion, shuffle, uniqueId } from '../lib/dom.js';
 import { loadInlineSvg } from '../lib/svg-inline.js';
+import { reportResult } from '../lib/progress.js';
 
 const DEFAULT_TEXT = {
   progress: 'Pitanje {current} od {total}',
@@ -182,6 +183,7 @@ export async function mount(root, config, { baseUrl } = {}) {
       h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn btn-primary', onclick: start }, text.restart)),
     ].filter(Boolean));
     live.textContent = scoreText;
+    reportResult(side, score, total);
   }
 
   const svgEl = await loadInlineSvg(new URL(config.image, baseUrl), uniqueId('pq'));

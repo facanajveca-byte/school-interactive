@@ -3,6 +3,8 @@
 
 import { h } from './lib/dom.js';
 import { applyTheme } from './lib/theme.js';
+import { loadProgress } from './lib/progress.js';
+import { statusBadge, lessonSummary } from './lib/progress-view.js';
 
 applyTheme(new URLSearchParams(location.search).get('theme'));
 
@@ -27,12 +29,14 @@ async function main() {
     const response = await fetch('content/catalog.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const catalog = await response.json();
+    const progress = loadProgress();
 
     container.replaceChildren(...catalog.lessons.map((lesson) => h(
       'section',
       { class: 'card lesson', id: lesson.code },
       h('p', { class: 'ex-subtitle' }, [lesson.grade, lesson.subject].filter(Boolean).join(' · ')),
       h('h2', {}, `${lesson.code} – ${lesson.title}`),
+      lessonSummary(lesson, progress),
       lesson.exercises.map((exercise) => {
         const url = exerciseUrl(exercise.id);
         const copyButton = h('button', { type: 'button', class: 'btn btn-secondary' }, 'Kopiraj link za Notion');
@@ -41,6 +45,7 @@ async function main() {
           'div',
           { class: 'exercise-row' },
           h('span', { class: 'ex-title' }, h('a', { href: url }, exercise.title)),
+          statusBadge(progress.exercises[exercise.id]),
           copyButton,
         );
       }),

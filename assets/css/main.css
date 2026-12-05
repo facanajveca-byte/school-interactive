@@ -346,6 +346,23 @@ select:disabled { cursor: default; opacity: 1; color: var(--text); }
 .exercise-row .ex-title a { color: var(--accent); }
 .exercise-row .btn { min-height: 40px; padding: 6px 14px; font-size: 0.9rem; }
 
+/* Saved progress (index page and progress.html) */
+.pg-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.pg-badge.is-started { background: var(--accent-soft); border-color: transparent; color: var(--text); }
+.pg-badge.is-done { background: var(--correct-soft); border-color: transparent; color: var(--correct); }
+.pg-lesson-summary { margin: -6px 0 8px; color: var(--muted); font-size: 0.95rem; }
+.pg-last { font-size: 0.85rem; }
+.pg-actions { justify-content: flex-end; }
+
 /* ---------- Shared bits for newer engines ---------- */
 
 .mark { font-weight: 800; }

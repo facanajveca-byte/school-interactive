@@ -3,6 +3,7 @@
 // (keyboard / screen reader alternative). A card snaps to the centre of its region.
 
 import { h, svg, assert, format, exerciseHeader, liveRegion, uniqueId, resultMark } from '../lib/dom.js';
+import { reportResult } from '../lib/progress.js';
 
 const DEFAULT_TEXT = {
   trayLabel: 'Kartice',
@@ -366,6 +367,7 @@ export function mount(root, config) {
       ));
       summary.hidden = false;
     }
+    return score;
   }
 
   function check() {
@@ -377,7 +379,7 @@ export function mount(root, config) {
       return;
     }
     clearMarks();
-    evaluate(false);
+    reportResult(result, evaluate(false), config.items.length);
   }
 
   function showSolution() {

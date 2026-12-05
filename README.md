@@ -12,6 +12,7 @@ Site: https://facanajveca-byte.github.io/school-interactive/
 ```
 index.html                      list of all exercises (from content/catalog.json)
 exercise.html                   exercise player: exercise.html?id=<content path>
+progress.html                   "Moj napredak": saved state of every exercise (can be embedded in Notion)
 assets/css/main.css             shared styles (light/dark, responsive)
 assets/js/exercise.js           loads the JSON and picks the engine by "type"
 assets/js/engines/              reusable exercise engines (no subject-specific logic)
@@ -356,6 +357,26 @@ Each part is a complete config of another type (without `subtitle`); its `title`
 sub-heading. A tab is built the first time it is opened and keeps its state when switching.
 
 Every engine accepts a `text` object to override its default Serbian UI strings.
+
+## Progress (saved in the browser)
+
+`assets/js/lib/progress.js` keeps progress in `localStorage` (key `school-interactive.progress`),
+shared by all exercises; no server, nothing leaves the device.
+
+- Opening an exercise marks it as started. Every scored check is saved per part (a tab part of a
+  `modes` exercise is `<mode id>.<index>`): best result, last result with date, attempts.
+  "Prikaži rešenje" is never saved as a result.
+- Engines only call `reportResult(element, score, total)`; `exercise.js` records it. An engine that
+  needs more gets `context.store` (`get(key)` / `set(key, value)`): the `assessment` engine saves its
+  session after every answer, so a reload continues the same questions (or shows the result).
+  Only full sessions are saved as results, not "Ponovi pogrešne odgovore".
+- An exercise is "Urađeno" when every scored part has been checked at least once (an exercise
+  without checks: when opened). The index page and `progress.html` show the state per exercise
+  and "Urađeno x/y vežbi" per lesson; `progress.html` can clear everything.
+- Storage is per browser and per place: an exercise embedded in Notion and the same exercise
+  opened directly on the site keep separate progress. To see the progress from Notion, embed
+  `progress.html` in Notion as well. If storage is blocked, exercises still work without saving.
+- `?store=<name>` uses a separate copy (the tests use `store=test`).
 
 ## Tests
 
