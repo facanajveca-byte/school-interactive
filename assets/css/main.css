@@ -97,6 +97,8 @@ h1, h2, h3 { line-height: 1.25; }
 
 .ex-header { margin-bottom: 20px; }
 .ex-header h1 { font-size: clamp(1.25rem, 2.6vw, 1.6rem); margin: 0; }
+.ex-header h2.ex-title { font-size: 1.2rem; margin: 0; }
+.ex-header:empty { display: none; }
 .ex-subtitle {
   margin: 0 0 4px;
   color: var(--muted);
@@ -520,6 +522,16 @@ select:disabled { cursor: default; opacity: 1; color: var(--text); }
   cursor: pointer;
 }
 .mt-item:hover:not(:disabled) { border-color: var(--accent); }
+.mt-item { touch-action: pan-y; }
+.mt-item.is-dragging { opacity: .45; }
+.mt-category.is-drop-target { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+.mt-ghost {
+  position: fixed; z-index: 10; transform: translate(-50%, -50%); pointer-events: none;
+  padding: 8px 14px; border-radius: 10px; background: var(--accent); color: var(--accent-contrast);
+  font-weight: 700; box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+.mt-progress { display: grid; gap: 4px; margin: -6px 0 16px; font-size: 0.9rem; font-weight: 600; color: var(--muted); max-width: 420px; }
+.mt-progress .progress { margin: 0; }
 .mt-item[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
 .mt-item:disabled { cursor: default; }
 .mt-item-label { font-weight: 600; flex: 1 1 140px; }
@@ -691,6 +703,52 @@ select:disabled { cursor: default; opacity: 1; color: var(--text); }
 .dg-explanation p:first-child { padding: 12px 16px; border-radius: 10px; border-left: 5px solid var(--accent); background: var(--accent-soft); }
 .dg-path { font-weight: 700; }
 .dg-assess .qs { margin-top: 8px; padding-top: 0; border-top: 0; }
+
+/* ---------- Modes (tabs such as Učenje / Vežbanje) ---------- */
+
+.md-tabs { margin-bottom: 20px; flex-wrap: wrap; }
+.md-intro { margin: 0 0 16px; color: var(--muted); }
+.md-part + .md-part { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); }
+.md-part > .card { border: 0; padding: 0; border-radius: 0; }
+.qs-standalone { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* ---------- Explorer ---------- */
+
+.xp-scenes { margin-bottom: 16px; flex-wrap: wrap; }
+.xp-layout { display: grid; gap: 20px; align-items: start; }
+@media (min-width: 780px) { .xp-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.xp-figure { width: 100%; max-width: 560px; margin: 0 auto; background: var(--figure-bg); border-radius: var(--radius); padding: 8px; }
+.xp-svg { display: block; width: 100%; height: auto; }
+.xp-svg .xp-target { cursor: pointer; transition: opacity .2s, filter .2s; }
+.xp-svg.has-active .xp-target:not(.is-active) { opacity: .35; }
+.xp-svg .xp-target.is-active { filter: drop-shadow(0 0 5px #3563c9) drop-shadow(0 0 2px #3563c9); }
+.xp-hotspots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.xp-hotspot {
+  font: inherit; font-size: 0.95rem; font-weight: 600;
+  min-height: 42px; padding: 6px 14px;
+  border: 2px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text); cursor: pointer;
+}
+.xp-hotspot:hover { border-color: var(--accent); }
+.xp-hotspot[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-contrast); }
+.xp-info { padding: 14px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); min-height: 90px; }
+.xp-info h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.xp-info p { margin: 0 0 8px; }
+.xp-info p:last-child { margin-bottom: 0; }
+.xp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 10px 0 0; }
+.xp-facts div { padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); }
+.xp-facts dt { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.xp-facts dd { margin: 0; font-weight: 800; font-size: 1.15rem; }
+.xp-cards { display: grid; gap: 12px; margin-top: 20px; }
+@media (min-width: 700px) { .xp-cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
+.xp-card { padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+.xp-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.xp-card p { margin: 0 0 6px; }
+.xp-card ul { margin: 4px 0 0; padding-left: 20px; }
+.xp-card.is-info { border-left: 5px solid var(--accent); background: var(--accent-soft); }
+
+/* Simulation drawings driven by svg-states */
+.ss-svg.is-paused * { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

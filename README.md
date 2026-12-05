@@ -22,13 +22,20 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   venn-diagram.js               place cards into exact regions of a 2- or 3-set Venn diagram
   simulation.js                 state buttons, auto play, speed, info panel, knowledge check
   interactive-diagram.js        boxes + colour-coded flows; explore views and assessment mode
-assets/js/simulations/          lesson-specific renderers used by simulation.js
+  explorer.js                   "Učenje": click parts of an inline SVG drawing to read about them
+  question-set.js               a few multiple choice questions checked together
+  modes.js                      tabs such as Učenje / Vežbanje, each holding other exercise configs
+  registry.js                   map of "type" → engine module
+assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
-assets/js/lib/                  shared helpers (DOM, theme, question set)
+  svg-states.js                 generic: an SVG whose own CSS styles each state (data-state)
+assets/js/lib/                  shared helpers (DOM, theme, question set, inline SVG loader)
 content/catalog.json            lessons and exercises shown on the index page
 content/grade-06/biology/BIO_12/ organs, quiz
 content/grade-06/biology/BIO_13/ respiratory-organs, air-path, animal-respiration,
                                 breathing-simulation, gas-exchange, venn-diagram, quiz
+content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy,
+                                animal-circulation
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -37,6 +44,7 @@ tests/                          in-browser end-to-end tests (open /tests/)
 `https://facanajveca-byte.github.io/school-interactive/exercise.html?id=grade-06/biology/BIO_12/quiz`
 
 Optional `&theme=light` or `&theme=dark` forces a theme (default: follows the device).
+For a `modes` exercise, `&mode=<id>` opens that tab first (e.g. `&mode=practice`).
 
 ## Adding a new lesson
 
@@ -79,7 +87,7 @@ Coordinates use the image's own `width`/`height` units. `marker` is where the nu
 `anchor` (optional) is the point on the image the leader line points to.
 
 Optional per label: `"explanation"` (shown under a wrong answer). `text.score` is a template,
-e.g. `"{score}/{total} tačnih odgovora"`.
+e.g. `"{score}/{total} tačnih odgovora"`. `"showSolution": true` adds a "Prikaži rešenje" button.
 
 `multiple-choice` also accepts `"results": [{ "minScore": 12, "message": "…" }, …]`
 (first entry whose `minScore` is reached wins).
@@ -107,8 +115,10 @@ e.g. `"{score}/{total} tačnih odgovora"`.
 }
 ```
 
-Several items may share one category (many-to-one). Wide screens: tap an item, then a category;
-narrow screens: one dropdown per item.
+Several items may share one category (many-to-one). Wide screens: tap an item, then a category,
+or drag the item onto a category; narrow screens: one dropdown per item. A progress bar counts the
+links. Buttons: "Proveri odgovore", "Pokušaj ponovo" (keeps correct links, clears wrong ones),
+"Prikaži rešenje" and "Započni ispočetka".
 
 ### `venn-diagram`
 
@@ -138,7 +148,13 @@ narrow screens: one dropdown per item.
 }
 ```
 
-A new simulation needs a renderer in `assets/js/simulations/` (it exports
+Optional `"controls": ["next", "restart"]` adds "Sledeći korak" and "Ponovi" buttons.
+
+`"renderer": "svg-states"` needs no code: `"rendererOptions": { "image": "images/heart.svg", "alt": "…" }`.
+The SVG is inlined and its root gets `data-state="<state id>"`; CSS inside the SVG decides how each
+state looks (e.g. `svg[data-state="atria"] .atrium { transform: scale(.84) }`).
+
+Any other new simulation needs a renderer in `assets/js/simulations/` (it exports
 `createRenderer(container, { states, initialState, options })` returning `setState(id, { duration })`
 and `stop()`) and one line in the `RENDERERS` map in `engines/simulation.js`.
 
@@ -157,6 +173,47 @@ and `stop()`) and one line in the `RENDERERS` map in `engines/simulation.js`.
 
 Flows are vertical arrows between boxes. In assessment mode directions are hidden until the answers
 are checked.
+
+### `explorer`
+
+```json
+{
+  "type": "explorer",
+  "scenes": [{
+    "id": "tube", "label": "only shown when there are several scenes",
+    "image": "images/blood-composition.svg", "alt": "…", "intro": "text before anything is selected",
+    "hotspots": [{ "id": "plasma", "target": ["plasma", "plasma-label"], "title": "Krvna plazma",
+                   "text": ["paragraph", "paragraph"], "facts": [{ "label": "Komore", "value": "2" }] }]
+  }],
+  "cards": [{ "title": "Limfa", "text": "…", "list": ["…"], "tone": "info" }]
+}
+```
+
+`target` names element ids inside the SVG. The drawing is inlined (ids are prefixed so several
+drawings can share a page; scripts and event attributes are removed). Every hotspot also gets a
+button, so nothing depends on clicking the picture.
+
+### `question-set`
+
+```json
+{ "type": "question-set", "title": "…", "questions": [{ "question": "…", "options": ["…"], "correct": 1, "explanation": "…" }] }
+```
+
+### `modes`
+
+```json
+{
+  "type": "modes",
+  "title": "Vežba 1 – Sastav krvi",
+  "modes": [
+    { "id": "learn", "label": "Učenje", "intro": "optional", "parts": [{ "type": "explorer", "…": "…" }] },
+    { "id": "practice", "label": "Vežbanje", "parts": [{ "type": "matching", "…": "…" }, { "type": "ordering", "…": "…" }] }
+  ]
+}
+```
+
+Each part is a complete config of another type (without `subtitle`); its `title` becomes a
+sub-heading. A tab is built the first time it is opened and keeps its state when switching.
 
 Every engine accepts a `text` object to override its default Serbian UI strings.
 

@@ -1,0 +1,177 @@
+{
+  "exerciseId": "BIO_14_02",
+  "type": "modes",
+  "subtitle": "BIO_14 · Transportni sistem kod čoveka i životinja",
+  "title": "Vežba 2 – Krvni sudovi",
+  "instructions": "U delu „Učenje“ istraži arterije, vene i kapilare. U delu „Vežbanje“ proveri šta si naučila.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Krv kruži: srce → arterije → kapilari → vene → srce. Klikni na krvni sud da saznaš više. Izaberi „Uvećani kapilar“ da vidiš kako se razmenjuju materije.",
+          "scenes": [
+            {
+              "id": "circulation",
+              "label": "Tok krvi",
+              "image": "images/blood-vessels.svg",
+              "alt": "Šema: iz srca krv ide kroz aortu i arteriju do mreže kapilara pored ćelija tkiva, a zatim se venom vraća u srce. Strelice pokazuju smer kretanja krvi.",
+              "intro": "Klikni na krvni sud, srce ili ćelije da saznaš više.",
+              "hotspots": [
+                {
+                  "id": "heart",
+                  "target": "heart",
+                  "title": "Srce",
+                  "text": "Srce radi kao pumpa: potiskuje krv u arterije i prima krv koja se vraća venama."
+                },
+                {
+                  "id": "aorta",
+                  "target": "aorta",
+                  "title": "Aorta",
+                  "text": "Najveća arterija u ljudskom organizmu. Izlazi iz srca i odvodi krv prema telu."
+                },
+                {
+                  "id": "artery",
+                  "target": ["artery", "aorta"],
+                  "title": "Arterije",
+                  "text": [
+                    "Odvode krv iz srca.",
+                    "Imaju deblje i elastičnije zidove, jer krv u njih ulazi pod velikim pritiskom."
+                  ]
+                },
+                {
+                  "id": "capillaries",
+                  "target": "capillaries",
+                  "title": "Kapilari",
+                  "text": [
+                    "Najsitniji krvni sudovi. Omogućavaju razmenu materija između krvi i ćelija.",
+                    "Povezuju arterijski i venski deo krvotoka."
+                  ]
+                },
+                {
+                  "id": "vein",
+                  "target": "vein",
+                  "title": "Vene",
+                  "text": "Dovode krv u srce."
+                },
+                {
+                  "id": "cells",
+                  "target": "cells",
+                  "title": "Ćelije tkiva",
+                  "text": "Iz krvi u kapilarima dobijaju kiseonik i hranljive materije, a u krv predaju ugljen-dioksid i nepotrebne materije."
+                }
+              ]
+            },
+            {
+              "id": "exchange",
+              "label": "Uvećani kapilar",
+              "image": "images/capillary-exchange.svg",
+              "alt": "Uvećan kapilar između ćelija tkiva. Strelice nagore: kiseonik i hranljive materije prelaze iz krvi u ćelije. Strelice nadole: ugljen-dioksid i nepotrebne materije prelaze iz ćelija u krv.",
+              "intro": "Zid kapilara je veoma tanak, pa materije lako prolaze kroz njega. Klikni na strelicu da saznaš više.",
+              "hotspots": [
+                {
+                  "id": "capillary",
+                  "target": "capillary",
+                  "title": "Kapilar",
+                  "text": "Krv ulazi u kapilar iz arterije, a izlazi u venu. Dok prolazi kroz kapilar, razmenjuje materije sa ćelijama."
+                },
+                {
+                  "id": "tissue-cells",
+                  "target": "cells",
+                  "title": "Ćelije tkiva",
+                  "text": "Ćelijama su stalno potrebni kiseonik i hranljive materije, a moraju da se oslobađaju ugljen-dioksida i nepotrebnih materija."
+                },
+                {
+                  "id": "oxygen",
+                  "target": "oxygen",
+                  "title": "Kiseonik: krv → ćelije",
+                  "text": "Kiseonik prelazi iz krvi u ćelije. Zato krv koja izlazi iz kapilara ima manje kiseonika."
+                },
+                {
+                  "id": "nutrients",
+                  "target": "nutrients",
+                  "title": "Hranljive materije: krv → ćelije",
+                  "text": "Hranljive materije prelaze iz krvi u ćelije."
+                },
+                {
+                  "id": "carbon-dioxide",
+                  "target": "carbon-dioxide",
+                  "title": "Ugljen-dioksid: ćelije → krv",
+                  "text": "Ugljen-dioksid nastaje u ćelijama i prelazi u krv, koja ga odnosi do pluća."
+                },
+                {
+                  "id": "waste",
+                  "target": "waste",
+                  "title": "Nepotrebne materije: ćelije → krv",
+                  "text": "Nepotrebne materije prelaze iz ćelija u krv, koja ih odnosi do organa koji ih izbacuju iz tela."
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Važno pravilo",
+              "tone": "info",
+              "text": "Arterije odvode krv iz srca, a vene je dovode u srce. Plućna arterija prenosi krv siromašnu kiseonikom, dok plućne vene prenose krv bogatu kiseonikom."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "label": "Vežbanje",
+      "parts": [
+        {
+          "type": "matching",
+          "title": "Zadatak 1 – Koji je to krvni sud?",
+          "instructions": "Za svaku rečenicu izaberi krvni sud na koji se odnosi.",
+          "categories": [
+            { "id": "arteries", "label": "Arterije" },
+            { "id": "veins", "label": "Vene" },
+            { "id": "capillaries", "label": "Kapilari" },
+            { "id": "aorta", "label": "Aorta" }
+          ],
+          "items": [
+            { "id": "away", "label": "Odvodi krv iz srca.", "answer": "arteries",
+              "explanation": "Arterije odvode krv iz srca. To važi i za plućnu arteriju, iako prenosi krv siromašnu kiseonikom." },
+            { "id": "toward", "label": "Dovodi krv u srce.", "answer": "veins",
+              "explanation": "Vene dovode krv u srce." },
+            { "id": "smallest", "label": "Najsitniji krvni sud.", "answer": "capillaries",
+              "explanation": "Kapilari su najsitniji krvni sudovi." },
+            { "id": "exchange", "label": "Omogućava razmenu materija.", "answer": "capillaries",
+              "explanation": "Kroz tanak zid kapilara materije prelaze iz krvi u ćelije i iz ćelija u krv." },
+            { "id": "largest", "label": "Najveća arterija.", "answer": "aorta",
+              "explanation": "Aorta je najveća arterija u ljudskom organizmu." },
+            { "id": "connects", "label": "Povezuje arterijski i venski deo krvotoka.", "answer": "capillaries",
+              "explanation": "Krv iz arterija prolazi kroz kapilare i tek onda ulazi u vene." }
+          ],
+          "shuffle": true,
+          "text": {
+            "itemsHeading": "Rečenice",
+            "categoriesHeading": "Krvni sudovi",
+            "placeholder": "Izaberi krvni sud",
+            "hint": "Izaberi rečenicu sa leve strane, a zatim krvni sud sa desne strane. Rečenicu možeš i da prevučeš."
+          }
+        },
+        {
+          "type": "ordering",
+          "title": "Zadatak 2 – Kojim redom krv prolazi?",
+          "instructions": "Poređaj delove krvotoka redom kojim krv prolazi. Počni i završi srcem.",
+          "items": [
+            { "id": "heart-start", "label": "Srce" },
+            { "id": "arteries", "label": "Arterije" },
+            { "id": "capillaries", "label": "Kapilari" },
+            { "id": "veins", "label": "Vene" },
+            { "id": "heart-end", "label": "Srce" }
+          ],
+          "correctOrder": ["heart-start", "arteries", "capillaries", "veins", "heart-end"],
+          "shuffleOnStart": true,
+          "feedback": "Srce potiskuje krv u arterije, arterije je odvode do kapilara, gde se razmenjuju materije, a vene vraćaju krv u srce."
+        }
+      ]
+    }
+  ]
+}

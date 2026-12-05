@@ -53,7 +53,8 @@ export function exerciseHeader(config) {
     'header',
     { class: 'ex-header' },
     config.subtitle ? h('p', { class: 'ex-subtitle' }, config.subtitle) : null,
-    h('h1', {}, config.title),
+    // Parts nested inside a "modes" exercise use h2, so the page keeps a single h1.
+    config.title ? h(config.headingLevel === 2 ? 'h2' : 'h1', { class: 'ex-title' }, config.title) : null,
     config.instructions ? h('p', { class: 'ex-instructions' }, config.instructions) : null,
   );
 }

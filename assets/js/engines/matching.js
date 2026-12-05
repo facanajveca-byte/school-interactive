@@ -1,6 +1,9 @@
 // Matching exercise: connect each item (left) with one category (right).
 // Many items may share a category (many-to-one); with one item per category it is one-to-one.
-// Wide screens: tap an item, then tap a category. Narrow screens: a dropdown on each item.
+// Wide screens: tap an item, then a category — or drag the item onto a category.
+// Narrow screens: a dropdown on each item.
+// After checking: "Pokušaj ponovo" keeps the correct links and clears the wrong ones,
+// "Prikaži rešenje" fills in everything, "Započni ispočetka" shuffles and clears.
 
 import { h, assert, format, exerciseHeader, liveRegion, shuffle, uniqueId, resultMark } from '../lib/dom.js';
 
@@ -11,11 +14,15 @@ const DEFAULT_TEXT = {
   notAssigned: 'Izaberi →',
   check: 'Proveri odgovore',
   retry: 'Pokušaj ponovo',
+  showSolution: 'Prikaži rešenje',
+  restart: 'Započni ispočetka',
   score: 'Rezultat: {score}/{total}',
+  progress: 'Povezano: {done}/{total}',
   allCorrect: 'Sve veze su tačne!',
-  someWrong: 'Pogledaj objašnjenja kod netačnih veza.',
+  someWrong: 'Pogledaj objašnjenja kod netačnih veza. „Pokušaj ponovo" zadržava tačne veze.',
+  solutionShown: 'Ovo je tačno rešenje.',
   correctAnswer: 'Tačno je:',
-  hint: 'Izaberi pojam sa leve strane, a zatim odgovarajući odgovor sa desne strane.',
+  hint: 'Izaberi pojam sa leve strane, a zatim odgovarajući odgovor sa desne strane. Pojam možeš i da prevučeš.',
   selectItemFirst: 'Prvo izaberi pojam sa leve strane.',
   assigned: '{item}: {category}',
   categoryCount: 'povezano: {count}',
@@ -38,15 +45,22 @@ export function mount(root, config, { baseUrl } = {}) {
   const uid = uniqueId('mt');
   const categoryById = new Map(config.categories.map((c) => [c.id, c]));
   const doShuffle = config.shuffle !== false;
+  const total = config.items.length;
 
   let assignments = new Map(); // item id -> category id
   let selectedItem = null;
   let checked = false;
+  let shownOrder = [];
 
   const itemList = h('ul', { class: 'mt-items' });
   const categoryList = h('ul', { class: 'mt-categories' });
+  const progressText = h('span', {});
+  const progressFill = h('div', { class: 'progress-fill' });
+  const progressBar = h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': total }, progressFill);
   const checkButton = h('button', { type: 'button', class: 'btn btn-primary', disabled: true, onclick: check }, text.check);
-  const retryButton = h('button', { type: 'button', class: 'btn btn-secondary', hidden: true, onclick: retry }, text.retry);
+  const retryButton = h('button', { type: 'button', class: 'btn btn-primary', hidden: true, onclick: retryWrong }, text.retry);
+  const solutionButton = h('button', { type: 'button', class: 'btn btn-secondary', onclick: showSolution }, text.showSolution);
+  const restartButton = h('button', { type: 'button', class: 'btn btn-secondary', onclick: restart }, text.restart);
   const result = h('div', { class: 'result', hidden: true });
   const live = liveRegion();
 
@@ -59,12 +73,13 @@ export function mount(root, config, { baseUrl } = {}) {
     row.chip = h('span', { class: 'mt-chip' });
     row.button = h(
       'button',
-      { type: 'button', class: 'mt-item', 'aria-pressed': 'false', onclick: () => selectItem(item) },
+      { type: 'button', class: 'mt-item', 'aria-pressed': 'false', onclick: () => { if (!row.dragged) selectItem(item); } },
       item.image ? h('img', { class: 'mt-image', src: new URL(item.image, baseUrl).href, alt: '' }) : null,
       item.icon ? h('span', { class: 'mt-icon', 'aria-hidden': 'true' }, item.icon) : null,
       h('span', { class: 'mt-item-label' }, item.label),
       row.chip,
     );
+    row.button.addEventListener('pointerdown', (event) => startDrag(event, item, row));
     row.select = h(
       'select',
       { id: selectId, class: 'mt-select', onchange: () => assign(item, row.select.value || null, false) },
@@ -90,7 +105,7 @@ export function mount(root, config, { baseUrl } = {}) {
     const count = h('span', { class: 'mt-count' });
     const button = h(
       'button',
-      { type: 'button', class: 'mt-category', onclick: () => chooseCategory(category) },
+      { type: 'button', class: 'mt-category', 'data-category': category.id, onclick: () => chooseCategory(category) },
       h('span', {}, category.label),
       count,
     );
@@ -99,11 +114,11 @@ export function mount(root, config, { baseUrl } = {}) {
   }
 
   function layout() {
-    const items = doShuffle ? shuffle(config.items) : config.items;
+    shownOrder = doShuffle ? shuffle(config.items) : [...config.items];
     const categories = doShuffle ? shuffle(config.categories) : config.categories;
     itemRows.clear();
     categoryButtons.clear();
-    itemList.replaceChildren(...items.map(buildItem));
+    itemList.replaceChildren(...shownOrder.map(buildItem));
     categoryList.replaceChildren(...categories.map(buildCategory));
   }
 
@@ -112,13 +127,14 @@ export function mount(root, config, { baseUrl } = {}) {
     { class: 'card' },
     exerciseHeader(config),
     h('p', { class: 'mt-hint' }, text.hint),
+    h('div', { class: 'mt-progress' }, progressText, progressBar),
     h(
       'div',
       { class: 'mt-layout' },
-      h('div', {}, h('h2', { class: 'mt-heading' }, text.itemsHeading), itemList),
-      h('div', { class: 'mt-category-column' }, h('h2', { class: 'mt-heading' }, text.categoriesHeading), categoryList),
+      h('div', {}, h('h3', { class: 'mt-heading' }, text.itemsHeading), itemList),
+      h('div', { class: 'mt-category-column' }, h('h3', { class: 'mt-heading' }, text.categoriesHeading), categoryList),
     ),
-    h('div', { class: 'actions' }, checkButton, retryButton),
+    h('div', { class: 'actions' }, checkButton, retryButton, solutionButton, restartButton),
     result,
     live,
   ));
@@ -143,7 +159,11 @@ export function mount(root, config, { baseUrl } = {}) {
       button.disabled = checked;
       button.classList.toggle('is-armed', selectedItem !== null && !checked);
     }
-    checkButton.disabled = checked || assignments.size < config.items.length;
+    const done = assignments.size;
+    progressText.textContent = format(text.progress, { done, total });
+    progressBar.setAttribute('aria-valuenow', done);
+    progressFill.style.width = `${(done / total) * 100}%`;
+    checkButton.disabled = checked || done < total;
   }
 
   function selectItem(item) {
@@ -169,15 +189,68 @@ export function mount(root, config, { baseUrl } = {}) {
     }
     if (advance) {
       // Continue with the next item that still has no answer (in the order shown).
-      const shown = [...itemList.children].map((li) => config.items.find((i) => itemRows.get(i.id).element === li));
-      const next = shown.find((i) => !assignments.has(i.id));
-      selectedItem = next ?? null;
+      selectedItem = shownOrder.find((i) => !assignments.has(i.id)) ?? null;
     }
     update();
     if (advance && selectedItem) itemRows.get(selectedItem.id).button.focus({ preventScroll: true });
   }
 
-  function check() {
+  // --- Drag an item onto a category (mouse or touch on wide screens)
+  function startDrag(event, item, row) {
+    if (checked || event.button !== 0) return;
+    const startX = event.clientX;
+    const startY = event.clientY;
+    let ghost = null;
+    let over = null;
+    const categoryAt = (x, y) => document.elementFromPoint(x, y)?.closest('.mt-category');
+
+    const onMove = (e) => {
+      if (!ghost) {
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) < 8) return;
+        ghost = h('div', { class: 'mt-ghost' }, item.label);
+        document.body.append(ghost);
+        row.button.classList.add('is-dragging');
+      }
+      e.preventDefault();
+      ghost.style.left = `${e.clientX}px`;
+      ghost.style.top = `${e.clientY}px`;
+      const target = categoryAt(e.clientX, e.clientY);
+      if (target !== over) {
+        over?.classList.remove('is-drop-target');
+        target?.classList.add('is-drop-target');
+        over = target;
+      }
+    };
+    const onEnd = (e) => {
+      row.button.removeEventListener('pointermove', onMove);
+      row.button.removeEventListener('pointerup', onEnd);
+      row.button.removeEventListener('pointercancel', onEnd);
+      if (!ghost) return;
+      ghost.remove();
+      row.button.classList.remove('is-dragging');
+      over?.classList.remove('is-drop-target');
+      row.dragged = true; // swallow the click that follows the drag
+      setTimeout(() => { row.dragged = false; }, 0);
+      const target = e.type === 'pointerup' ? categoryAt(e.clientX, e.clientY) : null;
+      if (target) assign(item, target.dataset.category, true);
+    };
+    try { row.button.setPointerCapture(event.pointerId); } catch { /* synthetic pointer */ }
+    row.button.addEventListener('pointermove', onMove);
+    row.button.addEventListener('pointerup', onEnd);
+    row.button.addEventListener('pointercancel', onEnd);
+  }
+
+  function clearMarks() {
+    for (const row of itemRows.values()) {
+      row.element.classList.remove('is-correct', 'is-wrong');
+      row.status.replaceChildren();
+      row.feedback.hidden = true;
+      row.feedback.textContent = '';
+    }
+    result.hidden = true;
+  }
+
+  function mark(solution) {
     checked = true;
     selectedItem = null;
     let score = 0;
@@ -193,20 +266,45 @@ export function mount(root, config, { baseUrl } = {}) {
       row.feedback.textContent = parts.join(' ');
       row.feedback.hidden = parts.length === 0;
     }
-    const total = config.items.length;
     const allCorrect = score === total;
     const scoreText = format(text.score, { score, total });
     result.className = `result ${allCorrect ? 'is-success' : 'is-partial'}`;
-    result.replaceChildren(h('p', { class: 'score' }, scoreText), h('p', {}, allCorrect ? text.allCorrect : text.someWrong));
+    result.replaceChildren(
+      h('p', { class: 'score' }, solution ? text.solutionShown : scoreText),
+      solution ? null : h('p', {}, allCorrect ? text.allCorrect : text.someWrong),
+    );
     result.hidden = false;
-    live.textContent = scoreText;
+    live.textContent = solution ? text.solutionShown : scoreText;
     checkButton.hidden = true;
-    retryButton.hidden = false;
+    retryButton.hidden = allCorrect;
     update();
-    retryButton.focus({ preventScroll: true });
+    (allCorrect ? restartButton : retryButton).focus({ preventScroll: true });
   }
 
-  function retry() {
+  function check() {
+    mark(false);
+  }
+
+  function showSolution() {
+    clearMarks();
+    assignments = new Map(config.items.map((i) => [i.id, i.answer]));
+    mark(true);
+  }
+
+  function retryWrong() {
+    for (const item of config.items) {
+      if (assignments.get(item.id) !== item.answer) assignments.delete(item.id);
+    }
+    checked = false;
+    clearMarks();
+    retryButton.hidden = true;
+    checkButton.hidden = false;
+    selectedItem = shownOrder.find((i) => !assignments.has(i.id)) ?? null;
+    update();
+    live.textContent = '';
+  }
+
+  function restart() {
     assignments = new Map();
     selectedItem = null;
     checked = false;

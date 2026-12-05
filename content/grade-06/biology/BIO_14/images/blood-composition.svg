@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Epruveta sa krvi razdvojenom u slojeve i uvećana krvna zrnca: krvna plazma, leukociti, trombociti i eritrociti</title>
+  <defs>
+    <clipPath id="tube-inside"><path d="M66,36 L66,330 A39,39 0 0 0 144,330 L144,36 Z"/></clipPath>
+    <radialGradient id="rbc" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#9e2d33"/>
+      <stop offset="0.45" stop-color="#b8383f"/>
+      <stop offset="1" stop-color="#d4535a"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Tube contents -->
+  <g clip-path="url(#tube-inside)">
+    <rect id="plasma" x="60" y="60" width="90" height="158" fill="#ecd27a"/>
+    <rect id="buffy" x="60" y="218" width="90" height="13" fill="#f6efe2"/>
+    <rect id="rbc-layer" x="60" y="231" width="90" height="150" fill="#b0373e"/>
+  </g>
+  <!-- Tube glass -->
+  <path d="M62,30 L62,330 A43,43 0 0 0 148,330 L148,30" fill="none" stroke="#2b2b2b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M48,30 L162,30" stroke="#2b2b2b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M76,70 L76,320" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Leader lines -->
+  <g fill="none" stroke="#2b2b2b" stroke-width="2">
+    <path d="M150,130 L210,130 L268,78"/>
+    <path d="M150,224 L210,224 L268,160 M210,224 L268,236"/>
+    <path d="M150,310 L268,322"/>
+  </g>
+
+  <!-- Plasma label -->
+  <g id="plasma-label">
+    <rect x="270" y="46" width="230" height="58" fill="transparent"/>
+    <text x="278" y="72" font-size="21" font-weight="700" fill="#2b2b2b">Krvna plazma</text>
+    <text x="278" y="94" font-size="15" fill="#555">tečni deo krvi</text>
+  </g>
+
+  <!-- White blood cell (leukocyte): nucleus with lobes -->
+  <g id="wbc-cell">
+    <circle cx="318" cy="160" r="34" fill="#dcd9f2" stroke="#8077bd" stroke-width="3"/>
+    <path d="M300,148 C298,136 314,132 320,142 C326,132 342,138 338,152 C348,158 342,176 328,172 C322,182 304,180 304,168 C292,166 292,152 300,148 Z" fill="#6c5aa6"/>
+    <text x="364" y="168" font-size="20" font-weight="700" fill="#2b2b2b">Leukociti</text>
+  </g>
+
+  <!-- Platelets (thrombocytes): small cell fragments -->
+  <g id="platelets">
+    <path d="M292,232 L302,226 L310,234 L304,244 L292,242 Z" fill="#c9a04a" stroke="#93722c" stroke-width="1.5"/>
+    <path d="M318,240 L330,236 L336,246 L326,254 L316,250 Z" fill="#c9a04a" stroke="#93722c" stroke-width="1.5"/>
+    <path d="M334,222 L344,220 L348,230 L338,234 Z" fill="#c9a04a" stroke="#93722c" stroke-width="1.5"/>
+    <text x="364" y="243" font-size="20" font-weight="700" fill="#2b2b2b">Trombociti</text>
+  </g>
+
+  <!-- Red blood cell (erythrocyte): a disc without a nucleus, thinner in the middle -->
+  <g id="rbc-cell">
+    <ellipse cx="318" cy="322" rx="44" ry="28" fill="url(#rbc)" stroke="#86252b" stroke-width="2.5"/>
+    <ellipse cx="318" cy="322" rx="19" ry="9" fill="#9b2c32" opacity="0.7"/>
+    <path d="M280,372 C292,360 344,360 356,372 C344,384 292,384 280,372 Z" fill="#c4434a" stroke="#86252b" stroke-width="2"/>
+    <path d="M300,372 C310,368 326,368 336,372 C326,376 310,376 300,372 Z" fill="#a33137"/>
+    <text x="370" y="330" font-size="20" font-weight="700" fill="#2b2b2b">Eritrociti</text>
+    <text x="370" y="377" font-size="13" fill="#555">sa strane</text>
+  </g>
+</svg>

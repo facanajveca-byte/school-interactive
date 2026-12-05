@@ -1,0 +1,122 @@
+{
+  "exerciseId": "BIO_14_01",
+  "type": "modes",
+  "subtitle": "BIO_14 · Transportni sistem kod čoveka i životinja",
+  "title": "Vežba 1 – Sastav krvi",
+  "instructions": "U delu „Učenje“ istraži od čega se sastoji krv. U delu „Vežbanje“ proveri šta si naučila.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Kada se krv ostavi da stoji u epruveti, razdvoji se u slojeve. Klikni na sloj ili na krvno zrnce da saznaš više.",
+          "scenes": [
+            {
+              "id": "tube",
+              "image": "images/blood-composition.svg",
+              "alt": "Epruveta sa krvi razdvojenom u tri sloja: gore žućkasta krvna plazma, u sredini tanak beličast sloj belih krvnih zrnaca i krvnih pločica, dole crveni sloj crvenih krvnih zrnaca. Pored epruvete su uvećani leukocit, trombociti i eritrocit.",
+              "intro": "Klikni na deo slike ili na dugme da saznaš više.",
+              "hotspots": [
+                {
+                  "id": "plasma",
+                  "target": ["plasma", "plasma-label"],
+                  "title": "Krvna plazma",
+                  "text": [
+                    "Tečni deo krvi koji prenosi rastvorene materije.",
+                    "U epruveti je to gornji, žućkasti sloj."
+                  ]
+                },
+                {
+                  "id": "erythrocytes",
+                  "target": ["rbc-layer", "rbc-cell"],
+                  "title": "Eritrociti – crvena krvna zrnca",
+                  "text": [
+                    "Kod čoveka zreli eritrociti nemaju jedro.",
+                    "Sadrže hemoglobin sa gvožđem. Prenose kiseonik i deo ugljen-dioksida.",
+                    "Nastaju u koštanoj srži. U epruveti čine donji, crveni sloj."
+                  ]
+                },
+                {
+                  "id": "leukocytes",
+                  "target": ["buffy", "wbc-cell"],
+                  "title": "Leukociti – bela krvna zrnca",
+                  "text": [
+                    "Imaju jedro, mogu da menjaju oblik i učestvuju u odbrani organizma.",
+                    "U epruveti su u tankom beličastom sloju između plazme i eritrocita."
+                  ]
+                },
+                {
+                  "id": "thrombocytes",
+                  "target": ["buffy", "platelets"],
+                  "title": "Trombociti – krvne pločice",
+                  "text": [
+                    "Učestvuju u zgrušavanju krvi i zaustavljanju krvarenja.",
+                    "U epruveti su, zajedno sa leukocitima, u tankom srednjem sloju."
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Uloge krvi",
+              "list": [
+                "Transport – krv prenosi kiseonik, hranljive materije, ugljen-dioksid i nepotrebne materije.",
+                "Zaštita – bela krvna zrnca brane organizam, a krvne pločice zaustavljaju krvarenje.",
+                "Termoregulacija – krv raznosi toplotu po telu."
+              ]
+            },
+            {
+              "title": "Limfa",
+              "tone": "info",
+              "text": "Limfa je uglavnom bezbojna telesna tečnost koja sadrži bela krvna zrnca i učestvuje u odbrani organizma. Takođe vraća višak tkivne tečnosti u krvotok."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "label": "Vežbanje",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Za svaku osobinu izaberi deo krvi na koji se odnosi. Više osobina može da pripada istom delu krvi.",
+          "categories": [
+            { "id": "plasma", "label": "Krvna plazma" },
+            { "id": "erythrocytes", "label": "Eritrociti" },
+            { "id": "leukocytes", "label": "Leukociti" },
+            { "id": "thrombocytes", "label": "Trombociti" }
+          ],
+          "items": [
+            { "id": "hemoglobin", "label": "Sadrže hemoglobin", "answer": "erythrocytes",
+              "explanation": "Hemoglobin sa gvožđem nalazi se u eritrocitima." },
+            { "id": "oxygen", "label": "Prenose kiseonik", "answer": "erythrocytes",
+              "explanation": "Eritrociti prenose kiseonik pomoću hemoglobina." },
+            { "id": "no-nucleus", "label": "Nemaju jedro kada su zreli", "answer": "erythrocytes",
+              "explanation": "Kod čoveka zreli eritrociti nemaju jedro. Leukociti imaju jedro." },
+            { "id": "defence", "label": "Odbrana organizma", "answer": "leukocytes",
+              "explanation": "Leukociti (bela krvna zrnca) brane organizam." },
+            { "id": "clotting", "label": "Zgrušavanje krvi", "answer": "thrombocytes",
+              "explanation": "Trombociti (krvne pločice) učestvuju u zgrušavanju krvi." },
+            { "id": "liquid", "label": "Tečni deo krvi", "answer": "plasma",
+              "explanation": "Krvna plazma je tečni deo krvi i prenosi rastvorene materije." },
+            { "id": "bleeding", "label": "Zaustavljanje krvarenja", "answer": "thrombocytes",
+              "explanation": "Trombociti zaustavljaju krvarenje tako što učestvuju u zgrušavanju krvi." },
+            { "id": "immunity", "label": "Učestvuju u imunitetu", "answer": "leukocytes",
+              "explanation": "Imunitet je odbrana organizma, a u njoj učestvuju leukociti." }
+          ],
+          "shuffle": true,
+          "text": {
+            "itemsHeading": "Osobine",
+            "categoriesHeading": "Delovi krvi",
+            "placeholder": "Izaberi deo krvi",
+            "hint": "Izaberi osobinu sa leve strane, a zatim deo krvi sa desne strane. Osobinu možeš i da prevučeš."
+          }
+        }
+      ]
+    }
+  ]
+}

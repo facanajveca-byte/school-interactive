@@ -11,11 +11,14 @@ import { createQuestionSet } from '../lib/question-set.js';
 
 const RENDERERS = {
   breathing: () => import('../simulations/breathing.js'),
+  'svg-states': () => import('../simulations/svg-states.js'),
 };
 
 const DEFAULT_TEXT = {
   auto: 'Automatski',
   stop: 'Zaustavi',
+  next: 'Sledeći korak',
+  restart: 'Ponovi',
   speed: 'Brzina animacije',
   controls: 'Kontrole simulacije',
 };
@@ -47,6 +50,12 @@ export async function mount(root, config, { baseUrl } = {}) {
   }, state.label));
   const autoButton = h('button', { type: 'button', class: 'btn btn-secondary', 'aria-pressed': 'false', onclick: startAuto }, text.auto);
   const stopButton = h('button', { type: 'button', class: 'btn btn-secondary', onclick: stop }, text.stop);
+  // Optional extra controls: "next" (step to the following state), "restart" (back to the first).
+  const extraControls = (config.controls ?? []).map((name) => {
+    if (name === 'next') return h('button', { type: 'button', class: 'btn btn-secondary', onclick: next }, text.next);
+    if (name === 'restart') return h('button', { type: 'button', class: 'btn btn-secondary', onclick: restart }, text.restart);
+    return null;
+  });
 
   const speedButtons = config.speeds.map((s) => h('button', {
     type: 'button',
@@ -80,7 +89,7 @@ export async function mount(root, config, { baseUrl } = {}) {
         { class: 'sim-side' },
         h('div', { class: 'sim-controls', role: 'group', 'aria-label': text.controls },
           h('div', { class: 'sim-buttons' }, stateButtons),
-          h('div', { class: 'sim-buttons' }, autoButton, stopButton)),
+          h('div', { class: 'sim-buttons' }, autoButton, stopButton, extraControls)),
         config.speeds.length > 1
           ? h('div', { class: 'sim-speed' }, h('span', { class: 'sim-speed-label' }, text.speed),
             h('div', { class: 'segmented', role: 'group', 'aria-label': text.speed }, speedButtons))
@@ -144,6 +153,17 @@ export async function mount(root, config, { baseUrl } = {}) {
       // With reduced motion there is no animation, so the pause carries the rhythm.
       await pause(prefersReducedMotion() ? speed.duration : (config.autoPause ?? 500));
     }
+  }
+
+  function next() {
+    stopAuto();
+    const index = config.states.indexOf(current);
+    goTo(config.states[(index + 1) % config.states.length]);
+  }
+
+  function restart() {
+    stopAuto();
+    goTo(config.states[0]);
   }
 
   function stop() {

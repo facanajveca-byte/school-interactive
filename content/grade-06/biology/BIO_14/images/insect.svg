@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Insekt sa strane: leđni sud potiskuje hemolimfu prema glavi, a hemolimfa zatim obliva organe u telesnoj duplji</title>
+  <defs><path id="loop" d="M480,108 L110,108 C70,120 74,186 120,192 L480,200 C520,190 516,118 480,108 Z"/></defs>
+  <style>.lbl { font-size: 17px; font-weight: 700; fill: #2b2b2b; } @media (prefers-reduced-motion: reduce) { .moving { display: none; } .pulse { animation: none; } }</style>
+  <g stroke="#6b5530" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M170,190 L140,250 L118,262 M200,196 L200,256 L214,272 M230,190 L262,248 L286,256"/>
+    <path d="M70,118 C50,80 30,60 10,56 M80,114 C72,74 60,48 46,30"/>
+  </g>
+  <g id="hemolymph">
+    <circle cx="90" cy="150" r="42" fill="#eef3cf" stroke="#8a6d3b" stroke-width="3"/>
+    <ellipse cx="200" cy="150" rx="66" ry="52" fill="#eef3cf" stroke="#8a6d3b" stroke-width="3"/>
+    <ellipse cx="390" cy="154" rx="160" ry="72" fill="#eef3cf" stroke="#8a6d3b" stroke-width="3"/>
+    <text class="lbl" x="390" y="268" text-anchor="middle">hemolimfa (telesna tečnost) u telesnoj duplji</text>
+    <path d="M390,250 L390,214" stroke="#555" stroke-width="1.5"/>
+  </g>
+  <circle cx="70" cy="140" r="7" fill="#3b2f1d"/>
+  <g id="organs">
+    <path d="M100,160 C160,150 240,170 300,160 C360,150 420,176 520,164" fill="none" stroke="#c98a5c" stroke-width="20" stroke-linecap="round"/>
+    <path d="M100,160 C160,150 240,170 300,160 C360,150 420,176 520,164" fill="none" stroke="#efbd93" stroke-width="15" stroke-linecap="round"/>
+    <text class="lbl" x="330" y="146" font-size="15">organi</text>
+  </g>
+  <g id="dorsal-vessel">
+    <path d="M96,108 L500,108" stroke="#4d8a35" stroke-width="12" stroke-linecap="round"/>
+    <path d="M96,108 L500,108" stroke="#8cc26b" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#eef3cf"><rect x="300" y="103" width="5" height="10"/><rect x="360" y="103" width="5" height="10"/><rect x="420" y="103" width="5" height="10"/><rect x="470" y="103" width="5" height="10"/></g>
+    <text class="lbl" x="300" y="64" text-anchor="middle">← leđni sud</text><path d="M300,70 L300,100" stroke="#555" stroke-width="1.5"/>
+  </g>
+  <g class="moving" fill="#9ccc65" stroke="#4d8a35" stroke-width="1.5">
+    <circle r="5"><animateMotion dur="8s" begin="-0s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle><circle r="5"><animateMotion dur="8s" begin="-1.6s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle><circle r="5"><animateMotion dur="8s" begin="-3.2s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle><circle r="5"><animateMotion dur="8s" begin="-4.8s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle><circle r="5"><animateMotion dur="8s" begin="-6.4s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle>
+  </g>
+</svg>

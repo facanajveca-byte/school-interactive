@@ -1,0 +1,228 @@
+{
+  "exerciseId": "BIO_14_03",
+  "type": "modes",
+  "subtitle": "BIO_14 · Transportni sistem kod čoveka i životinja",
+  "title": "Vežba 3 – Građa i rad srca",
+  "instructions": "Upoznaj delove srca, pogledaj kako srce pumpa krv, a zatim proveri znanje.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Srce je nacrtano spreda, kao da gledaš osobu koja stoji ispred tebe. Zato je desna strana srca na levoj strani slike. Klikni na deo srca.",
+          "scenes": [
+            {
+              "id": "heart",
+              "image": "images/heart.svg",
+              "alt": "Presek srca čoveka spreda sa četiri šupljine, zaliscima i velikim krvnim sudovima. Desna strana srca je na levoj strani slike i obojena je plavo, leva strana srca je obojena crveno.",
+              "intro": "Klikni na pretkomoru, komoru, zalistak ili krvni sud.",
+              "hotspots": [
+                { "id": "ra", "target": "ra", "title": "Desna pretkomora",
+                  "text": "Prima krv koja dolazi iz tela. Krv u nju dovode šuplje vene." },
+                { "id": "rv", "target": "rv", "title": "Desna komora",
+                  "text": "Potiskuje krv prema plućima, kroz plućnu arteriju." },
+                { "id": "la", "target": "la", "title": "Leva pretkomora",
+                  "text": "Prima krv koja dolazi iz pluća. Krv u nju dovode plućne vene." },
+                { "id": "lv", "target": "lv", "title": "Leva komora",
+                  "text": [
+                    "Potiskuje krv prema svim delovima tela, kroz aortu.",
+                    "Ima najdeblji zid, jer krv mora da potisne najdalje."
+                  ] },
+                { "id": "valves", "target": "valves", "title": "Srčani zalisci",
+                  "text": "Sprečavaju vraćanje krvi unazad. Nalaze se između pretkomora i komora i na izlazu iz komora u arterije." },
+                { "id": "venae-cavae", "target": "venae-cavae", "title": "Šuplje vene",
+                  "text": "Dovode krv siromašnu kiseonikom iz tela u desnu pretkomoru." },
+                { "id": "pulmonary-artery", "target": ["pulmonary-artery", "pulmonary-artery-back", "pa-outflow"], "title": "Plućna arterija",
+                  "text": "Odvodi krv iz desne komore u pluća. To je arterija koja prenosi krv siromašnu kiseonikom." },
+                { "id": "pulmonary-veins", "target": "pulmonary-veins", "title": "Plućne vene",
+                  "text": "Dovode krv bogatu kiseonikom iz pluća u levu pretkomoru. To su vene koje prenose krv bogatu kiseonikom." },
+                { "id": "aorta", "target": ["aorta", "aorta-outflow"], "title": "Aorta",
+                  "text": "Najveća arterija. Odvodi krv iz leve komore prema svim delovima tela." }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Zašto je deo srca plav?",
+              "tone": "info",
+              "text": "Na crtežima se plavom bojom označava krv siromašna kiseonikom, a crvenom krv bogata kiseonikom. To je samo dogovor za crteže – krv čoveka nikada nije plava, uvek je crvena (tamnije ili svetlije)."
+            },
+            {
+              "title": "Lako za pamćenje",
+              "list": [
+                "Srce čoveka ima 4 dela: 2 pretkomore (gore) i 2 komore (dole).",
+                "Pretkomore primaju krv iz vena.",
+                "Komore potiskuju krv u arterije."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pump",
+      "label": "Rad srca",
+      "parts": [
+        {
+          "type": "simulation",
+          "renderer": "svg-states",
+          "instructions": "Pokreni animaciju ili idi fazu po fazu. Strelice pokazuju kuda krv teče, a deo srca koji se grči postaje manji.",
+          "initialState": "filling",
+          "states": [
+            {
+              "id": "filling",
+              "label": "1. Punjenje srca",
+              "description": "Srce je opušteno. Krv iz vena ulazi u pretkomore i odatle teče u komore.",
+              "values": { "atria": "Opuštene, primaju krv", "ventricles": "Opuštene, pune se krvlju", "valves": "Otvoreni između pretkomora i komora" }
+            },
+            {
+              "id": "atria",
+              "label": "2. Grčenje pretkomora",
+              "description": "Pretkomore se grče i potiskuju ostatak krvi u komore.",
+              "values": { "atria": "Grče se", "ventricles": "Opuštene, pune se do kraja", "valves": "Otvoreni između pretkomora i komora" }
+            },
+            {
+              "id": "ventricles",
+              "label": "3. Grčenje komora",
+              "description": "Komore se grče i potiskuju krv u arterije: desna komora u plućnu arteriju, leva komora u aortu. Zalisci između pretkomora i komora se zatvaraju, pa krv ne može nazad.",
+              "values": { "atria": "Opuštene", "ventricles": "Grče se", "valves": "Zatvoreni između pretkomora i komora, otvoreni prema arterijama" }
+            }
+          ],
+          "infoFields": [
+            { "id": "atria", "label": "Pretkomore" },
+            { "id": "ventricles", "label": "Komore" },
+            { "id": "valves", "label": "Zalisci" }
+          ],
+          "controls": ["next", "restart"],
+          "speeds": [
+            { "id": "slow", "label": "Sporo", "duration": 1400 },
+            { "id": "normal", "label": "Normalno", "duration": 700 }
+          ],
+          "defaultSpeed": "slow",
+          "autoPause": 1400,
+          "text": {
+            "auto": "Pokreni",
+            "stop": "Pauziraj",
+            "next": "Sledeća faza",
+            "restart": "Ponovi"
+          },
+          "rendererOptions": {
+            "image": "images/heart.svg",
+            "alt": "Presek srca spreda. Strelice pokazuju tok krvi u izabranoj fazi rada srca; plavo je krv siromašna kiseonikom, crveno krv bogata kiseonikom."
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "label": "Vežbanje",
+      "parts": [
+        {
+          "type": "image-labeling",
+          "title": "Zadatak 1 – Delovi srca",
+          "instructions": "Za svaki broj izaberi naziv dela srca. Seti se: desna strana srca je na levoj strani slike.",
+          "image": {
+            "src": "images/heart.svg",
+            "alt": "Presek srca spreda bez natpisa, sa brojevima od 1 do 4 na četiri šupljine srca",
+            "width": 420,
+            "height": 460
+          },
+          "labels": [
+            { "number": 1, "answer": "Desna pretkomora", "marker": { "x": 20, "y": 190 }, "anchor": { "x": 115, "y": 215 },
+              "explanation": "Desna pretkomora je gore, na levoj strani slike. Prima krv iz tela." },
+            { "number": 2, "answer": "Desna komora", "marker": { "x": 20, "y": 400 }, "anchor": { "x": 135, "y": 320 },
+              "explanation": "Desna komora je dole, na levoj strani slike. Potiskuje krv prema plućima." },
+            { "number": 3, "answer": "Leva pretkomora", "marker": { "x": 400, "y": 300 }, "anchor": { "x": 300, "y": 215 },
+              "explanation": "Leva pretkomora je gore, na desnoj strani slike. Prima krv iz pluća." },
+            { "number": 4, "answer": "Leva komora", "marker": { "x": 400, "y": 385 }, "anchor": { "x": 275, "y": 350 },
+              "explanation": "Leva komora je dole, na desnoj strani slike. Potiskuje krv prema celom telu." }
+          ],
+          "showSolution": true,
+          "text": { "placeholder": "Izaberi deo srca" }
+        },
+        {
+          "type": "question-set",
+          "title": "Zadatak 2 – Pitanja",
+          "questions": [
+            {
+              "question": "Koliko pretkomora ima srce čoveka?",
+              "options": ["Jednu", "Dve", "Četiri"],
+              "correct": 1,
+              "explanation": "Srce čoveka ima dve pretkomore: levu i desnu."
+            },
+            {
+              "question": "Koliko komora ima srce čoveka?",
+              "options": ["Dve", "Jednu", "Tri"],
+              "correct": 0,
+              "explanation": "Srce čoveka ima dve komore: levu i desnu. Ukupno ima četiri dela."
+            },
+            {
+              "question": "Zašto kažemo da srce radi kao pumpa?",
+              "options": [
+                "Zato što pravi krv.",
+                "Zato što se grči i potiskuje krv kroz krvne sudove.",
+                "Zato što čuva kiseonik."
+              ],
+              "correct": 1,
+              "explanation": "Srce se ritmično grči i opušta. Kada se grči, potiskuje krv u krvne sudove, kao pumpa."
+            },
+            {
+              "question": "U koje delove srca vene dovode krv?",
+              "options": ["U komore", "U pretkomore", "U zaliske"],
+              "correct": 1,
+              "explanation": "Vene dovode krv u pretkomore: šuplje vene u desnu, a plućne vene u levu pretkomoru."
+            },
+            {
+              "question": "Iz kojih delova srca krv odlazi u arterije?",
+              "options": ["Iz pretkomora", "Iz komora", "Iz zalistaka"],
+              "correct": 1,
+              "explanation": "Komore potiskuju krv u arterije: desna u plućnu arteriju, a leva u aortu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "label": "Za peticu",
+      "intro": "Dodatni zadatak: prepoznaj i velike krvne sudove i zaliske.",
+      "parts": [
+        {
+          "type": "image-labeling",
+          "title": "Delovi srca i veliki krvni sudovi",
+          "instructions": "Za svaki broj izaberi tačan naziv.",
+          "image": {
+            "src": "images/heart.svg",
+            "alt": "Presek srca spreda bez natpisa, sa brojevima od 1 do 9 na šupljinama srca, zaliscima i velikim krvnim sudovima",
+            "width": 420,
+            "height": 460
+          },
+          "labels": [
+            { "number": 1, "answer": "Šuplje vene", "marker": { "x": 20, "y": 30 }, "anchor": { "x": 118, "y": 45 },
+              "explanation": "Šuplje vene dovode krv iz tela u desnu pretkomoru." },
+            { "number": 2, "answer": "Plućna arterija", "marker": { "x": 20, "y": 140 }, "anchor": { "x": 70, "y": 95 },
+              "explanation": "Plućna arterija odvodi krv iz desne komore u pluća." },
+            { "number": 3, "answer": "Desna pretkomora", "marker": { "x": 20, "y": 200 }, "anchor": { "x": 115, "y": 215 },
+              "explanation": "Desna pretkomora prima krv iz tela." },
+            { "number": 4, "answer": "Srčani zalisci", "marker": { "x": 20, "y": 262 }, "anchor": { "x": 122, "y": 262 },
+              "explanation": "Zalisci sprečavaju vraćanje krvi unazad." },
+            { "number": 5, "answer": "Desna komora", "marker": { "x": 20, "y": 400 }, "anchor": { "x": 135, "y": 320 },
+              "explanation": "Desna komora potiskuje krv prema plućima." },
+            { "number": 6, "answer": "Aorta", "marker": { "x": 400, "y": 40 }, "anchor": { "x": 280, "y": 48 },
+              "explanation": "Aorta je najveća arterija; odvodi krv iz leve komore u telo." },
+            { "number": 7, "answer": "Plućne vene", "marker": { "x": 400, "y": 290 }, "anchor": { "x": 375, "y": 244 },
+              "explanation": "Plućne vene dovode krv iz pluća u levu pretkomoru." },
+            { "number": 8, "answer": "Leva pretkomora", "marker": { "x": 400, "y": 338 }, "anchor": { "x": 300, "y": 215 },
+              "explanation": "Leva pretkomora prima krv iz pluća." },
+            { "number": 9, "answer": "Leva komora", "marker": { "x": 400, "y": 400 }, "anchor": { "x": 275, "y": 350 },
+              "explanation": "Leva komora potiskuje krv prema celom telu." }
+          ],
+          "showSolution": true,
+          "text": { "placeholder": "Izaberi naziv" }
+        }
+      ]
+    }
+  ]
+}

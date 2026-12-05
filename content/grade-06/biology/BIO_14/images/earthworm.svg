@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Kišna glista: leđni i trbušni krvni sud povezani bočnim krvnim sudovima i bočnim srcima</title>
+  <defs><path id="loop" d="M40,112 L540,112 C556,112 556,168 540,168 L40,168 C24,168 24,112 40,112 Z"/></defs>
+  <style>
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.2s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(1.25, 1.1); } }
+    .lbl { font-size: 17px; font-weight: 700; fill: #2b2b2b; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none; } .pulse { animation: none; } }
+  </style>
+  <path d="M30,140 C30,100 60,92 100,92 L520,92 C560,92 584,112 584,140 C584,168 560,188 520,188 L100,188 C60,188 30,180 30,140 Z" fill="#f0b8b0" stroke="#b06a62" stroke-width="3"/>
+  <g stroke="#d99a92" stroke-width="1.5" fill="none"><path d="M56,96 L56,184" /><path d="M78,96 L78,184" /><path d="M100,96 L100,184" /><path d="M122,96 L122,184" /><path d="M144,96 L144,184" /><path d="M166,96 L166,184" /><path d="M188,96 L188,184" /><path d="M210,96 L210,184" /><path d="M232,96 L232,184" /><path d="M254,96 L254,184" /><path d="M276,96 L276,184" /><path d="M298,96 L298,184" /><path d="M320,96 L320,184" /><path d="M342,96 L342,184" /><path d="M364,96 L364,184" /><path d="M386,96 L386,184" /><path d="M408,96 L408,184" /><path d="M430,96 L430,184" /><path d="M452,96 L452,184" /><path d="M474,96 L474,184" /><path d="M496,96 L496,184" /><path d="M518,96 L518,184" /><path d="M540,96 L540,184" /></g>
+  <g id="lateral-vessels"><g stroke="#c0393f" stroke-width="3" fill="none"><path d="M90,112 L90,168"/><path d="M160,112 L160,168"/><path d="M230,112 L230,168"/><path d="M300,112 L300,168"/><path d="M370,112 L370,168"/></g>
+    <text class="lbl" x="230" y="246" text-anchor="middle">bočni krvni sudovi</text><path d="M230,228 L230,172" stroke="#555" stroke-width="1.5"/></g>
+  <g id="dorsal-vessel"><path d="M44,112 L548,112" stroke="#9a2a30" stroke-width="9" stroke-linecap="round"/><path d="M44,112 L548,112" stroke="#d4505a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M300,104 L312,112 L300,120" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text class="lbl" x="150" y="70">leđni krvni sud →</text><path d="M200,76 L200,106" stroke="#555" stroke-width="1.5"/></g>
+  <g id="ventral-vessel"><path d="M44,168 L548,168" stroke="#9a2a30" stroke-width="9" stroke-linecap="round"/><path d="M44,168 L548,168" stroke="#d4505a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M300,160 L288,168 L300,176" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text class="lbl" x="40" y="222">← trbušni krvni sud</text><path d="M110,206 L110,174" stroke="#555" stroke-width="1.5"/></g>
+  <g id="lateral-hearts"><g fill="#c0393f" stroke="#7d2328" stroke-width="2"><ellipse class="pulse" cx="420" cy="140" rx="9" ry="26" style="animation-delay:0s"/><ellipse class="pulse" cx="448" cy="140" rx="9" ry="26" style="animation-delay:0.15s"/><ellipse class="pulse" cx="476" cy="140" rx="9" ry="26" style="animation-delay:0.3s"/><ellipse class="pulse" cx="504" cy="140" rx="9" ry="26" style="animation-delay:0.45s"/><ellipse class="pulse" cx="532" cy="140" rx="9" ry="26" style="animation-delay:0.6s"/></g>
+    <text class="lbl" x="476" y="64" text-anchor="middle">bočna srca</text><path d="M476,70 L476,110" stroke="#555" stroke-width="1.5"/></g>
+  <text x="584" y="214" font-size="14" font-weight="700" fill="#7a3f39" text-anchor="end">glava →</text>
+  <g class="moving" fill="#ffe1e3" stroke="#7d2328" stroke-width="1.5">
+    <circle r="4.5"><animateMotion dur="7s" begin="-0s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle><circle r="4.5"><animateMotion dur="7s" begin="-1.4s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle><circle r="4.5"><animateMotion dur="7s" begin="-2.8s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle><circle r="4.5"><animateMotion dur="7s" begin="-4.2s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle><circle r="4.5"><animateMotion dur="7s" begin="-5.6s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle>
+  </g>
+</svg>

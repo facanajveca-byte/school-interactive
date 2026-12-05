@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Levo: zatvoren transportni sistem, krv ostaje u krvnim sudovima. Desno: otvoren transportni sistem, telesna tečnost izlazi iz suda i obliva organe.</title>
+  <defs>
+    <path id="closed-loop" d="M60,90 L250,90 L250,210 L60,210 Z"/>
+    <path id="open-out" d="M560,90 L410,90 C380,100 380,140 400,160 C430,190 520,200 560,180"/>
+  </defs>
+  <style>.lbl { font-size: 18px; font-weight: 800; fill: #2b2b2b; } .sub { font-size: 14px; fill: #555; } @media (prefers-reduced-motion: reduce) { .moving { display: none; } .pulse { animation: none; } }</style>
+  <g id="closed">
+    <rect x="10" y="10" width="300" height="280" rx="16" fill="#fff7f5" stroke="#e0c4bf"/>
+    <text class="lbl" x="160" y="40" text-anchor="middle">Zatvoren sistem</text>
+    <ellipse cx="155" cy="150" rx="62" ry="34" fill="#efd9a7" stroke="#b48a35" stroke-width="2"/>
+    <text x="155" y="156" text-anchor="middle" font-size="14" fill="#7a5a1d" font-weight="700">organ</text>
+    <path d="M60,90 L250,90 L250,210 L60,210 Z" fill="none" stroke="#9a2a30" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M60,90 L250,90 L250,210 L60,210 Z" fill="none" stroke="#d4505a" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M110,90 C120,130 190,130 200,90 M110,210 C120,170 190,170 200,210" fill="none" stroke="#d4505a" stroke-width="3"/>
+    <ellipse cx="60" cy="150" rx="20" ry="28" fill="#c0393f" stroke="#7d2328" stroke-width="2"/>
+    <text class="sub" x="160" y="250" text-anchor="middle">krv ostaje u krvnim sudovima</text>
+    <text class="sub" x="160" y="270" text-anchor="middle">čovek, kišna glista</text>
+    <g class="moving" fill="#ffe1e3" stroke="#7d2328" stroke-width="1.5">
+      <circle r="4.5"><animateMotion dur="5s" begin="-0s" repeatCount="indefinite"><mpath href="#closed-loop"/></animateMotion></circle><circle r="4.5"><animateMotion dur="5s" begin="-1s" repeatCount="indefinite"><mpath href="#closed-loop"/></animateMotion></circle><circle r="4.5"><animateMotion dur="5s" begin="-2s" repeatCount="indefinite"><mpath href="#closed-loop"/></animateMotion></circle><circle r="4.5"><animateMotion dur="5s" begin="-3s" repeatCount="indefinite"><mpath href="#closed-loop"/></animateMotion></circle><circle r="4.5"><animateMotion dur="5s" begin="-4s" repeatCount="indefinite"><mpath href="#closed-loop"/></animateMotion></circle>
+    </g>
+  </g>
+  <g id="open">
+    <rect x="330" y="10" width="300" height="280" rx="16" fill="#f6faea" stroke="#cfdcb0"/>
+    <text class="lbl" x="480" y="40" text-anchor="middle">Otvoren sistem</text>
+    <path d="M350,70 L610,70 L610,220 L350,220 Z" fill="#e3efc0" stroke="none"/>
+    <ellipse cx="490" cy="150" rx="62" ry="34" fill="#efd9a7" stroke="#b48a35" stroke-width="2"/>
+    <text x="490" y="156" text-anchor="middle" font-size="14" fill="#7a5a1d" font-weight="700">organ</text>
+    <path d="M600,90 L410,90" stroke="#4d8a35" stroke-width="12" stroke-linecap="round"/>
+    <path d="M600,90 L410,90" stroke="#8cc26b" stroke-width="7" stroke-linecap="round"/>
+    <text class="sub" x="480" y="250" text-anchor="middle">telesna tečnost izlazi iz suda i obliva organe</text>
+    <text class="sub" x="480" y="270" text-anchor="middle">insekti</text>
+    <g class="moving" fill="#9ccc65" stroke="#4d8a35" stroke-width="1.5">
+      <circle r="4.5"><animateMotion dur="5s" begin="-0s" repeatCount="indefinite"><mpath href="#open-out"/></animateMotion></circle><circle r="4.5"><animateMotion dur="5s" begin="-1s" repeatCount="indefinite"><mpath href="#open-out"/></animateMotion></circle><circle r="4.5"><animateMotion dur="5s" begin="-2s" repeatCount="indefinite"><mpath href="#open-out"/></animateMotion></circle><circle r="4.5"><animateMotion dur="5s" begin="-3s" repeatCount="indefinite"><mpath href="#open-out"/></animateMotion></circle><circle r="4.5"><animateMotion dur="5s" begin="-4s" repeatCount="indefinite"><mpath href="#open-out"/></animateMotion></circle>
+    </g>
+  </g>
+</svg>

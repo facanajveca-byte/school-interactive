@@ -19,7 +19,7 @@ async function waitFor(fn, timeout = 4000) {
   }
 }
 
-async function open(id, ready = '.card .actions, .card .mc-nav, .card .sim-controls, .card .dg-views') {
+async function open(id, ready = '.card .actions, .card .mc-nav, .card .sim-controls, .card .dg-views, .card .md-tabs') {
   document.querySelector('iframe')?.remove();
   const frame = document.createElement('iframe');
   frame.src = new URL(`exercise.html?theme=light&id=${id}`, BASE).href;
@@ -69,6 +69,7 @@ function render() {
 
 const B12 = 'grade-06/biology/BIO_12';
 const B13 = 'grade-06/biology/BIO_13';
+const B14 = 'grade-06/biology/BIO_14';
 
 // ---------------------------------------------------------------- image labeling
 async function labelingFillsAndScores(id, answers, wrongIndex, expectedScoreText) {
@@ -230,8 +231,8 @@ await test('BIO_13_03 matching: tap item then category, many-to-one, 10/10', asy
   expect(lungsCount === '2', 'two animals share "Pluća"');
   p.click(checkBtn);
   expect(p.text('.result .score') === 'Rezultat: 10/10', p.text('.result .score'));
-  p.click(p.$('.actions .btn-secondary'));
-  expect(p.$$('.mt-chip.is-empty').length === 10 && !p.$('.mt-row.is-correct'), 'retry clears everything');
+  p.click(p.$$('.actions .btn-secondary')[1]); // Započni ispočetka
+  expect(p.$$('.mt-chip.is-empty').length === 10 && !p.$('.mt-row.is-correct'), 'restart clears everything');
 });
 
 await test('BIO_13_03 matching: dropdown path, wrong answer explained', async () => {
@@ -375,11 +376,198 @@ await test('BIO_13_06 venn: click-to-place and drag-and-drop hit exact regions',
   expect(p.$$('.venn-tray .venn-chip').length === 2 && p.$('.result').hidden, 'restart returns cards to the tray');
 });
 
+// ---------------------------------------------------------------- BIO_14: modes, explorer, svg-states
+const byText = (elements, label) => {
+  const found = elements.find((el) => el.textContent.trim() === label);
+  expect(found, `no element with text "${label}"`);
+  return found;
+};
+const tab = (p, label) => byText(p.$$('.md-tabs .seg'), label);
+const visiblePanel = (p) => p.$$('.md-panel').find((panel) => !panel.hidden);
+const svgClick = (p, el) => el.dispatchEvent(new p.win.MouseEvent('click', { bubbles: true }));
+
+await test('BIO_14_01 explorer: hotspot buttons and drawing clicks explain blood parts', async () => {
+  const p = await open(`${B14}/blood-composition`);
+  await waitFor(() => p.$('.xp-svg') && p.$$('.xp-hotspot').length === 4);
+  expect(tab(p, 'Učenje').getAttribute('aria-pressed') === 'true', 'Učenje is the first mode');
+  p.click(byText(p.$$('.xp-hotspot'), 'Eritrociti – crvena krvna zrnca'));
+  expect(p.text('.xp-info h3') === 'Eritrociti – crvena krvna zrnca' && p.text('.xp-info').includes('hemoglobin'), 'erythrocyte info');
+  expect(p.$('.xp-svg').classList.contains('has-active') && p.$$('.xp-svg .is-active').length === 2, 'layer and cell highlighted');
+  svgClick(p, p.$('.xp-svg [data-source-id="wbc-cell"] circle'));
+  expect(p.text('.xp-info h3') === 'Leukociti – bela krvna zrnca', 'clicking the drawing selects leukocytes');
+  expect(byText(p.$$('.xp-hotspot'), 'Leukociti – bela krvna zrnca').getAttribute('aria-pressed') === 'true', 'button state follows');
+  expect(p.text('.xp-cards').includes('Termoregulacija') && p.text('.xp-cards').includes('Limfa'), 'function and lymph cards');
+});
+
+const BLOOD = {
+  'Sadrže hemoglobin': 'Eritrociti',
+  'Prenose kiseonik': 'Eritrociti',
+  'Nemaju jedro kada su zreli': 'Eritrociti',
+  'Odbrana organizma': 'Leukociti',
+  'Zgrušavanje krvi': 'Trombociti',
+  'Tečni deo krvi': 'Krvna plazma',
+  'Zaustavljanje krvarenja': 'Trombociti',
+  'Učestvuju u imunitetu': 'Leukociti',
+};
+
+await test('BIO_14_01 matching: drag, tap, retry keeps correct, solution, restart', async () => {
+  const p = await open(`${B14}/blood-composition`);
+  p.click(tab(p, 'Vežbanje'));
+  await waitFor(() => p.$$('.mt-item').length === 8);
+  const item = (label) => p.$$('.mt-item').find((b) => b.querySelector('.mt-item-label').textContent === label);
+  const category = (label) => p.$$('.mt-category').find((b) => b.firstChild.textContent === label);
+
+  // Drag the first characteristic onto its category.
+  const source = item('Tečni deo krvi');
+  const from = source.getBoundingClientRect();
+  const to = category('Krvna plazma').getBoundingClientRect();
+  p.pointer(source, 'pointerdown', from.x + 20, from.y + 10);
+  p.pointer(source, 'pointermove', from.x + 40, from.y + 30);
+  p.pointer(source, 'pointermove', to.x + 30, to.y + 10);
+  p.pointer(source, 'pointerup', to.x + 30, to.y + 10);
+  expect(p.$$('.mt-chip:not(.is-empty)').length === 1, 'drag assigned one item');
+  expect(p.text('.mt-progress, .mt-progress-text').includes('1/8') || p.text('.card').includes('Povezano: 1/8'), 'progress 1/8');
+
+  // Tap the rest; one deliberate mistake.
+  for (const [label, answer] of Object.entries(BLOOD)) {
+    if (label === 'Tečni deo krvi') continue;
+    p.click(item(label));
+    p.click(category(label === 'Zgrušavanje krvi' ? 'Leukociti' : answer));
+  }
+  const check = p.$$('.md-panel:not([hidden]) .actions .btn-primary')[0];
+  p.click(check);
+  expect(p.text('.result .score') === 'Rezultat: 7/8', p.text('.result .score'));
+  expect(p.$('.mt-row.is-wrong .mt-feedback').textContent.includes('Tačno je: Trombociti'), 'wrong answer explained');
+  expect(p.$('.mt-row.is-wrong .mt-status').textContent.trim() !== '', 'wrong mark is not only a colour');
+
+  const retry = p.$$('.actions .btn-primary')[1];
+  expect(!retry.hidden, 'Pokušaj ponovo is offered');
+  p.click(retry);
+  expect(p.$$('.mt-chip.is-empty').length === 1 && !p.$('.mt-row.is-wrong'), 'retry keeps the 7 correct links');
+
+  p.click(byText(p.$$('.actions .btn-secondary'), 'Prikaži rešenje'));
+  expect(p.$$('.mt-row.is-correct').length === 8, 'solution shows all 8 correct');
+  p.click(byText(p.$$('.actions .btn-secondary'), 'Započni ispočetka'));
+  expect(p.$$('.mt-chip.is-empty').length === 8 && p.$('.result').hidden, 'restart clears all');
+
+  p.click(tab(p, 'Učenje'));
+  expect(p.$$('.md-panel').length === 2 && visiblePanel(p).querySelector('.xp-svg'), 'switching back keeps the learning panel');
+});
+
+await test('BIO_14_02 vessels: capillary scene, exchange directions, ordering solution', async () => {
+  const p = await open(`${B14}/blood-vessels`);
+  await waitFor(() => p.$('.xp-svg') && p.$$('.xp-scenes .seg').length === 2);
+  p.click(byText(p.$$('.xp-hotspot'), 'Vene'));
+  expect(p.text('.xp-info').includes('Dovode krv u srce'), 'vein info');
+  expect(p.text('.xp-cards').includes('Plućna arterija prenosi krv siromašnu kiseonikom'), 'artery/vein rule card');
+  p.click(byText(p.$$('.xp-scenes .seg'), 'Uvećani kapilar'));
+  await waitFor(() => p.$('.xp-svg [data-source-id="carbon-dioxide"]'));
+  p.click(byText(p.$$('.xp-hotspot'), 'Ugljen-dioksid: ćelije → krv'));
+  expect(p.text('.xp-info h3') === 'Ugljen-dioksid: ćelije → krv', 'CO2 info');
+  // CO2 arrow points down (from the cells above into the capillary).
+  const d = p.$('.xp-svg [data-source-id="carbon-dioxide"] path').getAttribute('d');
+  const ys = d.match(/-?\d+(\.\d+)?/g).map(Number).filter((_, i) => i % 2 === 1);
+  expect(ys[1] > ys[0], 'CO2 arrow goes from cells down into the blood');
+
+  p.click(tab(p, 'Vežbanje'));
+  await waitFor(() => p.$$('.ord-item').length === 5 && p.$$('.mt-item').length === 6);
+  const ordering = p.$$('.md-part')[1 + 1]; // learn panel has 1 part, practice: matching, ordering
+  expect(ordering.querySelector('.ord-list'), 'ordering is the second practice part');
+  p.click(byText([...ordering.querySelectorAll('.actions .btn-secondary')], 'Prikaži rešenje'));
+  const labels = [...ordering.querySelectorAll('.ord-label')].map((l) => l.textContent);
+  expect(labels.join() === 'Srce,Arterije,Kapilari,Vene,Srce', labels.join());
+  expect(ordering.querySelectorAll('.ord-item.is-correct').length === 5, 'all positions correct');
+});
+
+await test('BIO_14_03 heart simulation: phases, next, restart, auto and pause', async () => {
+  const p = await open(`${B14}/heart-anatomy`);
+  p.click(tab(p, 'Rad srca'));
+  await waitFor(() => p.$('.ss-svg') && p.$$('.sim-state').length === 3);
+  const state = () => p.$('.ss-svg').dataset.state;
+  const button = (label) => byText(p.$$('.sim-controls .btn'), label);
+  expect(state() === 'filling', 'starts with filling');
+  expect(p.win.getComputedStyle(p.$('.ss-svg .arrows-filling')).opacity === '1', 'filling arrows visible');
+  p.click(button('Sledeća faza'));
+  expect(state() === 'atria' && p.text('.sim-description').startsWith('Pretkomore se grče'), 'next goes to atria');
+  p.click(p.$$('.sim-state')[2]);
+  expect(state() === 'ventricles' && p.text('.sim-info').includes('Grče se'), 'ventricles contract');
+  expect(p.win.getComputedStyle(p.$('.ss-svg .av-closed')).display !== 'none'
+    && p.win.getComputedStyle(p.$('.ss-svg .av-open')).display === 'none', 'AV valves close when ventricles contract');
+  p.click(button('Ponovi'));
+  expect(state() === 'filling', 'restart returns to filling');
+  p.click(button('Pokreni'));
+  await waitFor(() => state() === 'atria', 8000);
+  p.click(button('Pauziraj'));
+  const paused = state();
+  await sleep(3500);
+  expect(state() === paused && p.$('.ss-svg').classList.contains('is-paused'), 'pause holds the phase');
+});
+
+await test('BIO_14_03 heart practice: chambers 4/4, questions 5/5, advanced solution', async () => {
+  const p = await open(`${B14}/heart-anatomy`);
+  p.click(tab(p, 'Vežbanje'));
+  await waitFor(() => p.$$('.il-row select').length === 4 && p.$('.qs-question'));
+  const selects = p.$$('.il-row select');
+  expect(selects[0].options[0].textContent === 'Izaberi deo srca', 'placeholder');
+  ['Desna pretkomora', 'Desna komora', 'Leva pretkomora', 'Leva komora'].forEach((v, i) => p.choose(selects[i], v));
+  p.click(p.$('.il-panel .btn-primary'));
+  expect(p.text('.il-panel .result .score') === 'Rezultat: 4/4', p.text('.il-panel .result .score'));
+  [1, 0, 1, 1, 1].forEach((answer, i) => {
+    const input = p.$$('.qs-question')[i].querySelectorAll('input')[answer];
+    input.checked = true;
+    input.dispatchEvent(new p.win.Event('change', { bubbles: true }));
+  });
+  p.click(p.$('.qs .btn-primary'));
+  expect(p.text('.qs .result .score') === 'Rezultat: 5/5', p.text('.qs .result .score'));
+
+  p.click(tab(p, 'Za peticu'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.il-row select').length === 9);
+  const panel = visiblePanel(p);
+  const solution = byText([...panel.querySelectorAll('.il-panel .btn-secondary')], 'Prikaži rešenje');
+  p.click(solution);
+  const advanced = [...panel.querySelectorAll('.il-row select')];
+  expect(advanced.every((s) => s.value && s.disabled) && advanced[0].value === 'Šuplje vene', 'solution fills all 9');
+  p.click(byText([...panel.querySelectorAll('.il-panel .btn-secondary')], 'Pokušaj ponovo'));
+  expect(advanced.every((s) => s.value === '' && !s.disabled) && !solution.hidden, 'retry clears the solution');
+});
+
+await test('BIO_14_05 animals: heart facts, scenes, many-to-one matching 9/9', async () => {
+  const p = await open(`${B14}/animal-circulation`);
+  await waitFor(() => p.$$('.xp-hotspot').length === 5);
+  p.click(byText(p.$$('.xp-hotspot'), 'Žaba'));
+  expect(p.text('.xp-facts').includes('Pretkomore2') && p.text('.xp-facts').includes('Komore1')
+    && p.text('.xp-facts').includes('Ukupno delova3'), `frog facts: ${p.text('.xp-facts')}`);
+  p.click(tab(p, 'Druge životinje'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.xp-scenes .seg').length === 4);
+  const others = visiblePanel(p);
+  for (const [scene, count] of [['Insekt', 3], ['Hidra', 4], ['Sunđer', 3], ['Kišna glista', 4]]) {
+    p.click(byText([...others.querySelectorAll('.xp-scenes .seg')], scene));
+    await waitFor(() => others.querySelectorAll('.xp-hotspot').length === count && others.querySelector('.xp-svg'));
+  }
+  expect(others.querySelector('.xp-info').textContent.includes('Bočna srca pulsiraju'), 'earthworm intro');
+
+  p.click(tab(p, 'Vežbanje'));
+  await waitFor(() => p.$$('.mt-item').length === 9);
+  const ANSWERS = {
+    Riba: 'Jedna pretkomora i jedna komora', Žaba: 'Dve pretkomore i jedna komora',
+    Krokodil: 'Dve pretkomore i dve komore', Ptica: 'Dve pretkomore i dve komore', Sisar: 'Dve pretkomore i dve komore',
+    'Kišna glista': 'Leđni i trbušni sud, bočna srca', Insekt: 'Leđni sud i hemolimfa',
+    Hidra: 'Nema poseban transportni sistem', Sunđer: 'Nema poseban transportni sistem',
+  };
+  for (const row of p.$$('.mt-row')) {
+    const select = row.querySelector('select');
+    const answer = ANSWERS[row.querySelector('.mt-select-label').textContent];
+    p.choose(select, [...select.options].find((o) => o.textContent === answer).value);
+  }
+  p.click(p.$$('.md-panel:not([hidden]) .actions .btn-primary')[0]);
+  expect(p.text('.result .score') === 'Rezultat: 9/9', p.text('.result .score'));
+});
+
 // ---------------------------------------------------------------- content-wide checks
 await test('All catalog exercises load; no Cyrillic in content', async () => {
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
   const ids = catalog.lessons.flatMap((l) => l.exercises.map((e) => e.id));
-  expect(ids.length >= 9, 'catalog lists BIO_12 and BIO_13');
+  expect(ids.length >= 13, 'catalog lists BIO_12, BIO_13 and BIO_14');
   for (const id of ids) {
     const raw = await (await fetch(new URL(`content/${id}.json`, BASE))).text();
     expect(!/[Ѐ-ӿ]/.test(raw), `Cyrillic text in ${id}`);

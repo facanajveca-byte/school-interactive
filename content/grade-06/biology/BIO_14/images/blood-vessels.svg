@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Kružni tok krvi: srce, aorta i arterija, mreža kapilara uz ćelije tkiva i vena koja vraća krv u srce</title>
+  <defs>
+    <linearGradient id="capillary-blood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cf4b54"/>
+      <stop offset="0.5" stop-color="#9a6b9e"/>
+      <stop offset="1" stop-color="#4f78c4"/>
+    </linearGradient>
+    <path id="path-artery" d="M200,80 L338,80 L338,178"/>
+    <path id="path-capillary" d="M338,178 C300,215 300,262 338,298"/>
+    <path id="path-vein" d="M338,300 L338,362 L106,362 L106,122"/>
+  </defs>
+  <style>
+    .particle { opacity: .95; }
+    .label { font-size: 19px; font-weight: 700; fill: #2b2b2b; }
+    .small { font-size: 14px; font-weight: 600; }
+    @media (prefers-reduced-motion: reduce) { .particle { display: none; } }
+  </style>
+
+  <!-- Vein: from the capillaries back to the heart -->
+  <g id="vein">
+    <path d="M338,300 L338,362 L106,362 L106,118" fill="none" stroke="#2f5597" stroke-width="30" stroke-linejoin="round"/>
+    <path d="M338,300 L338,362 L106,362 L106,118" fill="none" stroke="#5b82c9" stroke-width="24" stroke-linejoin="round"/>
+    <path d="M230,354 L214,362 L230,370 M98,250 L106,234 L114,250" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="label" x="22" y="250">Vena</text>
+  </g>
+
+  <!-- Artery: the part right after the heart is the aorta -->
+  <g id="artery">
+    <path d="M262,80 L338,80 L338,182" fill="none" stroke="#9a2a30" stroke-width="30" stroke-linejoin="round"/>
+    <path d="M262,80 L338,80 L338,182" fill="none" stroke="#d4505a" stroke-width="24" stroke-linejoin="round"/>
+    <path d="M330,124 L338,140 L346,124" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="label" x="362" y="126">Arterija</text>
+  </g>
+  <g id="aorta">
+    <path d="M186,80 L266,80" fill="none" stroke="#9a2a30" stroke-width="38"/>
+    <path d="M186,80 L266,80" fill="none" stroke="#d4505a" stroke-width="32"/>
+    <path d="M224,72 L238,80 L224,88" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="label" x="206" y="44">Aorta</text>
+  </g>
+
+  <!-- Capillary network -->
+  <g id="capillaries">
+    <g fill="none" stroke="url(#capillary-blood)" stroke-width="6" stroke-linecap="round">
+      <path d="M338,178 C266,210 266,268 338,300"/>
+      <path d="M338,178 C300,215 300,262 338,300"/>
+      <path d="M338,178 L338,300"/>
+      <path d="M338,178 C376,215 376,262 338,300"/>
+      <path d="M338,178 C410,210 410,268 338,300"/>
+      <path d="M300,214 L376,214 M296,264 L380,264" stroke-width="3"/>
+    </g>
+    <text class="label" x="228" y="246" text-anchor="end">Kapilari</text>
+  </g>
+
+  <!-- Tissue cells next to the capillaries -->
+  <g id="cells">
+    <g fill="#a9c79a" stroke="#6d9460" stroke-width="2.5">
+      <ellipse cx="478" cy="196" rx="34" ry="22"/>
+      <ellipse cx="500" cy="244" rx="34" ry="22"/>
+      <ellipse cx="478" cy="292" rx="34" ry="22"/>
+    </g>
+    <g fill="#5f7f52"><circle cx="482" cy="196" r="6"/><circle cx="504" cy="244" r="6"/><circle cx="482" cy="292" r="6"/></g>
+    <text class="label" x="490" y="342" text-anchor="middle">Ćelije</text>
+  </g>
+
+  <!-- Exchange between blood in the capillaries and the cells -->
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M412,220 L438,220 M430,212 L438,220 L430,228" stroke="#1f8f83"/>
+    <path d="M440,268 L414,268 M422,260 L414,268 L422,276" stroke="#7b5ea7"/>
+  </g>
+  <text class="small" x="402" y="208" fill="#1f8f83" text-anchor="end">O₂</text>
+  <text class="small" x="402" y="290" fill="#7b5ea7" text-anchor="end">CO₂</text>
+
+  <!-- Heart -->
+  <g id="heart">
+    <rect x="40" y="40" width="150" height="82" rx="20" fill="#b0464e" stroke="#7d2a30" stroke-width="3"/>
+    <text x="115" y="90" text-anchor="middle" font-size="26" font-weight="800" fill="#ffffff">Srce</text>
+  </g>
+
+  <!-- Moving blood particles -->
+  <g class="particle">
+    <circle r="5" fill="#ffd9dc" stroke="#9a2a30" stroke-width="1.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#path-artery"/></animateMotion></circle>
+    <circle r="5" fill="#ffd9dc" stroke="#9a2a30" stroke-width="1.5"><animateMotion dur="2.4s" begin="-0.8s" repeatCount="indefinite"><mpath href="#path-artery"/></animateMotion></circle>
+    <circle r="5" fill="#ffd9dc" stroke="#9a2a30" stroke-width="1.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#path-artery"/></animateMotion></circle>
+    <circle r="4.5" fill="#ffffff" stroke="#6d5a8f" stroke-width="1.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#path-capillary"/></animateMotion></circle>
+    <circle r="4.5" fill="#ffffff" stroke="#6d5a8f" stroke-width="1.5"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite"><mpath href="#path-capillary"/></animateMotion></circle>
+    <circle r="5" fill="#dde6fa" stroke="#2f5597" stroke-width="1.5"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#path-vein"/></animateMotion></circle>
+    <circle r="5" fill="#dde6fa" stroke="#2f5597" stroke-width="1.5"><animateMotion dur="3.6s" begin="-1.2s" repeatCount="indefinite"><mpath href="#path-vein"/></animateMotion></circle>
+    <circle r="5" fill="#dde6fa" stroke="#2f5597" stroke-width="1.5"><animateMotion dur="3.6s" begin="-2.4s" repeatCount="indefinite"><mpath href="#path-vein"/></animateMotion></circle>
+  </g>
+</svg>

@@ -51,6 +51,30 @@
           "title": "Vežba 7 – Provera znanja"
         }
       ]
+    },
+    {
+      "grade": "6. razred",
+      "subject": "Biologija",
+      "code": "BIO_14",
+      "title": "Transportni sistem kod čoveka i životinja",
+      "exercises": [
+        {
+          "id": "grade-06/biology/BIO_14/blood-composition",
+          "title": "Vežba 1 – Sastav krvi"
+        },
+        {
+          "id": "grade-06/biology/BIO_14/blood-vessels",
+          "title": "Vežba 2 – Krvni sudovi"
+        },
+        {
+          "id": "grade-06/biology/BIO_14/heart-anatomy",
+          "title": "Vežba 3 – Građa i rad srca"
+        },
+        {
+          "id": "grade-06/biology/BIO_14/animal-circulation",
+          "title": "Vežba 5 – Transportni sistem kod životinja"
+        }
+      ]
     }
   ]
 }

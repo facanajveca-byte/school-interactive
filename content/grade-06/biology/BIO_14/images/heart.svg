@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" role="img" aria-labelledby="title">
+  <title id="title">Presek srca čoveka spreda: desna strana srca je na levoj strani slike. Plavo je krv siromašna kiseonikom, crveno krv bogata kiseonikom.</title>
+  <defs>
+    <marker id="head-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#1d3f87"/></marker>
+    <marker id="head-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7a1820"/></marker>
+  </defs>
+  <style>
+    .chamber { transform-box: fill-box; transform-origin: center; transition: transform .45s ease-in-out; }
+    .wall { transform-box: fill-box; transform-origin: center; transition: transform .45s ease-in-out; }
+    svg[data-state="atria"] .atrium { transform: scale(.84); }
+    svg[data-state="ventricles"] .ventricle { transform: scale(.86); }
+    svg[data-state="ventricles"] .wall { transform: scale(.975); }
+    .av-closed, .sl-open { display: none; }
+    svg[data-state="ventricles"] .av-open, svg[data-state="ventricles"] .sl-closed { display: none; }
+    svg[data-state="ventricles"] .av-closed, svg[data-state="ventricles"] .sl-open { display: inline; }
+    .phase-arrows { opacity: 0; transition: opacity .35s; }
+    svg[data-state="filling"] .arrows-filling,
+    svg[data-state="atria"] .arrows-atria,
+    svg[data-state="ventricles"] .arrows-ventricles { opacity: 1; }
+    .flow { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 12 9; animation: flow .9s linear infinite; }
+    .flow-halo { fill: none; stroke: #ffffff; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+    @keyframes flow { to { stroke-dashoffset: -21; } }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none; } .chamber, .wall { transition: none; } }
+  </style>
+
+  <!-- Right pulmonary artery branch (passes behind the superior vena cava) -->
+  <g id="pulmonary-artery-back">
+    <path d="M183,104 C160,94 110,90 30,96" fill="none" stroke="#2f5597" stroke-width="30" stroke-linecap="round"/>
+    <path d="M183,104 C160,94 110,90 30,96" fill="none" stroke="#5b82c9" stroke-width="24" stroke-linecap="round"/>
+  </g>
+
+  <!-- Heart muscle -->
+  <path id="wall" class="wall" d="M210,140 C160,128 70,130 55,200 C42,265 80,335 140,395 C170,422 195,440 215,448 C245,430 320,370 350,300 C372,240 365,150 300,135 C270,128 240,132 210,140 Z"
+        fill="#e39a96" stroke="#a2484c" stroke-width="3"/>
+
+  <!-- Venae cavae -->
+  <g id="venae-cavae">
+    <path d="M118,16 L118,178" fill="none" stroke="#2f5597" stroke-width="36" stroke-linecap="round"/>
+    <path d="M118,16 L118,178" fill="none" stroke="#5b82c9" stroke-width="30" stroke-linecap="round"/>
+    <path d="M22,340 C38,305 55,272 82,236" fill="none" stroke="#2f5597" stroke-width="36" stroke-linecap="round"/>
+    <path d="M22,340 C38,305 55,272 82,236" fill="none" stroke="#5b82c9" stroke-width="30" stroke-linecap="round"/>
+  </g>
+
+  <!-- Aorta with its arch and three branches -->
+  <g id="aorta">
+    <path d="M262,70 L260,24 M288,60 L290,16 M313,66 L320,24" fill="none" stroke="#9a2a30" stroke-width="15" stroke-linecap="round"/>
+    <path d="M262,70 L260,24 M288,60 L290,16 M313,66 L320,24" fill="none" stroke="#d4505a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M228,170 L228,110 C228,40 334,30 336,104 L336,190" fill="none" stroke="#9a2a30" stroke-width="38" stroke-linecap="round"/>
+    <path d="M228,170 L228,110 C228,40 334,30 336,104 L336,190" fill="none" stroke="#d4505a" stroke-width="32" stroke-linecap="round"/>
+  </g>
+
+  <!-- Pulmonary trunk and left branch (in front of the descending aorta) -->
+  <g id="pulmonary-artery">
+    <path d="M183,170 L183,104 C214,92 290,110 398,122" fill="none" stroke="#2f5597" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M183,170 L183,104 C214,92 290,110 398,122" fill="none" stroke="#5b82c9" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Pulmonary veins -->
+  <g id="pulmonary-veins">
+    <path d="M410,178 L332,196 M410,244 L336,234" fill="none" stroke="#9a2a30" stroke-width="26" stroke-linecap="round"/>
+    <path d="M410,178 L332,196 M410,244 L336,234" fill="none" stroke="#d4505a" stroke-width="20" stroke-linecap="round"/>
+  </g>
+
+  <!-- Chambers (cavities) and outflow tracts -->
+  <path id="ra" class="chamber atrium" d="M70,205 C70,175 95,162 125,164 C150,166 162,178 162,200 L162,250 L76,250 C71,235 70,220 70,205 Z" fill="#5b82c9" stroke="#2f5597" stroke-width="2"/>
+  <path id="la" class="chamber atrium" d="M258,200 C258,178 272,166 298,166 C325,168 342,180 344,205 C345,222 342,238 338,250 L258,250 Z" fill="#d4505a" stroke="#9a2a30" stroke-width="2"/>
+  <path id="rv" class="chamber ventricle" d="M80,268 L198,268 L198,375 C185,395 165,398 145,382 C110,352 88,310 80,268 Z" fill="#5b82c9" stroke="#2f5597" stroke-width="2"/>
+  <path id="lv" class="chamber ventricle" d="M222,268 L334,268 C332,310 312,360 278,400 C260,420 240,428 230,418 C222,400 220,380 220,350 Z" fill="#d4505a" stroke="#9a2a30" stroke-width="2"/>
+  <rect id="pa-outflow" x="169" y="146" width="28" height="126" rx="8" fill="#5b82c9"/>
+  <rect id="aorta-outflow" x="214" y="146" width="30" height="126" rx="8" fill="#d4505a"/>
+
+  <!-- Valves: atrioventricular (between atria and ventricles) and semilunar (at the arteries) -->
+  <g id="valves" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <g class="av-open"><path d="M92,252 L104,288 M152,252 L140,288 M272,252 L284,288 M326,252 L314,288"/></g>
+    <g class="av-closed"><path d="M90,258 L121,264 M154,258 L123,264 M270,258 L297,264 M328,258 L299,264"/></g>
+    <g class="sl-closed"><path d="M171,262 L183,248 M195,262 L183,248 M216,262 L229,248 M242,262 L229,248"/></g>
+    <g class="sl-open"><path d="M172,262 L173,232 M194,262 L193,232 M217,262 L218,232 M241,262 L240,232"/></g>
+  </g>
+
+  <!-- Phase 1: filling — blood flows from the veins into the atria and on into the ventricles -->
+  <g class="phase-arrows arrows-filling">
+    <path class="flow-halo" d="M118,50 L118,200"/><path class="flow" stroke="#1d3f87" marker-end="url(#head-blue)" d="M118,50 L118,200"/>
+    <path class="flow-halo" d="M30,326 L78,248"/><path class="flow" stroke="#1d3f87" marker-end="url(#head-blue)" d="M30,326 L78,248"/>
+    <path class="flow-halo" d="M120,222 L124,318"/><path class="flow" stroke="#1d3f87" marker-end="url(#head-blue)" d="M120,222 L124,318"/>
+    <path class="flow-halo" d="M404,186 L318,206"/><path class="flow" stroke="#7a1820" marker-end="url(#head-red)" d="M404,186 L318,206"/>
+    <path class="flow-halo" d="M300,222 L290,320"/><path class="flow" stroke="#7a1820" marker-end="url(#head-red)" d="M300,222 L290,320"/>
+  </g>
+  <!-- Phase 2: atria contract and push the rest of the blood into the ventricles -->
+  <g class="phase-arrows arrows-atria">
+    <path class="flow-halo" d="M118,205 L126,330"/><path class="flow" stroke="#1d3f87" marker-end="url(#head-blue)" d="M118,205 L126,330"/>
+    <path class="flow-halo" d="M300,205 L288,330"/><path class="flow" stroke="#7a1820" marker-end="url(#head-red)" d="M300,205 L288,330"/>
+  </g>
+  <!-- Phase 3: ventricles contract and push blood into the pulmonary artery and the aorta -->
+  <g class="phase-arrows arrows-ventricles">
+    <path class="flow-halo" d="M135,345 L180,290 L183,110 L60,100"/><path class="flow" stroke="#1d3f87" marker-end="url(#head-blue)" d="M135,345 L180,290 L183,110 L60,100"/>
+    <path class="flow-halo" d="M285,355 L232,292 L228,110 C228,60 300,46 326,80"/><path class="flow" stroke="#7a1820" marker-end="url(#head-red)" d="M285,355 L232,292 L228,110 C228,60 300,46 326,80"/>
+  </g>
+</svg>

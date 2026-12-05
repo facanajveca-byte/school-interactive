@@ -1,0 +1,240 @@
+{
+  "exerciseId": "BIO_14_05",
+  "type": "modes",
+  "subtitle": "BIO_14 · Transportni sistem kod čoveka i životinja",
+  "title": "Vežba 5 – Transportni sistem kod životinja",
+  "instructions": "Uporedi srca kičmenjaka, upoznaj kako se materije prenose kod drugih životinja, a zatim proveri znanje.",
+  "modes": [
+    {
+      "id": "hearts",
+      "label": "Srca",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Klikni na životinju da vidiš koliko delova ima njeno srce.",
+          "scenes": [
+            {
+              "id": "hearts",
+              "image": "images/animal-hearts.svg",
+              "alt": "Pojednostavljena srca pet životinja. Riba: jedna pretkomora i jedna komora. Žaba: dve pretkomore i jedna komora sa izmešanom krvi. Krokodil, ptica i sisar: dve pretkomore i dve komore.",
+              "intro": "P je pretkomora, a K je komora. Klikni na životinju.",
+              "hotspots": [
+                { "id": "fish", "target": "fish", "title": "Riba",
+                  "text": "Srce ribe ima dva dela. Kroz njega prolazi samo krv siromašna kiseonikom, koju srce šalje u škrge.",
+                  "facts": [{ "label": "Pretkomore", "value": "1" }, { "label": "Komore", "value": "1" }, { "label": "Ukupno delova", "value": "2" }] },
+                { "id": "frog", "target": "frog", "title": "Žaba",
+                  "text": "Srce žabe ima tri dela. U jednoj komori se delimično mešaju krv bogata kiseonikom i krv siromašna kiseonikom (ljubičasto na crtežu).",
+                  "facts": [{ "label": "Pretkomore", "value": "2" }, { "label": "Komore", "value": "1" }, { "label": "Ukupno delova", "value": "3" }] },
+                { "id": "crocodile", "target": "crocodile", "title": "Krokodil",
+                  "text": "Krokodil je gmizavac čije srce ima četiri dela, kao kod ptica i sisara.",
+                  "facts": [{ "label": "Pretkomore", "value": "2" }, { "label": "Komore", "value": "2" }, { "label": "Ukupno delova", "value": "4" }] },
+                { "id": "bird", "target": "bird", "title": "Ptica",
+                  "text": "Srce ptice ima četiri dela. Krv bogata kiseonikom i krv siromašna kiseonikom se ne mešaju.",
+                  "facts": [{ "label": "Pretkomore", "value": "2" }, { "label": "Komore", "value": "2" }, { "label": "Ukupno delova", "value": "4" }] },
+                { "id": "mammal", "target": "mammal", "title": "Sisar",
+                  "text": "Srce sisara, pa i čoveka, ima četiri dela. Krv bogata kiseonikom i krv siromašna kiseonikom se ne mešaju.",
+                  "facts": [{ "label": "Pretkomore", "value": "2" }, { "label": "Komore", "value": "2" }, { "label": "Ukupno delova", "value": "4" }] }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Lako za pamćenje",
+              "list": [
+                "Riba – srce od 2 dela.",
+                "Žaba – srce od 3 dela.",
+                "Krokodil, ptica i sisar – srce od 4 dela."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "others",
+      "label": "Druge životinje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Izaberi životinju, pa klikni na delove slike.",
+          "scenes": [
+            {
+              "id": "earthworm",
+              "label": "Kišna glista",
+              "image": "images/earthworm.svg",
+              "alt": "Kišna glista: leđni krvni sud gore i trbušni krvni sud dole povezani su bočnim krvnim sudovima i bočnim srcima. Kružići pokazuju kretanje krvi.",
+              "intro": "Kišna glista ima krv koja se kreće kroz sistem krvnih sudova. Bočna srca pulsiraju i usmeravaju tok krvi.",
+              "hotspots": [
+                { "id": "dorsal", "target": "dorsal-vessel", "title": "Leđni krvni sud",
+                  "text": "Prolazi duž leđne strane tela. Krv u njemu teče prema glavi." },
+                { "id": "ventral", "target": "ventral-vessel", "title": "Trbušni krvni sud",
+                  "text": "Prolazi duž trbušne strane tela. Krv u njemu teče prema zadnjem kraju tela." },
+                { "id": "lateral", "target": "lateral-vessels", "title": "Bočni krvni sudovi",
+                  "text": "Povezuju leđni i trbušni krvni sud." },
+                { "id": "lateral-hearts", "target": "lateral-hearts", "title": "Bočna srca",
+                  "text": "Bočna srca pulsiraju i usmeravaju tok krvi. Krv ostaje u krvnim sudovima, pa je to zatvoren transportni sistem." }
+              ]
+            },
+            {
+              "id": "insect",
+              "label": "Insekt",
+              "image": "images/insect.svg",
+              "alt": "Insekt: leđni sud duž leđne strane tela; telesna tečnost hemolimfa izlazi iz suda i obliva organe u telesnoj duplji.",
+              "intro": "Kod insekata telesna tečnost prenosi hranljive i nepotrebne materije. Kiseonik do ćelija uglavnom stiže direktno preko traheja.",
+              "hotspots": [
+                { "id": "dorsal", "target": "dorsal-vessel", "title": "Leđni sud",
+                  "text": "Potiskuje telesnu tečnost prema glavi. Iz njega tečnost izlazi u prostore između organa." },
+                { "id": "hemolymph", "target": "hemolymph", "title": "Hemolimfa – telesna tečnost",
+                  "text": "Hemolimfa prenosi hranljive i nepotrebne materije. Kiseonik uglavnom ne prenosi, jer on do ćelija stiže preko traheja." },
+                { "id": "organs", "target": "organs", "title": "Prostori između organa",
+                  "text": "Hemolimfa obliva organe direktno, jer nije zatvorena u krvne sudove. Zato je to otvoren transportni sistem." }
+              ]
+            },
+            {
+              "id": "hydra",
+              "label": "Hidra",
+              "image": "images/hydra.svg",
+              "alt": "Poprečni presek hidre: spoljašnji i unutrašnji sloj ćelija oko duplje za varenje, a svuda okolo je voda. Tačkice pokazuju kretanje materija.",
+              "intro": "Hidra nema poseban transportni sistem jer su njene ćelije u bliskom kontaktu sa vodom iz koje dobijaju potrebne materije.",
+              "hotspots": [
+                { "id": "water", "target": "water", "title": "Voda",
+                  "text": "Iz vode kiseonik ulazi u ćelije, a ugljen-dioksid i nepotrebne materije izlaze iz ćelija u vodu." },
+                { "id": "outer", "target": "outer-cells", "title": "Spoljašnji sloj ćelija",
+                  "text": "Ove ćelije su direktno u dodiru sa vodom koja okružuje hidru." },
+                { "id": "inner", "target": "inner-cells", "title": "Unutrašnji sloj ćelija",
+                  "text": "Ove ćelije su u dodiru sa vodom i hranom u duplji za varenje." },
+                { "id": "cavity", "target": "cavity", "title": "Duplja za varenje",
+                  "text": "U njoj se vari hrana. Hranljive materije odatle prelaze u ćelije." }
+              ]
+            },
+            {
+              "id": "sponge",
+              "label": "Sunđer",
+              "image": "images/sponge.svg",
+              "alt": "Sunđer u preseku: voda ulazi kroz pore na zidu tela, prolazi kroz šupljinu tela i izlazi kroz glavni otvor na vrhu.",
+              "intro": "Sunđeri nemaju poseban sistem organa za cirkulaciju. Voda koja prolazi kroz njihovo telo omogućava dopremanje potrebnih i uklanjanje nepotrebnih materija.",
+              "hotspots": [
+                { "id": "pores", "target": "pores", "title": "Pore",
+                  "text": "Kroz brojne pore na zidu tela voda ulazi u sunđer i donosi kiseonik i hranu." },
+                { "id": "body-cavity", "target": "body-cavity", "title": "Šupljina tela",
+                  "text": "Kroz nju struji voda. Ćelije uzimaju iz vode ono što im treba i u nju izbacuju nepotrebne materije." },
+                { "id": "osculum", "target": "osculum", "title": "Glavni otvor",
+                  "text": "Kroz glavni otvor na vrhu voda izlazi iz tela i odnosi nepotrebne materije." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-closed",
+      "label": "Otvoren i zatvoren",
+      "intro": "Dodatno gradivo.",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Uporedi dva tipa transportnog sistema. Klikni na crtež.",
+          "scenes": [
+            {
+              "id": "open-closed",
+              "image": "images/open-closed.svg",
+              "alt": "Levo: zatvoren transportni sistem, krv kruži samo kroz krvne sudove oko organa. Desno: otvoren transportni sistem, telesna tečnost izlazi iz suda i obliva organ.",
+              "hotspots": [
+                { "id": "closed", "target": "closed", "title": "Zatvoren transportni sistem",
+                  "text": "Krv ostaje unutar krvnih sudova. Do ćelija stiže kroz kapilare.",
+                  "facts": [{ "label": "Primeri", "value": "čovek, kišna glista" }] },
+                { "id": "open", "target": "open", "title": "Otvoren transportni sistem",
+                  "text": "Telesna tečnost izlazi iz sudova i obliva organe, a zatim se vraća u sud.",
+                  "facts": [{ "label": "Primeri", "value": "insekti" }] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "label": "Vežbanje",
+      "parts": [
+        {
+          "type": "matching",
+          "title": "Zadatak 1 – Poveži životinju sa transportnim sistemom",
+          "instructions": "Za svaku životinju izaberi odgovarajući opis. Više životinja može imati isti odgovor.",
+          "categories": [
+            { "id": "one-one", "label": "Jedna pretkomora i jedna komora" },
+            { "id": "two-one", "label": "Dve pretkomore i jedna komora" },
+            { "id": "two-two", "label": "Dve pretkomore i dve komore" },
+            { "id": "earthworm", "label": "Leđni i trbušni sud, bočna srca" },
+            { "id": "insect", "label": "Leđni sud i hemolimfa" },
+            { "id": "none", "label": "Nema poseban transportni sistem" }
+          ],
+          "items": [
+            { "id": "fish", "label": "Riba", "answer": "one-one",
+              "explanation": "Srce ribe ima dva dela: jednu pretkomoru i jednu komoru." },
+            { "id": "frog", "label": "Žaba", "answer": "two-one",
+              "explanation": "Srce žabe ima tri dela: dve pretkomore i jednu komoru." },
+            { "id": "crocodile", "label": "Krokodil", "answer": "two-two",
+              "explanation": "Srce krokodila ima četiri dela: dve pretkomore i dve komore." },
+            { "id": "bird", "label": "Ptica", "answer": "two-two",
+              "explanation": "Srce ptice ima četiri dela: dve pretkomore i dve komore." },
+            { "id": "mammal", "label": "Sisar", "answer": "two-two",
+              "explanation": "Srce sisara ima četiri dela: dve pretkomore i dve komore." },
+            { "id": "earthworm", "label": "Kišna glista", "answer": "earthworm",
+              "explanation": "Kišna glista ima leđni i trbušni krvni sud povezane bočnim sudovima i bočnim srcima." },
+            { "id": "insect", "label": "Insekt", "answer": "insect",
+              "explanation": "Insekt ima leđni sud, a telesna tečnost hemolimfa obliva organe." },
+            { "id": "hydra", "label": "Hidra", "answer": "none",
+              "explanation": "Ćelije hidre su u bliskom kontaktu sa vodom, pa joj ne treba poseban transportni sistem." },
+            { "id": "sponge", "label": "Sunđer", "answer": "none",
+              "explanation": "Kroz telo sunđera struji voda, koja donosi potrebne i odnosi nepotrebne materije." }
+          ],
+          "shuffle": true,
+          "text": {
+            "itemsHeading": "Životinje",
+            "categoriesHeading": "Transportni sistem",
+            "placeholder": "Izaberi opis",
+            "hint": "Izaberi životinju sa leve strane, a zatim opis sa desne strane. Životinju možeš i da prevučeš."
+          }
+        },
+        {
+          "type": "question-set",
+          "title": "Zadatak 2 – Pitanja",
+          "questions": [
+            {
+              "question": "Koje životinje imaju srce građeno od četiri dela?",
+              "options": ["Riba, žaba i krokodil", "Krokodil, ptica i sisar", "Samo sisari"],
+              "correct": 1,
+              "explanation": "Krokodil, ptice i sisari imaju srce od četiri dela: dve pretkomore i dve komore."
+            },
+            {
+              "question": "Koliko delova ima srce krokodila?",
+              "options": ["Dva", "Tri", "Četiri"],
+              "correct": 2,
+              "explanation": "Srce krokodila ima četiri dela, iako je krokodil gmizavac."
+            },
+            {
+              "question": "Zašto hidri nije potreban poseban transportni sistem?",
+              "options": [
+                "Zato što joj ne trebaju kiseonik i hrana.",
+                "Zato što su njene ćelije u bliskom kontaktu sa vodom iz koje dobijaju potrebne materije.",
+                "Zato što ima veliko srce."
+              ],
+              "correct": 1,
+              "explanation": "Svaka ćelija hidre je blizu vode, pa materije ne moraju da putuju daleko."
+            },
+            {
+              "question": "Zašto hemolimfa insekata uglavnom ne prenosi kiseonik?",
+              "options": [
+                "Zato što kiseonik do ćelija stiže direktno preko traheja.",
+                "Zato što insektima ne treba kiseonik.",
+                "Zato što hemolimfa ne teče."
+              ],
+              "correct": 0,
+              "explanation": "Traheje dovode vazduh direktno do ćelija, pa hemolimfa prenosi uglavnom hranljive i nepotrebne materije."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

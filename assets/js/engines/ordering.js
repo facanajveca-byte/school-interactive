@@ -178,7 +178,8 @@ export function mount(root, config, { baseUrl } = {}) {
   function markAll() {
     let score = 0;
     order.forEach((item, index) => {
-      const correct = correctOrder[index] === item;
+      // Compare labels, so two cards with the same text (e.g. "Srce" at start and end) are interchangeable.
+      const correct = correctOrder[index].label === item.label;
       if (correct) score += 1;
       const card = cards.get(item.id);
       card.element.classList.add(correct ? 'is-correct' : 'is-wrong');

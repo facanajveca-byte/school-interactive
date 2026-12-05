@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Uvećan kapilar između ćelija tkiva: kiseonik i hranljive materije prelaze iz krvi u ćelije, a ugljen-dioksid i nepotrebne materije iz ćelija u krv</title>
+  <defs>
+    <linearGradient id="blood" x1="0" x2="1">
+      <stop offset="0" stop-color="#f4b9bd"/>
+      <stop offset="1" stop-color="#c3cdee"/>
+    </linearGradient>
+    <path id="flow-path" d="M10,225 L550,225"/>
+    <path id="up1" d="M120,205 L120,140"/>
+    <path id="up2" d="M215,205 L215,140"/>
+    <path id="down1" d="M345,140 L345,205"/>
+    <path id="down2" d="M440,140 L440,205"/>
+  </defs>
+  <style>
+    .t { font-size: 15px; font-weight: 700; }
+    .moving { opacity: .95; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none; } }
+  </style>
+
+  <!-- Tissue cells above and below -->
+  <g id="cells">
+    <g fill="#ece0b9" stroke="#bfa25a" stroke-width="2.5">
+      <rect x="14" y="20" width="120" height="96" rx="30"/>
+      <rect x="146" y="14" width="124" height="102" rx="30"/>
+      <rect x="282" y="20" width="126" height="96" rx="30"/>
+      <rect x="420" y="16" width="126" height="100" rx="30"/>
+      <rect x="40" y="296" width="140" height="70" rx="28"/>
+      <rect x="196" y="300" width="160" height="66" rx="28"/>
+      <rect x="372" y="296" width="150" height="70" rx="28"/>
+    </g>
+    <g fill="#8e6bbf"><circle cx="74" cy="56" r="12"/><circle cx="208" cy="52" r="12"/><circle cx="346" cy="56" r="12"/><circle cx="484" cy="54" r="12"/><circle cx="110" cy="330" r="11"/><circle cx="276" cy="332" r="11"/><circle cx="448" cy="330" r="11"/></g>
+    <text class="t" x="280" y="392" text-anchor="middle" fill="#7a6326">ćelije tkiva (iznad i ispod kapilara)</text>
+  </g>
+
+  <!-- Capillary -->
+  <g id="capillary">
+    <rect x="4" y="198" width="552" height="56" rx="28" fill="url(#blood)" stroke="#a0464d" stroke-width="4"/>
+    <text class="t" x="18" y="278" fill="#a0464d">od arterije →</text>
+    <text class="t" x="542" y="278" fill="#3f5f9e" text-anchor="end">→ ka veni</text>
+  </g>
+
+  <!-- Red blood cells drifting along the capillary -->
+  <g class="moving">
+    <ellipse rx="13" ry="8" fill="#c9474d" stroke="#86252b" stroke-width="1.5"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#flow-path"/></animateMotion></ellipse>
+    <ellipse rx="13" ry="8" fill="#c9474d" stroke="#86252b" stroke-width="1.5"><animateMotion dur="5s" begin="-1.7s" repeatCount="indefinite"><mpath href="#flow-path"/></animateMotion></ellipse>
+    <ellipse rx="13" ry="8" fill="#c9474d" stroke="#86252b" stroke-width="1.5"><animateMotion dur="5s" begin="-3.4s" repeatCount="indefinite"><mpath href="#flow-path"/></animateMotion></ellipse>
+  </g>
+
+  <!-- Exchanged substances -->
+  <g id="oxygen">
+    <path d="M120,205 L120,132 M110,144 L120,132 L130,144" fill="none" stroke="#1f8f83" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="t" x="130" y="178" fill="#1f8f83">O₂</text>
+    <circle class="moving" r="6" fill="#1f8f83"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#up1"/></animateMotion></circle>
+  </g>
+  <g id="nutrients">
+    <path d="M215,205 L215,132 M205,144 L215,132 L225,144" fill="none" stroke="#4f9a2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="t" x="225" y="166" fill="#4f9a2b">hranljive</text>
+    <text class="t" x="225" y="184" fill="#4f9a2b">materije</text>
+    <rect class="moving" x="-5" y="-5" width="10" height="10" fill="#4f9a2b"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite"><mpath href="#up2"/></animateMotion></rect>
+  </g>
+  <g id="carbon-dioxide">
+    <path d="M345,132 L345,205 M335,193 L345,205 L355,193" fill="none" stroke="#7b5ea7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="t" x="355" y="178" fill="#7b5ea7">CO₂</text>
+    <circle class="moving" r="6" fill="#7b5ea7"><animateMotion dur="1.8s" begin="-0.4s" repeatCount="indefinite"><mpath href="#down1"/></animateMotion></circle>
+  </g>
+  <g id="waste">
+    <path d="M440,132 L440,205 M430,193 L440,205 L450,193" fill="none" stroke="#a0662b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="t" x="450" y="166" fill="#a0662b">nepotrebne</text>
+    <text class="t" x="450" y="184" fill="#a0662b">materije</text>
+    <path class="moving" d="M0,7 L7,-6 L-7,-6 Z" fill="#a0662b"><animateMotion dur="1.8s" begin="-1.3s" repeatCount="indefinite"><mpath href="#down2"/></animateMotion></path>
+  </g>
+</svg>

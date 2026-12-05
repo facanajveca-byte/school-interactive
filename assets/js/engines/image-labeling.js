@@ -1,5 +1,6 @@
 // Image labeling exercise: numbered markers on an illustration, one dropdown per marker.
 // Generic: all subject-specific text (placeholder, messages) comes from the exercise JSON.
+// Optional "showSolution": true adds a "Prikaži rešenje" button.
 
 import { h, svg, assert, format, exerciseHeader, liveRegion } from '../lib/dom.js';
 
@@ -7,6 +8,8 @@ const DEFAULT_TEXT = {
   placeholder: 'Izaberi odgovor',
   check: 'Proveri odgovore',
   retry: 'Pokušaj ponovo',
+  showSolution: 'Prikaži rešenje',
+  solutionShown: 'Ovo je tačno rešenje. Pročitaj objašnjenja, pa klikni „Pokušaj ponovo“.',
   allCorrect: 'Svi odgovori su tačni!',
   someWrong: 'Ponovi pojmove kod kojih je odgovor netačan.',
   correctAnswer: 'Tačno je:',
@@ -104,6 +107,9 @@ export function mount(root, config, { baseUrl }) {
 
   const checkButton = h('button', { type: 'button', class: 'btn btn-primary', disabled: true, onclick: check }, text.check);
   const retryButton = h('button', { type: 'button', class: 'btn btn-secondary', hidden: true, onclick: reset }, text.retry);
+  const solutionButton = config.showSolution
+    ? h('button', { type: 'button', class: 'btn btn-secondary', onclick: showSolution }, text.showSolution)
+    : null;
   const result = h('div', { class: 'result', hidden: true });
   const live = liveRegion();
 
@@ -118,7 +124,7 @@ export function mount(root, config, { baseUrl }) {
         figure,
         h('div', { class: 'il-panel' },
           h('div', { class: 'il-rows' }, rows),
-          h('div', { class: 'actions' }, checkButton, retryButton),
+          h('div', { class: 'actions' }, checkButton, retryButton, solutionButton),
           result),
       ),
       live,
@@ -163,6 +169,26 @@ export function mount(root, config, { baseUrl }) {
     retryButton.focus({ preventScroll: true });
   }
 
+  function showSolution() {
+    for (const item of items) {
+      item.row.classList.remove('is-correct', 'is-wrong');
+      item.marker.classList.remove('is-correct', 'is-wrong');
+      item.select.value = item.label.answer;
+      item.select.disabled = true;
+      item.status.replaceChildren();
+      item.hint.textContent = item.label.explanation ?? '';
+      item.hint.hidden = !item.label.explanation;
+    }
+    result.className = 'result';
+    result.replaceChildren(h('p', {}, text.solutionShown));
+    result.hidden = false;
+    live.textContent = text.solutionShown;
+    checkButton.hidden = true;
+    solutionButton.hidden = true;
+    retryButton.hidden = false;
+    retryButton.focus({ preventScroll: true });
+  }
+
   function reset() {
     for (const item of items) {
       item.row.classList.remove('is-correct', 'is-wrong');
@@ -178,6 +204,7 @@ export function mount(root, config, { baseUrl }) {
     live.textContent = '';
     retryButton.hidden = true;
     checkButton.hidden = false;
+    if (solutionButton) solutionButton.hidden = false;
     updateCheckButton();
     items[0].select.focus({ preventScroll: true });
   }
