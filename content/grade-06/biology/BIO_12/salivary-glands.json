@@ -1,0 +1,255 @@
+{
+  "exerciseId": "BIO_12_05",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 5 – Pljuvačne žlezde",
+  "instructions": "Čovek ima tri para velikih pljuvačnih žlezda. Pronađi gde se nalaze i čemu služi pljuvačka.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Klikni na žlezdu na slici ili na dugme sa njenim nazivom.",
+          "scenes": [
+            {
+              "id": "head",
+              "image": "images/salivary-glands.svg",
+              "state": "labeled",
+              "alt": "Glava spreda sa natpisima: doušne žlezde ispred i ispod ušiju, podvilične ispod donje vilice i podjezične ispod jezika, sa obe strane. Plave kuglice su pljuvačka koja ulazi u usnu duplju.",
+              "intro": "Čovek ima tri para velikih pljuvačnih žlezda. Pljuvačka vlaži hranu, olakšava gutanje i sadrži enzime kojima započinje hemijsko varenje.",
+              "hotspots": [
+                {
+                  "id": "parotid",
+                  "target": "parotid",
+                  "title": "Doušne žlezde",
+                  "text": [
+                    "Najveće pljuvačne žlezde. Njihov kanal prolazi kroz obraz i otvara se u usnoj duplji."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Položaj",
+                      "value": "U predelu ispred i ispod uha."
+                    },
+                    {
+                      "label": "Broj",
+                      "value": "2 (par)"
+                    }
+                  ]
+                },
+                {
+                  "id": "submandibular",
+                  "target": "submandibular",
+                  "title": "Podvilične žlezde",
+                  "text": [
+                    "Nalaze se ispod donje vilice, a pljuvačku izlivaju ispod jezika."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Položaj",
+                      "value": "Ispod donje vilice."
+                    },
+                    {
+                      "label": "Broj",
+                      "value": "2 (par)"
+                    }
+                  ]
+                },
+                {
+                  "id": "sublingual",
+                  "target": "sublingual",
+                  "title": "Podjezične žlezde",
+                  "text": [
+                    "Najmanje od tri para; nalaze se u podu usne duplje, ispod jezika."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Položaj",
+                      "value": "Ispod jezika."
+                    },
+                    {
+                      "label": "Broj",
+                      "value": "2 (par)"
+                    }
+                  ]
+                },
+                {
+                  "id": "tongue",
+                  "target": "tongue",
+                  "title": "Jezik",
+                  "text": [
+                    "Jezik meša hranu sa pljuvačkom i oblikuje zalogaj."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "label": "Obeleži",
+      "parts": [
+        {
+          "type": "image-labeling",
+          "instructions": "Za svaki broj izaberi naziv pljuvačne žlezde. Iste žlezde postoje i na drugoj strani glave.",
+          "image": {
+            "src": "images/salivary-glands.svg",
+            "alt": "Glava spreda bez natpisa, sa brojevima 1 do 3 kod pljuvačnih žlezda",
+            "width": 600,
+            "height": 440
+          },
+          "labels": [
+            {
+              "number": 1,
+              "answer": "Doušna žlezda",
+              "marker": {
+                "x": 60,
+                "y": 196
+              },
+              "anchor": {
+                "x": 192,
+                "y": 204
+              },
+              "explanation": "Doušna žlezda je ispred i ispod uha."
+            },
+            {
+              "number": 2,
+              "answer": "Podjezična žlezda",
+              "marker": {
+                "x": 60,
+                "y": 286
+              },
+              "anchor": {
+                "x": 270,
+                "y": 286
+              },
+              "explanation": "Podjezična žlezda je ispod jezika, u podu usne duplje."
+            },
+            {
+              "number": 3,
+              "answer": "Podvilična žlezda",
+              "marker": {
+                "x": 60,
+                "y": 360
+              },
+              "anchor": {
+                "x": 208,
+                "y": 336
+              },
+              "explanation": "Podvilična žlezda je ispod donje vilice."
+            }
+          ],
+          "distractors": [
+            "Žučna kesa",
+            "Pankreas"
+          ],
+          "showSolution": true,
+          "text": {
+            "placeholder": "Izaberi žlezdu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "label": "Pronađi žlezdu",
+      "intro": "Klikni na slici žlezdu koja odgovara opisu.",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "image": "images/salivary-glands.svg",
+          "alt": "Glava spreda bez natpisa. Žlezde i jezik su dugmad.",
+          "shuffle": true,
+          "hotspots": [
+            {
+              "id": "parotid",
+              "target": "parotid",
+              "label": "doušne žlezde"
+            },
+            {
+              "id": "submandibular",
+              "target": "submandibular",
+              "label": "podvilične žlezde"
+            },
+            {
+              "id": "sublingual",
+              "target": "sublingual",
+              "label": "podjezične žlezde"
+            },
+            {
+              "id": "tongue",
+              "target": "tongue",
+              "label": "jezik"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Pronađi žlezde koje se nalaze ispred i ispod uha.",
+              "answer": "parotid",
+              "explanation": "To su doušne žlezde, najveće pljuvačne žlezde.",
+              "hint": "Ime im kaže: „do uha“."
+            },
+            {
+              "question": "Pronađi žlezde ispod donje vilice.",
+              "answer": "submandibular",
+              "explanation": "To su podvilične žlezde.",
+              "hint": "Traži ispod linije donje vilice."
+            },
+            {
+              "question": "Pronađi žlezde ispod jezika.",
+              "answer": "sublingual",
+              "explanation": "To su podjezične žlezde, najmanje od tri para.",
+              "hint": "Pogledaj u usnu duplju, ispod jezika."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saliva",
+      "label": "Uloga pljuvačke",
+      "parts": [
+        {
+          "type": "multi-select",
+          "question": "Odaberi sve tačne funkcije pljuvačke.",
+          "shuffle": true,
+          "statements": [
+            {
+              "text": "Vlaži hranu.",
+              "correct": true,
+              "explanation": "Pljuvačka vlaži hranu i povezuje je u zalogaj."
+            },
+            {
+              "text": "Olakšava gutanje.",
+              "correct": true,
+              "explanation": "Vlažan, klizav zalogaj se lakše guta."
+            },
+            {
+              "text": "Započinje hemijsko varenje skroba.",
+              "correct": true,
+              "explanation": "Enzim iz pljuvačke počinje razlaganje skroba već u usnoj duplji."
+            },
+            {
+              "text": "Stvara žuč.",
+              "correct": false,
+              "explanation": "Žuč stvara jetra, a ne pljuvačne žlezde."
+            },
+            {
+              "text": "Luči insulin.",
+              "correct": false,
+              "explanation": "Insulin luči pankreas, i on odlazi u krv."
+            },
+            {
+              "text": "Usvaja hranljive materije u krv.",
+              "correct": false,
+              "explanation": "Hranljive materije se usvajaju u tankom crevu, preko crevnih resica."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

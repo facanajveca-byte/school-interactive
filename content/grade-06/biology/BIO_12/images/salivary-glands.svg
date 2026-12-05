@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Glava čoveka spreda sa otvorenim ustima i tri para velikih pljuvačnih žlezda: doušne žlezde ispred i ispod ušiju, podvilične ispod donje vilice i podjezične ispod jezika, sa obe strane. Plave kuglice su pljuvačka koja kanalima ulazi u usnu duplju.</title>
+  <defs><path id="d-par-l" d="M222,196 C238,206 254,222 264,244"/><path id="d-par-r" d="M378,196 C362,206 346,222 336,244"/><path id="d-subm-l" d="M250,316 C262,300 274,290 288,284"/><path id="d-subm-r" d="M350,316 C338,300 326,290 312,284"/><path id="d-subl-l" d="M284,284 L292,276"/><path id="d-subl-r" d="M316,284 L308,276"/></defs>
+  <style>
+    .lbl { font-size: 16px; font-weight: 700; fill: #2b2b2b; }
+    .leader { fill: none; stroke: #555; stroke-width: 1.4; }
+    .labels { display: none; }
+    svg[data-state="labeled"] .labels { display: inline; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none; } }
+  </style>
+  <rect x="250" y="330" width="100" height="110" fill="#f6e3d3" stroke="#d9b99c" stroke-width="2"/>
+  <g id="ears">
+    <ellipse cx="180" cy="176" rx="15" ry="30" fill="#f1d6c2" stroke="#d9b99c" stroke-width="2.5"/>
+    <ellipse cx="420" cy="176" rx="15" ry="30" fill="#f1d6c2" stroke="#d9b99c" stroke-width="2.5"/>
+  </g>
+  <path d="M300,40 C380,40 414,100 414,170 C414,240 388,300 348,332 C328,346 272,346 252,332 C212,300 186,240 186,170 C186,100 220,40 300,40 Z" fill="#f6e3d3" stroke="#d9b99c" stroke-width="2.5"/>
+  <path d="M262,120 q14,-8 28,0 M310,120 q14,-8 28,0" fill="none" stroke="#b99c80" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="276" cy="140" r="5" fill="#6b5240"/><circle cx="324" cy="140" r="5" fill="#6b5240"/>
+  <path d="M300,150 L292,190 L308,190" fill="none" stroke="#c9ab8f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="jaw">
+    <path d="M200,214 C204,252 216,288 240,312 C262,334 338,334 360,312 C384,288 396,252 400,214" fill="none" stroke="#c7b08a" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <g id="mouth">
+    <path d="M250,250 C262,236 338,236 350,250 C356,280 330,300 300,300 C270,300 244,280 250,250 Z" fill="#5a1a22" stroke="#7f2630" stroke-width="3"/>
+    <rect x="262" y="241" width="76" height="8" rx="3" fill="#fbfbf6" stroke="#cfcab8"/>
+  </g>
+  <g id="tongue">
+    <path d="M266,276 C266,256 284,248 300,248 C316,248 334,256 334,276 C326,282 274,282 266,276 Z" fill="#e3828c" stroke="#b5525e" stroke-width="2.5"/>
+    <path d="M300,252 L300,274" stroke="#c4606c" stroke-width="2"/>
+  </g>
+  <g id="parotid"><path d="M222,196 C238,206 254,222 264,244" fill="none" stroke="#6aa9c9" stroke-width="3"/><path d="M378,196 C362,206 346,222 336,244" fill="none" stroke="#6aa9c9" stroke-width="3"/><path d="M196,176 C186,164 196,150 214,154 C226,158 228,176 224,196 C222,214 222,232 212,240 C200,248 188,238 188,222 C188,206 204,196 196,176 Z" fill="#e7c3d6" stroke="#a0587c" stroke-width="2.5"/><path d="M404,176 C414,164 404,150 386,154 C374,158 372,176 376,196 C378,214 378,232 388,240 C400,248 412,238 412,222 C412,206 396,196 404,176 Z" fill="#e7c3d6" stroke="#a0587c" stroke-width="2.5"/></g>
+  <g id="submandibular"><path d="M250,316 C262,300 274,290 288,284" fill="none" stroke="#6aa9c9" stroke-width="3"/><path d="M350,316 C338,300 326,290 312,284" fill="none" stroke="#6aa9c9" stroke-width="3"/><path d="M206,330 C204,314 224,306 244,310 C262,314 266,330 254,340 C240,350 210,346 206,330 Z" fill="#e7c3d6" stroke="#a0587c" stroke-width="2.5"/><path d="M394,330 C396,314 376,306 356,310 C338,314 334,330 346,340 C360,350 390,346 394,330 Z" fill="#e7c3d6" stroke="#a0587c" stroke-width="2.5"/></g>
+  <g id="sublingual"><path d="M284,284 L292,276" fill="none" stroke="#6aa9c9" stroke-width="3"/><path d="M316,284 L308,276" fill="none" stroke="#6aa9c9" stroke-width="3"/><path d="M270,286 C272,278 284,276 292,280 C296,284 292,292 284,292 C276,293 268,292 270,286 Z" fill="#e7c3d6" stroke="#a0587c" stroke-width="2.5"/><path d="M330,286 C328,278 316,276 308,280 C304,284 308,292 316,292 C324,293 332,292 330,286 Z" fill="#e7c3d6" stroke="#a0587c" stroke-width="2.5"/></g>
+  <g class="moving"><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1.2"><animateMotion dur="2.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#d-par-l"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1.2"><animateMotion dur="2.0s" begin="-0.67s" repeatCount="indefinite"><mpath href="#d-par-l"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1.2"><animateMotion dur="2.0s" begin="-1.33s" repeatCount="indefinite"><mpath href="#d-par-l"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1.2"><animateMotion dur="2.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#d-par-r"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1.2"><animateMotion dur="2.0s" begin="-0.67s" repeatCount="indefinite"><mpath href="#d-par-r"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1.2"><animateMotion dur="2.0s" begin="-1.33s" repeatCount="indefinite"><mpath href="#d-par-r"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1.2"><animateMotion dur="1.6s" begin="-0.00s" repeatCount="indefinite"><mpath href="#d-subm-l"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1.2"><animateMotion dur="1.6s" begin="-0.80s" repeatCount="indefinite"><mpath href="#d-subm-l"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1.2"><animateMotion dur="1.6s" begin="-0.00s" repeatCount="indefinite"><mpath href="#d-subm-r"/></animateMotion></circle><circle r="3.5" fill="#8fd0f0" stroke="#2f7fa8" stroke-width="1.2"><animateMotion dur="1.6s" begin="-0.80s" repeatCount="indefinite"><mpath href="#d-subm-r"/></animateMotion></circle></g>
+  <g class="labels">
+    <text class="lbl" x="8" y="190">doušna žlezda</text><path class="leader" d="M124,194 L190,200"/>
+    <text class="lbl" x="592" y="190" text-anchor="end">doušna žlezda</text><path class="leader" d="M476,194 L410,200"/>
+    <text class="lbl" x="8" y="352">podvilična žlezda</text><path class="leader" d="M150,350 L208,334"/>
+    <text class="lbl" x="592" y="352" text-anchor="end">podvilična žlezda</text><path class="leader" d="M450,350 L392,334"/>
+    <text class="lbl" x="8" y="294">podjezična žlezda</text><path class="leader" d="M150,290 L270,286"/>
+    <text class="lbl" x="592" y="294" text-anchor="end">podjezična žlezda</text><path class="leader" d="M450,290 L330,286"/>
+    <text class="lbl" x="592" y="244" text-anchor="end">jezik</text><path class="leader" d="M546,240 L332,262"/>
+    <text class="lbl" x="8" y="108">uho</text><path class="leader" d="M38,112 L168,160"/>
+    <text class="lbl" x="592" y="400" text-anchor="end">donja vilica</text><path class="leader" d="M496,396 L372,300"/>
+  </g>
+</svg>

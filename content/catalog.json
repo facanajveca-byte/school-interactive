@@ -13,6 +13,18 @@
         {
           "id": "grade-06/biology/BIO_12/quiz",
           "title": "Vežba 2 – Brzi test"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/food-journey",
+          "title": "Vežba 3 – Putovanje jednog zalogaja"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/teeth",
+          "title": "Vežba 4 – Vrste zuba i njihove funkcije"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/salivary-glands",
+          "title": "Vežba 5 – Pljuvačne žlezde"
         }
       ]
     },

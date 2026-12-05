@@ -1,0 +1,367 @@
+{
+  "exerciseId": "BIO_12_03",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 3 – Putovanje jednog zalogaja",
+  "instructions": "Prati zalogaj kroz sistem organa za varenje i saznaj šta se sa hranom dešava u svakom organu.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "pathway",
+          "image": "images/digestive-tract.svg",
+          "state": "labeled",
+          "alt": "Sistem organa za varenje sa natpisima. Kuglice pokazuju zalogaj, pljuvačku, želudačni sok, žuč, sok pankreasa, hranljive materije, vodu i izmet u svakom koraku.",
+          "restartButton": true,
+          "interval": 5000,
+          "legend": [
+            {
+              "symbol": "●",
+              "color": "#d9a441",
+              "label": "hrana (zalogaj)"
+            },
+            {
+              "symbol": "●",
+              "color": "#8fd0f0",
+              "label": "pljuvačka"
+            },
+            {
+              "symbol": "●",
+              "color": "#d6e04a",
+              "label": "želudačni sok"
+            },
+            {
+              "symbol": "●",
+              "color": "#5aa83c",
+              "label": "žuč"
+            },
+            {
+              "symbol": "●",
+              "color": "#9a76cf",
+              "label": "sok pankreasa"
+            },
+            {
+              "symbol": "●",
+              "color": "#f08a24",
+              "label": "hranljive materije (u krv)"
+            },
+            {
+              "symbol": "●",
+              "color": "#4a90d9",
+              "label": "voda (upija se)"
+            },
+            {
+              "symbol": "●",
+              "color": "#8b5a2b",
+              "label": "izmet"
+            }
+          ],
+          "routes": [
+            {
+              "id": "food",
+              "label": "Put hrane",
+              "intro": "Usna duplja → ždrelo → jednjak → želudac → tanko crevo (počinje dvanaestopalačnim crevom) → debelo crevo → analni otvor.",
+              "steps": [
+                {
+                  "id": "mouth",
+                  "target": [
+                    "mouth",
+                    "salivary-glands"
+                  ],
+                  "title": "Usna duplja",
+                  "text": "Zubi usitnjavaju hranu, jezik je meša sa pljuvačkom, a enzimi iz pljuvačke započinju hemijsko varenje."
+                },
+                {
+                  "id": "pharynx",
+                  "target": "pharynx",
+                  "title": "Ždrelo",
+                  "text": "Zalogaj prolazi kroz ždrelo i usmerava se ka jednjaku."
+                },
+                {
+                  "id": "esophagus",
+                  "target": "esophagus",
+                  "title": "Jednjak",
+                  "text": "Jednjak je mišićni organ koji transportuje hranu od ždrela do želuca. Talas stezanja mišića gura zalogaj naniže."
+                },
+                {
+                  "id": "stomach",
+                  "target": "stomach",
+                  "title": "Želudac",
+                  "text": "U želucu se hrana mehanički i hemijski obrađuje. Hlorovodonična kiselina pomaže varenju i uništava mnoge mikroorganizme."
+                },
+                {
+                  "id": "duodenum",
+                  "target": [
+                    "duodenum",
+                    "liver",
+                    "gallbladder",
+                    "bile-ducts",
+                    "pancreas"
+                  ],
+                  "title": "Dvanaestopalačno crevo",
+                  "text": "U početni deo tankog creva ulivaju se žuč i sokovi pankreasa, koji učestvuju u varenju hrane. Hrana ne prolazi kroz jetru, žučnu kesu ni pankreas: oni samo izlučuju svoje sokove u crevo."
+                },
+                {
+                  "id": "small-intestine",
+                  "target": "small-intestine",
+                  "title": "Tanko crevo",
+                  "text": "U tankom crevu završava se varenje hrane, a hranljive materije se usvajaju preko crevnih resica i krvlju se prenose do ćelija."
+                },
+                {
+                  "id": "large-intestine",
+                  "target": "large-intestine",
+                  "title": "Debelo crevo",
+                  "text": "U debelom crevu upijaju se voda i deo soli, a od nesvarenih ostataka formira se izmet."
+                },
+                {
+                  "id": "anus",
+                  "target": "anus",
+                  "title": "Analni otvor",
+                  "text": "Nesvareni ostaci hrane izbacuju se kroz analni otvor."
+                }
+              ]
+            }
+          ],
+          "text": {
+            "routes": "Prikaz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Poređaj organe",
+      "parts": [
+        {
+          "type": "ordering",
+          "instructions": "Poređaj organe redom kojim hrana prolazi kroz njih.",
+          "items": [
+            {
+              "id": "mouth",
+              "label": "Usna duplja"
+            },
+            {
+              "id": "pharynx",
+              "label": "Ždrelo"
+            },
+            {
+              "id": "esophagus",
+              "label": "Jednjak"
+            },
+            {
+              "id": "stomach",
+              "label": "Želudac"
+            },
+            {
+              "id": "small-intestine",
+              "label": "Tanko crevo"
+            },
+            {
+              "id": "large-intestine",
+              "label": "Debelo crevo"
+            },
+            {
+              "id": "anus",
+              "label": "Analni otvor"
+            }
+          ],
+          "correctOrder": [
+            "mouth",
+            "pharynx",
+            "esophagus",
+            "stomach",
+            "small-intestine",
+            "large-intestine",
+            "anus"
+          ],
+          "shuffleOnStart": true,
+          "feedback": "Tačno! Hrana prolazi kroz usnu duplju, ždrelo, jednjak, želudac, tanko i debelo crevo i izlazi kroz analni otvor."
+        },
+        {
+          "type": "ordering",
+          "title": "Za peticu: sa dvanaestopalačnim crevom",
+          "instructions": "Dvanaestopalačno crevo je početni deo tankog creva. Poređaj i njega.",
+          "items": [
+            {
+              "id": "mouth",
+              "label": "Usna duplja"
+            },
+            {
+              "id": "pharynx",
+              "label": "Ždrelo"
+            },
+            {
+              "id": "esophagus",
+              "label": "Jednjak"
+            },
+            {
+              "id": "stomach",
+              "label": "Želudac"
+            },
+            {
+              "id": "duodenum",
+              "label": "Dvanaestopalačno crevo"
+            },
+            {
+              "id": "rest-si",
+              "label": "Ostatak tankog creva"
+            },
+            {
+              "id": "large-intestine",
+              "label": "Debelo crevo"
+            },
+            {
+              "id": "anus",
+              "label": "Analni otvor"
+            }
+          ],
+          "correctOrder": [
+            "mouth",
+            "pharynx",
+            "esophagus",
+            "stomach",
+            "duodenum",
+            "rest-si",
+            "large-intestine",
+            "anus"
+          ],
+          "shuffleOnStart": true,
+          "feedback": "Odlično! Iz želuca hrana prelazi u dvanaestopalačno crevo, početni deo tankog creva, gde se ulivaju žuč i sokovi pankreasa."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "label": "Gde se šta događa?",
+      "intro": "Klikni na slici organ u kojem se to događa.",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "image": "images/digestive-tract.svg",
+          "alt": "Sistem organa za varenje bez natpisa. Organi na slici su dugmad.",
+          "shuffle": true,
+          "hotspots": [
+            {
+              "id": "mouth",
+              "target": "mouth",
+              "label": "usna duplja"
+            },
+            {
+              "id": "salivary-glands",
+              "target": "salivary-glands",
+              "label": "pljuvačne žlezde"
+            },
+            {
+              "id": "pharynx",
+              "target": "pharynx",
+              "label": "ždrelo"
+            },
+            {
+              "id": "esophagus",
+              "target": "esophagus",
+              "label": "jednjak"
+            },
+            {
+              "id": "stomach",
+              "target": "stomach",
+              "label": "želudac"
+            },
+            {
+              "id": "liver",
+              "target": "liver",
+              "label": "jetra"
+            },
+            {
+              "id": "gallbladder",
+              "target": "gallbladder",
+              "label": "žučna kesa"
+            },
+            {
+              "id": "pancreas",
+              "target": "pancreas",
+              "label": "pankreas"
+            },
+            {
+              "id": "duodenum",
+              "target": "duodenum",
+              "label": "dvanaestopalačno crevo"
+            },
+            {
+              "id": "small-intestine",
+              "target": "small-intestine",
+              "label": "tanko crevo"
+            },
+            {
+              "id": "large-intestine",
+              "target": "large-intestine",
+              "label": "debelo crevo"
+            },
+            {
+              "id": "anus",
+              "target": "anus",
+              "label": "analni otvor"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Gde počinje hemijsko varenje hrane?",
+              "answer": "mouth",
+              "explanation": "Hemijsko varenje počinje u usnoj duplji: enzimi iz pljuvačke započinju razlaganje skroba.",
+              "hint": "Varenje počinje tamo gde hrana prvo dospe."
+            },
+            {
+              "question": "Gde se luči hlorovodonična kiselina?",
+              "answer": "stomach",
+              "explanation": "Hlorovodonična kiselina se luči u želucu; pomaže varenju i uništava mnoge mikroorganizme.",
+              "hint": "Traži proširen deo digestivne cevi ispod jednjaka."
+            },
+            {
+              "question": "Gde se ulivaju žuč i sokovi pankreasa?",
+              "answer": "duodenum",
+              "explanation": "Žuč i sokovi pankreasa ulivaju se u dvanaestopalačno crevo, početni deo tankog creva.",
+              "hint": "Prati zeleni kanal od jetre i kanal pankreasa: gde se završavaju?"
+            },
+            {
+              "question": "Gde se završava varenje hrane?",
+              "answer": "small-intestine",
+              "accept": [
+                "duodenum"
+              ],
+              "explanation": "Varenje se završava u tankom crevu.",
+              "hint": "To je najduži deo digestivne cevi, u mnogo zavijutaka."
+            },
+            {
+              "question": "Gde se usvajaju hranljive materije?",
+              "answer": "small-intestine",
+              "explanation": "Hranljive materije se usvajaju u tankom crevu preko crevnih resica i prelaze u krv.",
+              "hint": "Usvajanje se dešava tamo gde se varenje završava."
+            },
+            {
+              "question": "Gde se od nesvarenih ostataka formira izmet?",
+              "answer": "large-intestine",
+              "explanation": "U debelom crevu upija se voda, a od nesvarenih ostataka formira se izmet.",
+              "hint": "Traži deblju cev koja kao ram obuhvata tanko crevo."
+            },
+            {
+              "question": "Koji organ stvara žuč?",
+              "answer": "liver",
+              "explanation": "Žuč stvara jetra, a žučna kesa je samo skladišti.",
+              "hint": "To je najveći organ na slici, braon boje."
+            },
+            {
+              "question": "Gde se žuč skladišti?",
+              "answer": "gallbladder",
+              "explanation": "Žuč se skladišti i koncentriše u žučnoj kesi, ispod jetre.",
+              "hint": "Traži mali zeleni organ ispod jetre."
+            }
+          ],
+          "text": {
+            "allCorrect": "Odlično! Sve si pronašla iz prvog pokušaja."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1362,6 +1362,151 @@ await test('BIO_15 lesson has all nine exercises in order; lesson anchor on the 
   await waitFor(() => frame.contentDocument.getElementById('BIO_15'));
 });
 
+// ---------------------------------------------------------------- BIO_12 extension, phase 1a
+await test('BIO_12_03 food journey: 8 steps, glands only secrete, legend, restart', async () => {
+  const p = await open(`${B12}/food-journey`);
+  await waitFor(() => p.$('.pw-figure .hl-svg'));
+  const svgEl = p.$('.pw-figure .hl-svg');
+  expect(svgEl.dataset.step === 'mouth' && svgEl.dataset.state === 'labeled' && p.$$('.pw-step').length === 8, 'starts in the mouth');
+  expect(activeIds(p.doc).sort().join() === 'mouth,salivary-glands', `mouth step: ${activeIds(p.doc)}`);
+  expect(p.$$('.pw-legend li, .pw-legend .pw-legend-item').length === 8 || p.text('.pw-legend').includes('sok pankreasa'), 'legend');
+  const next = () => p.click(byText(p.$$('.pw-controls .btn'), 'Sledeći korak →'));
+  const seen = [svgEl.dataset.step];
+  for (let i = 0; i < 7; i += 1) { next(); seen.push(svgEl.dataset.step); }
+  expect(seen.join() === 'mouth,pharynx,esophagus,stomach,duodenum,small-intestine,large-intestine,anus', seen.join());
+  p.click(p.$$('.pw-step')[4]);
+  expect(svgEl.dataset.step === 'duodenum' && p.text('.pw-info').includes('žuč i sokovi pankreasa') && p.text('.pw-info').includes('Hrana ne prolazi kroz jetru'), 'duodenum step');
+  const visible = (cls) => [...svgEl.querySelectorAll(`.${cls}`)].some((g) => p.win.getComputedStyle(g).display !== 'none');
+  expect(visible('flow-bile') && visible('flow-panc') && visible('flow-duod') && !visible('flow-si'), 'bile and pancreatic juice flow in the duodenum step');
+  // Food (the bolus) only ever moves along the digestive tube, never through the glands.
+  const foodPaths = [...svgEl.querySelectorAll('.flow-mouth, .flow-pharynx, .flow-esoph, .flow-stomach, .flow-duod, .flow-si, .flow-large, .flow-anus')]
+    .flatMap((g) => [...g.querySelectorAll('mpath')].map((m) => m.getAttribute('href')));
+  expect(foodPaths.length && foodPaths.every((h) => !/bile|panc|sal|subm/.test(h)), `food paths ${[...new Set(foodPaths)]}`);
+  p.click(byText(p.$$('.pw-controls .btn'), 'Vrati na početak'));
+  expect(svgEl.dataset.step === 'mouth', 'restart');
+});
+
+await test('BIO_12_03 order the organs (basic and with the duodenum); where does it happen', async () => {
+  const p = await open(`${B12}/food-journey`);
+  const json = await loadJson(`${B12}/food-journey`);
+  p.click(tab(p, 'Poređaj organe'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.ord-item').length === 15);
+  const panel = visiblePanel(p);
+  const parts = json.modes.find((m) => m.id === 'order').parts;
+  const lists = [...panel.querySelectorAll('.md-part')];
+  parts.forEach((part, k) => {
+    const labelsOf = () => [...lists[k].querySelectorAll('.ord-item .ord-label, .ord-item')].map((el) => el.querySelector('.ord-label')?.textContent ?? el.textContent);
+    const target = part.correctOrder.map((id) => part.items.find((i) => i.id === id).label);
+    target.forEach((label, t) => {
+      for (let guard = 0; guard < 20; guard += 1) {
+        const items = [...lists[k].querySelectorAll('.ord-item')];
+        const idx = items.findIndex((el) => el.textContent.includes(label));
+        if (idx <= t) break;
+        items[idx].querySelectorAll('.ord-move')[0].click();
+      }
+    });
+    lists[k].querySelector('.actions .btn-primary').click();
+    const score = lists[k].querySelector('.result .score').textContent;
+    expect(score === `Tačno postavljeno: ${target.length}/${target.length}`, `order ${k}: ${score} ${labelsOf()}`);
+  });
+
+  p.click(tab(p, 'Gde se šta događa?'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.pq-svg .pq-target'));
+  const quiz = visiblePanel(p);
+  const { questions } = partOf(json, 'where');
+  for (let i = 0; i < questions.length; i += 1) {
+    const q = pqAnswer(quiz, questions);
+    if (q.question === 'Gde se završava varenje hrane?') svgClick(p, pqPart(quiz, 'duodenum')); // also accepted
+    else if (q.answer === 'duodenum') {
+      svgClick(p, pqPart(quiz, 'small-intestine'));
+      expect(quiz.querySelector('.pq-feedback') && !quiz.querySelector('.pq-feedback.is-correct'), 'duodenum question wants the duodenum');
+      svgClick(p, pqPart(quiz, 'duodenum'));
+    } else svgClick(p, pqPart(quiz, q.answer));
+    expect(quiz.querySelector('.pq-feedback.is-correct'), `correct for "${q.question}"`);
+    quiz.querySelector('.actions .btn-primary').click();
+  }
+  expect(quiz.querySelector('.result .score').textContent === `Tačno iz prvog pokušaja: ${questions.length - 1}/${questions.length}`, quiz.querySelector('.result .score').textContent);
+});
+
+await test('BIO_12_04 teeth: one tooth selects its whole type, labeling 4/4, function quiz, animals', async () => {
+  const p = await open(`${B12}/teeth`);
+  await waitFor(() => p.$('.xp-svg') && p.$$('.xp-hotspot').length === 4);
+  const svgEl = p.$('.xp-svg');
+  const types = { incisors: 8, canines: 4, premolars: 8, molars: 12 };
+  for (const [id, n] of Object.entries(types)) {
+    expect(svgEl.querySelectorAll(`[data-source-id="${id}"] > g`).length === n, `${n} ${id}`);
+  }
+  svgClick(p, svgEl.querySelector('[data-source-id="canines"] > g path'));
+  expect(p.text('.xp-info h3') === 'Očnjaci' && p.text('.xp-info').includes('Kidaju hranu.'), p.text('.xp-info'));
+  const xpActive = [...svgEl.querySelectorAll('.is-active')].map((el) => el.dataset.sourceId);
+  expect(xpActive.join() === 'canines', `canines highlighted: ${xpActive}`);
+  expect(p.text('.xp-cards').includes('Mlečni zubi: 20 zuba') && p.text('.xp-cards').includes('28–32'), 'milk and permanent teeth');
+
+  p.click(tab(p, 'Obeleži zube'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.il-row select').length === 4);
+  let panel = visiblePanel(p);
+  ['Sekutići', 'Očnjaci', 'Pretkutnjaci', 'Kutnjaci'].forEach((a, i) => p.choose(panel.querySelectorAll('.il-row select')[i], a));
+  panel.querySelector('.il-panel .btn-primary').click();
+  expect(panel.querySelector('.result .score').textContent.includes('4/4'), panel.querySelector('.result .score').textContent);
+
+  p.click(tab(p, 'Zub prema funkciji'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.pq-svg .pq-target'));
+  panel = visiblePanel(p);
+  const { questions } = partOf(await loadJson(`${B12}/teeth`), 'function');
+  for (let i = 0; i < questions.length; i += 1) {
+    const q = pqAnswer(panel, questions);
+    svgClick(p, pqPart(panel, q.question.includes('široku površinu') ? 'premolars' : q.answer)); // premolars also grind
+    expect(panel.querySelector('.pq-feedback.is-correct'), `correct for "${q.question}"`);
+    panel.querySelector('.actions .btn-primary').click();
+  }
+  expect(panel.querySelector('.result .score').textContent === `Tačno iz prvog pokušaja: ${questions.length}/${questions.length}`, 'function quiz');
+
+  p.click(tab(p, 'Uporedi životinje'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.xp-hotspot').length === 3);
+  panel = visiblePanel(p);
+  byText([...panel.querySelectorAll('.xp-hotspot')], 'Krava – biljojed').click();
+  expect(panel.querySelector('.xp-info').textContent.includes('nema gornje sekutiće'), 'cow info');
+});
+
+await test('BIO_12_05 salivary glands: three pairs, labeling, find by position, functions of saliva', async () => {
+  const p = await open(`${B12}/salivary-glands`);
+  await waitFor(() => p.$('.xp-svg') && p.$$('.xp-hotspot').length === 4);
+  const svgEl = p.$('.xp-svg');
+  for (const id of ['parotid', 'submandibular', 'sublingual']) {
+    expect(svgEl.querySelectorAll(`[data-source-id="${id}"] > path[fill]:not([fill="none"])`).length === 2, `${id} is a pair`);
+  }
+  svgClick(p, svgEl.querySelector('[data-source-id="parotid"] > path[fill]:not([fill="none"])'));
+  expect(p.text('.xp-info h3') === 'Doušne žlezde' && p.text('.xp-info').includes('ispred i ispod uha'), p.text('.xp-info'));
+
+  p.click(tab(p, 'Obeleži'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.il-row select').length === 3);
+  let panel = visiblePanel(p);
+  ['Doušna žlezda', 'Podjezična žlezda', 'Podvilična žlezda'].forEach((a, i) => p.choose(panel.querySelectorAll('.il-row select')[i], a));
+  panel.querySelector('.il-panel .btn-primary').click();
+  expect(panel.querySelector('.result .score').textContent.includes('3/3'), panel.querySelector('.result .score').textContent);
+
+  p.click(tab(p, 'Pronađi žlezdu'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.pq-svg .pq-target'));
+  panel = visiblePanel(p);
+  const { questions } = partOf(await loadJson(`${B12}/salivary-glands`), 'find');
+  for (let i = 0; i < questions.length; i += 1) {
+    svgClick(p, pqPart(panel, pqAnswer(panel, questions).answer));
+    panel.querySelector('.actions .btn-primary').click();
+  }
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 3/3', 'find 3/3');
+
+  p.click(tab(p, 'Uloga pljuvačke'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.msel-input').length === 6);
+  panel = visiblePanel(p);
+  const statements = partOf(await loadJson(`${B12}/salivary-glands`), 'saliva').statements;
+  [...panel.querySelectorAll('.msel-row')].forEach((row) => {
+    const s = statements.find((x) => row.textContent.includes(x.text));
+    if (s.correct) row.querySelector('.msel-input').click();
+  });
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno označeno: 6/6', panel.querySelector('.result .score').textContent);
+});
+
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 
@@ -1468,7 +1613,7 @@ await test('Progress: the final assessment continues after reload and only full 
 await test('All catalog exercises load; no Cyrillic in content', async () => {
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
   const ids = catalog.lessons.flatMap((l) => l.exercises.map((e) => e.id));
-  expect(ids.length >= 24, 'catalog lists BIO_12 to BIO_15');
+  expect(ids.length >= 27, 'catalog lists BIO_12 to BIO_15');
   for (const id of ids) {
     const raw = await (await fetch(new URL(`content/${id}.json`, BASE))).text();
     expect(!/[Ѐ-ӿ]/.test(raw), `Cyrillic text in ${id}`);

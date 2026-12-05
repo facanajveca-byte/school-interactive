@@ -1,0 +1,339 @@
+{
+  "exerciseId": "BIO_12_04",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 4 – Vrste zuba i njihove funkcije",
+  "instructions": "Upoznaj četiri vrste zuba, pa proveri da li ih prepoznaješ po izgledu i po ulozi.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Klikni na jedan zub: istaći će se svi zubi iste vrste.",
+          "scenes": [
+            {
+              "id": "arches",
+              "image": "images/teeth.svg",
+              "state": "labeled",
+              "alt": "Gornji i donji zubni luk stalnih zuba sa natpisima: sekutići, očnjaci, pretkutnjaci i kutnjaci.",
+              "intro": "Odrasla osoba ima stalne zube. U svakoj polovini vilice, od sredine ka nazad: 2 sekutića, 1 očnjak, 2 pretkutnjaka i 2–3 kutnjaka.",
+              "hotspots": [
+                {
+                  "id": "incisors",
+                  "target": "incisors",
+                  "title": "Sekutići",
+                  "text": [
+                    "Seku hranu.",
+                    "Sekutići su napred, imaju oštru ivicu kao dleto i njima odgrizamo komade hrane."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Broj stalnih zuba",
+                      "value": "8"
+                    }
+                  ]
+                },
+                {
+                  "id": "canines",
+                  "target": "canines",
+                  "title": "Očnjaci",
+                  "text": [
+                    "Kidaju hranu.",
+                    "Očnjaci su šiljati, po jedan sa svake strane, iza sekutića. Služe za kidanje hrane."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Broj stalnih zuba",
+                      "value": "4"
+                    }
+                  ]
+                },
+                {
+                  "id": "premolars",
+                  "target": "premolars",
+                  "title": "Pretkutnjaci",
+                  "text": [
+                    "Drobe i melju hranu.",
+                    "Pretkutnjaci su između očnjaka i kutnjaka. Imaju dve kvržice i služe za drobljenje i mlevenje hrane."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Broj stalnih zuba",
+                      "value": "8"
+                    }
+                  ]
+                },
+                {
+                  "id": "molars",
+                  "target": "molars",
+                  "title": "Kutnjaci",
+                  "text": [
+                    "Drobe i melju hranu.",
+                    "Kutnjaci su najveći zubi, pozadi, sa širokom površinom sa kvržicama. Služe za drobljenje i mlevenje hrane."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Broj stalnih zuba",
+                      "value": "8–12"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Mlečni i stalni zubi",
+              "tone": "info",
+              "text": "Deca prvo imaju mlečne zube. Oni postepeno ispadaju, a na njihovo mesto rastu stalni zubi.",
+              "list": [
+                "Mlečni zubi: 20 zuba (nemaju pretkutnjake).",
+                "Stalni zubi: obično 28–32 zuba (poslednji kutnjaci, umnjaci, kod nekih ljudi ne izrastu)."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "label": "Obeleži zube",
+      "parts": [
+        {
+          "type": "image-labeling",
+          "instructions": "Za svaki broj izaberi vrstu zuba.",
+          "image": {
+            "src": "images/teeth.svg",
+            "alt": "Zubni lukovi bez natpisa, sa brojevima 1 do 4 kod četiri vrste zuba",
+            "width": 480,
+            "height": 480
+          },
+          "labels": [
+            {
+              "number": 1,
+              "answer": "Sekutići",
+              "marker": {
+                "x": 420,
+                "y": 24
+              },
+              "anchor": {
+                "x": 259,
+                "y": 51
+              },
+              "explanation": "Sekutići su napred, u sredini luka, i imaju oštru ivicu."
+            },
+            {
+              "number": 2,
+              "answer": "Očnjaci",
+              "marker": {
+                "x": 40,
+                "y": 70
+              },
+              "anchor": {
+                "x": 167,
+                "y": 71
+              },
+              "explanation": "Očnjak je šiljati zub odmah iza sekutića."
+            },
+            {
+              "number": 3,
+              "answer": "Pretkutnjaci",
+              "marker": {
+                "x": 440,
+                "y": 360
+              },
+              "anchor": {
+                "x": 354,
+                "y": 367
+              },
+              "explanation": "Pretkutnjaci su između očnjaka i kutnjaka i imaju dve kvržice."
+            },
+            {
+              "number": 4,
+              "answer": "Kutnjaci",
+              "marker": {
+                "x": 40,
+                "y": 300
+              },
+              "anchor": {
+                "x": 101,
+                "y": 305
+              },
+              "explanation": "Kutnjaci su najveći zubi, pozadi, sa širokom površinom."
+            }
+          ],
+          "showSolution": true,
+          "text": {
+            "placeholder": "Izaberi vrstu zuba"
+          }
+        }
+      ]
+    },
+    {
+      "id": "function",
+      "label": "Zub prema funkciji",
+      "intro": "Klikni na slici zube koji odgovaraju opisu.",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "image": "images/teeth.svg",
+          "alt": "Zubni lukovi bez natpisa. Grupe zuba su dugmad.",
+          "shuffle": true,
+          "hotspots": [
+            {
+              "id": "incisors",
+              "target": "incisors",
+              "label": "sekutići"
+            },
+            {
+              "id": "canines",
+              "target": "canines",
+              "label": "očnjaci"
+            },
+            {
+              "id": "premolars",
+              "target": "premolars",
+              "label": "pretkutnjaci"
+            },
+            {
+              "id": "molars",
+              "target": "molars",
+              "label": "kutnjaci"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Kojim zubima odgrizamo komad jabuke?",
+              "answer": "incisors",
+              "explanation": "Komad jabuke odgrizamo sekutićima: oni seku hranu.",
+              "hint": "Zubi koji seku su napred."
+            },
+            {
+              "question": "Koji zubi služe za kidanje hrane?",
+              "answer": "canines",
+              "explanation": "Očnjaci su šiljati i služe za kidanje hrane.",
+              "hint": "Traži šiljate zube odmah iza prednjih."
+            },
+            {
+              "question": "Koji zubi imaju široku površinu za mlevenje hrane?",
+              "answer": "molars",
+              "accept": [
+                "premolars"
+              ],
+              "explanation": "Kutnjaci i pretkutnjaci drobe i melju hranu; kutnjaci imaju najširu površinu.",
+              "hint": "Traži zadnje, široke zube."
+            },
+            {
+              "question": "Koji zubi se nalaze između očnjaka i kutnjaka?",
+              "answer": "premolars",
+              "explanation": "Između očnjaka i kutnjaka su pretkutnjaci.",
+              "hint": "Ime im kaže da su ispred kutnjaka."
+            },
+            {
+              "question": "Kojih zuba nema među mlečnim zubima?",
+              "answer": "premolars",
+              "explanation": "Mlečni zubi nemaju pretkutnjake; ima ih 20.",
+              "hint": "Mlečnih zuba je 20, a stalnih do 32."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "label": "Uporedi životinje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Klikni na vilicu čoveka, vuka ili krave.",
+          "scenes": [
+            {
+              "id": "jaws",
+              "image": "images/jaws.svg",
+              "state": "labeled",
+              "alt": "Vilice sa strane: čovek sa sve četiri vrste zuba, vuk sa velikim očnjacima i oštrim zubima, krava bez gornjih sekutića i sa širokim zubima za mlevenje.",
+              "intro": "Oblik zuba je prilagođen hrani kojom se životinja hrani.",
+              "hotspots": [
+                {
+                  "id": "human",
+                  "target": "human",
+                  "title": "Čovek – svaštojed",
+                  "text": [
+                    "Čovek jede i biljnu i životinjsku hranu.",
+                    "Ima sve četiri vrste zuba, otprilike slične veličine: sekutiće, očnjake, pretkutnjake i kutnjake."
+                  ]
+                },
+                {
+                  "id": "wolf",
+                  "target": "wolf",
+                  "title": "Vuk – mesožder",
+                  "text": [
+                    "Vuk ima velike, šiljate očnjake kojima hvata plen i kida meso.",
+                    "Zadnji zubi su oštri, kao makaze, i seku meso."
+                  ]
+                },
+                {
+                  "id": "cow",
+                  "target": "cow",
+                  "title": "Krava – biljojed",
+                  "text": [
+                    "Krava nema gornje sekutiće: umesto njih ima tvrdu ploču o koju donji sekutići seku travu.",
+                    "Zadnji zubi su široki i ravni, sa grebenima, i dugo melju biljnu hranu."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "questions": [
+            {
+              "question": "Koja životinja ima najveće očnjake?",
+              "options": [
+                "Krava",
+                "Vuk",
+                "Čovek"
+              ],
+              "correct": 1,
+              "explanation": "Mesožderi, kao vuk, imaju velike očnjake za hvatanje plena i kidanje mesa."
+            },
+            {
+              "question": "Zašto krava ima široke zube za mlevenje?",
+              "options": [
+                "Zato što kida meso",
+                "Zato što melje biljnu hranu",
+                "Zato što ne žvaće hranu"
+              ],
+              "correct": 1,
+              "explanation": "Biljojedi imaju dobro razvijene zube za mlevenje, jer biljnu hranu treba dugo usitnjavati."
+            },
+            {
+              "question": "Šta krava ima umesto gornjih sekutića?",
+              "options": [
+                "Velike očnjake",
+                "Tvrdu ploču",
+                "Kljun"
+              ],
+              "correct": 1,
+              "explanation": "Krava nema gornje sekutiće; donji sekutići seku travu o tvrdu ploču gornje vilice."
+            },
+            {
+              "question": "Zašto je čovek svaštojed?",
+              "options": [
+                "Jede samo biljke",
+                "Jede samo meso",
+                "Jede i biljnu i životinjsku hranu"
+              ],
+              "correct": 2,
+              "explanation": "Čovek jede raznovrsnu hranu i ima sve četiri vrste zuba."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
