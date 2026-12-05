@@ -808,11 +808,14 @@ await test('BIO_15_02 pathway: steps set data-step, bladder fills, restart', asy
   const next = () => p.click(byText(p.$$('.pw-controls .btn'), 'Sledeći korak →'));
   next();
   expect(svgEl.dataset.step === 'ureters' && activeIds(p.doc).join() === 'ureters', 'ureters');
+  // The bladder fills with a 2.5 s CSS transition; headless timing of transitions is unreliable,
+  // so the transition is switched off here and only the filled end state is checked.
+  const fill = svgEl.querySelector('.urine-fill');
+  fill.style.transition = 'none';
   next();
   expect(svgEl.dataset.step === 'bladder' && p.text('.pw-info').includes('sakuplja'), 'bladder');
-  const fill = svgEl.querySelector('.urine-fill');
   const scale = () => new p.win.DOMMatrix(p.win.getComputedStyle(fill).transform).d;
-  await waitFor(() => scale() > 0.8, 6000); // CSS transition: the bladder fills over 2.5 s
+  await waitFor(() => scale() > 0.8, 2000);
   next(); next();
   expect(svgEl.dataset.step === 'outside' && p.text('.pw-counter') === 'Korak 5 od 5', 'outside');
   p.click(byText(p.$$('.pw-controls .btn'), 'Vrati na početak'));
