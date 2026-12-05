@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Uzdužni presek glave i vrata, lice okrenuto ulevo: nosna duplja, usna duplja sa jezikom, ždrelo iza njih, a ispod ždrela napred grkljan sa grkljanskim poklopcem i dušnik, a pozadi jednjak.</title>
+  <defs><path id="p-air-nose" d="M84,170 C130,160 220,150 296,152 C326,160 330,200 328,250 C326,300 300,330 284,360 L283,430 L283,532"/><path id="p-air-mouth" d="M96,232 C110,210 180,200 250,200 C290,204 312,232 320,262 C322,300 300,330 284,362 L283,430 L283,532"/><path id="p-sw-mouth" d="M150,208 C190,200 240,202 286,222"/><path id="p-sw-pharynx" d="M288,224 C318,238 334,280 334,330 L333,370"/><path id="p-sw-esoph" d="M333,362 L333,532"/></defs>
+  <style>
+    .lbl { font-size: 17px; font-weight: 700; fill: #2b2b2b; }
+    .leader { fill: none; stroke: #555; stroke-width: 1.4; }
+    .labels { display: none; }
+    svg[data-state="labeled"] .labels { display: inline; }
+    .hit { fill: none; stroke: transparent; stroke-width: 22; stroke-linecap: round; pointer-events: stroke; }
+    .flow { display: none; }
+    svg[data-route="breathing"] .flow-air,
+    svg[data-step="sw-mouth"] .flow-sw-mouth,
+    svg[data-step="sw-pharynx"] .flow-sw-pharynx,
+    svg[data-step="sw-esophagus"] .flow-sw-esoph { display: inline; }
+    .epi-flap, .palate-flap { transform-box: view-box; transition: transform .6s ease-in-out; }
+    .epi-flap { transform-origin: 266px 362px; }
+    .palate-flap { transform-origin: 266px 186px; }
+    svg[data-step="sw-pharynx"] .epi-flap { transform: rotate(68deg); }
+    svg[data-step="sw-pharynx"] .palate-flap { transform: rotate(-38deg); }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none !important; } .epi-flap, .palate-flap { transition: none; } }
+  </style>
+  <g transform="translate(80,0)">
+    <!-- head and neck (skin) -->
+    <path d="M150,40 C110,42 96,80 96,112 L92,136 C80,150 64,164 70,174 C74,182 86,183 94,185 L96,206 C88,212 86,220 94,226 C88,232 88,240 96,246 C100,262 104,280 120,292 C140,302 170,300 190,306 L205,332 L210,560 L392,560 L384,370 C420,332 440,262 440,182 C440,92 380,38 300,36 Z" fill="#f6e3d3" stroke="#d9b99c" stroke-width="2.5"/>
+    <rect x="364" y="150" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/><rect x="364" y="184" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/><rect x="364" y="218" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/><rect x="364" y="252" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/><rect x="364" y="286" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/><rect x="364" y="320" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/><rect x="364" y="354" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/><rect x="364" y="388" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/><rect x="364" y="422" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/><rect x="364" y="456" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/><rect x="364" y="490" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/><rect x="364" y="524" width="30" height="28" rx="5" fill="#efe6d4" stroke="#d6c7a8" stroke-width="1.5"/>
+    <!-- pharynx (behind the nasal cavity, the mouth and the tongue) -->
+    <g id="pharynx">
+      <path d="M290,132 L350,128 C356,200 358,280 354,364 L258,364 C266,346 278,334 290,322 C300,304 306,284 304,262 C302,232 296,200 300,176 Z" fill="#f0a8b4" stroke="#c46f7e" stroke-width="2.5"/>
+      <path class="hit" d="M326,150 L330,340"/>
+    </g>
+    <!-- nasal cavity -->
+    <g id="nasal-cavity">
+      <path d="M98,162 C130,136 220,128 292,134 L300,176 C232,182 150,184 102,180 Z" fill="#f7c6cf" stroke="#c46f7e" stroke-width="2.5"/>
+      <path d="M140,150 C180,144 230,146 270,150 M140,166 C180,162 230,164 270,166" fill="none" stroke="#e5a2ae" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <!-- hard palate -->
+    <path d="M104,180 L268,182 L268,190 L104,188 Z" fill="#efe6d4" stroke="#bfae8c" stroke-width="1.5"/>
+    <!-- oral cavity -->
+    <g id="oral-cavity">
+      <path d="M100,190 L266,190 C292,204 302,232 300,264 L122,266 C108,252 100,226 100,190 Z" fill="#f3b2bd" stroke="#c46f7e" stroke-width="2"/>
+    </g>
+    <!-- soft palate (rises during swallowing and closes the way to the nose) -->
+    <g class="palate-flap"><path d="M264,184 C286,186 302,204 304,228 C292,224 276,208 262,194 Z" fill="#eb97a5" stroke="#b5525e" stroke-width="2"/></g>
+    <!-- tongue -->
+    <g id="tongue">
+      <path d="M120,258 C128,224 182,212 240,214 C284,218 302,242 302,268 C302,294 292,312 272,324 L214,332 C180,322 150,302 132,284 C124,276 120,268 120,258 Z" fill="#e3828c" stroke="#b5525e" stroke-width="2.5"/>
+    </g>
+    <!-- lips and teeth -->
+    <path d="M88,226 C96,222 104,222 110,226 M88,234 C96,238 104,238 110,234" fill="none" stroke="#c9737d" stroke-width="4" stroke-linecap="round"/>
+    <rect x="104" y="188" width="8" height="12" rx="2" fill="#fbfbf6" stroke="#cfcab8"/>
+    <rect x="108" y="250" width="8" height="12" rx="2" fill="#fbfbf6" stroke="#cfcab8"/>
+    <!-- esophagus (behind the larynx and the trachea) -->
+    <g id="esophagus">
+      <path d="M316,364 L352,364 L352,560 L316,560 Z" fill="#e9a98f" stroke="#b96a4e" stroke-width="2.5"/>
+      <path d="M334,372 L334,556" stroke="#c98068" stroke-width="2" stroke-dasharray="6 5"/>
+    </g>
+    <!-- larynx -->
+    <g id="larynx">
+      <path d="M260,364 L306,364 L304,432 L262,432 Z" fill="#dfe7f1" stroke="#7f97b8" stroke-width="2.5"/>
+      <path d="M262,378 C250,390 250,410 262,420" fill="none" stroke="#7f97b8" stroke-width="3"/>
+      <path d="M264,398 L280,396 M302,398 L286,396" stroke="#b07a86" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- trachea -->
+    <g id="trachea">
+      <path d="M264,432 L302,432 L302,560 L264,560 Z" fill="#dfe7f1" stroke="#7f97b8" stroke-width="2.5"/>
+      <path d="M266,442 L300,442" stroke="#9fb3cf" stroke-width="4" stroke-linecap="round"/><path d="M266,456 L300,456" stroke="#9fb3cf" stroke-width="4" stroke-linecap="round"/><path d="M266,470 L300,470" stroke="#9fb3cf" stroke-width="4" stroke-linecap="round"/><path d="M266,484 L300,484" stroke="#9fb3cf" stroke-width="4" stroke-linecap="round"/><path d="M266,498 L300,498" stroke="#9fb3cf" stroke-width="4" stroke-linecap="round"/><path d="M266,512 L300,512" stroke="#9fb3cf" stroke-width="4" stroke-linecap="round"/><path d="M266,526 L300,526" stroke="#9fb3cf" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- epiglottis: upright while breathing, folds down over the entrance to the larynx while swallowing -->
+    <g id="epiglottis">
+      <g class="epi-flap">
+        <path d="M262,364 C260,344 268,328 286,320 C290,334 284,352 272,366 Z" fill="#f3d36b" stroke="#a8861c" stroke-width="2.2"/>
+        <path class="hit" d="M268,360 L284,326"/>
+      </g>
+    </g>
+    <!-- moving air and food -->
+    <g class="moving flow flow-air"><path d="M-7,-5 L7,0 L-7,5 Z" fill="#4a90d9" stroke="#1d4f8a" stroke-width="1.2"><animateMotion dur="4.0s" begin="-0.00s" repeatCount="indefinite" rotate="auto"><mpath href="#p-air-nose"/></animateMotion></path><path d="M-7,-5 L7,0 L-7,5 Z" fill="#4a90d9" stroke="#1d4f8a" stroke-width="1.2"><animateMotion dur="4.0s" begin="-0.80s" repeatCount="indefinite" rotate="auto"><mpath href="#p-air-nose"/></animateMotion></path><path d="M-7,-5 L7,0 L-7,5 Z" fill="#4a90d9" stroke="#1d4f8a" stroke-width="1.2"><animateMotion dur="4.0s" begin="-1.60s" repeatCount="indefinite" rotate="auto"><mpath href="#p-air-nose"/></animateMotion></path><path d="M-7,-5 L7,0 L-7,5 Z" fill="#4a90d9" stroke="#1d4f8a" stroke-width="1.2"><animateMotion dur="4.0s" begin="-2.40s" repeatCount="indefinite" rotate="auto"><mpath href="#p-air-nose"/></animateMotion></path><path d="M-7,-5 L7,0 L-7,5 Z" fill="#4a90d9" stroke="#1d4f8a" stroke-width="1.2"><animateMotion dur="4.0s" begin="-3.20s" repeatCount="indefinite" rotate="auto"><mpath href="#p-air-nose"/></animateMotion></path></g>
+    <g class="moving flow flow-air" opacity=".55"><path d="M-7,-5 L7,0 L-7,5 Z" fill="#4a90d9" stroke="#1d4f8a" stroke-width="1.2"><animateMotion dur="4.0s" begin="-0.00s" repeatCount="indefinite" rotate="auto"><mpath href="#p-air-mouth"/></animateMotion></path><path d="M-7,-5 L7,0 L-7,5 Z" fill="#4a90d9" stroke="#1d4f8a" stroke-width="1.2"><animateMotion dur="4.0s" begin="-1.33s" repeatCount="indefinite" rotate="auto"><mpath href="#p-air-mouth"/></animateMotion></path><path d="M-7,-5 L7,0 L-7,5 Z" fill="#4a90d9" stroke="#1d4f8a" stroke-width="1.2"><animateMotion dur="4.0s" begin="-2.67s" repeatCount="indefinite" rotate="auto"><mpath href="#p-air-mouth"/></animateMotion></path></g>
+    <g class="moving flow flow-sw-mouth"><ellipse rx="11" ry="8.8" fill="#d9a441" stroke="#7a5310" stroke-width="1.6"><animateMotion dur="1.8s" repeatCount="indefinite" rotate="auto"><mpath href="#p-sw-mouth"/></animateMotion></ellipse></g>
+    <g class="moving flow flow-sw-pharynx"><ellipse rx="11" ry="8.8" fill="#d9a441" stroke="#7a5310" stroke-width="1.6"><animateMotion dur="1.6s" repeatCount="indefinite" rotate="auto"><mpath href="#p-sw-pharynx"/></animateMotion></ellipse></g>
+    <g class="moving flow flow-sw-esoph"><ellipse rx="10" ry="8" fill="#d9a441" stroke="#7a5310" stroke-width="1.6"><animateMotion dur="2.4s" repeatCount="indefinite" rotate="auto"><mpath href="#p-sw-esoph"/></animateMotion></ellipse></g>
+  </g>
+  <g class="labels">
+    <text class="lbl" x="8" y="118">nosna duplja</text><path class="leader" d="M118,124 L280,152"/>
+    <text class="lbl" x="8" y="300">usna duplja</text><path class="leader" d="M106,292 L192,236 L230,212"/>
+    <text class="lbl" x="8" y="352">jezik</text><path class="leader" d="M52,346 L270,282"/>
+    <text class="lbl" x="8" y="408">grkljan</text><path class="leader" d="M72,402 L342,400"/>
+    <text class="lbl" x="8" y="508">dušnik</text><path class="leader" d="M66,502 L346,500"/>
+    <text class="lbl" x="712" y="222" text-anchor="end">ždrelo</text><path class="leader" d="M656,218 L416,230"/>
+    <text class="lbl" x="712" y="322" text-anchor="end">grkljanski poklopac</text><path class="leader" d="M548,318 L366,326"/>
+    <text class="lbl" x="712" y="470" text-anchor="end">jednjak</text><path class="leader" d="M646,466 L428,466"/>
+  </g>
+</svg>

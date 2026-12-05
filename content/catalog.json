@@ -25,6 +25,18 @@
         {
           "id": "grade-06/biology/BIO_12/salivary-glands",
           "title": "Vežba 5 – Pljuvačne žlezde"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/swallowing",
+          "title": "Vežba 6 – Kako gutamo hranu?"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/tongue",
+          "title": "Vežba 7 – Jezik i čulo ukusa"
+        },
+        {
+          "id": "grade-06/biology/BIO_12/accessory-organs",
+          "title": "Vežba 8 – Jetra, pankreas i dvanaestopalačno crevo"
         }
       ]
     },

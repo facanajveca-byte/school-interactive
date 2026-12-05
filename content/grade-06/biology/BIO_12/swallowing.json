@@ -1,0 +1,368 @@
+{
+  "exerciseId": "BIO_12_06",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 6 – Kako gutamo hranu?",
+  "instructions": "Ždrelo je zajednički put i za vazduh i za hranu. Uporedi disanje i gutanje i otkrij čemu služi grkljanski poklopac.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "pathway",
+          "image": "images/swallowing.svg",
+          "state": "labeled",
+          "alt": "Uzdužni presek glave i vrata sa natpisima. Plave strelice pokazuju put vazduha, a žuti zalogaj put hrane.",
+          "initialRoute": "breathing",
+          "restartButton": true,
+          "interval": 4500,
+          "legend": [
+            {
+              "symbol": "▶",
+              "color": "#4a90d9",
+              "label": "vazduh"
+            },
+            {
+              "symbol": "●",
+              "color": "#d9a441",
+              "label": "zalogaj hrane"
+            }
+          ],
+          "text": {
+            "routes": "Izaberi"
+          },
+          "routes": [
+            {
+              "id": "breathing",
+              "label": "Disanje",
+              "intro": "Disanje: nosna ili usna duplja → ždrelo → grkljan → dušnik.",
+              "steps": [
+                {
+                  "id": "air-nose",
+                  "target": [
+                    "nasal-cavity",
+                    "oral-cavity"
+                  ],
+                  "title": "Nosna ili usna duplja",
+                  "text": "Vazduh najčešće ulazi kroz nos, a ponekad kroz usta. U nosnoj duplji vazduh se zagreva, vlaži i prečišćava."
+                },
+                {
+                  "id": "air-pharynx",
+                  "target": "pharynx",
+                  "title": "Ždrelo",
+                  "text": "Iz nosne ili usne duplje vazduh ulazi u ždrelo. Ždrelo je zajednički deo puta vazduha i hrane."
+                },
+                {
+                  "id": "air-larynx",
+                  "target": [
+                    "larynx",
+                    "epiglottis"
+                  ],
+                  "title": "Grkljan",
+                  "text": "Grkljanski poklopac je podignut, pa je ulaz u grkljan otvoren i vazduh slobodno prolazi. U grkljanu se nalaze glasne žice."
+                },
+                {
+                  "id": "air-trachea",
+                  "target": "trachea",
+                  "title": "Dušnik",
+                  "text": "Tokom disanja vazduh prolazi kroz ždrelo, grkljan i dušnik. Dušnik vodi vazduh prema plućima."
+                }
+              ]
+            },
+            {
+              "id": "swallowing",
+              "label": "Gutanje",
+              "intro": "Gutanje: usna duplja → ždrelo → jednjak.",
+              "steps": [
+                {
+                  "id": "sw-mouth",
+                  "target": [
+                    "oral-cavity",
+                    "tongue"
+                  ],
+                  "title": "Usna duplja",
+                  "text": "Zubi usitne hranu, jezik je meša sa pljuvačkom i oblikuje zalogaj, a zatim ga potiskuje unazad, ka ždrelu."
+                },
+                {
+                  "id": "sw-pharynx",
+                  "target": [
+                    "pharynx",
+                    "epiglottis"
+                  ],
+                  "title": "Ždrelo i grkljanski poklopac",
+                  "text": "Tokom gutanja grkljanski poklopac pomaže da hrana ne dospe u disajne puteve, već da bude usmerena ka jednjaku. On se spušta preko ulaza u grkljan, a meko nepce zatvara put ka nosnoj duplji. Za taj trenutak ne dišemo."
+                },
+                {
+                  "id": "sw-esophagus",
+                  "target": "esophagus",
+                  "title": "Jednjak",
+                  "text": "Zalogaj ulazi u jednjak, koji se nalazi iza dušnika, i putuje ka želucu. Grkljanski poklopac se ponovo podiže i disanje se nastavlja."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "label": "Pronađi na slici",
+      "intro": "Odgovori klikom na odgovarajući deo slike.",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "image": "images/swallowing.svg",
+          "alt": "Uzdužni presek glave i vrata bez natpisa. Delovi su dugmad.",
+          "shuffle": true,
+          "hotspots": [
+            {
+              "id": "nasal-cavity",
+              "target": "nasal-cavity",
+              "label": "nosna duplja"
+            },
+            {
+              "id": "oral-cavity",
+              "target": "oral-cavity",
+              "label": "usna duplja"
+            },
+            {
+              "id": "tongue",
+              "target": "tongue",
+              "label": "jezik"
+            },
+            {
+              "id": "pharynx",
+              "target": "pharynx",
+              "label": "ždrelo"
+            },
+            {
+              "id": "larynx",
+              "target": "larynx",
+              "label": "grkljan"
+            },
+            {
+              "id": "epiglottis",
+              "target": "epiglottis",
+              "label": "grkljanski poklopac"
+            },
+            {
+              "id": "trachea",
+              "target": "trachea",
+              "label": "dušnik"
+            },
+            {
+              "id": "esophagus",
+              "target": "esophagus",
+              "label": "jednjak"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Koji organ predstavlja zajednički deo puta hrane i vazduha?",
+              "answer": "pharynx",
+              "explanation": "Ždrelo: kroz njega prolaze i vazduh (ka grkljanu) i hrana (ka jednjaku).",
+              "hint": "Traži deo iza nosne i usne duplje."
+            },
+            {
+              "question": "Kroz koju cev hrana odlazi u želudac?",
+              "answer": "esophagus",
+              "explanation": "Hrana odlazi kroz jednjak, koji se nalazi iza dušnika.",
+              "hint": "Ova cev je pozadi, bliže kičmi."
+            },
+            {
+              "question": "Kroz koju cev vazduh odlazi prema plućima?",
+              "answer": "trachea",
+              "explanation": "Vazduh iz grkljana odlazi u dušnik, a dušnik ga vodi prema plućima.",
+              "hint": "Ova cev ima prstenove i nalazi se napred."
+            },
+            {
+              "question": "Koja struktura pomaže da hrana ne dospe u dušnik?",
+              "answer": "epiglottis",
+              "explanation": "Grkljanski poklopac se tokom gutanja spušta preko ulaza u grkljan, pa hrana odlazi u jednjak.",
+              "hint": "Mali poklopac iznad ulaza u grkljan."
+            },
+            {
+              "question": "Kroz koju duplju vazduh najčešće ulazi kada dišemo?",
+              "answer": "nasal-cavity",
+              "explanation": "Najčešće dišemo kroz nos: u nosnoj duplji vazduh se zagreva, vlaži i prečišćava.",
+              "hint": "Duplja iznad usne duplje."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "label": "Obeleži",
+      "parts": [
+        {
+          "type": "image-labeling",
+          "instructions": "Za svaki broj izaberi naziv dela.",
+          "image": {
+            "src": "images/swallowing.svg",
+            "alt": "Uzdužni presek glave i vrata bez natpisa, sa brojevima 1 do 7",
+            "width": 720,
+            "height": 560
+          },
+          "labels": [
+            {
+              "number": 1,
+              "answer": "Nosna duplja",
+              "marker": {
+                "x": 40,
+                "y": 140
+              },
+              "anchor": {
+                "x": 280,
+                "y": 152
+              },
+              "explanation": "Nosna duplja je iznad usne duplje; kroz nju najčešće udišemo vazduh."
+            },
+            {
+              "number": 2,
+              "answer": "Jezik",
+              "marker": {
+                "x": 40,
+                "y": 300
+              },
+              "anchor": {
+                "x": 270,
+                "y": 282
+              },
+              "explanation": "Jezik je mišićni organ na dnu usne duplje."
+            },
+            {
+              "number": 3,
+              "answer": "Ždrelo",
+              "marker": {
+                "x": 680,
+                "y": 220
+              },
+              "anchor": {
+                "x": 414,
+                "y": 230
+              },
+              "explanation": "Ždrelo je iza nosne i usne duplje, zajednički put vazduha i hrane."
+            },
+            {
+              "number": 4,
+              "answer": "Grkljanski poklopac",
+              "marker": {
+                "x": 680,
+                "y": 320
+              },
+              "anchor": {
+                "x": 362,
+                "y": 330
+              },
+              "explanation": "Grkljanski poklopac je iznad ulaza u grkljan."
+            },
+            {
+              "number": 5,
+              "answer": "Grkljan",
+              "marker": {
+                "x": 40,
+                "y": 400
+              },
+              "anchor": {
+                "x": 342,
+                "y": 400
+              },
+              "explanation": "Grkljan je ispod ždrela, napred; u njemu su glasne žice."
+            },
+            {
+              "number": 6,
+              "answer": "Dušnik",
+              "marker": {
+                "x": 40,
+                "y": 500
+              },
+              "anchor": {
+                "x": 346,
+                "y": 500
+              },
+              "explanation": "Dušnik je cev sa prstenovima koja vodi vazduh prema plućima."
+            },
+            {
+              "number": 7,
+              "answer": "Jednjak",
+              "marker": {
+                "x": 680,
+                "y": 466
+              },
+              "anchor": {
+                "x": 428,
+                "y": 466
+              },
+              "explanation": "Jednjak je iza dušnika i vodi hranu u želudac."
+            }
+          ],
+          "distractors": [
+            "Želudac",
+            "Pljuvačna žlezda"
+          ],
+          "showSolution": true,
+          "text": {
+            "placeholder": "Izaberi naziv"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Proveri razumevanje",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Šta radi grkljanski poklopac tokom gutanja?",
+              "options": [
+                "Zatvara jednjak, pa hrana odlazi u dušnik.",
+                "Spušta se preko ulaza u grkljan, pa hrana odlazi u jednjak.",
+                "Zatvara želudac."
+              ],
+              "correct": 1,
+              "explanation": "Grkljanski poklopac pokriva ulaz u grkljan, a ne jednjak. Jednjak ostaje otvoren da bi hrana mogla da prođe."
+            },
+            {
+              "question": "Gde se nalazi jednjak u odnosu na dušnik?",
+              "options": [
+                "Iza dušnika",
+                "Ispred dušnika",
+                "Unutar dušnika"
+              ],
+              "correct": 0,
+              "explanation": "Dušnik je napred (možeš da napipaš njegove prstenove na vratu), a jednjak je iza njega."
+            },
+            {
+              "question": "Zašto ne treba pričati i smejati se dok gutamo hranu?",
+              "options": [
+                "Zato što pljuvačka tada prestaje da se luči.",
+                "Zato što tada jednjak ne radi.",
+                "Zato što vazduh i hrana prolaze kroz isto ždrelo, pa hrana može da krene ka disajnim putevima i zagrcnemo se."
+              ],
+              "correct": 2,
+              "explanation": "Dok pričamo i dišemo, ulaz u grkljan je otvoren. Ako tada gutamo, komadić hrane može da krene ka grkljanu i izazove kašalj."
+            },
+            {
+              "question": "Kojim redom vazduh prolazi kada udišemo kroz nos?",
+              "options": [
+                "Nosna duplja → jednjak → grkljan → dušnik",
+                "Nosna duplja → ždrelo → grkljan → dušnik",
+                "Nosna duplja → grkljan → ždrelo → dušnik"
+              ],
+              "correct": 1,
+              "explanation": "Vazduh ide iz nosne duplje u ždrelo, pa u grkljan i dušnik. Kroz jednjak prolazi hrana."
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}

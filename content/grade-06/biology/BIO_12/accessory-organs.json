@@ -1,0 +1,374 @@
+{
+  "exerciseId": "BIO_12_08",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 8 – Jetra, pankreas i dvanaestopalačno crevo",
+  "instructions": "Saznaj kako su jetra, žučna kesa i pankreas povezani sa dvanaestopalačnim crevom i šta njihovi sokovi rade sa hranom.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "pathway",
+          "image": "images/accessory-organs.svg",
+          "state": "labeled",
+          "alt": "Uvećan prikaz jetre, žučne kese, žučnih puteva, želuca, pankreasa i dvanaestopalačnog creva sa natpisima. Kuglice pokazuju hranu, žuč, sok pankreasa i hormone.",
+          "restartButton": true,
+          "interval": 5000,
+          "legend": [
+            {
+              "symbol": "●",
+              "color": "#d9a441",
+              "label": "hrana iz želuca"
+            },
+            {
+              "symbol": "●",
+              "color": "#5aa83c",
+              "label": "žuč"
+            },
+            {
+              "symbol": "●",
+              "color": "#9a76cf",
+              "label": "sok pankreasa"
+            },
+            {
+              "symbol": "◆",
+              "color": "#e0475a",
+              "label": "insulin i glukagon (u krv)"
+            }
+          ],
+          "routes": [
+            {
+              "id": "organs",
+              "label": "Žuč i sokovi pankreasa",
+              "steps": [
+                {
+                  "id": "liver",
+                  "target": [
+                    "liver",
+                    "bile-ducts"
+                  ],
+                  "title": "Jetra",
+                  "text": "Jetra stvara žuč, koja pomaže varenju masti. Žuč teče žučnim putevima – deo odlazi u žučnu kesu, a deo u dvanaestopalačno crevo."
+                },
+                {
+                  "id": "gallbladder",
+                  "target": [
+                    "gallbladder",
+                    "bile-ducts"
+                  ],
+                  "title": "Žučna kesa",
+                  "text": "Žučna kesa skladišti i koncentriše žuč. Ona ne stvara žuč! Kada hrana stigne u crevo, žuč iz žučne kese odlazi u dvanaestopalačno crevo."
+                },
+                {
+                  "id": "pancreas",
+                  "target": "pancreas",
+                  "title": "Pankreas",
+                  "text": "Pankreas je žlezda koja luči sokove za varenje i hormone insulin i glukagon. Sokovi za varenje odlaze kanalom u dvanaestopalačno crevo, a hormoni odlaze u krv."
+                },
+                {
+                  "id": "duodenum",
+                  "target": "duodenum",
+                  "title": "Dvanaestopalačno crevo",
+                  "text": "Dvanaestopalačno crevo je početni deo tankog creva u koji se ulivaju žuč i sokovi pankreasa. Hrana iz želuca se ovde meša sa njima i nastavlja kroz tanko crevo."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bile",
+      "label": "Dejstvo žuči",
+      "parts": [
+        {
+          "type": "simulation",
+          "renderer": "svg-states",
+          "instructions": "Masti se ne mešaju sa vodom, pa u crevu prave kapljice. Pritisni „Dodaj žuč“, a zatim „Dodaj enzime“ i posmatraj šta se dešava.",
+          "initialState": "fat",
+          "autoControls": false,
+          "controls": [
+            "restart"
+          ],
+          "states": [
+            {
+              "id": "fat",
+              "label": "Velika kapljica masti",
+              "description": "U crevu je velika kapljica masti. Enzimi mogu da deluju samo na njenu površinu, a ona je mala.",
+              "values": {
+                "drops": "Jedna velika kapljica",
+                "surface": "Mala",
+                "what": "Još ništa"
+              }
+            },
+            {
+              "id": "bile",
+              "label": "Dodaj žuč",
+              "description": "Žuč usitnjava velike kapljice masti na manje kapljice. Tako povećava površinu na koju mogu da deluju enzimi za varenje masti.",
+              "values": {
+                "drops": "Mnogo malih kapljica",
+                "surface": "Velika",
+                "what": "Žuč je usitnila masti – to nije hemijsko varenje"
+              }
+            },
+            {
+              "id": "enzymes",
+              "label": "Dodaj enzime",
+              "description": "Enzimi iz soka pankreasa hemijski razlažu masti na sitnije materije, koje mogu da se usvoje u tankom crevu. Male kapljice se razlažu mnogo brže od jedne velike.",
+              "values": {
+                "drops": "Kapljice se razlažu",
+                "surface": "Velika",
+                "what": "Enzimi su hemijski razložili masti"
+              }
+            }
+          ],
+          "infoFields": [
+            {
+              "id": "drops",
+              "label": "Kapljice masti"
+            },
+            {
+              "id": "surface",
+              "label": "Površina na koju deluju enzimi"
+            },
+            {
+              "id": "what",
+              "label": "Šta se desilo"
+            }
+          ],
+          "speeds": [
+            {
+              "id": "normal",
+              "label": "Normalno",
+              "duration": 1200
+            }
+          ],
+          "text": {
+            "restart": "Vrati na početak"
+          },
+          "rendererOptions": {
+            "image": "images/bile-fat.svg",
+            "alt": "Sadržaj creva sa kapljicama masti. Zelene kuglice su žuč, ljubičasti oblici su enzimi, narandžaste tačkice su sitnije materije nastale razlaganjem masti."
+          }
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "label": "Pronađi organ",
+      "intro": "Odgovori klikom na odgovarajući deo slike.",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "image": "images/accessory-organs.svg",
+          "alt": "Uvećan prikaz organa bez natpisa. Organi su dugmad.",
+          "shuffle": true,
+          "hotspots": [
+            {
+              "id": "liver",
+              "target": "liver",
+              "label": "jetra"
+            },
+            {
+              "id": "gallbladder",
+              "target": "gallbladder",
+              "label": "žučna kesa"
+            },
+            {
+              "id": "bile-ducts",
+              "target": "bile-ducts",
+              "label": "žučni putevi"
+            },
+            {
+              "id": "pancreas",
+              "target": "pancreas",
+              "label": "pankreas"
+            },
+            {
+              "id": "duodenum",
+              "target": "duodenum",
+              "label": "dvanaestopalačno crevo"
+            },
+            {
+              "id": "stomach",
+              "target": "stomach",
+              "label": "želudac"
+            },
+            {
+              "id": "small-intestine",
+              "target": "small-intestine",
+              "label": "ostatak tankog creva"
+            },
+            {
+              "id": "blood-vessel",
+              "target": "blood-vessel",
+              "label": "krvni sud"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Koji organ stvara žuč?",
+              "answer": "liver",
+              "explanation": "Žuč stvara jetra – najveća žlezda u telu.",
+              "hint": "Najveći organ na slici."
+            },
+            {
+              "question": "Gde se skladišti i koncentriše žuč?",
+              "answer": "gallbladder",
+              "explanation": "Žučna kesa skladišti žuč, ali je ne stvara.",
+              "hint": "Mala zelena kesica ispod jetre."
+            },
+            {
+              "question": "Kojim putem žuč stiže do creva?",
+              "answer": "bile-ducts",
+              "explanation": "Žuč teče žučnim putevima do dvanaestopalačnog creva.",
+              "hint": "Zelene cevčice."
+            },
+            {
+              "question": "Koja žlezda luči sokove za varenje i hormone insulin i glukagon?",
+              "answer": "pancreas",
+              "explanation": "To je pankreas.",
+              "hint": "Izdužena žlezda ispod želuca."
+            },
+            {
+              "question": "U koji deo creva se ulivaju žuč i sokovi pankreasa?",
+              "answer": "duodenum",
+              "explanation": "Ulivaju se u dvanaestopalačno crevo, početni deo tankog creva.",
+              "hint": "Crevo u obliku slova C."
+            },
+            {
+              "question": "Odakle hrana stiže u dvanaestopalačno crevo?",
+              "answer": "stomach",
+              "explanation": "Hrana stiže iz želuca. Kroz jetru, žučnu kesu i pankreas hrana ne prolazi.",
+              "hint": "Organ gore desno."
+            },
+            {
+              "question": "Gde odlaze insulin i glukagon?",
+              "answer": "blood-vessel",
+              "explanation": "Insulin i glukagon su hormoni – odlaze u krv, a ne u crevo.",
+              "hint": "Crvena cev desno."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "label": "Poveži",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Za svaku funkciju izaberi organ.",
+          "categories": [
+            {
+              "id": "liver",
+              "label": "Jetra"
+            },
+            {
+              "id": "gallbladder",
+              "label": "Žučna kesa"
+            },
+            {
+              "id": "pancreas",
+              "label": "Pankreas"
+            },
+            {
+              "id": "duodenum",
+              "label": "Dvanaestopalačno crevo"
+            }
+          ],
+          "items": [
+            {
+              "id": "makes-bile",
+              "label": "Stvara žuč.",
+              "answer": "liver",
+              "explanation": "Žuč stvara jetra."
+            },
+            {
+              "id": "stores-bile",
+              "label": "Skladišti žuč.",
+              "answer": "gallbladder",
+              "explanation": "Žučna kesa skladišti i koncentriše žuč, ali je ne stvara."
+            },
+            {
+              "id": "juices",
+              "label": "Luči sokove za varenje i hormone.",
+              "answer": "pancreas",
+              "explanation": "Pankreas luči sokove za varenje (u crevo) i hormone insulin i glukagon (u krv)."
+            },
+            {
+              "id": "receives",
+              "label": "Prima žuč i sokove pankreasa.",
+              "answer": "duodenum",
+              "explanation": "U dvanaestopalačno crevo ulivaju se žuč i sokovi pankreasa."
+            }
+          ],
+          "shuffle": true,
+          "text": {
+            "itemsHeading": "Funkcije",
+            "categoriesHeading": "Organi",
+            "placeholder": "Izaberi organ",
+            "hint": "Izaberi funkciju sa leve strane, a zatim organ sa desne strane. Funkciju možeš i da prevučeš."
+          }
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Proveri razumevanje",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Da li je žuč enzim?",
+              "options": [
+                "Nije. Žuč usitnjava masti, a hemijski ih razlažu enzimi.",
+                "Jeste, žuč hemijski razlaže masti.",
+                "Jeste, žuč razlaže skrob."
+              ],
+              "correct": 0,
+              "explanation": "Žuč nije enzim. Ona usitnjava velike kapljice masti na male, a enzimi ih zatim hemijski razlažu."
+            },
+            {
+              "question": "Koji organ stvara žuč?",
+              "options": [
+                "Žučna kesa",
+                "Pankreas",
+                "Jetra"
+              ],
+              "correct": 2,
+              "explanation": "Žuč stvara jetra. Žučna kesa je samo skladišti."
+            },
+            {
+              "question": "Gde odlaze insulin i glukagon?",
+              "options": [
+                "U dvanaestopalačno crevo",
+                "U krv",
+                "U želudac"
+              ],
+              "correct": 1,
+              "explanation": "Insulin i glukagon su hormoni pankreasa i odlaze u krv. U crevo odlaze sokovi za varenje."
+            },
+            {
+              "question": "Da li hrana prolazi kroz jetru i pankreas?",
+              "options": [
+                "Ne – hrana ide kroz cev za varenje, a jetra i pankreas izlivaju svoje sokove u crevo.",
+                "Da, hrana iz želuca prvo ide u jetru.",
+                "Da, hrana prolazi kroz pankreas pre creva."
+              ],
+              "correct": 0,
+              "explanation": "Hrana prolazi samo kroz cev za varenje. Jetra (preko žučne kese) i pankreas samo izlivaju svoje sokove u dvanaestopalačno crevo."
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}

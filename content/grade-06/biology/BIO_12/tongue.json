@@ -1,0 +1,254 @@
+{
+  "exerciseId": "BIO_12_07",
+  "type": "modes",
+  "subtitle": "BIO_12 · Ishrana kod čoveka i životinja",
+  "title": "Vežba 7 – Jezik i čulo ukusa",
+  "instructions": "Uvećavaj površinu jezika korak po korak i saznaj kako osećamo ukus hrane.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Dugmićima iznad slike uvećavaš prikaz. Klikni na deo slike ili na dugme sa njegovim nazivom.",
+          "scenes": [
+            {
+              "id": "tongue",
+              "label": "1. Jezik",
+              "image": "images/tongue.svg",
+              "state": "labeled",
+              "alt": "Jezik odozgo, prekriven gustativnim kvržicama. U krugu je uvećan presek površine.",
+              "intro": "Jezik je mišićni organ koji učestvuje u mešanju hrane sa pljuvačkom, oblikovanju zalogaja i gutanju. Na jeziku se nalaze gustativne kvržice, u kojima se nalaze strukture sa receptorima za ukus.",
+              "hotspots": [
+                {
+                  "id": "tongue",
+                  "target": "tongue",
+                  "title": "Jezik",
+                  "text": [
+                    "Jezik je mišićni organ. Pomera hranu u usnoj duplji, meša je sa pljuvačkom, oblikuje zalogaj i potiskuje ga ka ždrelu tokom gutanja."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Građa",
+                      "value": "Mišićni organ"
+                    },
+                    {
+                      "label": "Uloge",
+                      "value": "Mešanje hrane, oblikovanje zalogaja, gutanje, osećaj ukusa, govor"
+                    }
+                  ]
+                },
+                {
+                  "id": "papillae",
+                  "target": "papillae",
+                  "title": "Gustativne kvržice",
+                  "text": [
+                    "Površina jezika je hrapava jer je prekrivena sitnim kvržicama. Pozadi su veće kvržice raspoređene u obliku slova V.",
+                    "U kvržicama se nalaze strukture sa receptorima za ukus. Pogledaj ih uvećane (dugme „2. Kvržica – uvećano“)."
+                  ]
+                },
+                {
+                  "id": "zoom",
+                  "target": "zoom",
+                  "title": "Uvećani presek",
+                  "text": [
+                    "U krugu je uvećan presek površine jezika. Žuta zrnca u zidovima kvržica su strukture sa receptorima za ukus."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "papilla",
+              "label": "2. Kvržica – uvećano",
+              "image": "images/tongue-papilla.svg",
+              "state": "labeled",
+              "alt": "Presek jedne gustativne kvržice: pljuvačka sa rastvorenim materijama, receptori za ukus u zidovima kvržice i nervna vlakna.",
+              "intro": "Ovako izgleda jedna kvržica u preseku. Da bismo osetili ukus, hrana mora da se rastvori u pljuvački.",
+              "hotspots": [
+                {
+                  "id": "papilla",
+                  "target": "papilla",
+                  "title": "Gustativna kvržica",
+                  "text": [
+                    "Ispupčenje na površini jezika. Oko nje je udubljenje u koje ulazi pljuvačka sa rastvorenim materijama iz hrane."
+                  ]
+                },
+                {
+                  "id": "taste-buds",
+                  "target": "taste-buds",
+                  "title": "Strukture sa receptorima za ukus",
+                  "text": [
+                    "U zidovima kvržice nalaze se male strukture sa receptorima za ukus. One primaju nadražaje ukusa."
+                  ]
+                },
+                {
+                  "id": "saliva",
+                  "target": "saliva",
+                  "title": "Pljuvačka sa rastvorenim materijama",
+                  "text": [
+                    "Materije iz hrane rastvaraju se u pljuvački i tako dolaze do receptora. Zato suva hrana na suvom jeziku skoro da nema ukus."
+                  ]
+                },
+                {
+                  "id": "nerve",
+                  "target": "nerve",
+                  "title": "Nervna vlakna",
+                  "text": [
+                    "Od receptora polaze nervna vlakna koja prenose signal."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bud",
+              "label": "3. Receptori – još uvećano",
+              "image": "images/taste-bud.svg",
+              "state": "labeled",
+              "alt": "Struktura sa receptorima za ukus: čulne ćelije, otvor na površini, rastvorene materije iz hrane i nerv koji odnosi signal ka mozgu.",
+              "intro": "Rastvorene materije iz hrane ulaze kroz mali otvor i nadražuju čulne ćelije. Signal putuje nervom do mozga – tek tada osetimo ukus.",
+              "hotspots": [
+                {
+                  "id": "receptors",
+                  "target": "receptors",
+                  "title": "Čulne ćelije – receptori za ukus",
+                  "text": [
+                    "Izdužene čulne ćelije primaju nadražaje ukusa: slatko, slano, kiselo i gorko."
+                  ]
+                },
+                {
+                  "id": "pore",
+                  "target": "pore",
+                  "title": "Otvor",
+                  "text": [
+                    "Kroz mali otvor na površini rastvorene materije iz hrane dolaze do čulnih ćelija."
+                  ]
+                },
+                {
+                  "id": "dissolved",
+                  "target": "dissolved",
+                  "title": "Rastvorene materije iz hrane",
+                  "text": [
+                    "Kuglice i kockice različitih boja predstavljaju materije iz hrane rastvorene u pljuvački."
+                  ]
+                },
+                {
+                  "id": "nerve",
+                  "target": "nerve",
+                  "title": "Nerv – signal ka mozgu",
+                  "text": [
+                    "Nerv prenosi signal od receptora do mozga. Ukus zapravo „osetimo“ u mozgu."
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Ukus osećamo celim jezikom",
+              "tone": "info",
+              "text": "Stara „mapa jezika“, po kojoj se svaki ukus oseća samo na jednom delu jezika, nije tačna. Receptori za slatko, slano, kiselo i gorko nalaze se svuda gde ima gustativnih kvržica."
+            },
+            {
+              "title": "Ukus i miris",
+              "text": "Kada smo prehlađeni i ne osećamo mirise, i hrana nam deluje bezukusno. Čula ukusa i mirisa zajedno nam daju potpun doživljaj hrane."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "label": "Uloge jezika",
+      "parts": [
+        {
+          "type": "multi-select",
+          "question": "Označi sve uloge jezika.",
+          "shuffle": true,
+          "statements": [
+            {
+              "text": "Mešanje hrane sa pljuvačkom.",
+              "correct": true,
+              "explanation": "Jezik meša usitnjenu hranu sa pljuvačkom."
+            },
+            {
+              "text": "Pomeranje hrane u usnoj duplji.",
+              "correct": true,
+              "explanation": "Jezik pomera hranu ka zubima i oblikuje zalogaj."
+            },
+            {
+              "text": "Učestvovanje u gutanju.",
+              "correct": true,
+              "explanation": "Jezik potiskuje zalogaj unazad, ka ždrelu."
+            },
+            {
+              "text": "Primanje nadražaja ukusa.",
+              "correct": true,
+              "explanation": "U gustativnim kvržicama jezika su receptori za ukus."
+            },
+            {
+              "text": "Lučenje žuči.",
+              "correct": false,
+              "explanation": "Žuč stvara jetra."
+            },
+            {
+              "text": "Stvaranje insulina.",
+              "correct": false,
+              "explanation": "Insulin luči pankreas, i on odlazi u krv."
+            },
+            {
+              "text": "Usvajanje hranljivih materija iz creva.",
+              "correct": false,
+              "explanation": "Hranljive materije se usvajaju u tankom crevu, preko crevnih resica."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Proveri razumevanje",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            {
+              "question": "Ana kaže: „Slatko osećamo samo vrhom jezika.“ Da li je u pravu?",
+              "options": [
+                "Nije – receptori za sve osnovne ukuse nalaze se svuda gde ima gustativnih kvržica.",
+                "Jeste – svaki ukus ima svoj deo jezika.",
+                "Jeste, ali samo kod dece."
+              ],
+              "correct": 0,
+              "explanation": "Takozvana „mapa jezika“ je zastarela. Slatko, slano, kiselo i gorko osećamo na svim delovima jezika na kojima ima kvržica."
+            },
+            {
+              "question": "Zašto hrana mora da se pomeša sa pljuvačkom da bismo osetili njen ukus?",
+              "options": [
+                "Zato što pljuvačka sama ima ukus.",
+                "Zato što pljuvačka hladi hranu.",
+                "Zato što receptori za ukus primaju samo materije rastvorene u pljuvački."
+              ],
+              "correct": 2,
+              "explanation": "Materije iz hrane se rastvaraju u pljuvački i tako stižu do receptora za ukus."
+            },
+            {
+              "question": "Gde se nalaze strukture sa receptorima za ukus?",
+              "options": [
+                "U pljuvačnim žlezdama",
+                "U gustativnim kvržicama jezika",
+                "U zubima"
+              ],
+              "correct": 1,
+              "explanation": "Strukture sa receptorima za ukus nalaze se u gustativnim kvržicama na jeziku."
+            }
+          ],
+          "text": {
+            "finish": "Završi",
+            "restart": "Ponovi vežbu"
+          }
+        }
+      ]
+    }
+  ]
+}

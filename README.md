@@ -39,7 +39,8 @@ assets/js/simulations/          renderers used by simulation.js
   heart-rate.js                 beating heart; each state has "bpm" (or [from, to] to change gradually)
 assets/js/lib/                  shared helpers (DOM, theme, question set, inline SVG loader)
 content/catalog.json            lessons and exercises shown on the index page
-content/grade-06/biology/BIO_12/ organs, quiz
+content/grade-06/biology/BIO_12/ organs, quiz, food-journey, teeth, salivary-glands,
+                                swallowing, tongue, accessory-organs
 content/grade-06/biology/BIO_13/ respiratory-organs, air-path, animal-respiration,
                                 breathing-simulation, gas-exchange, venn-diagram, quiz
 content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy,
@@ -206,7 +207,8 @@ are checked.
 ```
 
 `target` names element ids inside the SVG. The drawing is inlined (ids are prefixed so several
-drawings can share a page; scripts and event attributes are removed). Every hotspot also gets a
+drawings can share a page; scripts and event attributes are removed), so CSS inside a drawing
+must select parts by class, never by `#id`. Every hotspot also gets a
 button, so nothing depends on clicking the picture. A scene's `data` becomes data-* attributes on the
 drawing (a shared drawing can show one stage). When an element belongs to several hotspots
 (a skin layer and its cells), clicking it picks the most specific one (the hotspot with fewest targets).

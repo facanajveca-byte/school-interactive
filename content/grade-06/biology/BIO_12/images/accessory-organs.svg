@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Uvećan prikaz: jetra gore levo, ispod nje žučna kesa, želudac gore desno. Žučni putevi vode od jetre i žučne kese do dvanaestopalačnog creva, koje u obliku slova C obuhvata glavu pankreasa. Kanal pankreasa uliva se u dvanaestopalačno crevo. Desno je krvni sud u koji odlaze hormoni pankreasa.</title>
+  <defs><path id="p-food" d="M450,190 C430,226 404,246 372,246 C340,246 306,244 292,262 C280,280 282,330 290,350 C300,374 340,382 390,378 C420,376 440,374 452,372"/><path id="p-bile-liver" d="M250,140 C254,165 258,180 262,196 C276,220 300,236 314,262 C320,282 316,306 300,320 L292,322"/><path id="p-bile-store" d="M250,140 C254,165 258,180 262,196 C254,192 244,186 234,180 C224,176 214,186 212,204"/><path id="p-bile-gb" d="M212,210 C214,192 224,178 234,180 C244,186 254,192 262,196 C276,220 300,236 314,262 C320,282 316,306 300,320 L292,322"/><path id="p-panc" d="M556,288 C500,298 430,306 380,314 C350,318 326,322 300,322 L292,322"/><path id="p-horm" d="M520,296 C546,300 570,300 598,300 L598,470"/><path id="p-mix" d="M292,300 C284,330 290,350 300,364 C320,380 350,382 390,378 C420,376 440,374 452,372 C492,370 524,384 540,410 C556,438 520,460 480,450 C450,442 430,452 420,470"/></defs>
+  <style>
+    .lbl { font-size: 16px; font-weight: 700; fill: #2b2b2b; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .leader { fill: none; stroke: #444; stroke-width: 1.4; }
+    .labels { display: none; }
+    svg[data-state="labeled"] .labels { display: inline; }
+    .hit { fill: none; stroke: transparent; stroke-width: 22; stroke-linecap: round; pointer-events: stroke; }
+    .flow { display: none; }
+    svg[data-step="liver"] .flow-bile-liver, svg[data-step="liver"] .flow-bile-store,
+    svg[data-step="gallbladder"] .flow-bile-gb,
+    svg[data-step="pancreas"] .flow-panc, svg[data-step="pancreas"] .flow-horm,
+    svg[data-step="duodenum"] .flow-food, svg[data-step="duodenum"] .flow-bile-gb, svg[data-step="duodenum"] .flow-panc, svg[data-step="duodenum"] .flow-mix { display: inline; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none !important; } }
+  </style>
+  <!-- blood vessel (hormones of the pancreas go into the blood) -->
+  <g id="blood-vessel">
+    <path d="M598,190 L598,478" stroke="#b8323f" stroke-width="16" stroke-linecap="round"/>
+    <path d="M598,190 L598,478" stroke="#e46a76" stroke-width="10" stroke-linecap="round"/>
+    <path d="M540,298 C560,300 578,300 594,300" stroke="#e46a76" stroke-width="5" fill="none"/>
+  </g>
+  <!-- rest of the small intestine -->
+  <g id="small-intestine">
+    <path d="M452,372 C492,370 524,384 540,410 C556,438 520,460 480,450 C450,442 430,452 420,470" fill="none" stroke="#c98b5a" stroke-width="28" stroke-linecap="round"/>
+    <path d="M452,372 C492,370 524,384 540,410 C556,438 520,460 480,450 C450,442 430,452 420,470" fill="none" stroke="#f3cfa3" stroke-width="22" stroke-linecap="round"/>
+  </g>
+  <!-- stomach -->
+  <g id="stomach">
+    <path d="M424,20 L446,20 L446,62 C452,72 462,78 480,82 C536,94 574,134 570,184 C566,232 524,262 464,266 C424,268 396,262 372,258 L372,234 C398,238 432,238 462,228 C500,214 512,180 500,150 C490,124 462,112 442,108 C426,104 422,86 424,62 Z" fill="#f2b49a" stroke="#b96a4e" stroke-width="2.5"/>
+  </g>
+  <!-- liver -->
+  <g id="liver">
+    <path d="M28,84 C100,40 300,36 384,60 C404,70 400,96 374,108 C320,130 270,140 240,150 C190,166 120,200 80,198 C42,194 26,150 28,84 Z" fill="#b9634b" stroke="#7a3624" stroke-width="2.5"/>
+    <path d="M200,60 C210,90 220,120 236,148" fill="none" stroke="#9c4b36" stroke-width="2"/>
+  </g>
+  <!-- pancreas (the head sits inside the curve of the duodenum) -->
+  <g id="pancreas">
+    <path d="M306,300 C312,282 336,280 356,290 C400,300 470,290 540,276 C566,272 580,286 566,300 C530,318 440,322 384,330 C366,348 330,356 312,344 C300,334 300,314 306,300 Z" fill="#f2c48d" stroke="#b8864a" stroke-width="2.5"/>
+    <circle cx="410" cy="312" r="4" fill="#f7e3c4" stroke="#c99a5a" stroke-width="1"/><circle cx="470" cy="300" r="4" fill="#f7e3c4" stroke="#c99a5a" stroke-width="1"/><circle cx="520" cy="290" r="4" fill="#f7e3c4" stroke="#c99a5a" stroke-width="1"/><circle cx="350" cy="330" r="4" fill="#f7e3c4" stroke="#c99a5a" stroke-width="1"/>
+    <path d="M556,288 C500,298 430,306 380,314 C350,318 326,322 300,322" fill="none" stroke="#7d5bb0" stroke-width="4"/>
+  </g>
+  <!-- bile ducts -->
+  <g id="bile-ducts">
+    <path d="M250,140 C254,165 258,180 262,196 M262,196 C276,220 300,236 314,262" fill="none" stroke="#3f8a2a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M234,180 C244,186 254,192 262,196" fill="none" stroke="#3f8a2a" stroke-width="6" stroke-linecap="round"/>
+    <path class="hit" d="M250,140 C254,165 258,180 262,196 M234,180 C244,186 254,192 262,196 M262,196 C276,220 300,236 314,262"/>
+  </g>
+  <!-- duodenum: the first part of the small intestine -->
+  <g id="duodenum">
+    <path d="M372,246 C340,246 306,244 292,262 C280,280 282,330 290,350 C300,374 340,382 390,378 C420,376 440,374 452,372" fill="none" stroke="#c98b5a" stroke-width="30" stroke-linecap="round"/>
+    <path d="M372,246 C340,246 306,244 292,262 C280,280 282,330 290,350 C300,374 340,382 390,378 C420,376 440,374 452,372" fill="none" stroke="#f6d8b0" stroke-width="24" stroke-linecap="round"/>
+  </g>
+  <!-- the common bile duct runs behind the duodenum and through the head of the pancreas -->
+  <path d="M314,262 C320,282 316,306 300,320" fill="none" stroke="#3f8a2a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="296" cy="322" r="5" fill="#fff" stroke="#555" stroke-width="1.5"/>
+  <!-- gallbladder -->
+  <g id="gallbladder">
+    <path d="M232,176 C222,168 204,170 196,184 C186,204 190,232 206,238 C222,244 236,226 238,206 C240,192 238,182 232,176 Z" fill="#7fb24a" stroke="#4a7a24" stroke-width="2.5"/>
+  </g>
+  <g class="moving flow flow-food"><circle r="6" fill="#d9a441" stroke="#7a5310" stroke-width="1.4"><animateMotion dur="5.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-food"/></animateMotion></circle><circle r="6" fill="#d9a441" stroke="#7a5310" stroke-width="1.4"><animateMotion dur="5.0s" begin="-1.25s" repeatCount="indefinite"><mpath href="#p-food"/></animateMotion></circle><circle r="6" fill="#d9a441" stroke="#7a5310" stroke-width="1.4"><animateMotion dur="5.0s" begin="-2.50s" repeatCount="indefinite"><mpath href="#p-food"/></animateMotion></circle><circle r="6" fill="#d9a441" stroke="#7a5310" stroke-width="1.4"><animateMotion dur="5.0s" begin="-3.75s" repeatCount="indefinite"><mpath href="#p-food"/></animateMotion></circle></g>
+  <g class="moving flow flow-bile-liver"><circle r="4.5" fill="#5aa83c" stroke="#2c6118" stroke-width="1.4"><animateMotion dur="4.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-bile-liver"/></animateMotion></circle><circle r="4.5" fill="#5aa83c" stroke="#2c6118" stroke-width="1.4"><animateMotion dur="4.0s" begin="-1.00s" repeatCount="indefinite"><mpath href="#p-bile-liver"/></animateMotion></circle><circle r="4.5" fill="#5aa83c" stroke="#2c6118" stroke-width="1.4"><animateMotion dur="4.0s" begin="-2.00s" repeatCount="indefinite"><mpath href="#p-bile-liver"/></animateMotion></circle><circle r="4.5" fill="#5aa83c" stroke="#2c6118" stroke-width="1.4"><animateMotion dur="4.0s" begin="-3.00s" repeatCount="indefinite"><mpath href="#p-bile-liver"/></animateMotion></circle></g>
+  <g class="moving flow flow-bile-store"><circle r="4.5" fill="#5aa83c" stroke="#2c6118" stroke-width="1.4"><animateMotion dur="3.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-bile-store"/></animateMotion></circle><circle r="4.5" fill="#5aa83c" stroke="#2c6118" stroke-width="1.4"><animateMotion dur="3.0s" begin="-1.00s" repeatCount="indefinite"><mpath href="#p-bile-store"/></animateMotion></circle><circle r="4.5" fill="#5aa83c" stroke="#2c6118" stroke-width="1.4"><animateMotion dur="3.0s" begin="-2.00s" repeatCount="indefinite"><mpath href="#p-bile-store"/></animateMotion></circle></g>
+  <g class="moving flow flow-bile-gb"><circle r="4.5" fill="#5aa83c" stroke="#2c6118" stroke-width="1.4"><animateMotion dur="3.6s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-bile-gb"/></animateMotion></circle><circle r="4.5" fill="#5aa83c" stroke="#2c6118" stroke-width="1.4"><animateMotion dur="3.6s" begin="-0.90s" repeatCount="indefinite"><mpath href="#p-bile-gb"/></animateMotion></circle><circle r="4.5" fill="#5aa83c" stroke="#2c6118" stroke-width="1.4"><animateMotion dur="3.6s" begin="-1.80s" repeatCount="indefinite"><mpath href="#p-bile-gb"/></animateMotion></circle><circle r="4.5" fill="#5aa83c" stroke="#2c6118" stroke-width="1.4"><animateMotion dur="3.6s" begin="-2.70s" repeatCount="indefinite"><mpath href="#p-bile-gb"/></animateMotion></circle></g>
+  <g class="moving flow flow-panc"><circle r="4.5" fill="#9a76cf" stroke="#5b3d8c" stroke-width="1.4"><animateMotion dur="4.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-panc"/></animateMotion></circle><circle r="4.5" fill="#9a76cf" stroke="#5b3d8c" stroke-width="1.4"><animateMotion dur="4.0s" begin="-0.80s" repeatCount="indefinite"><mpath href="#p-panc"/></animateMotion></circle><circle r="4.5" fill="#9a76cf" stroke="#5b3d8c" stroke-width="1.4"><animateMotion dur="4.0s" begin="-1.60s" repeatCount="indefinite"><mpath href="#p-panc"/></animateMotion></circle><circle r="4.5" fill="#9a76cf" stroke="#5b3d8c" stroke-width="1.4"><animateMotion dur="4.0s" begin="-2.40s" repeatCount="indefinite"><mpath href="#p-panc"/></animateMotion></circle><circle r="4.5" fill="#9a76cf" stroke="#5b3d8c" stroke-width="1.4"><animateMotion dur="4.0s" begin="-3.20s" repeatCount="indefinite"><mpath href="#p-panc"/></animateMotion></circle></g>
+  <g class="moving flow flow-horm"><path d="M0,-5 L5,0 L0,5 L-5,0 Z" fill="#e0475a" stroke="#8a1626" stroke-width="1.2"><animateMotion dur="4.0s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-horm"/></animateMotion></path><path d="M0,-5 L5,0 L0,5 L-5,0 Z" fill="#e0475a" stroke="#8a1626" stroke-width="1.2"><animateMotion dur="4.0s" begin="-0.80s" repeatCount="indefinite"><mpath href="#p-horm"/></animateMotion></path><path d="M0,-5 L5,0 L0,5 L-5,0 Z" fill="#e0475a" stroke="#8a1626" stroke-width="1.2"><animateMotion dur="4.0s" begin="-1.60s" repeatCount="indefinite"><mpath href="#p-horm"/></animateMotion></path><path d="M0,-5 L5,0 L0,5 L-5,0 Z" fill="#e0475a" stroke="#8a1626" stroke-width="1.2"><animateMotion dur="4.0s" begin="-2.40s" repeatCount="indefinite"><mpath href="#p-horm"/></animateMotion></path><path d="M0,-5 L5,0 L0,5 L-5,0 Z" fill="#e0475a" stroke="#8a1626" stroke-width="1.2"><animateMotion dur="4.0s" begin="-3.20s" repeatCount="indefinite"><mpath href="#p-horm"/></animateMotion></path></g>
+  <g class="moving flow flow-mix"><circle r="4" fill="#d9a441" stroke="#7a5310" stroke-width="1.2"><animateMotion dur="7s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle><circle r="4" fill="#5aa83c" stroke="#2c6118" stroke-width="1.2"><animateMotion dur="7s" begin="-0.58s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle><circle r="4" fill="#d9a441" stroke="#7a5310" stroke-width="1.2"><animateMotion dur="7s" begin="-1.17s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle><circle r="4" fill="#9a76cf" stroke="#5b3d8c" stroke-width="1.2"><animateMotion dur="7s" begin="-1.75s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle><circle r="4" fill="#d9a441" stroke="#7a5310" stroke-width="1.2"><animateMotion dur="7s" begin="-2.33s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle><circle r="4" fill="#5aa83c" stroke="#2c6118" stroke-width="1.2"><animateMotion dur="7s" begin="-2.92s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle><circle r="4" fill="#d9a441" stroke="#7a5310" stroke-width="1.2"><animateMotion dur="7s" begin="-3.50s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle><circle r="4" fill="#9a76cf" stroke="#5b3d8c" stroke-width="1.2"><animateMotion dur="7s" begin="-4.08s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle><circle r="4" fill="#d9a441" stroke="#7a5310" stroke-width="1.2"><animateMotion dur="7s" begin="-4.67s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle><circle r="4" fill="#5aa83c" stroke="#2c6118" stroke-width="1.2"><animateMotion dur="7s" begin="-5.25s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle><circle r="4" fill="#d9a441" stroke="#7a5310" stroke-width="1.2"><animateMotion dur="7s" begin="-5.83s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle><circle r="4" fill="#9a76cf" stroke="#5b3d8c" stroke-width="1.2"><animateMotion dur="7s" begin="-6.42s" repeatCount="indefinite"><mpath href="#p-mix"/></animateMotion></circle></g>
+  <g class="labels">
+    <text class="lbl" x="70" y="110">jetra</text>
+    <text class="lbl" x="14" y="250">žučna kesa</text><path class="leader" d="M100,244 L192,214"/>
+    <text class="lbl" x="150" y="290">žučni putevi</text><path class="leader" d="M244,276 L270,212"/>
+    <text class="lbl" x="482" y="16">želudac</text><path class="leader" d="M500,22 L520,110"/>
+    <text class="lbl" x="440" y="350">pankreas</text>
+    <text class="lbl" x="14" y="410">dvanaestopalačno crevo</text><path class="leader" d="M200,398 L282,350"/>
+    <text class="lbl" x="330" y="470">ostatak tankog creva</text><path class="leader" d="M494,464 L520,452"/>
+    <text class="lbl" x="632" y="182" text-anchor="end">krvni sud</text>
+  </g>
+</svg>
