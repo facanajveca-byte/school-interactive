@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Srce koje kuca, krv koja kruži oko njega i broj otkucaja srca u minuti</title>
+  <defs>
+    <marker id="flow-head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#9a2a30"/></marker>
+  </defs>
+  <style>
+    /* --beat (seconds per heartbeat) is set by the heart-rate renderer */
+    svg { --beat: 0.8s; }
+    .beat { transform-box: fill-box; transform-origin: center; animation: beat var(--beat) ease-in-out infinite; }
+    @keyframes beat { 0%, 45%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 28% { transform: scale(0.97); } }
+    .flow { fill: none; stroke: #c0393f; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 14 12; animation: flow calc(var(--beat) * 1.2) linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -52; } }
+    .blink { animation: blink var(--beat) ease-in-out infinite; }
+    @keyframes blink { 0%, 40%, 100% { opacity: .35; } 12% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .beat, .flow, .blink { animation: none; } }
+  </style>
+
+  <!-- Blood vessel loop around the heart -->
+  <g id="vessels">
+    <rect x="26" y="34" width="208" height="232" rx="56" fill="none" stroke="#f1c9cb" stroke-width="16"/>
+    <rect class="flow" x="26" y="34" width="208" height="232" rx="56"/>
+  </g>
+
+  <!-- Heart -->
+  <g id="heart">
+    <path class="beat" d="M130,228 C66,182 50,140 76,112 C98,88 124,98 130,118 C136,98 162,88 184,112 C210,140 194,182 130,228 Z"
+          fill="#d4505a" stroke="#9a2a30" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Heart rate display -->
+  <g id="display">
+    <rect x="276" y="60" width="184" height="180" rx="22" fill="#ffffff" stroke="#d9cfc2" stroke-width="2"/>
+    <path class="blink" d="M368,104 C356,95 352,88 357,83 C361,79 366,81 368,85 C370,81 375,79 379,83 C384,88 380,95 368,104 Z" fill="#d4505a"/>
+    <text id="bpm-value" x="368" y="170" text-anchor="middle" font-size="64" font-weight="800" fill="#2b2b2b">75</text>
+    <text x="368" y="198" text-anchor="middle" font-size="15" font-weight="600" fill="#555">otkucaja u minuti</text>
+    <text x="368" y="220" text-anchor="middle" font-size="13" fill="#777">(primer)</text>
+  </g>
+</svg>

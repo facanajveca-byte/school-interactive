@@ -1,7 +1,11 @@
 // Multiple choice quiz: one question at a time, instant feedback with explanation,
 // navigation that keeps earlier answers, final score with a review of mistakes.
+// Optional "figure": { "image": "images/x.svg", "alt": "…", "state": "…" } shows an inline SVG next
+// to the questions; each question may name SVG ids in "highlight" to point at a part of it.
+// "state" (optional) is set as data-state on the drawing (e.g. a colourless variant).
 
-import { h, assert, format, exerciseHeader, liveRegion } from '../lib/dom.js';
+import { h, assert, format, exerciseHeader, liveRegion, uniqueId } from '../lib/dom.js';
+import { loadInlineSvg } from '../lib/svg-inline.js';
 
 const DEFAULT_TEXT = {
   progress: 'Pitanje {current} od {total}',
@@ -47,7 +51,7 @@ function validate(config) {
   });
 }
 
-export function mount(root, config) {
+export function mount(root, config, { baseUrl } = {}) {
   validate(config);
   const text = { ...DEFAULT_TEXT, ...config.text };
   const { questions } = config;
@@ -59,7 +63,37 @@ export function mount(root, config) {
 
   const body = h('div', { class: 'mc-body' });
   const live = liveRegion();
-  root.replaceChildren(h('div', { class: 'card' }, exerciseHeader(config), body, live));
+  const figure = config.figure ? h('div', { class: 'mc-figure' }) : null;
+  let drawing = null;
+  root.replaceChildren(h(
+    'div',
+    { class: 'card' },
+    exerciseHeader(config),
+    figure ? h('div', { class: 'mc-layout' }, figure, body) : body,
+    live,
+  ));
+  if (figure) {
+    loadInlineSvg(new URL(config.figure.image, baseUrl), uniqueId('mc')).then((svgEl) => {
+      svgEl.classList.add('hl-svg');
+      svgEl.setAttribute('role', 'img');
+      if (config.figure.alt) svgEl.setAttribute('aria-label', config.figure.alt);
+      if (config.figure.state) svgEl.dataset.state = config.figure.state;
+      drawing = svgEl;
+      figure.replaceChildren(svgEl);
+      highlight();
+    });
+  }
+
+  // Marks the SVG elements named in the current question's "highlight" list.
+  function highlight() {
+    if (!drawing) return;
+    const ids = finished ? [] : (questions[current].highlight ?? []);
+    drawing.querySelectorAll('.hl-target').forEach((el) => el.classList.remove('hl-target', 'is-active'));
+    for (const id of ids) {
+      drawing.querySelectorAll(`[data-source-id="${CSS.escape(id)}"]`).forEach((el) => el.classList.add('hl-target', 'is-active'));
+    }
+    drawing.classList.toggle('has-active', ids.length > 0);
+  }
 
   const isCorrect = (i) => answers[i] === questions[i].correct;
   const correctCount = () => answers.filter((_, i) => isCorrect(i)).length;
@@ -98,6 +132,7 @@ export function mount(root, config) {
 
   function render(focusSelector) {
     body.replaceChildren(finished ? resultView() : questionView());
+    highlight();
     if (focusSelector) body.querySelector(focusSelector)?.focus({ preventScroll: true });
   }
 
@@ -216,6 +251,7 @@ export function mount(root, config) {
   // quiz (or nowhere), so the quiz can share a page with other interactive parts.
   document.addEventListener('keydown', (event) => {
     if (finished || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (root.closest('[hidden]')) return; // e.g. a quiz in a tab that is not shown
     const active = document.activeElement;
     if (active && active !== document.body && !root.contains(active)) return;
     if (event.target.closest?.('input, select, textarea')) return;

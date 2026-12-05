@@ -563,11 +563,142 @@ await test('BIO_14_05 animals: heart facts, scenes, many-to-one matching 9/9', a
   expect(p.text('.result .score') === 'Rezultat: 9/9', p.text('.result .score'));
 });
 
+// ---------------------------------------------------------------- BIO_14: pathway, quiz figure, pulse
+const activeIds = (root) => [...root.querySelectorAll('.hl-svg .is-active')].map((el) => el.dataset.sourceId);
+
+await test('BIO_14_04 pathway: routes, steps, highlight, play and pause', async () => {
+  const p = await open(`${B14}/blood-circulation`);
+  await waitFor(() => p.$('.pw-figure .hl-svg'));
+  const svgEl = p.$('.pw-figure .hl-svg');
+  expect(svgEl.dataset.route === 'both' && p.$$('.pw-step').length === 10, 'starts with both loops, 10 steps');
+  expect(p.text('.pw-counter') === 'Korak 1 od 10' && activeIds(p.doc).join() === 'rv', `first step rv, got ${activeIds(p.doc)}`);
+  p.click(byText(p.$$('.pw-controls .btn'), 'Sledeći korak →'));
+  expect(activeIds(p.doc).join() === 'pulmonary-artery' && p.text('.pw-info h3') === 'Plućna arterija', 'next → pulmonary artery');
+  p.click(byText(p.$$('.pw-routes .seg'), 'Prikaži veliki krvotok'));
+  expect(svgEl.dataset.route === 'large' && p.$$('.pw-step').length === 5 && activeIds(p.doc).join() === 'lv', 'large loop starts at lv');
+  p.click(byText(p.$$('.pw-step'), 'Telo i ćelije'));
+  expect(p.text('.pw-info').includes('postaje siromašna kiseonikom') && p.$('.pw-step.is-current').textContent === 'Telo i ćelije', 'step list jumps');
+  p.click(byText(p.$$('.pw-controls .btn'), '← Prethodni korak'));
+  expect(activeIds(p.doc).join() === 'aorta', 'previous → aorta');
+  p.click(byText(p.$$('.pw-controls .btn'), 'Pauziraj'));
+  expect(svgEl.animationsPaused(), 'pause freezes the moving blood');
+  p.click(byText(p.$$('.pw-controls .btn'), 'Pokreni animaciju'));
+  expect(!svgEl.animationsPaused(), 'play resumes the moving blood');
+  await waitFor(() => activeIds(p.doc).join() === 'body', 6000);
+  p.click(byText(p.$$('.pw-controls .btn'), 'Pauziraj'));
+  await sleep(4500);
+  expect(activeIds(p.doc).join() === 'body', 'paused playback stays on its step');
+  // Blood changes colour along the loops: blue → red in the lungs, red → blue in the body.
+  const fills = (sel) => svgEl.querySelector(`${sel} animate`).getAttribute('values').split(';');
+  const small = fills('.particles.small circle');
+  const large = fills('.particles.large circle');
+  expect(small[0] === large[3] && small[3] === large[0] && small[0] !== small[3], 'particle colours swap at lungs and body');
+});
+
+await test('BIO_14_04 follow the blood and oxygen quizzes highlight the asked part', async () => {
+  const p = await open(`${B14}/blood-circulation`);
+  p.click(tab(p, 'Prati krv'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-figure .hl-svg .is-active'));
+  let panel = visiblePanel(p);
+  expect(activeIds(panel).join() === 'rv', 'question 1 highlights the right ventricle');
+  panel.querySelectorAll('.mc-option')[1].click();
+  expect(panel.querySelector('.mc-feedback.is-correct'), 'plućna arterija is correct');
+  panel.querySelector('.mc-nav .btn-primary').click();
+  expect(activeIds(panel).join() === 'pulmonary-artery', 'question 2 highlights the pulmonary artery');
+
+  p.click(tab(p, 'Kiseonik'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-figure .hl-svg .is-active'));
+  panel = visiblePanel(p);
+  const drawing = panel.querySelector('.hl-svg');
+  expect(drawing.dataset.state === 'neutral', 'oxygen quiz uses the colourless drawing');
+  expect(p.win.getComputedStyle(drawing.querySelector('.particles')).display === 'none', 'no coloured particles in the hint-free drawing');
+  const answers = [0, 1, 1, 0, 1, 0, 0, 1];
+  for (const answer of answers) {
+    panel.querySelectorAll('.mc-option')[answer].click();
+    expect(panel.querySelector('.mc-feedback.is-correct'), `answer ${answer} correct for "${panel.querySelector('.mc-question').textContent}"`);
+    panel.querySelector('.mc-nav .btn-primary').click();
+  }
+  expect(panel.querySelector('.mc-score').textContent === '8/8', panel.querySelector('.mc-score').textContent);
+  expect(!drawing.classList.contains('has-active'), 'no highlight on the result screen');
+});
+
+await test('BIO_14_04 ordering: small and large loop, solution', async () => {
+  const p = await open(`${B14}/blood-circulation`);
+  p.click(tab(p, 'Redosled'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.ord-list').length === 2);
+  const [small, large] = visiblePanel(p).querySelectorAll('.md-part');
+  byText([...small.querySelectorAll('.btn-secondary')], 'Prikaži rešenje').click();
+  byText([...large.querySelectorAll('.btn-secondary')], 'Prikaži rešenje').click();
+  const labels = (part) => [...part.querySelectorAll('.ord-label')].map((l) => l.textContent).join(' → ');
+  expect(labels(small) === 'Desna komora → Plućna arterija → Pluća → Plućne vene → Leva pretkomora', labels(small));
+  expect(labels(large) === 'Leva komora → Aorta → Telo (kapilari tela) → Vene (šuplje vene) → Desna pretkomora', labels(large));
+});
+
+await test('BIO_14_06 heart rate follows the activity; recovery slows down gradually', async () => {
+  const p = await open(`${B14}/pulse-experiment`);
+  await waitFor(() => p.$('.ss-svg')?.dataset.bpm);
+  const svgEl = p.$('.ss-svg');
+  const shown = () => svgEl.querySelector('[data-source-id="bpm-value"]').textContent;
+  expect(svgEl.dataset.bpm === '75' && shown() === '75', 'rest: 75');
+  expect(!p.text('.sim-controls').includes('Automatski'), 'no automatic cycling for activities');
+  p.click(byText(p.$$('.sim-state'), 'Trčanje'));
+  expect(shown() === '145' && svgEl.style.getPropertyValue('--beat') === '0.414s', `running: 145 at ${svgEl.style.getPropertyValue('--beat')}`);
+  expect(p.text('.sim-description').includes('više kiseonika i energije'), 'explanation for running');
+  p.click(byText(p.$$('.sim-state'), 'Hodanje'));
+  expect(shown() === '100', 'walking: 100');
+  p.click(byText(p.$$('.sim-state'), 'Oporavak'));
+  expect(shown() === '145', 'recovery starts high');
+  await sleep(4000);
+  const mid = Number(shown());
+  expect(mid < 145 && mid > 80, `recovery decreasing, now ${mid}`);
+  await sleep(14000);
+  expect(shown() === '80', `recovery ends at 80, got ${shown()}`);
+});
+
+await test('BIO_14_06 measurement: timer, × 4, invalid input, chart, restart', async () => {
+  const p = await open(`${B14}/pulse-experiment`);
+  p.click(tab(p, 'Izmeri puls'));
+  await waitFor(() => p.$$('.ms-input').length === 3);
+  p.$('.ms-sound input').checked = false;
+  p.click(byText(p.$$('.ms-timer .btn'), 'Pokreni tajmer (15 s)'));
+  expect(p.text('.ms-status') === 'Spremi se… 3', p.text('.ms-status'));
+  await waitFor(() => p.text('.ms-status') === 'Broji!', 6000);
+  await waitFor(() => p.text('.ms-status').startsWith('Stop!'), 20000);
+  expect(p.text('.ms-time') === '0' && !byText(p.$$('.ms-timer .btn'), 'Pokreni tajmer (15 s)').hidden, 'timer finished');
+
+  const [rest, activity] = p.$$('.ms-input');
+  const type = (input, value) => { input.value = value; input.dispatchEvent(new p.win.Event('input', { bubbles: true })); };
+  type(rest, '18');
+  expect(p.$$('.ms-output')[0].textContent === 'Puls: 18 × 4 = 72 otkucaja u minuti', p.$$('.ms-output')[0].textContent);
+  type(activity, '200');
+  expect(p.$$('.ms-output')[1].classList.contains('is-invalid'), 'out of range is rejected');
+  type(activity, '30');
+  const bars = p.$$('.ms-bar-row');
+  expect(bars[0].textContent.includes('72') && bars[1].textContent.includes('120') && bars[2].textContent.includes('nije izmereno'), 'chart shows 72, 120, empty');
+  expect(bars[1].querySelector('.ms-bar').style.width === '100%', 'largest bar is full width');
+  expect(!/zdrav|normal|previsok|prenizak/i.test(p.text('.ms-chart')), 'no judgement of results');
+  p.click(byText(p.$$('.actions .btn'), 'Započni ispočetka'));
+  expect(p.$$('.ms-input').every((i) => i.value === '') && p.$$('.ms-bar').length === 0, 'restart clears');
+});
+
+await test('BIO_14_06 questions 4/4', async () => {
+  const p = await open(`${B14}/pulse-experiment`);
+  p.click(tab(p, 'Pitanja'));
+  await waitFor(() => p.$$('.qs-question').length === 4);
+  [1, 0, 2, 0].forEach((answer, i) => {
+    const input = p.$$('.qs-question')[i].querySelectorAll('input')[answer];
+    input.checked = true;
+    input.dispatchEvent(new p.win.Event('change', { bubbles: true }));
+  });
+  p.click(p.$('.qs .btn-primary'));
+  expect(p.text('.qs .result .score') === 'Rezultat: 4/4', p.text('.qs .result .score'));
+});
+
 // ---------------------------------------------------------------- content-wide checks
 await test('All catalog exercises load; no Cyrillic in content', async () => {
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
   const ids = catalog.lessons.flatMap((l) => l.exercises.map((e) => e.id));
-  expect(ids.length >= 13, 'catalog lists BIO_12, BIO_13 and BIO_14');
+  expect(ids.length >= 15, 'catalog lists BIO_12, BIO_13 and BIO_14');
   for (const id of ids) {
     const raw = await (await fetch(new URL(`content/${id}.json`, BASE))).text();
     expect(!/[Ѐ-ӿ]/.test(raw), `Cyrillic text in ${id}`);

@@ -12,6 +12,7 @@ import { createQuestionSet } from '../lib/question-set.js';
 const RENDERERS = {
   breathing: () => import('../simulations/breathing.js'),
   'svg-states': () => import('../simulations/svg-states.js'),
+  'heart-rate': () => import('../simulations/heart-rate.js'),
 };
 
 const DEFAULT_TEXT = {
@@ -89,7 +90,10 @@ export async function mount(root, config, { baseUrl } = {}) {
         { class: 'sim-side' },
         h('div', { class: 'sim-controls', role: 'group', 'aria-label': text.controls },
           h('div', { class: 'sim-buttons' }, stateButtons),
-          h('div', { class: 'sim-buttons' }, autoButton, stopButton, extraControls)),
+          // "autoControls": false hides "Automatski" / "Zaustavi" (for states that are choices, not a cycle).
+          config.autoControls === false && !extraControls.length
+            ? null
+            : h('div', { class: 'sim-buttons' }, config.autoControls === false ? null : [autoButton, stopButton], extraControls)),
         config.speeds.length > 1
           ? h('div', { class: 'sim-speed' }, h('span', { class: 'sim-speed-label' }, text.speed),
             h('div', { class: 'segmented', role: 'group', 'aria-label': text.speed }, speedButtons))

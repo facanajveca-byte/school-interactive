@@ -1,0 +1,135 @@
+{
+  "exerciseId": "BIO_14_06",
+  "type": "modes",
+  "subtitle": "BIO_14 · Transportni sistem kod čoveka i životinja",
+  "title": "Vežba 6 – Merenje pulsa",
+  "instructions": "Pogledaj kako se rad srca menja pri različitim aktivnostima, izmeri svoj puls i odgovori na pitanja.",
+  "modes": [
+    {
+      "id": "simulation",
+      "label": "Srce i aktivnost",
+      "parts": [
+        {
+          "type": "simulation",
+          "renderer": "heart-rate",
+          "instructions": "Izaberi aktivnost i posmatraj kako brzo srce kuca. Brojevi su samo primeri, a ne vrednosti koje svako treba da ima.",
+          "initialState": "rest",
+          "autoControls": false,
+          "states": [
+            {
+              "id": "rest", "label": "Mirovanje", "bpm": 75,
+              "description": "U mirovanju mišićima treba malo kiseonika, pa srce kuca sporije, a disanje je mirno.",
+              "values": { "pulse": "oko 75 u minuti (primer)", "breathing": "Mirno", "oxygen": "Mala" }
+            },
+            {
+              "id": "walk", "label": "Hodanje", "bpm": 100,
+              "description": "Pri hodanju mišići rade više. Srce kuca brže, a disanje se malo ubrzava.",
+              "values": { "pulse": "oko 100 u minuti (primer)", "breathing": "Malo brže", "oxygen": "Veća" }
+            },
+            {
+              "id": "run", "label": "Trčanje", "bpm": 145,
+              "description": "Tokom fizičke aktivnosti mišićima je potrebno više kiseonika i energije. Srce zato brže kuca, a disanje se ubrzava.",
+              "values": { "pulse": "oko 145 u minuti (primer)", "breathing": "Brzo i duboko", "oxygen": "Velika" }
+            },
+            {
+              "id": "recovery", "label": "Oporavak", "bpm": [145, 80], "bpmSeconds": 15,
+              "description": "Posle trčanja, dok se odmaramo, puls postepeno opada, a disanje se smiruje.",
+              "values": { "pulse": "postepeno opada", "breathing": "Smiruje se", "oxygen": "Smanjuje se" }
+            }
+          ],
+          "infoFields": [
+            { "id": "pulse", "label": "Puls" },
+            { "id": "breathing", "label": "Disanje" },
+            { "id": "oxygen", "label": "Potreba mišića za kiseonikom" }
+          ],
+          "speeds": [{ "id": "normal", "label": "Normalno", "duration": 300 }],
+          "rendererOptions": {
+            "image": "images/pulse-heart.svg",
+            "alt": "Srce koje kuca, krv koja kruži oko njega i broj otkucaja u minuti za izabranu aktivnost"
+          }
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "label": "Izmeri puls",
+      "parts": [
+        {
+          "type": "measurement",
+          "instructions": "Izmeri svoj puls u tri situacije i uporedi rezultate.",
+          "steps": [
+            "Sedi mirno jedan minut.",
+            "Kažiprst i srednji prst stavi na unutrašnju stranu ručnog zgloba, ispod palca. Ne koristi palac – i on ima svoj puls.",
+            "Lagano pritisni dok ne osetiš otkucaje.",
+            "Pokreni tajmer i broj otkucaje dok tajmer ne stane (15 sekundi).",
+            "Upiši izbrojani broj. Puls = broj otkucaja za 15 sekundi × 4."
+          ],
+          "notes": [
+            {
+              "title": "Važno",
+              "tone": "info",
+              "text": "Fizička aktivnost nije obavezna. Ako je radiš, neka bude kratka i umerena, npr. 20 čučnjeva ili jedan minut hodanja u mestu. Ako ti nije dobro, prekini. Ovo je školski ogled – rezultati ne govore ništa o zdravlju, jer je puls kod svakoga drugačiji."
+            }
+          ],
+          "timer": { "seconds": 15, "prepare": 3 },
+          "multiplier": 4,
+          "min": 1,
+          "max": 80,
+          "situations": [
+            { "id": "rest", "label": "U mirovanju", "short": "Mirovanje" },
+            { "id": "activity", "label": "Posle kratke, umerene aktivnosti", "short": "Posle aktivnosti", "note": "Nije obavezno." },
+            { "id": "after-rest", "label": "Posle odmora", "short": "Posle odmora", "note": "Odmori se 2–3 minuta, pa izmeri ponovo." }
+          ],
+          "text": {
+            "stepsTitle": "Kako se meri puls",
+            "inputLabel": "Broj otkucaja za {seconds} sekundi",
+            "result": "Puls: {count} × {multiplier} = {value} otkucaja u minuti",
+            "chartTitle": "Moji rezultati (otkucaja u minuti)",
+            "resultsTitle": "Moja merenja",
+            "done": "Stop! Upiši koliko si otkucaja izbrojala."
+          }
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "label": "Pitanja",
+      "parts": [
+        {
+          "type": "question-set",
+          "title": "Šta pokazuju rezultati?",
+          "questions": [
+            {
+              "question": "Kada srce brže kuca?",
+              "options": ["Dok spavamo.", "Tokom fizičke aktivnosti.", "Dok mirno sedimo."],
+              "correct": 1,
+              "explanation": "Tokom fizičke aktivnosti srce kuca brže nego u mirovanju."
+            },
+            {
+              "question": "Zašto se puls povećava tokom fizičke aktivnosti?",
+              "options": [
+                "Zato što je mišićima potrebno više kiseonika i energije, pa srce brže dovodi krv.",
+                "Zato što se krv hladi.",
+                "Zato što mišići tada ne koriste kiseonik."
+              ],
+              "correct": 0,
+              "explanation": "Mišići koji rade troše više kiseonika i hranljivih materija, a njih donosi krv. Zato srce brže pumpa."
+            },
+            {
+              "question": "Šta se dešava sa disanjem tokom aktivnosti?",
+              "options": ["Usporava se.", "Ne menja se.", "Ubrzava se."],
+              "correct": 2,
+              "explanation": "Disanje se ubrzava da bi u krv ulazilo više kiseonika i izlazilo više ugljen-dioksida."
+            },
+            {
+              "question": "Šta se dešava sa pulsom tokom odmora?",
+              "options": ["Postepeno se smanjuje.", "Naglo raste.", "Ostaje isti kao tokom trčanja."],
+              "correct": 0,
+              "explanation": "Kada se odmaramo, mišićima treba manje kiseonika, pa se puls postepeno vraća na vrednost u mirovanju."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

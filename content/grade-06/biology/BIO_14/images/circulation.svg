@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 630" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Mali i veliki krvotok: pluća su gore, srce sa četiri šupljine u sredini, telo i ćelije dole. Plavo je krv siromašna kiseonikom, crveno krv bogata kiseonikom.</title>
+  <defs>
+    <path id="small-path" d="M215,372 L280,372 L280,200 L190,200 L190,92 L350,92 L350,272 L346,360"/>
+    <path id="large-path" d="M346,372 L460,372 L460,556 L100,556 L100,272 L215,272 L215,372"/>
+    <linearGradient id="lung-net" x1="0" x2="1"><stop offset="0.15" stop-color="#5b82c9"/><stop offset="0.85" stop-color="#d4505a"/></linearGradient>
+    <linearGradient id="body-net" x1="1" x2="0"><stop offset="0.15" stop-color="#d4505a"/><stop offset="0.85" stop-color="#5b82c9"/></linearGradient>
+  </defs>
+  <style>
+    .label { font-size: 16px; font-weight: 700; fill: #2b2b2b; }
+    .area { font-size: 19px; font-weight: 800; fill: #2b2b2b; }
+    .ch-label { font-size: 12.5px; font-weight: 800; fill: #fff; }
+    .small, .large { transition: opacity .3s; }
+    svg[data-route="small"] .large, svg[data-route="large"] .small { opacity: .15; }
+    svg[data-route="small"] .particles.large, svg[data-route="large"] .particles.small { display: none; }
+    /* "neutral": no colour hints about oxygen (used in the oxygen quiz) */
+    svg[data-state="neutral"] .v-outer { stroke: #7b7b7b; }
+    svg[data-state="neutral"] .v-inner { stroke: #b5b5b5; }
+    svg[data-state="neutral"] .chamber { fill: #9c9c9c; stroke: #6d6d6d; }
+    svg[data-state="neutral"] .net { stroke: #9c9c9c; }
+    svg[data-state="neutral"] .particles, svg[data-state="neutral"] .legend { display: none; }
+    @media (prefers-reduced-motion: reduce) { .moving { display: none; } }
+  </style>
+
+  <!-- Lungs (top) -->
+  <g id="lungs" class="small">
+    <rect x="150" y="28" width="260" height="132" rx="34" fill="#f6dcd8" stroke="#c98d88" stroke-width="2.5"/>
+    <text class="area" x="280" y="56" text-anchor="middle">Pluća</text>
+    <g fill="none" stroke-width="5" stroke-linecap="round">
+      <path class="net" stroke="url(#lung-net)" d="M190,150 L190,92 L350,92 L350,150"/>
+      <path class="net" stroke="url(#lung-net)" d="M190,92 C230,64 310,64 350,92 M190,92 C230,124 310,124 350,92" stroke-width="3.5"/>
+      <path class="net" stroke="url(#lung-net)" d="M230,74 L230,112 M270,68 L270,116 M310,72 L310,114" stroke-width="2.5"/>
+    </g>
+    <text x="270" y="140" text-anchor="middle" font-size="12.5" fill="#7a3f39">CO₂ izlazi · O₂ ulazi</text>
+  </g>
+
+  <!-- Body (bottom) -->
+  <g id="body" class="large">
+    <rect x="70" y="500" width="420" height="114" rx="26" fill="#f1e6c9" stroke="#bfa25a" stroke-width="2.5"/>
+    <text class="area" x="280" y="530" text-anchor="middle">Telo i ćelije</text>
+    <g fill="none" stroke-width="5" stroke-linecap="round">
+      <path class="net" stroke="url(#body-net)" d="M460,520 L460,556 L100,556 L100,520"/>
+      <path class="net" stroke="url(#body-net)" d="M460,556 C380,580 180,580 100,556" stroke-width="3.5"/>
+    </g>
+    <g fill="#a9c79a" stroke="#6d9460" stroke-width="2">
+      <ellipse cx="170" cy="594" rx="22" ry="11"/><ellipse cx="240" cy="596" rx="22" ry="11"/>
+      <ellipse cx="320" cy="596" rx="22" ry="11"/><ellipse cx="390" cy="594" rx="22" ry="11"/>
+    </g>
+    <text x="280" y="547" text-anchor="middle" font-size="12.5" fill="#6b5420">O₂ i hrana u ćelije · CO₂ i otpad u krv</text>
+  </g>
+
+  <!-- Vessels -->
+  <g id="venae-cavae" class="large"><path class="v-outer" d="M100,522 L100,272 L182,272" fill="none" stroke="#2f5597" stroke-width="22" stroke-linejoin="round"/><path class="v-inner" d="M100,522 L100,272 L182,272" fill="none" stroke="#5b82c9" stroke-width="15" stroke-linejoin="round"/><path class="chev" d="M93,404 L100,396 L107,404" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="chev" d="M136,265 L144,272 L136,279" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="aorta" class="large"><path class="v-outer" d="M378,372 L460,372 L460,522" fill="none" stroke="#9a2a30" stroke-width="22" stroke-linejoin="round"/><path class="v-inner" d="M378,372 L460,372 L460,522" fill="none" stroke="#d4505a" stroke-width="15" stroke-linejoin="round"/><path class="chev" d="M416,365 L424,372 L416,379" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="chev" d="M453,446 L460,454 L467,446" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="pulmonary-veins" class="small"><path class="v-outer" d="M350,148 L350,250" fill="none" stroke="#9a2a30" stroke-width="22" stroke-linejoin="round"/><path class="v-inner" d="M350,148 L350,250" fill="none" stroke="#d4505a" stroke-width="15" stroke-linejoin="round"/><path class="chev" d="M343,196 L350,204 L357,196" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+  <!-- Heart (centre) -->
+  <g id="heart">
+    <rect x="160" y="228" width="240" height="186" rx="30" fill="#e8b2ae" stroke="#a2484c" stroke-width="3"/>
+    <g id="ra" class="large"><rect class="chamber" x="170" y="238" width="88" height="64" rx="14" fill="#5b82c9" stroke="#2f5597" stroke-width="2.5"/><text x="214.0" y="266.0" text-anchor="middle" class="ch-label">desna</text><text x="214.0" y="282.0" text-anchor="middle" class="ch-label">pretkomora</text></g>
+    <g id="la" class="small"><rect class="chamber" x="302" y="238" width="88" height="64" rx="14" fill="#d4505a" stroke="#9a2a30" stroke-width="2.5"/><text x="346.0" y="266.0" text-anchor="middle" class="ch-label">leva</text><text x="346.0" y="282.0" text-anchor="middle" class="ch-label">pretkomora</text></g>
+    <g id="rv" class="small"><rect class="chamber" x="170" y="312" width="88" height="92" rx="14" fill="#5b82c9" stroke="#2f5597" stroke-width="2.5"/><text x="214.0" y="354.0" text-anchor="middle" class="ch-label">desna</text><text x="214.0" y="370.0" text-anchor="middle" class="ch-label">komora</text></g>
+    <g id="lv" class="large"><rect class="chamber" x="302" y="312" width="88" height="92" rx="14" fill="#d4505a" stroke="#9a2a30" stroke-width="2.5"/><text x="346.0" y="354.0" text-anchor="middle" class="ch-label">leva</text><text x="346.0" y="370.0" text-anchor="middle" class="ch-label">komora</text></g>
+  </g>
+  <g id="pulmonary-artery" class="small"><path class="v-outer" d="M246,372 L280,372 L280,200 L190,200 L190,150" fill="none" stroke="#2f5597" stroke-width="22" stroke-linejoin="round"/><path class="v-inner" d="M246,372 L280,372 L280,200 L190,200 L190,150" fill="none" stroke="#5b82c9" stroke-width="15" stroke-linejoin="round"/><path class="chev" d="M273,304 L280,296 L287,304" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="chev" d="M240,193 L232,200 L240,207" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text class="area" x="280" y="440" text-anchor="middle">Srce</text>
+
+  <!-- Vessel labels -->
+  <g class="small"><text class="label" x="176" y="186" text-anchor="end">plućna</text><text class="label" x="176" y="204" text-anchor="end">arterija</text></g>
+  <g class="small"><text class="label" x="366" y="186">plućne</text><text class="label" x="366" y="204">vene</text></g>
+  <g class="large"><text class="label" x="474" y="444">aorta</text></g>
+  <g class="large"><text class="label" x="88" y="400" text-anchor="end">šuplje</text><text class="label" x="88" y="418" text-anchor="end">vene</text></g>
+
+  <g class="moving particles small"><circle r="6.5" stroke="#fff" stroke-width="2" fill="#1d3f87"><animateMotion dur="6s" begin="-0.00s" repeatCount="indefinite"><mpath href="#small-path"/></animateMotion><animate attributeName="fill" dur="6s" begin="-0.00s" repeatCount="indefinite" values="#1d3f87;#1d3f87;#7a1820;#7a1820" keyTimes="0;0.47;0.62;1"/></circle><circle r="6.5" stroke="#fff" stroke-width="2" fill="#1d3f87"><animateMotion dur="6s" begin="-1.50s" repeatCount="indefinite"><mpath href="#small-path"/></animateMotion><animate attributeName="fill" dur="6s" begin="-1.50s" repeatCount="indefinite" values="#1d3f87;#1d3f87;#7a1820;#7a1820" keyTimes="0;0.47;0.62;1"/></circle><circle r="6.5" stroke="#fff" stroke-width="2" fill="#1d3f87"><animateMotion dur="6s" begin="-3.00s" repeatCount="indefinite"><mpath href="#small-path"/></animateMotion><animate attributeName="fill" dur="6s" begin="-3.00s" repeatCount="indefinite" values="#1d3f87;#1d3f87;#7a1820;#7a1820" keyTimes="0;0.47;0.62;1"/></circle><circle r="6.5" stroke="#fff" stroke-width="2" fill="#1d3f87"><animateMotion dur="6s" begin="-4.50s" repeatCount="indefinite"><mpath href="#small-path"/></animateMotion><animate attributeName="fill" dur="6s" begin="-4.50s" repeatCount="indefinite" values="#1d3f87;#1d3f87;#7a1820;#7a1820" keyTimes="0;0.47;0.62;1"/></circle></g>
+  <g class="moving particles large"><circle r="6.5" stroke="#fff" stroke-width="2" fill="#7a1820"><animateMotion dur="8s" begin="-0.00s" repeatCount="indefinite"><mpath href="#large-path"/></animateMotion><animate attributeName="fill" dur="8s" begin="-0.00s" repeatCount="indefinite" values="#7a1820;#7a1820;#1d3f87;#1d3f87" keyTimes="0;0.33;0.5;1"/></circle><circle r="6.5" stroke="#fff" stroke-width="2" fill="#7a1820"><animateMotion dur="8s" begin="-1.60s" repeatCount="indefinite"><mpath href="#large-path"/></animateMotion><animate attributeName="fill" dur="8s" begin="-1.60s" repeatCount="indefinite" values="#7a1820;#7a1820;#1d3f87;#1d3f87" keyTimes="0;0.33;0.5;1"/></circle><circle r="6.5" stroke="#fff" stroke-width="2" fill="#7a1820"><animateMotion dur="8s" begin="-3.20s" repeatCount="indefinite"><mpath href="#large-path"/></animateMotion><animate attributeName="fill" dur="8s" begin="-3.20s" repeatCount="indefinite" values="#7a1820;#7a1820;#1d3f87;#1d3f87" keyTimes="0;0.33;0.5;1"/></circle><circle r="6.5" stroke="#fff" stroke-width="2" fill="#7a1820"><animateMotion dur="8s" begin="-4.80s" repeatCount="indefinite"><mpath href="#large-path"/></animateMotion><animate attributeName="fill" dur="8s" begin="-4.80s" repeatCount="indefinite" values="#7a1820;#7a1820;#1d3f87;#1d3f87" keyTimes="0;0.33;0.5;1"/></circle><circle r="6.5" stroke="#fff" stroke-width="2" fill="#7a1820"><animateMotion dur="8s" begin="-6.40s" repeatCount="indefinite"><mpath href="#large-path"/></animateMotion><animate attributeName="fill" dur="8s" begin="-6.40s" repeatCount="indefinite" values="#7a1820;#7a1820;#1d3f87;#1d3f87" keyTimes="0;0.33;0.5;1"/></circle></g>
+</svg>

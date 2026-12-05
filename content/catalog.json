@@ -71,8 +71,16 @@
           "title": "Vežba 3 – Građa i rad srca"
         },
         {
+          "id": "grade-06/biology/BIO_14/blood-circulation",
+          "title": "Vežba 4 – Mali i veliki krvotok (za peticu)"
+        },
+        {
           "id": "grade-06/biology/BIO_14/animal-circulation",
           "title": "Vežba 5 – Transportni sistem kod životinja"
+        },
+        {
+          "id": "grade-06/biology/BIO_14/pulse-experiment",
+          "title": "Vežba 6 – Merenje pulsa"
         }
       ]
     }

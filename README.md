@@ -25,17 +25,20 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   explorer.js                   "Učenje": click parts of an inline SVG drawing to read about them
   question-set.js               a few multiple choice questions checked together
   modes.js                      tabs such as Učenje / Vežbanje, each holding other exercise configs
+  pathway.js                    follow a route step by step on an SVG (play, pause, next, previous)
+  measurement.js                real-life experiment: timer, number inputs, × multiplier, bar chart
   registry.js                   map of "type" → engine module
 assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
   svg-states.js                 generic: an SVG whose own CSS styles each state (data-state)
+  heart-rate.js                 beating heart; each state has "bpm" (or [from, to] to change gradually)
 assets/js/lib/                  shared helpers (DOM, theme, question set, inline SVG loader)
 content/catalog.json            lessons and exercises shown on the index page
 content/grade-06/biology/BIO_12/ organs, quiz
 content/grade-06/biology/BIO_13/ respiratory-organs, air-path, animal-respiration,
                                 breathing-simulation, gas-exchange, venn-diagram, quiz
 content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy,
-                                animal-circulation
+                                blood-circulation, animal-circulation, pulse-experiment
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -90,7 +93,10 @@ Optional per label: `"explanation"` (shown under a wrong answer). `text.score` i
 e.g. `"{score}/{total} tačnih odgovora"`. `"showSolution": true` adds a "Prikaži rešenje" button.
 
 `multiple-choice` also accepts `"results": [{ "minScore": 12, "message": "…" }, …]`
-(first entry whose `minScore` is reached wins).
+(first entry whose `minScore` is reached wins), and an optional drawing next to the questions:
+`"figure": { "image": "images/circulation.svg", "alt": "…", "state": "neutral" }` with
+`"highlight": ["svg-id"]` on each question to point at a part of it (`state` becomes
+`data-state` on the drawing, e.g. a variant without colour hints).
 
 ### `ordering`
 
@@ -149,6 +155,7 @@ links. Buttons: "Proveri odgovore", "Pokušaj ponovo" (keeps correct links, clea
 ```
 
 Optional `"controls": ["next", "restart"]` adds "Sledeći korak" and "Ponovi" buttons.
+`"autoControls": false` hides "Automatski" / "Zaustavi" (when the states are choices, not a cycle).
 
 `"renderer": "svg-states"` needs no code: `"rendererOptions": { "image": "images/heart.svg", "alt": "…" }`.
 The SVG is inlined and its root gets `data-state="<state id>"`; CSS inside the SVG decides how each
@@ -192,6 +199,39 @@ are checked.
 `target` names element ids inside the SVG. The drawing is inlined (ids are prefixed so several
 drawings can share a page; scripts and event attributes are removed). Every hotspot also gets a
 button, so nothing depends on clicking the picture.
+
+### `pathway`
+
+```json
+{
+  "type": "pathway",
+  "image": "images/circulation.svg", "alt": "…", "initialRoute": "both", "interval": 4000,
+  "routes": [
+    { "id": "small", "label": "Prikaži mali krvotok", "intro": "…",
+      "steps": [{ "id": "rv", "target": "rv", "title": "Desna komora", "text": "…" }] },
+    { "id": "both", "label": "Prikaži oba krvotoka", "combine": ["small", "large"] }
+  ]
+}
+```
+
+The drawing's root gets `data-route="<route id>"` (its own CSS can fade the other route) and the
+current step's `target` elements are highlighted. SMIL animations run until "Pauziraj".
+
+### `measurement`
+
+```json
+{
+  "type": "measurement",
+  "steps": ["instruction", "…"],
+  "notes": [{ "title": "Važno", "text": "…", "tone": "info" }],
+  "timer": { "seconds": 15, "prepare": 3 },
+  "multiplier": 4, "min": 1, "max": 80,
+  "situations": [{ "id": "rest", "label": "U mirovanju", "short": "Mirovanje", "note": "optional" }],
+  "text": { "result": "Puls: {count} × {multiplier} = {value} otkucaja u minuti" }
+}
+```
+
+Results are only shown and compared in a bar chart, never judged.
 
 ### `question-set`
 

@@ -10,4 +10,6 @@ export const ENGINES = {
   'question-set': () => import('./question-set.js'),
   explorer: () => import('./explorer.js'),
   modes: () => import('./modes.js'),
+  pathway: () => import('./pathway.js'),
+  measurement: () => import('./measurement.js'),
 };

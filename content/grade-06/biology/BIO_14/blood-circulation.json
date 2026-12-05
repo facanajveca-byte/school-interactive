@@ -1,0 +1,179 @@
+{
+  "exerciseId": "BIO_14_04",
+  "type": "modes",
+  "subtitle": "BIO_14 · Transportni sistem kod čoveka i životinja · za peticu",
+  "title": "Vežba 4 – Mali i veliki krvotok",
+  "instructions": "Prati put krvi kroz srce, pluća i telo, a zatim reši tri zadatka.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Krvotok",
+      "parts": [
+        {
+          "type": "pathway",
+          "image": "images/circulation.svg",
+          "alt": "Šema krvotoka: pluća gore, srce sa četiri šupljine u sredini, telo i ćelije dole. Mali krvotok ide od desne komore kroz plućnu arteriju u pluća i plućnim venama nazad u levu pretkomoru. Veliki krvotok ide od leve komore kroz aortu u telo i venama nazad u desnu pretkomoru.",
+          "initialRoute": "both",
+          "interval": 4000,
+          "routes": [
+            {
+              "id": "small",
+              "label": "Prikaži mali krvotok",
+              "intro": "Mali ili plućni krvotok: desna komora → plućna arterija → pluća → plućne vene → leva pretkomora.",
+              "steps": [
+                { "id": "rv", "target": "rv", "title": "Desna komora",
+                  "text": "Desna komora se grči i potiskuje krv siromašnu kiseonikom u plućnu arteriju." },
+                { "id": "pulmonary-artery", "target": "pulmonary-artery", "title": "Plućna arterija",
+                  "text": "Plućna arterija odvodi krv iz srca u pluća. U njoj je krv siromašna kiseonikom – arterija je jer odvodi krv iz srca." },
+                { "id": "lungs", "target": "lungs", "title": "Pluća",
+                  "text": "U kapilarima pluća krv otpušta ugljen-dioksid i prima kiseonik. Krv postaje bogata kiseonikom (kuglice od plave postaju crvene)." },
+                { "id": "pulmonary-veins", "target": "pulmonary-veins", "title": "Plućne vene",
+                  "text": "Plućne vene dovode krv bogatu kiseonikom iz pluća u srce – vene su jer dovode krv u srce." },
+                { "id": "la", "target": "la", "title": "Leva pretkomora",
+                  "text": "Krv ulazi u levu pretkomoru. Ovde se završava mali krvotok." }
+              ]
+            },
+            {
+              "id": "large",
+              "label": "Prikaži veliki krvotok",
+              "intro": "Veliki ili telesni krvotok: leva komora → aorta → telo → vene → desna pretkomora.",
+              "steps": [
+                { "id": "lv", "target": "lv", "title": "Leva komora",
+                  "text": "Iz leve pretkomore krv prelazi u levu komoru. Leva komora se snažno grči i potiskuje krv bogatu kiseonikom u aortu." },
+                { "id": "aorta", "target": "aorta", "title": "Aorta i arterije",
+                  "text": "Aorta je najveća arterija. Ona i njene grane odvode krv bogatu kiseonikom do svih delova tela." },
+                { "id": "body", "target": "body", "title": "Telo i ćelije",
+                  "text": "U kapilarima tela krv predaje ćelijama kiseonik i hranljive materije, a prima ugljen-dioksid i nepotrebne materije. Krv postaje siromašna kiseonikom (kuglice od crvene postaju plave)." },
+                { "id": "venae-cavae", "target": "venae-cavae", "title": "Vene (šuplje vene)",
+                  "text": "Vene, na kraju dve šuplje vene, vraćaju krv siromašnu kiseonikom u srce." },
+                { "id": "ra", "target": "ra", "title": "Desna pretkomora",
+                  "text": "Krv ulazi u desnu pretkomoru, a odatle u desnu komoru. Ovde se završava veliki krvotok i krv ponovo kreće u mali krvotok." }
+              ]
+            },
+            {
+              "id": "both",
+              "label": "Prikaži oba krvotoka",
+              "intro": "Krv stalno kruži kroz oba kruga. Plavo je krv siromašna kiseonikom, crveno krv bogata kiseonikom (to je samo dogovor za crteže).",
+              "combine": ["small", "large"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Redosled",
+      "intro": "Zadatak A: poređaj delove krvotoka redom kojim krv prolazi.",
+      "parts": [
+        {
+          "type": "ordering",
+          "title": "Mali krvotok",
+          "items": [
+            { "id": "rv", "label": "Desna komora" },
+            { "id": "pulmonary-artery", "label": "Plućna arterija" },
+            { "id": "lungs", "label": "Pluća" },
+            { "id": "pulmonary-veins", "label": "Plućne vene" },
+            { "id": "la", "label": "Leva pretkomora" }
+          ],
+          "correctOrder": ["rv", "pulmonary-artery", "lungs", "pulmonary-veins", "la"],
+          "shuffleOnStart": true,
+          "feedback": "Desna komora → plućna arterija → pluća → plućne vene → leva pretkomora. U plućima krv prima kiseonik."
+        },
+        {
+          "type": "ordering",
+          "title": "Veliki krvotok",
+          "items": [
+            { "id": "lv", "label": "Leva komora" },
+            { "id": "aorta", "label": "Aorta" },
+            { "id": "body", "label": "Telo (kapilari tela)" },
+            { "id": "veins", "label": "Vene (šuplje vene)" },
+            { "id": "ra", "label": "Desna pretkomora" }
+          ],
+          "correctOrder": ["lv", "aorta", "body", "veins", "ra"],
+          "shuffleOnStart": true,
+          "feedback": "Leva komora → aorta → telo → vene → desna pretkomora. U telu krv predaje kiseonik ćelijama."
+        }
+      ]
+    },
+    {
+      "id": "follow",
+      "label": "Prati krv",
+      "intro": "Zadatak B: na slici je istaknuto gde je krv. Kuda ide sledeće?",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "figure": {
+            "image": "images/circulation.svg",
+            "alt": "Šema krvotoka sa plućima, srcem sa četiri šupljine i telom. Istaknut je deo na koji se odnosi pitanje."
+          },
+          "questions": [
+            { "highlight": ["rv"], "question": "Krv je u desnoj komori. Kuda ide sledeće?",
+              "options": ["U aortu", "U plućnu arteriju", "U levu pretkomoru"], "correct": 1,
+              "explanation": "Desna komora potiskuje krv u plućnu arteriju, koja je nosi u pluća." },
+            { "highlight": ["pulmonary-artery"], "question": "Kuda plućna arterija nosi krv?",
+              "options": ["U pluća", "U telo", "U levu komoru"], "correct": 0,
+              "explanation": "Plućna arterija nosi krv iz desne komore u pluća." },
+            { "highlight": ["lungs"], "question": "Krv je prošla kroz pluća. Kuda ide sledeće?",
+              "options": ["Aortom u telo", "Nazad u desnu komoru", "Plućnim venama u levu pretkomoru"], "correct": 2,
+              "explanation": "Iz pluća krv bogata kiseonikom ide plućnim venama u levu pretkomoru." },
+            { "highlight": ["la"], "question": "Krv je u levoj pretkomori. Gde ide sledeće?",
+              "options": ["U desnu pretkomoru", "U levu komoru", "U pluća"], "correct": 1,
+              "explanation": "Iz pretkomore krv uvek prelazi u komoru ispod nje – iz leve pretkomore u levu komoru." },
+            { "highlight": ["lv"], "question": "Krv je u levoj komori. Kuda ide sledeće?",
+              "options": ["U aortu", "U plućnu arteriju", "U šuplje vene"], "correct": 0,
+              "explanation": "Leva komora potiskuje krv u aortu, koja je razvodi po celom telu." },
+            { "highlight": ["body"], "question": "Krv je prošla kroz kapilare tela. Kuda ide sledeće?",
+              "options": ["Direktno u pluća", "Aortom nazad u levu komoru", "Venama nazad u srce"], "correct": 2,
+              "explanation": "Iz kapilara tela krv ide u vene, a šuplje vene je vraćaju u desnu pretkomoru." },
+            { "highlight": ["ra"], "question": "Krv je u desnoj pretkomori. Gde ide sledeće?",
+              "options": ["U desnu komoru", "U levu pretkomoru", "U aortu"], "correct": 0,
+              "explanation": "Iz desne pretkomore krv prelazi u desnu komoru, a odatle počinje mali krvotok." }
+          ],
+          "text": { "finish": "Završi zadatak", "restart": "Započni ispočetka", "shortcutHint": "Možeš da odgovaraš i tasterima A, B, C." }
+        }
+      ]
+    },
+    {
+      "id": "oxygen",
+      "label": "Kiseonik",
+      "intro": "Zadatak C: slika je bez boja. Da li je krv na istaknutom mestu bogata ili siromašna kiseonikom?",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "figure": {
+            "image": "images/circulation.svg",
+            "state": "neutral",
+            "alt": "Šema krvotoka bez boja, sa plućima, srcem i telom. Istaknut je deo na koji se odnosi pitanje."
+          },
+          "questions": [
+            { "highlight": ["aorta"], "question": "Kakva je krv u aorti?",
+              "options": ["Bogata kiseonikom", "Siromašna kiseonikom"], "correct": 0,
+              "explanation": "Aorta nosi krv iz leve komore, koja je upravo stigla iz pluća – bogata je kiseonikom." },
+            { "highlight": ["pulmonary-artery"], "question": "Kakva je krv u plućnoj arteriji?",
+              "options": ["Bogata kiseonikom", "Siromašna kiseonikom"], "correct": 1,
+              "explanation": "Izuzetak! Plućna arterija je arterija (odvodi krv iz srca), ali nosi krv siromašnu kiseonikom u pluća." },
+            { "highlight": ["venae-cavae"], "question": "Kakva je krv u šupljim venama?",
+              "options": ["Bogata kiseonikom", "Siromašna kiseonikom"], "correct": 1,
+              "explanation": "Šuplje vene vraćaju krv iz tela, gde je predala kiseonik ćelijama." },
+            { "highlight": ["pulmonary-veins"], "question": "Kakva je krv u plućnim venama?",
+              "options": ["Bogata kiseonikom", "Siromašna kiseonikom"], "correct": 0,
+              "explanation": "Izuzetak! Plućne vene su vene (dovode krv u srce), ali nose krv bogatu kiseonikom iz pluća." },
+            { "highlight": ["rv"], "question": "Kakva je krv u desnoj komori?",
+              "options": ["Bogata kiseonikom", "Siromašna kiseonikom"], "correct": 1,
+              "explanation": "Desna strana srca prima krv iz tela, pa je u njoj krv siromašna kiseonikom." },
+            { "highlight": ["lv"], "question": "Kakva je krv u levoj komori?",
+              "options": ["Bogata kiseonikom", "Siromašna kiseonikom"], "correct": 0,
+              "explanation": "Leva strana srca prima krv iz pluća, pa je u njoj krv bogata kiseonikom." },
+            { "highlight": ["la"], "question": "Kakva je krv u levoj pretkomori?",
+              "options": ["Bogata kiseonikom", "Siromašna kiseonikom"], "correct": 0,
+              "explanation": "U levu pretkomoru dolazi krv iz pluća – bogata kiseonikom." },
+            { "highlight": ["ra"], "question": "Kakva je krv u desnoj pretkomori?",
+              "options": ["Bogata kiseonikom", "Siromašna kiseonikom"], "correct": 1,
+              "explanation": "U desnu pretkomoru dolazi krv iz tela – siromašna kiseonikom." }
+          ],
+          "text": { "finish": "Završi zadatak", "restart": "Započni ispočetka", "shortcutHint": "Možeš da odgovaraš i tasterima A i B." }
+        }
+      ]
+    }
+  ]
+}
