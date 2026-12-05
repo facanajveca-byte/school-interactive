@@ -30,7 +30,7 @@ async function main() {
 
     container.replaceChildren(...catalog.lessons.map((lesson) => h(
       'section',
-      { class: 'card lesson' },
+      { class: 'card lesson', id: lesson.code },
       h('p', { class: 'ex-subtitle' }, [lesson.grade, lesson.subject].filter(Boolean).join(' · ')),
       h('h2', {}, `${lesson.code} – ${lesson.title}`),
       lesson.exercises.map((exercise) => {
@@ -45,6 +45,8 @@ async function main() {
         );
       }),
     )));
+    // index.html#BIO_15 (e.g. "Vrati se na lekciju") scrolls to that lesson.
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   } catch (error) {
     console.error(error);
     container.replaceChildren(h('p', { class: 'muted' }, 'Spisak vežbi ne može da se učita.'));

@@ -30,6 +30,7 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   picture-quiz.js               "Pronađi na slici": answer each question by clicking a part of an SVG
   conditions.js                 independent controls (e.g. temperature + activity) → drawing + Malo/Umereno/Mnogo
   multi-select.js               "Označi sve tačne tvrdnje": checkboxes, each statement explained
+  assessment.js                 final check: question bank, session covers all topics, results after submit
   registry.js                   map of "type" → engine module
 assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
@@ -297,6 +298,40 @@ Only qualitative words are shown, never invented measurements.
 After "Proveri odgovor" every wrong tick and every missed correct statement is explained.
 "Pokušaj ponovo" keeps the ticks; the first check is shown as "Iz prvog pokušaja"; "Prikaži
 rešenje" is not counted as correct.
+
+### `assessment`
+
+Final check of a lesson: a question bank, a random session that covers every topic, results
+only after submitting.
+
+```json
+{
+  "type": "assessment",
+  "perSession": 15,
+  "required": ["urine-order", "skin-label"],
+  "lessonLink": { "href": "index.html#BIO_15", "label": "Vrati se na lekciju" },
+  "topics": [{ "id": "skin", "label": "Građa kože" }],
+  "questions": [
+    { "id": "…", "topic": "skin", "kind": "choice", "question": "…", "options": ["…"], "correct": 1, "explanation": "…" },
+    { "id": "…", "topic": "…", "kind": "multi", "question": "…", "options": ["…"], "correct": [0, 2], "explanation": "…" },
+    { "id": "…", "topic": "…", "kind": "order", "question": "…", "items": ["first", "second", "…"], "explanation": "…" },
+    { "id": "…", "topic": "…", "kind": "label", "question": "…",
+      "image": { "src": "images/skin.svg", "alt": "…", "width": 720, "height": 470 },
+      "pick": 6, "mustInclude": ["Pokožica"],
+      "labels": [{ "answer": "Dlaka", "marker": { "x": 24, "y": 30 }, "anchor": { "x": 214, "y": 33 } }],
+      "explanation": "…" }
+  ]
+}
+```
+
+A session takes the `required` questions, then one question for every topic not yet covered,
+then fills up to `perSession`, in random order. `order` items always start shuffled (never
+already right) and count as answered only after a move; `label` shows `pick` numbered markers
+(always including `mustInclude`) with a dropdown each. No right/wrong is shown before
+"Predaj proveru", which is enabled when every question is answered. The result shows the
+score, correct/wrong counts, percent, "Oblasti koje si savladala" / "Oblasti koje treba
+ponoviti" (by topic) and a review with explanations. "Ponovi pogrešne odgovore" starts a
+session of only the wrong questions; `lessonLink` gets the current `theme` added.
 
 ### `question-set`
 

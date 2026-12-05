@@ -15,4 +15,5 @@ export const ENGINES = {
   'picture-quiz': () => import('./picture-quiz.js'),
   conditions: () => import('./conditions.js'),
   'multi-select': () => import('./multi-select.js'),
+  assessment: () => import('./assessment.js'),
 };
