@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 760 420" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Model nastanka mokraće: ćelije tela, krvni sudovi, bubreg, mokraćovod i mokraćna bešika, sa česticama vode, soli, otpadnih materija, krvnih ćelija i hranljivih materija</title>
+  <defs>
+    <path id="p-in" d="M190,330 L190,70 L470,70 C515,70 535,130 556,164 L588,170"/>
+    <path id="p-waste" d="M190,205 L190,70 L470,70 C515,70 535,130 556,164 L588,170"/>
+    <path id="p-out" d="M588,170 C562,182 546,214 556,240 C510,256 462,280 460,330 L190,330"/>
+    <path id="p-urine-k" d="M588,170 C602,190 600,212 580,232"/>
+    <path id="p-ureter" d="M578,250 C584,300 640,312 684,330"/>
+    <path id="p-cell0" d="M115,115 L190,115"/><path id="p-cell1" d="M115,205 L190,205"/><path id="p-cell2" d="M115,295 L190,295"/>
+    <clipPath id="bladder-inside"><path d="M612,420 C606,394 628,384 656,384 C684,384 706,394 700,420 C696,450 678,468 656,468 C634,468 616,450 612,420 Z"/></clipPath>
+  </defs>
+  <style>
+    .lbl { font-size: 15px; font-weight: 700; fill: #2b2b2b; paint-order: stroke; stroke: #faf7f2; stroke-width: 4px; }
+    .small { font-size: 13px; font-weight: 600; fill: #555; paint-order: stroke; stroke: #faf7f2; stroke-width: 4px; }
+    .lg { font-size: 14px; fill: #2b2b2b; }
+    .flow { display: none; }
+    .still { display: none; }
+    .f-cells,
+    svg[data-step="blood"] .f-blood, svg[data-step="filter"] .f-blood, svg[data-step="circulation"] .f-blood, svg[data-step="urine"] .f-blood,
+    svg[data-step="filter"] .f-filter, svg[data-step="circulation"] .f-filter, svg[data-step="urine"] .f-filter,
+    svg[data-step="circulation"] .f-out, svg[data-step="urine"] .f-out,
+    svg[data-step="urine"] .f-urine { display: inline; }
+    .urine-fill { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(.15); transition: transform 3s ease-in-out; }
+    svg[data-step="urine"] .urine-fill { transform: scaleY(.85); }
+    .ureter-urine { opacity: 0; transition: opacity 1s; }
+    svg[data-step="urine"] .ureter-urine { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .moving { display: none; }
+      .still { display: inline; }
+      .urine-fill, .ureter-urine { transition: none; }
+    }
+  </style>
+
+  <!-- Body cells -->
+  <g id="cells">
+    <rect x="30" y="66" width="130" height="290" rx="18" fill="#fbeee4" stroke="#e3cbb6" stroke-width="2"/>
+    <circle cx="95" cy="115" r="36" fill="#f6d5c6" stroke="#c98d78" stroke-width="2.5"/><circle cx="87" cy="119" r="11" fill="#b9705d" opacity=".75"/><circle cx="95" cy="205" r="36" fill="#f6d5c6" stroke="#c98d78" stroke-width="2.5"/><circle cx="87" cy="209" r="11" fill="#b9705d" opacity=".75"/><circle cx="95" cy="295" r="36" fill="#f6d5c6" stroke="#c98d78" stroke-width="2.5"/><circle cx="87" cy="299" r="11" fill="#b9705d" opacity=".75"/>
+  </g>
+
+  <!-- Blood vessel towards the kidney (left and top pipe, renal artery) -->
+  <g id="vessel-in">
+    <path d="M190,343 L190,70 L470,70 C515,70 535,130 562,166" fill="none" stroke="#8c2a35" stroke-width="26" stroke-linejoin="round"/>
+    <path d="M190,343 L190,70 L470,70 C515,70 535,130 562,166" fill="none" stroke="#e9a0a6" stroke-width="20" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Blood vessel from the kidney (bottom pipe) -->
+  <g id="vessel-out">
+    <path d="M562,238 C510,256 462,280 460,330 L203,330" fill="none" stroke="#8c2a35" stroke-width="26" stroke-linejoin="round"/>
+    <path d="M562,238 C510,256 462,280 460,330 L203,330" fill="none" stroke="#e9a0a6" stroke-width="20" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Kidney (hilum facing the vessels) -->
+  <g id="kidney">
+    <g transform="translate(572,200) scale(-1.85,1.85)"><path d="M0,-54 C-30,-54 -36,-22 -36,0 C-36,28 -26,54 2,54 C18,54 24,40 17,27 C10,14 8,-12 17,-25 C24,-38 19,-54 0,-54 Z" fill="#b4625a" stroke="#6f2f29" stroke-width="1.6"/></g>
+    <g transform="translate(572,200) scale(-1.55,1.55)"><path d="M0,-54 C-30,-54 -36,-22 -36,0 C-36,28 -26,54 2,54 C18,54 24,40 17,27 C10,14 8,-12 17,-25 C24,-38 19,-54 0,-54 Z" fill="#cf8a80"/></g>
+    <circle cx="588" cy="170" r="22" fill="#e8b4ab" stroke="#8a3d35" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M566,224 C576,214 594,218 594,234 C594,248 584,254 578,256 C572,250 562,238 566,224 Z" fill="#f0cf73" stroke="#b8901f" stroke-width="2"/>
+  </g>
+
+  <!-- Ureter and bladder -->
+  <g id="ureter">
+    <path d="M578,250 C584,300 640,312 684,330" fill="none" stroke="#a87a12" stroke-width="12" stroke-linecap="round"/>
+    <path d="M578,250 C584,300 640,312 684,330" fill="none" stroke="#f3e2b0" stroke-width="7" stroke-linecap="round"/>
+    <path class="ureter-urine" d="M578,250 C584,300 640,312 684,330" fill="none" stroke="#f2c230" stroke-width="7" stroke-linecap="round"/>
+    <g transform="translate(30,-52)"><path d="M608,420 C600,390 626,378 656,378 C686,378 712,390 704,420 C700,454 680,474 656,474 C632,474 612,454 608,420 Z" fill="#e7b3ad" stroke="#9c5a52" stroke-width="4"/>
+    <g clip-path="url(#bladder-inside)"><rect class="urine-fill" x="604" y="384" width="104" height="86" fill="#f2cf5b"/></g></g>
+  </g>
+
+  <!-- Particles -->
+  <g class="flow f-cells"><g class="moving"><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-cell0"/></animateMotion></g><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#p-cell0"/></animateMotion></g></g><g class="still"><g transform="translate(109,103)"><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/></g></g></g><g class="flow f-cells"><g class="moving"><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-cell1"/></animateMotion></g><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#p-cell1"/></animateMotion></g></g><g class="still"><g transform="translate(109,193)"><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/></g></g></g><g class="flow f-cells"><g class="moving"><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-cell2"/></animateMotion></g><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#p-cell2"/></animateMotion></g></g><g class="still"><g transform="translate(109,283)"><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/></g></g></g>
+  <g class="flow f-blood"><g class="moving"><g><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g><animateMotion dur="9s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g><g><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/><animateMotion dur="9s" begin="-0.75s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g><g><circle r="4.5" fill="#4caf50" stroke="#2e7031" stroke-width="1.5"/><animateMotion dur="9s" begin="-1.50s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g><g><path d="M0,-6.5 L6.5,0 L0,6.5 L-6.5,0Z" fill="#9b63d1" stroke="#5b2f8f" stroke-width="1.5"/><animateMotion dur="9s" begin="-2.25s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g><g><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g><animateMotion dur="9s" begin="-3.00s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g><g><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/><animateMotion dur="9s" begin="-3.75s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g><g><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g><animateMotion dur="9s" begin="-4.50s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g><g><circle r="4.5" fill="#4caf50" stroke="#2e7031" stroke-width="1.5"/><animateMotion dur="9s" begin="-5.25s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g><g><path d="M0,-6.5 L6.5,0 L0,6.5 L-6.5,0Z" fill="#9b63d1" stroke="#5b2f8f" stroke-width="1.5"/><animateMotion dur="9s" begin="-6.00s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g><g><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/><animateMotion dur="9s" begin="-6.75s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g><g><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g><animateMotion dur="9s" begin="-7.50s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g><g><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/><animateMotion dur="9s" begin="-8.25s" repeatCount="indefinite"><mpath href="#p-in"/></animateMotion></g></g><g class="still"><g transform="translate(190,300)"><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g></g><g transform="translate(190,250)"><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/></g><g transform="translate(190,160)"><circle r="4.5" fill="#4caf50" stroke="#2e7031" stroke-width="1.5"/></g><g transform="translate(190,110)"><path d="M0,-6.5 L6.5,0 L0,6.5 L-6.5,0Z" fill="#9b63d1" stroke="#5b2f8f" stroke-width="1.5"/></g><g transform="translate(260,70)"><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g></g><g transform="translate(330,70)"><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/></g><g transform="translate(400,70)"><path d="M0,-6.5 L6.5,0 L0,6.5 L-6.5,0Z" fill="#9b63d1" stroke="#5b2f8f" stroke-width="1.5"/></g><g transform="translate(450,70)"><circle r="4.5" fill="#4caf50" stroke="#2e7031" stroke-width="1.5"/></g></g></g>
+  <g class="flow f-blood"><g class="moving"><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="6.5s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-waste"/></animateMotion></g><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="6.5s" begin="-2.17s" repeatCount="indefinite"><mpath href="#p-waste"/></animateMotion></g><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="6.5s" begin="-4.33s" repeatCount="indefinite"><mpath href="#p-waste"/></animateMotion></g></g><g class="still"><g transform="translate(230,70)"><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/></g><g transform="translate(300,70)"><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/></g><g transform="translate(370,70)"><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/></g><g transform="translate(190,140)"><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/></g></g></g>
+  <g class="flow f-filter"><g class="moving"><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="2.4s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-urine-k"/></animateMotion></g><g><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/><animateMotion dur="2.4s" begin="-0.60s" repeatCount="indefinite"><mpath href="#p-urine-k"/></animateMotion></g><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="2.4s" begin="-1.20s" repeatCount="indefinite"><mpath href="#p-urine-k"/></animateMotion></g><g><path d="M0,-6.5 L6.5,0 L0,6.5 L-6.5,0Z" fill="#9b63d1" stroke="#5b2f8f" stroke-width="1.5"/><animateMotion dur="2.4s" begin="-1.80s" repeatCount="indefinite"><mpath href="#p-urine-k"/></animateMotion></g></g><g class="still"><g transform="translate(598,196)"><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/></g><g transform="translate(590,218)"><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/></g></g></g>
+  <g class="flow f-out"><g class="moving"><g><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g><animateMotion dur="7.5s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-out"/></animateMotion></g><g><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/><animateMotion dur="7.5s" begin="-0.75s" repeatCount="indefinite"><mpath href="#p-out"/></animateMotion></g><g><circle r="4.5" fill="#4caf50" stroke="#2e7031" stroke-width="1.5"/><animateMotion dur="7.5s" begin="-1.50s" repeatCount="indefinite"><mpath href="#p-out"/></animateMotion></g><g><path d="M0,-6.5 L6.5,0 L0,6.5 L-6.5,0Z" fill="#9b63d1" stroke="#5b2f8f" stroke-width="1.5"/><animateMotion dur="7.5s" begin="-2.25s" repeatCount="indefinite"><mpath href="#p-out"/></animateMotion></g><g><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g><animateMotion dur="7.5s" begin="-3.00s" repeatCount="indefinite"><mpath href="#p-out"/></animateMotion></g><g><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/><animateMotion dur="7.5s" begin="-3.75s" repeatCount="indefinite"><mpath href="#p-out"/></animateMotion></g><g><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g><animateMotion dur="7.5s" begin="-4.50s" repeatCount="indefinite"><mpath href="#p-out"/></animateMotion></g><g><circle r="4.5" fill="#4caf50" stroke="#2e7031" stroke-width="1.5"/><animateMotion dur="7.5s" begin="-5.25s" repeatCount="indefinite"><mpath href="#p-out"/></animateMotion></g><g><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/><animateMotion dur="7.5s" begin="-6.00s" repeatCount="indefinite"><mpath href="#p-out"/></animateMotion></g><g><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g><animateMotion dur="7.5s" begin="-6.75s" repeatCount="indefinite"><mpath href="#p-out"/></animateMotion></g></g><g class="still"><g transform="translate(520,252)"><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g></g><g transform="translate(470,300)"><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/></g><g transform="translate(420,330)"><circle r="4.5" fill="#4caf50" stroke="#2e7031" stroke-width="1.5"/></g><g transform="translate(360,330)"><path d="M0,-6.5 L6.5,0 L0,6.5 L-6.5,0Z" fill="#9b63d1" stroke="#5b2f8f" stroke-width="1.5"/></g><g transform="translate(300,330)"><g><circle r="7.5" fill="#c8323c" stroke="#7d1a22" stroke-width="1.5"/><circle r="3" fill="#e5767d"/></g></g><g transform="translate(240,330)"><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/></g></g></g>
+  <g class="flow f-urine"><g class="moving"><g><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/><animateMotion dur="3.2s" begin="-0.00s" repeatCount="indefinite"><mpath href="#p-ureter"/></animateMotion></g><g><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/><animateMotion dur="3.2s" begin="-0.80s" repeatCount="indefinite"><mpath href="#p-ureter"/></animateMotion></g><g><path d="M0,-6.5 L6.5,0 L0,6.5 L-6.5,0Z" fill="#9b63d1" stroke="#5b2f8f" stroke-width="1.5"/><animateMotion dur="3.2s" begin="-1.60s" repeatCount="indefinite"><mpath href="#p-ureter"/></animateMotion></g><g><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/><animateMotion dur="3.2s" begin="-2.40s" repeatCount="indefinite"><mpath href="#p-ureter"/></animateMotion></g></g><g class="still"><g transform="translate(590,290)"><path d="M0,-7 L7,5.5 L-7,5.5Z" fill="#f08a24" stroke="#a65308" stroke-width="1.5"/></g><g transform="translate(620,310)"><circle r="5.5" fill="#4a90d9" stroke="#1f5c9e" stroke-width="1.5"/></g><g transform="translate(652,322)"><path d="M0,-6.5 L6.5,0 L0,6.5 L-6.5,0Z" fill="#9b63d1" stroke="#5b2f8f" stroke-width="1.5"/></g></g></g>
+
+  <!-- Labels -->
+  <text class="lbl" x="95" y="56" text-anchor="middle">ćelije tela</text>
+  <text class="small" x="330" y="52" text-anchor="middle">krv nosi otpadne materije ka bubregu</text>
+  <text class="small" x="320" y="366" text-anchor="middle">prečišćena krv nastavlja da cirkuliše</text>
+  <text class="lbl" x="660" y="130">bubreg</text>
+  <text class="lbl" x="636" y="250">mokraćovod</text>
+  <text class="lbl" x="686" y="442" text-anchor="middle">mokraćna bešika</text>
+
+</svg>

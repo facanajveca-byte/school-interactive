@@ -28,6 +28,8 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   pathway.js                    follow a route step by step on an SVG (play, pause, next, previous)
   measurement.js                real-life experiment: timer, number inputs, × multiplier, bar chart
   picture-quiz.js               "Pronađi na slici": answer each question by clicking a part of an SVG
+  conditions.js                 independent controls (e.g. temperature + activity) → drawing + Malo/Umereno/Mnogo
+  multi-select.js               "Označi sve tačne tvrdnje": checkboxes, each statement explained
   registry.js                   map of "type" → engine module
 assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
@@ -209,7 +211,8 @@ button, so nothing depends on clicking the picture. When an element belongs to s
 {
   "type": "pathway",
   "image": "images/circulation.svg", "alt": "…", "initialRoute": "both", "interval": 4000,
-  "state": "optional data-state", "restartButton": true,
+  "state": "optional data-state", "restartButton": true, "wide": false,
+  "legend": [{ "symbol": "▲", "color": "#f08a24", "label": "otpadne materije" }],
   "routes": [
     { "id": "small", "label": "Prikaži mali krvotok", "intro": "…",
       "steps": [{ "id": "rv", "target": "rv", "title": "Desna komora", "text": "…" }] },
@@ -221,6 +224,8 @@ button, so nothing depends on clicking the picture. When an element belongs to s
 The drawing's root gets `data-route="<route id>"` (its own CSS can fade the other route) and the
 current step's `target` elements are highlighted; it also gets `data-step="<step id>"` (e.g. the
 bladder fills). SMIL animations run until "Pauziraj". `restartButton` adds "Vrati na početak".
+`wide` puts a wide drawing above the controls; `legend` is an HTML legend under the drawing
+(readable on phones, unlike small text inside the SVG).
 
 ### `picture-quiz`
 
@@ -255,6 +260,39 @@ neutral names ("Deo slike 3"). `keepFound` keeps found parts marked (following a
 ```
 
 Results are only shown and compared in a bar chart, never judged.
+
+### `conditions`
+
+```json
+{
+  "type": "conditions",
+  "image": "images/sweating.svg", "alt": "…",
+  "controls": [{ "id": "temp", "label": "Temperatura okoline", "initial": "mild",
+                 "options": [{ "id": "cold", "label": "Hladno", "level": 0 }] }],
+  "indicators": [{ "id": "sweat", "label": "Količina znoja", "from": ["temp", "activity"],
+                   "scale": [{ "upTo": 1, "label": "Malo" }, { "upTo": 3, "label": "Umereno" }, { "label": "Mnogo" }] }],
+  "explain": { "indicator": "sweat", "texts": ["level 0", "level 1", "level 2"] },
+  "note": "always shown"
+}
+```
+
+An indicator sums the levels of the chosen options and picks the first scale step with
+`sum <= upTo`. The drawing gets `data-<control>="<option id>"` and `data-<indicator>="<level>"`.
+Only qualitative words are shown, never invented measurements.
+
+### `multi-select`
+
+```json
+{
+  "type": "multi-select",
+  "question": "Označi sve tačne tvrdnje.",
+  "statements": [{ "text": "…", "correct": true, "explanation": "…" }]
+}
+```
+
+After "Proveri odgovor" every wrong tick and every missed correct statement is explained.
+"Pokušaj ponovo" keeps the ticks; the first check is shown as "Iz prvog pokušaja"; "Prikaži
+rešenje" is not counted as correct.
 
 ### `question-set`
 

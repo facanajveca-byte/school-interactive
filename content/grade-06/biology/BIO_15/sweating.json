@@ -1,0 +1,163 @@
+{
+  "exerciseId": "BIO_15_05",
+  "type": "modes",
+  "subtitle": "BIO_15 · Izlučivanje kod čoveka i životinja",
+  "title": "Vežba 5 – Znojenje i termoregulacija",
+  "instructions": "Istraži kako znojenje pomaže telu da se rashladi i zašto se nekad znojimo više, a nekad manje.",
+  "modes": [
+    {
+      "id": "simulation",
+      "label": "Simulacija",
+      "parts": [
+        {
+          "type": "conditions",
+          "instructions": "Izaberi temperaturu okoline i fizičku aktivnost, pa posmatraj znojne žlezde, kapljice znoja i isparavanje.",
+          "image": "images/sweating.svg",
+          "alt": "Presek kože: znojne žlezde stvaraju znoj, on kanalom izlazi kroz pore na površinu kože, isparava i odnosi toplotu. Ispod kože su mišići koji pri radu stvaraju toplotu.",
+          "controls": [
+            { "id": "temp", "label": "Temperatura okoline", "initial": "mild",
+              "options": [
+                { "id": "cold", "label": "Hladno", "level": 0 },
+                { "id": "mild", "label": "Umereno", "level": 1 },
+                { "id": "warm", "label": "Toplo", "level": 2 },
+                { "id": "hot", "label": "Veoma toplo", "level": 3 }
+              ] },
+            { "id": "activity", "label": "Fizička aktivnost", "initial": "rest",
+              "options": [
+                { "id": "rest", "label": "Mirovanje", "level": 0 },
+                { "id": "walk", "label": "Hodanje", "level": 1 },
+                { "id": "run", "label": "Trčanje", "level": 2 },
+                { "id": "intense", "label": "Intenzivno vežbanje", "level": 3 }
+              ] }
+          ],
+          "indicators": [
+            { "id": "heat", "label": "Stvaranje toplote u telu", "from": ["activity"],
+              "scale": [{ "upTo": 0, "label": "Malo" }, { "upTo": 1, "label": "Umereno" }, { "label": "Mnogo" }] },
+            { "id": "sweat", "label": "Količina znoja", "from": ["temp", "activity"],
+              "scale": [{ "upTo": 1, "label": "Malo" }, { "upTo": 3, "label": "Umereno" }, { "label": "Mnogo" }] },
+            { "id": "evap", "label": "Gubitak toplote isparavanjem", "from": ["temp", "activity"],
+              "scale": [{ "upTo": 1, "label": "Malo" }, { "upTo": 3, "label": "Umereno" }, { "label": "Mnogo" }] }
+          ],
+          "explain": {
+            "indicator": "sweat",
+            "texts": [
+              "Telu nije potrebno mnogo hlađenja, pa znojne žlezde stvaraju malo znoja.",
+              "Telo se zagreva, pa znojne žlezde rade jače. Znoj kanalima izlazi kroz pore na površinu kože.",
+              "Telo mora mnogo da se rashlađuje: znojne žlezde stvaraju mnogo znoja, a dok on isparava, koža gubi toplotu."
+            ]
+          },
+          "note": "Isparavanjem znoja sa površine kože telo gubi toplotu i rashlađuje se. Ovo je opisni model – ne meri pravu temperaturu tela."
+        }
+      ]
+    },
+    {
+      "id": "scenarios",
+      "label": "Scenariji",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            { "question": "Ana sedi u hladnoj prostoriji. Da li će se znojiti manje ili više nego tokom trčanja?",
+              "options": ["Manje", "Više", "Isto"], "correct": 0,
+              "explanation": "U hladnoj prostoriji, dok miruje, telo stvara malo toplote i ne mora da se rashlađuje, pa se znoji manje nego tokom trčanja." },
+            { "question": "Zašto se tokom intenzivnog vežbanja više znojimo?",
+              "options": ["Zato što mišići stvaraju više toplote, pa telo mora da se rashlađuje.", "Zato što se koža tokom vežbanja prlja.", "Zato što tada pijemo manje vode."], "correct": 0,
+              "explanation": "Mišići pri radu stvaraju toplotu. Telo se rashlađuje tako što stvara više znoja koji isparava." },
+            { "question": "Koji proces omogućava rashlađivanje tela?",
+              "options": ["Stvaranje loja", "Isparavanje znoja", "Rast dlake"], "correct": 1,
+              "explanation": "Kada znoj isparava sa površine kože, odnosi toplotu i telo se rashlađuje." },
+            { "question": "Od čega se sastoji znoj?",
+              "options": ["Samo od vode", "Od vode, rastvorenih soli i manjih količina otpadnih materija", "Od loja i krvi"], "correct": 1,
+              "explanation": "Znoj je uglavnom voda, u njoj su rastvorene soli, a ima i malo otpadnih materija. Zato je znojenje i deo izlučivanja." }
+          ],
+          "text": { "finish": "Završi", "restart": "Ponovi vežbu" }
+        }
+      ]
+    },
+    {
+      "id": "odor",
+      "label": "Neprijatan miris",
+      "parts": [
+        {
+          "type": "simulation",
+          "renderer": "svg-states",
+          "instructions": "Klikni korake redom. Na kraju pogledaj šta se dešava posle tuširanja.",
+          "rendererOptions": { "image": "images/odor.svg", "alt": "Uvećana površina kože: kapljice znoja, bakterije na koži i, u nekim koracima, linije mirisa ili kapi vode pod tušem." },
+          "initialState": "fresh",
+          "autoControls": false,
+          "controls": ["restart"],
+          "states": [
+            { "id": "fresh", "label": "1. Svež znoj",
+              "description": "Svež znoj je uglavnom voda sa solima i skoro da nema miris. Na koži uvek živi i nešto bakterija – većina je bezopasna." },
+            { "id": "bacteria", "label": "2. Bakterije",
+              "description": "Bakterije na koži razgrađuju određene sastojke znoja i drugih kožnih izlučevina." },
+            { "id": "odor", "label": "3. Miris",
+              "description": "Neprijatan miris uglavnom nastaje kada bakterije razgrađuju određene sastojke znoja i drugih kožnih izlučevina." },
+            { "id": "shower", "label": "Prikaži efekat tuširanja",
+              "description": "Tuširanje spira znoj, nečistoće i deo bakterija, pa miris nestaje. Neke bakterije ostaju na koži – i to je u redu, jer nisu sve bakterije štetne." }
+          ],
+          "speeds": [{ "id": "normal", "label": "Normalno", "duration": 700 }],
+          "text": { "restart": "Vrati na početak" },
+          "knowledgeCheck": {
+            "title": "Proveri znanje",
+            "questions": [
+              { "question": "Kako uglavnom nastaje neprijatan miris znoja?",
+                "options": ["Svež znoj uvek jako miriše.", "Bakterije razgrađuju određene sastojke znoja i kožnih izlučevina.", "Znoj se pretvara u loj."], "correct": 1,
+                "explanation": "Svež znoj skoro da nema miris; miris nastaje kada ga bakterije razgrađuju." },
+              { "question": "Da li su sve bakterije na koži štetne?",
+                "options": ["Da, sve su štetne.", "Ne, mnoge su bezopasne."], "correct": 1,
+                "explanation": "Na koži uvek žive bakterije i mnoge su bezopasne. Tuširanjem uklanjamo znoj, nečistoće i deo bakterija." }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dog",
+      "label": "Kako se pas rashlađuje?",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Uporedi kako se rashlađuju čovek i pas. Klikni na deo slike ili na dugme.",
+          "scenes": [
+            {
+              "id": "cooling",
+              "image": "images/cooling.svg",
+              "state": "labeled",
+              "alt": "Levo čovek sa kapljicama znoja na koži i isparavanjem; desno pas koji dahće sa isplaženim jezikom.",
+              "intro": "I čovek i pas se rashlađuju isparavanjem vode – ali na različitim mestima.",
+              "hotspots": [
+                { "id": "human-sweat", "target": "human-sweat", "title": "Čovek: znojenje",
+                  "text": "Čovek ima mnogo znojnih žlezda po celoj koži. Kada mu je toplo, znoj izlazi na površinu kože." },
+                { "id": "human-evaporation", "target": "human-evaporation", "title": "Čovek: isparavanje znoja",
+                  "text": "Znoj isparava sa kože i odnosi toplotu – tako se čovek rashlađuje." },
+                { "id": "dog-panting", "target": "dog-panting", "title": "Pas: dahtanje",
+                  "text": ["Pas se rashlađuje uglavnom dahtanjem: brzo i plitko diše kroz otvorena usta.", "Voda isparava sa jezika i iz disajnih puteva i odnosi toplotu."] },
+                { "id": "dog-paws", "target": "dog-paws", "title": "Pas: jastučići šapa",
+                  "text": "Pas ima znojne žlezde na nekim mestima, najviše na jastučićima šapa. One mu malo pomažu u rashlađivanju – glavni način je dahtanje." },
+                { "id": "dog-fur", "target": "dog-fur", "title": "Pas: krzno",
+                  "text": "Ispod krzna pas nema mnogo znojnih žlezda kao čovek, pa se ne rashlađuje znojenjem po celom telu." }
+              ]
+            }
+          ],
+          "cards": [
+            { "title": "Zapamti", "tone": "info",
+              "list": ["Čovek: znojenje → isparavanje znoja sa kože.", "Pas: dahtanje → isparavanje vode sa jezika i iz disajnih puteva."] }
+          ]
+        },
+        {
+          "type": "multiple-choice",
+          "questions": [
+            { "question": "Kako se pas uglavnom rashlađuje?",
+              "options": ["Znojenjem po celom telu", "Dahtanjem", "Ležanjem na suncu"], "correct": 1,
+              "explanation": "Pas se uglavnom rashlađuje dahtanjem: voda isparava sa jezika i iz disajnih puteva." },
+            { "question": "Da li pas uopšte ima znojne žlezde?",
+              "options": ["Nema ih nigde.", "Ima ih na nekim mestima, na primer na jastučićima šapa.", "Ima ih po celoj koži, kao čovek."], "correct": 1,
+              "explanation": "Pas ima znojne žlezde na nekim mestima, ali mu je dahtanje glavni način rashlađivanja." }
+          ],
+          "text": { "finish": "Završi", "restart": "Ponovi" }
+        }
+      ]
+    }
+  ]
+}

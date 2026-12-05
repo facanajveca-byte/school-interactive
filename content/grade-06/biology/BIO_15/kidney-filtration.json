@@ -1,0 +1,116 @@
+{
+  "exerciseId": "BIO_15_03",
+  "type": "modes",
+  "subtitle": "BIO_15 · Izlučivanje kod čoveka i životinja",
+  "title": "Vežba 3 – Kako nastaje mokraća",
+  "instructions": "Prati kako krv odnosi otpadne materije iz ćelija do bubrega i kako u bubrezima nastaje mokraća.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "intro": "Ovo je pojednostavljen model. Pogledaj legendu: svaka materija ima svoj oblik i boju.",
+      "parts": [
+        {
+          "type": "pathway",
+          "image": "images/filtration.svg",
+          "alt": "Model: ćelije tela, krvni sud koji vodi do bubrega, bubreg, krvni sud koji vodi krv dalje, mokraćovod i mokraćna bešika. Legenda je ispod slike.",
+          "restartButton": true,
+          "wide": true,
+          "legend": [
+            { "symbol": "●", "color": "#c8323c", "label": "krvne ćelije" },
+            { "symbol": "●", "color": "#4caf50", "label": "hranljive materije" },
+            { "symbol": "●", "color": "#4a90d9", "label": "voda" },
+            { "symbol": "◆", "color": "#9b63d1", "label": "soli" },
+            { "symbol": "▲", "color": "#f08a24", "label": "otpadne materije" }
+          ],
+          "interval": 6000,
+          "routes": [
+            {
+              "id": "urine",
+              "label": "Nastanak mokraće",
+              "intro": "Ćelije → krv → bubreg → (krv nastavlja da cirkuliše) → mokraćovod → mokraćna bešika.",
+              "steps": [
+                { "id": "cells", "target": "cells", "title": "Nastanak otpadnih materija",
+                  "text": "Tokom životnih procesa u ćelijama nastaju nepotrebne i otpadne materije (narandžasti trouglovi)." },
+                { "id": "blood", "target": "vessel-in", "title": "Transport krvlju",
+                  "text": "Krv preuzima otpadne materije i transportuje ih do bubrega. U krvi su i krvne ćelije, hranljive materije, voda i soli." },
+                { "id": "filter", "target": "kidney", "title": "Filtriranje krvi",
+                  "text": "U bubrezima se krv filtrira i prerađuje. Od otpadnih materija i viška vode i soli nastaje mokraća. Krvne ćelije, hranljive materije i potrebna količina vode i soli ostaju u krvi." },
+                { "id": "circulation", "target": "vessel-out", "title": "Nastavak cirkulacije",
+                  "text": "Krv nakon prolaska kroz bubrege nastavlja da cirkuliše kroz organizam. Samo mali deo onoga što prođe kroz bubrege postaje mokraća." },
+                { "id": "urine", "target": "ureter", "title": "Odvođenje mokraće",
+                  "text": "Mokraća iz bubrega mokraćovodom odlazi u mokraćnu bešiku, gde se sakuplja." }
+              ]
+            }
+          ],
+          "text": { "routes": "Prikaz" }
+        }
+      ]
+    },
+    {
+      "id": "classify",
+      "label": "Odstranjuje se ili ostaje?",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Koje materije organizam odstranjuje mokraćom, a koje zadržava u krvi?",
+          "categories": [
+            { "id": "removed", "label": "Odstranjuju se mokraćom" },
+            { "id": "kept", "label": "Zadržavaju se u krvi" }
+          ],
+          "items": [
+            { "id": "excess-water", "label": "Višak vode", "answer": "removed",
+              "explanation": "Bubrezi uklanjaju višak vode – ne svu vodu iz krvi." },
+            { "id": "excess-salt", "label": "Višak soli", "answer": "removed",
+              "explanation": "Bubrezi uklanjaju višak soli – potrebna količina ostaje u krvi." },
+            { "id": "waste", "label": "Otpadne materije", "answer": "removed",
+              "explanation": "Otpadne materije nastaju u ćelijama, krv ih donosi do bubrega i one odlaze mokraćom." },
+            { "id": "blood-cells", "label": "Krvne ćelije", "answer": "kept",
+              "explanation": "Krvne ćelije ostaju u krvi; one normalno ne prelaze u mokraću." },
+            { "id": "nutrients", "label": "Potrebne hranljive materije", "answer": "kept",
+              "explanation": "Hranljive materije su potrebne ćelijama, pa ostaju u krvi." },
+            { "id": "needed-water-salt", "label": "Potrebna količina vode i soli", "answer": "kept",
+              "explanation": "Organizmu je potrebna voda i so; bubrezi uklanjaju samo višak." }
+          ],
+          "shuffle": true,
+          "text": {
+            "itemsHeading": "Materije",
+            "categoriesHeading": "Šta se dešava?",
+            "placeholder": "Izaberi",
+            "hint": "Izaberi materiju sa leve strane, a zatim gde ide. Karticu možeš i da prevučeš."
+          }
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Proveri razumevanje",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "questions": [
+            { "question": "Gde nastaje mokraća?",
+              "options": ["U mokraćnoj bešici", "U bubrezima", "U mokraćovodima"], "correct": 1,
+              "explanation": "Mokraća nastaje u bubrezima. Bešika je samo sakuplja." },
+            { "question": "Kako otpadne materije iz ćelija stižu do bubrega?",
+              "options": ["Krvlju", "Kroz mokraćovode", "Kroz kožu"], "correct": 0,
+              "explanation": "Krv preuzima otpadne materije iz ćelija i donosi ih do bubrega." },
+            { "question": "Da li se sva krv koja prođe kroz bubrege pretvori u mokraću?",
+              "options": ["Da, sva krv postaje mokraća.", "Ne, samo mali deo postaje mokraća, a krv nastavlja da cirkuliše."], "correct": 1,
+              "explanation": "Bubrezi iz krvi izdvajaju otpadne materije i višak vode i soli. Krv se zatim vraća u cirkulaciju." },
+            { "question": "Da li bubrezi iz krvi uklanjaju svu vodu i sve soli?",
+              "options": ["Da, uklanjaju svu vodu i sve soli.", "Ne, uklanjaju samo višak vode i soli."], "correct": 1,
+              "explanation": "Organizmu su voda i soli potrebni. Bubrezi uklanjaju samo višak i tako održavaju pravu količinu." },
+            { "question": "Šta se dešava sa krvnim ćelijama kada krv prolazi kroz bubrege?",
+              "options": ["Odlaze u mokraću.", "Ostaju u krvi.", "Razgrade se u bešici."], "correct": 1,
+              "explanation": "Krvne ćelije ostaju u krvi i normalno ne prelaze u mokraću." },
+            { "question": "Kojim redom ide mokraća kada nastane?",
+              "options": ["Bubreg → mokraćovod → mokraćna bešika", "Bešika → mokraćovod → bubreg", "Bubreg → krvni sud → bešika"], "correct": 0,
+              "explanation": "Mokraća iz bubrega mokraćovodom odlazi u bešiku." }
+          ],
+          "text": { "finish": "Završi", "restart": "Ponovi vežbu" }
+        }
+      ]
+    }
+  ]
+}

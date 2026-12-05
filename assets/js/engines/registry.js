@@ -13,4 +13,6 @@ export const ENGINES = {
   pathway: () => import('./pathway.js'),
   measurement: () => import('./measurement.js'),
   'picture-quiz': () => import('./picture-quiz.js'),
+  conditions: () => import('./conditions.js'),
+  'multi-select': () => import('./multi-select.js'),
 };

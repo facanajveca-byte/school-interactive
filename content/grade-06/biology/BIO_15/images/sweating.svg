@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 470" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Presek kože: znojne žlezde, kanali i pore, kapljice znoja na površini, isparavanje i toplota koja odlazi sa kože; ispod kože su mišići</title>
+  <style>
+    .lbl { font-size: 14px; font-weight: 700; fill: #2b2b2b; paint-order: stroke; stroke: #fff8f0; stroke-width: 4px; }
+        .small { font-size: 13px; font-weight: 600; }
+    .leader { fill: none; stroke: #555; stroke-width: 1.3; }
+    .air { fill: #eef3e6; transition: fill .6s; }
+    svg[data-temp="cold"] .air { fill: #d9e9f7; }
+    svg[data-temp="warm"] .air { fill: #fbe8c6; }
+    svg[data-temp="hot"] .air { fill: #f9d2a6; }
+    .icon { display: none; }
+    svg[data-temp="cold"] .icon-cold, svg[data-temp="mild"] .icon-mild,
+    svg[data-temp="warm"] .icon-warm, svg[data-temp="hot"] .icon-warm, svg[data-temp="hot"] .icon-hot { display: inline; }
+    .muscle-glow { opacity: 0; transition: opacity .6s; }
+    svg[data-heat="1"] .muscle-glow { opacity: .45; }
+    svg[data-heat="2"] .muscle-glow { opacity: .75; }
+    .gland-coil { animation: pulse 2.4s ease-in-out infinite; }
+    svg[data-sweat="1"] .gland-coil { animation-duration: 1.4s; }
+    svg[data-sweat="2"] .gland-coil { animation-duration: .8s; }
+    @keyframes pulse { 50% { transform: scale(1.06); } }
+    .duct-dot { animation: rise 2.4s linear infinite; opacity: 0; }
+    @keyframes rise { 0% { transform: translateY(0); opacity: 1; } 95% { opacity: 1; } 100% { transform: translateY(-140px); opacity: 0; } }
+    .lv1, .lv2, .d1, .d2, .v1, .v2, .h1, .h2 { display: none; }
+    svg[data-sweat="1"] .lv1, svg[data-sweat="2"] .lv1, svg[data-sweat="2"] .lv2,
+    svg[data-sweat="1"] .d1, svg[data-sweat="2"] .d1, svg[data-sweat="2"] .d2,
+    svg[data-evap="1"] .v1, svg[data-evap="2"] .v1, svg[data-evap="2"] .v2,
+    svg[data-evap="1"] .h1, svg[data-evap="2"] .h1, svg[data-evap="2"] .h2 { display: inline; }
+    svg[data-sweat="0"] .d0 { transform-box: fill-box; }
+    .vapor { animation: steam 3s ease-in infinite; }
+    @keyframes steam { 0% { transform: translateY(6px); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-30px); opacity: 0; } }
+    .heat { animation: heatup 2.8s ease-in infinite; }
+    @keyframes heatup { 0% { transform: translateY(4px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-26px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .gland-coil, .vapor, .heat { animation: none; opacity: .9; }
+      .duct-dot { animation: none; opacity: 1; }
+      .duct-dot:nth-of-type(2n) { transform: translateY(-60px); }
+      .duct-dot:nth-of-type(3n) { transform: translateY(-110px); }
+    }
+  </style>
+
+  <!-- Air above the skin, with an icon for the temperature -->
+  <rect class="air" x="0" y="0" width="480" height="160"/>
+  <g class="icon icon-cold" stroke="#3d78b5" stroke-width="3" stroke-linecap="round">
+    <path d="M440,20 L440,64 M421,31 L459,53 M421,53 L459,31"/>
+  </g>
+  <g class="icon icon-mild"><circle cx="440" cy="40" r="15" fill="#f6c94a" stroke="#c69312" stroke-width="2"/>
+    <path d="M412,56 a14,14 0 0 1 22,-14 a16,16 0 0 1 30,8 a10,10 0 0 1 -2,20 h-44 a10,10 0 0 1 -6,-14 z" fill="#fff" stroke="#b9c3cc" stroke-width="2"/></g>
+  <g class="icon icon-hot"><circle cx="440" cy="40" r="38" fill="#f7a428" opacity=".35"/><circle cx="440" cy="40" r="28" fill="#f7a428" opacity=".35"/></g>
+  <g class="icon icon-warm"><circle cx="440" cy="40" r="17" fill="#f7b928" stroke="#c97f0a" stroke-width="2"/>
+    <g stroke="#e59b12" stroke-width="3" stroke-linecap="round"><path d="M440,40 m24,0 l8,0"/><path d="M440,40 m-24,0 l-8,0"/><path d="M440,40 m0,24 l0,8"/><path d="M440,40 m0,-24 l0,-8"/><path d="M440,40 m16.799999999999997,16.799999999999997 l5.6,5.6"/><path d="M440,40 m-16.799999999999997,16.799999999999997 l-5.6,5.6"/><path d="M440,40 m16.799999999999997,-16.799999999999997 l5.6,-5.6"/><path d="M440,40 m-16.799999999999997,-16.799999999999997 l-5.6,-5.6"/></g></g>
+  
+  <!-- Skin layers -->
+  <rect x="0" y="160" width="480" height="26" fill="#efc6b4"/>
+  <path d="M0,160 L480,160" stroke="#c98d78" stroke-width="3"/>
+  <rect x="0" y="186" width="480" height="150" fill="#f6d9cc"/>
+  <rect x="0" y="336" width="480" height="54" fill="#fbecc0"/>
+  <ellipse cx="20" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="56" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="92" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="128" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="164" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="200" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="236" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="272" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="308" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="344" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="380" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="416" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/><ellipse cx="452" cy="363" rx="16" ry="11" fill="#f6d77e" stroke="#d6ae3c" stroke-width="1.5"/>
+  <rect x="0" y="390" width="480" height="80" fill="#c46a5c"/>
+  <rect class="muscle-glow" x="0" y="390" width="480" height="80" fill="#ff7a2e"/>
+  <path d="M0,404 L480,404" stroke="#a9554a" stroke-width="2" opacity=".6"/><path d="M0,418 L480,418" stroke="#a9554a" stroke-width="2" opacity=".6"/><path d="M0,432 L480,432" stroke="#a9554a" stroke-width="2" opacity=".6"/><path d="M0,446 L480,446" stroke="#a9554a" stroke-width="2" opacity=".6"/><path d="M0,460 L480,460" stroke="#a9554a" stroke-width="2" opacity=".6"/>
+
+  <!-- Sweat glands with their ducts and pores -->
+  <g class="gland-coil" style="transform-origin:140px 318px"><path d="M140,162 C148,200 132,240 140,280 L140,306" fill="none" stroke="#2f6fb3" stroke-width="7"/><path d="M140,162 C148,200 132,240 140,280 L140,306" fill="none" stroke="#bfe0fb" stroke-width="3"/><ellipse cx="122" cy="318" rx="9" ry="13" fill="none" stroke="#2f6fb3" stroke-width="5"/><ellipse cx="134" cy="318" rx="9" ry="13" fill="none" stroke="#2f6fb3" stroke-width="5"/><ellipse cx="146" cy="318" rx="9" ry="13" fill="none" stroke="#2f6fb3" stroke-width="5"/><ellipse cx="158" cy="318" rx="9" ry="13" fill="none" stroke="#2f6fb3" stroke-width="5"/></g><g class="gland-coil" style="transform-origin:330px 318px"><path d="M330,162 C338,200 322,240 330,280 L330,306" fill="none" stroke="#2f6fb3" stroke-width="7"/><path d="M330,162 C338,200 322,240 330,280 L330,306" fill="none" stroke="#bfe0fb" stroke-width="3"/><ellipse cx="312" cy="318" rx="9" ry="13" fill="none" stroke="#2f6fb3" stroke-width="5"/><ellipse cx="324" cy="318" rx="9" ry="13" fill="none" stroke="#2f6fb3" stroke-width="5"/><ellipse cx="336" cy="318" rx="9" ry="13" fill="none" stroke="#2f6fb3" stroke-width="5"/><ellipse cx="348" cy="318" rx="9" ry="13" fill="none" stroke="#2f6fb3" stroke-width="5"/></g>
+  <path d="M133,160 Q140,169 147,160" fill="#7a4a3a"/><path d="M323,160 Q330,169 337,160" fill="#7a4a3a"/>
+  <circle class="duct-dot lv0" cx="140" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-0.00s"/><circle class="duct-dot lv1" cx="140" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-0.00s"/><circle class="duct-dot lv1" cx="140" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-1.20s"/><circle class="duct-dot lv2" cx="140" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-0.00s"/><circle class="duct-dot lv2" cx="140" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-0.80s"/><circle class="duct-dot lv2" cx="140" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-1.60s"/><circle class="duct-dot lv0" cx="330" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-0.00s"/><circle class="duct-dot lv1" cx="330" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-0.00s"/><circle class="duct-dot lv1" cx="330" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-1.20s"/><circle class="duct-dot lv2" cx="330" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-0.00s"/><circle class="duct-dot lv2" cx="330" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-0.80s"/><circle class="duct-dot lv2" cx="330" cy="300" r="3.5" fill="#3d8fe0" style="animation-delay:-1.60s"/>
+
+  <!-- Droplets, evaporation, heat -->
+  <path class="drop d0" transform="translate(146,156) scale(1.0)" d="M0,-12 C5,-5 8,-1 8,3 A8,8 0 0 1 -8,3 C-8,-1 -5,-5 0,-12 Z" fill="#7cc0f5" stroke="#2f6fb3" stroke-width="1.6"/><path class="drop d0" transform="translate(318,156) scale(1.0)" d="M0,-12 C5,-5 8,-1 8,3 A8,8 0 0 1 -8,3 C-8,-1 -5,-5 0,-12 Z" fill="#7cc0f5" stroke="#2f6fb3" stroke-width="1.6"/><path class="drop d1" transform="translate(112,157) scale(0.8)" d="M0,-12 C5,-5 8,-1 8,3 A8,8 0 0 1 -8,3 C-8,-1 -5,-5 0,-12 Z" fill="#7cc0f5" stroke="#2f6fb3" stroke-width="1.6"/><path class="drop d1" transform="translate(350,157) scale(0.85)" d="M0,-12 C5,-5 8,-1 8,3 A8,8 0 0 1 -8,3 C-8,-1 -5,-5 0,-12 Z" fill="#7cc0f5" stroke="#2f6fb3" stroke-width="1.6"/><path class="drop d1" transform="translate(230,157) scale(0.75)" d="M0,-12 C5,-5 8,-1 8,3 A8,8 0 0 1 -8,3 C-8,-1 -5,-5 0,-12 Z" fill="#7cc0f5" stroke="#2f6fb3" stroke-width="1.6"/><path class="drop d2" transform="translate(80,157) scale(0.7)" d="M0,-12 C5,-5 8,-1 8,3 A8,8 0 0 1 -8,3 C-8,-1 -5,-5 0,-12 Z" fill="#7cc0f5" stroke="#2f6fb3" stroke-width="1.6"/><path class="drop d2" transform="translate(190,157) scale(0.9)" d="M0,-12 C5,-5 8,-1 8,3 A8,8 0 0 1 -8,3 C-8,-1 -5,-5 0,-12 Z" fill="#7cc0f5" stroke="#2f6fb3" stroke-width="1.6"/><path class="drop d2" transform="translate(270,157) scale(0.8)" d="M0,-12 C5,-5 8,-1 8,3 A8,8 0 0 1 -8,3 C-8,-1 -5,-5 0,-12 Z" fill="#7cc0f5" stroke="#2f6fb3" stroke-width="1.6"/><path class="drop d2" transform="translate(390,157) scale(0.75)" d="M0,-12 C5,-5 8,-1 8,3 A8,8 0 0 1 -8,3 C-8,-1 -5,-5 0,-12 Z" fill="#7cc0f5" stroke="#2f6fb3" stroke-width="1.6"/><path class="drop d2" transform="translate(170,158) scale(0.6)" d="M0,-12 C5,-5 8,-1 8,3 A8,8 0 0 1 -8,3 C-8,-1 -5,-5 0,-12 Z" fill="#7cc0f5" stroke="#2f6fb3" stroke-width="1.6"/>
+  <path class="vapor v0" style="animation-delay:-0s" d="M146,140 c-8,-10 8,-20 0,-30 c-8,-10 8,-20 0,-30" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="vapor v0" style="animation-delay:-1.2s" d="M318,140 c-8,-10 8,-20 0,-30 c-8,-10 8,-20 0,-30" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="vapor v1" style="animation-delay:-0.6s" d="M112,140 c-8,-10 8,-20 0,-30 c-8,-10 8,-20 0,-30" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="vapor v1" style="animation-delay:-1.8s" d="M350,140 c-8,-10 8,-20 0,-30 c-8,-10 8,-20 0,-30" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="vapor v1" style="animation-delay:-2.2s" d="M230,140 c-8,-10 8,-20 0,-30 c-8,-10 8,-20 0,-30" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="vapor v2" style="animation-delay:-0.3s" d="M80,140 c-8,-10 8,-20 0,-30 c-8,-10 8,-20 0,-30" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="vapor v2" style="animation-delay:-1.5s" d="M190,140 c-8,-10 8,-20 0,-30 c-8,-10 8,-20 0,-30" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="vapor v2" style="animation-delay:-0.9s" d="M270,140 c-8,-10 8,-20 0,-30 c-8,-10 8,-20 0,-30" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="vapor v2" style="animation-delay:-2.6s" d="M390,140 c-8,-10 8,-20 0,-30 c-8,-10 8,-20 0,-30" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/>
+  <g class="heat h0" style="animation-delay:-0s"><path d="M215,148 c-7,-8 7,-16 0,-24 c-7,-8 7,-16 0,-24" fill="none" stroke="#e8662a" stroke-width="3.5" stroke-linecap="round"/><path d="M208,106 L215,94 L222,106" fill="none" stroke="#e8662a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="heat h1" style="animation-delay:-1.1s"><path d="M250,148 c-7,-8 7,-16 0,-24 c-7,-8 7,-16 0,-24" fill="none" stroke="#e8662a" stroke-width="3.5" stroke-linecap="round"/><path d="M243,106 L250,94 L257,106" fill="none" stroke="#e8662a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="heat h1" style="animation-delay:-0.5s"><path d="M420,148 c-7,-8 7,-16 0,-24 c-7,-8 7,-16 0,-24" fill="none" stroke="#e8662a" stroke-width="3.5" stroke-linecap="round"/><path d="M413,106 L420,94 L427,106" fill="none" stroke="#e8662a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="heat h2" style="animation-delay:-1.6s"><path d="M160,148 c-7,-8 7,-16 0,-24 c-7,-8 7,-16 0,-24" fill="none" stroke="#e8662a" stroke-width="3.5" stroke-linecap="round"/><path d="M153,106 L160,94 L167,106" fill="none" stroke="#e8662a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="heat h2" style="animation-delay:-2.1s"><path d="M370,148 c-7,-8 7,-16 0,-24 c-7,-8 7,-16 0,-24" fill="none" stroke="#e8662a" stroke-width="3.5" stroke-linecap="round"/><path d="M363,106 L370,94 L377,106" fill="none" stroke="#e8662a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+  <!-- Labels -->
+  <text class="lbl" x="12" y="24">vazduh</text>
+  <g class="legend"><path d="M18,48 c-5,-6 5,-12 0,-18" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><text class="lbl small" x="30" y="44">isparavanje znoja</text>
+    <path d="M18,76 L18,62 M12,67 L18,59 L24,67" fill="none" stroke="#e8662a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text class="lbl small" x="30" y="74">toplota odlazi sa kože</text></g>
+  <text class="lbl" x="200" y="300">znojna žlezda</text><path class="leader" d="M296,296 L310,310"/>
+  <text class="lbl" x="160" y="232">kanal</text><path class="leader" d="M200,228 L326,236"/>
+  <text class="lbl" x="372" y="196">pora</text><path class="leader" d="M370,192 L338,162"/>
+  <text class="lbl" x="12" y="460">mišići</text>
+  <text class="lbl" x="12" y="330">koža</text>
+</svg>

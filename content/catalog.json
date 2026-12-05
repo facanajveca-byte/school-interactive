@@ -99,8 +99,20 @@
           "title": "Vežba 2 – Put mokraće"
         },
         {
+          "id": "grade-06/biology/BIO_15/kidney-filtration",
+          "title": "Vežba 3 – Kako nastaje mokraća"
+        },
+        {
           "id": "grade-06/biology/BIO_15/skin-anatomy",
           "title": "Vežba 4 – Građa kože"
+        },
+        {
+          "id": "grade-06/biology/BIO_15/sweating",
+          "title": "Vežba 5 – Znojenje i termoregulacija"
+        },
+        {
+          "id": "grade-06/biology/BIO_15/excretion-functions",
+          "title": "Vežba 6 – Organi i njihove funkcije"
         }
       ]
     }

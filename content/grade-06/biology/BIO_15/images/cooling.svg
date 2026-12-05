@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="title">Poređenje: čovek se rashlađuje znojenjem, a pas uglavnom dahtanjem</title>
+  <style>
+    .ttl { font-size: 20px; font-weight: 800; fill: #2b2b2b; }
+    .lbl { font-size: 14px; font-weight: 700; fill: #2b2b2b; paint-order: stroke; stroke: #fdfaf5; stroke-width: 4px; }
+    .leader { fill: none; stroke: #555; stroke-width: 1.3; }
+    .labels { display: none; }
+    svg[data-state="labeled"] .labels { display: inline; }
+    .hit { fill: transparent; }
+    .rise { animation: rise 3s ease-in infinite; }
+    @keyframes rise { 0% { transform: translateY(6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-18px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+  </style>
+  <rect x="8" y="8" width="320" height="364" rx="16" fill="#f4f7fa" stroke="#dde3ea"/>
+  <rect x="352" y="8" width="320" height="364" rx="16" fill="#faf6ef" stroke="#e8dfd0"/>
+  <text class="ttl" x="168" y="40" text-anchor="middle">Čovek</text>
+  <text class="ttl" x="512" y="40" text-anchor="middle">Pas</text>
+
+  <!-- Human -->
+  <g>
+    <circle cx="168" cy="104" r="34" fill="#f2c9a8" stroke="#b9826a" stroke-width="3"/>
+    <path d="M144,92 C150,70 186,66 194,90 C186,80 160,80 144,92 Z" fill="#6b4a32"/>
+    <path d="M118,150 C118,140 140,138 168,138 C196,138 218,140 218,150 L212,262 L124,262 Z" fill="#5d9bd5" stroke="#3a6fa3" stroke-width="3"/>
+    <path d="M120,152 L88,240" stroke="#f2c9a8" stroke-width="20" stroke-linecap="round"/>
+    <path d="M216,152 L248,240" stroke="#f2c9a8" stroke-width="20" stroke-linecap="round"/>
+    <path d="M146,262 L142,350 M190,262 L194,350" stroke="#43546b" stroke-width="24" stroke-linecap="round"/>
+  </g>
+  <g id="human-sweat">
+    <rect class="hit" x="70" y="76" width="196" height="180"/>
+    <path transform="translate(156,92) scale(1.0)" d="M0,-9 C4,-4 6,-1 6,2 A6,6 0 0 1 -6,2 C-6,-1 -4,-4 0,-9 Z" fill="#8cc8f5" stroke="#2f6fb3" stroke-width="1.4"/><path transform="translate(182,96) scale(0.9)" d="M0,-9 C4,-4 6,-1 6,2 A6,6 0 0 1 -6,2 C-6,-1 -4,-4 0,-9 Z" fill="#8cc8f5" stroke="#2f6fb3" stroke-width="1.4"/><path transform="translate(98,200) scale(1.0)" d="M0,-9 C4,-4 6,-1 6,2 A6,6 0 0 1 -6,2 C-6,-1 -4,-4 0,-9 Z" fill="#8cc8f5" stroke="#2f6fb3" stroke-width="1.4"/><path transform="translate(238,196) scale(0.9)" d="M0,-9 C4,-4 6,-1 6,2 A6,6 0 0 1 -6,2 C-6,-1 -4,-4 0,-9 Z" fill="#8cc8f5" stroke="#2f6fb3" stroke-width="1.4"/><path transform="translate(106,176) scale(0.8)" d="M0,-9 C4,-4 6,-1 6,2 A6,6 0 0 1 -6,2 C-6,-1 -4,-4 0,-9 Z" fill="#8cc8f5" stroke="#2f6fb3" stroke-width="1.4"/><path transform="translate(228,222) scale(0.8)" d="M0,-9 C4,-4 6,-1 6,2 A6,6 0 0 1 -6,2 C-6,-1 -4,-4 0,-9 Z" fill="#8cc8f5" stroke="#2f6fb3" stroke-width="1.4"/>
+  </g>
+  <g id="human-evaporation">
+    <rect class="hit" x="60" y="40" width="216" height="40"/>
+    <path class="rise" style="animation-delay:-0s" d="M150,76 c-6,-9 6,-18 0,-18 c-6,-9 6,-18 0,-18" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="rise" style="animation-delay:-1.1s" d="M188,78 c-6,-9 6,-18 0,-18 c-6,-9 6,-18 0,-18" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="rise" style="animation-delay:-0.5s" d="M92,186 c-6,-10 6,-20 0,-20 c-6,-10 6,-20 0,-20" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="rise" style="animation-delay:-1.7s" d="M250,182 c-6,-10 6,-20 0,-20 c-6,-10 6,-20 0,-20" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Dog (side view, facing right) -->
+  <g id="dog-fur" transform="translate(-30,0)">
+    <path d="M410,190 C410,160 440,150 480,150 L560,150 C590,150 600,170 600,190 L600,240 C600,256 590,262 570,262 L440,262 C420,262 410,252 410,236 Z" fill="#c8945c" stroke="#8a5d2e" stroke-width="3"/>
+    <path d="M412,178 C396,166 384,150 376,128" fill="none" stroke="#8a5d2e" stroke-width="12" stroke-linecap="round"/>
+    <path d="M412,178 C396,166 384,150 376,128" fill="none" stroke="#c8945c" stroke-width="7" stroke-linecap="round"/>
+    <path d="M436,256 L432,330 M466,258 L466,330 M552,258 L552,330 M580,256 L586,330" stroke="#b07f4b" stroke-width="18" stroke-linecap="round"/>
+    <path d="M576,170 C574,130 590,104 620,104 C650,104 660,124 664,140 L668,160 C668,176 650,184 632,184 C606,184 584,186 576,170 Z" fill="#c8945c" stroke="#8a5d2e" stroke-width="3"/>
+    <path d="M596,108 C584,112 578,138 588,152 C596,140 604,124 604,110 Z" fill="#8a5d2e"/>
+    <circle cx="628" cy="128" r="5" fill="#2b2b2b"/>
+    <circle cx="664" cy="142" r="6" fill="#2b2b2b"/>
+  </g>
+  <g id="dog-panting" transform="translate(-30,0)">
+    <rect class="hit" x="610" y="120" width="96" height="110"/>
+    <path d="M630,170 C640,168 656,166 666,162" fill="none" stroke="#5a3b1d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M640,168 C640,188 646,206 656,208 C666,208 666,190 660,166 Z" fill="#e8738a" stroke="#b44a5f" stroke-width="2.5"/>
+    <path transform="translate(658,222) scale(0.8)" d="M0,-9 C4,-4 6,-1 6,2 A6,6 0 0 1 -6,2 C-6,-1 -4,-4 0,-9 Z" fill="#8cc8f5" stroke="#2f6fb3" stroke-width="1.4"/>
+    <path class="rise" style="animation-delay:-0.2s" d="M676,168 c-6,-8 6,-17 0,-17 c-6,-8 6,-17 0,-17" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/><path class="rise" style="animation-delay:-1.3s" d="M690,172 c-6,-8 6,-15 0,-15 c-6,-8 6,-15 0,-15" fill="none" stroke="#8fb7d8" stroke-width="3" stroke-linecap="round"/>
+    
+  </g>
+  <g id="dog-paws" transform="translate(-30,0)">
+    <rect class="hit" x="416" y="320" width="190" height="30"/>
+    <ellipse cx="432" cy="334" rx="13" ry="7" fill="#5a3b1d"/><ellipse cx="466" cy="334" rx="13" ry="7" fill="#5a3b1d"/><ellipse cx="552" cy="334" rx="13" ry="7" fill="#5a3b1d"/><ellipse cx="586" cy="334" rx="13" ry="7" fill="#5a3b1d"/>
+  </g>
+
+  <g class="labels">
+    <text class="lbl" x="40" y="310">znoj na koži</text><path class="leader" d="M70,298 L96,210"/>
+    <text class="lbl" x="196" y="56">isparavanje</text>
+    <text class="lbl" x="580" y="76">dahtanje</text><path class="leader" d="M630,80 L640,128"/>
+    <text class="lbl" x="462" y="364">jastučići šapa</text>
+    <text class="lbl" x="420" y="210">krzno</text>
+  </g>
+</svg>

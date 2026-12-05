@@ -805,10 +805,9 @@ await test('BIO_15_02 pathway: steps set data-step, bladder fills, restart', asy
   expect(svgEl.dataset.step === 'ureters' && activeIds(p.doc).join() === 'ureters', 'ureters');
   next();
   expect(svgEl.dataset.step === 'bladder' && p.text('.pw-info').includes('sakuplja'), 'bladder');
-  await sleep(1200);
   const fill = svgEl.querySelector('.urine-fill');
-  const scale = new p.win.DOMMatrix(p.win.getComputedStyle(fill).transform).d;
-  expect(scale > 0.8, `bladder filled, scaleY ${scale}`);
+  const scale = () => new p.win.DOMMatrix(p.win.getComputedStyle(fill).transform).d;
+  await waitFor(() => scale() > 0.8, 6000); // CSS transition: the bladder fills over 2.5 s
   next(); next();
   expect(svgEl.dataset.step === 'outside' && p.text('.pw-counter') === 'Korak 5 od 5', 'outside');
   p.click(byText(p.$$('.pw-controls .btn'), 'Vrati na početak'));
@@ -915,11 +914,197 @@ await test('BIO_15_04 sweat or sebaceous gland: 6/6', async () => {
   expect(panel.querySelectorAll('.mt-row.is-correct').length === 6, 'all six correct');
 });
 
+// ---------------------------------------------------------------- BIO_15 phase 2: filtration, sweating, organs
+const tapMatch = (panel, itemLabel, categoryLabel) => {
+  [...panel.querySelectorAll('.mt-item')].find((b) => b.querySelector('.mt-item-label').textContent === itemLabel).click();
+  [...panel.querySelectorAll('.mt-category')].find((b) => b.firstChild.textContent === categoryLabel).click();
+};
+
+await test('BIO_15_03 filtration model: steps, flows, blood cells never in urine', async () => {
+  const p = await open(`${B15}/kidney-filtration`);
+  await waitFor(() => p.$('.pw-figure .hl-svg'));
+  const svgEl = p.$('.pw-figure .hl-svg');
+  expect(p.$('.pw-layout.is-wide') && p.$$('.pw-step').length === 5, 'wide layout, 5 steps');
+  const shown = (sel) => p.win.getComputedStyle(svgEl.querySelector(sel)).display !== 'none';
+  expect(svgEl.dataset.step === 'cells' && shown('.f-cells') && !shown('.f-blood') && !shown('.f-out'), 'cells step: only waste from cells');
+  expect(activeIds(p.doc).join() === 'cells', 'cells highlighted');
+  const next = () => p.click(byText(p.$$('.pw-controls .btn'), 'Sledeći korak →'));
+  next(); next();
+  expect(svgEl.dataset.step === 'filter' && shown('.f-filter') && !shown('.f-urine'), 'filter step');
+  expect(p.text('.pw-info').includes('viška vode i soli') && p.text('.pw-info').includes('Krvne ćelije'), 'filter explanation');
+  next(); next();
+  expect(svgEl.dataset.step === 'urine' && shown('.f-urine') && shown('.f-out'), 'urine step shows everything');
+  const red = '[fill="#c8323c"]';
+  expect(svgEl.querySelectorAll(`.f-filter ${red}, .f-urine ${red}`).length === 0, 'no blood cells go to urine');
+  expect(svgEl.querySelectorAll(`.f-out ${red}`).length > 0 && svgEl.querySelectorAll('.f-out [fill="#4a90d9"]').length > 0, 'blood keeps cells and some water');
+  expect(svgEl.querySelectorAll('.f-out [fill="#f08a24"]').length === 0, 'cleaned blood carries no waste');
+  expect(svgEl.querySelectorAll('.still *').length > 0, 'static particles exist for reduced motion');
+});
+
+await test('BIO_15_03 removed or kept: 6/6, wrong answer explained', async () => {
+  const p = await open(`${B15}/kidney-filtration`);
+  p.click(tab(p, 'Odstranjuje se ili ostaje?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 6);
+  const panel = visiblePanel(p);
+  const removed = 'Odstranjuju se mokraćom';
+  const kept = 'Zadržavaju se u krvi';
+  tapMatch(panel, 'Višak vode', removed);
+  tapMatch(panel, 'Višak soli', removed);
+  tapMatch(panel, 'Otpadne materije', removed);
+  tapMatch(panel, 'Krvne ćelije', removed); // wrong on purpose
+  tapMatch(panel, 'Potrebne hranljive materije', kept);
+  tapMatch(panel, 'Potrebna količina vode i soli', kept);
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovore').click();
+  const wrong = panel.querySelector('.mt-row.is-wrong .mt-feedback').textContent;
+  expect(wrong.includes('Tačno je: Zadržavaju se u krvi') && wrong.includes('ne prelaze u mokraću'), wrong);
+  byText([...panel.querySelectorAll('.btn')], 'Pokušaj ponovo').click();
+  tapMatch(panel, 'Krvne ćelije', kept);
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovore').click();
+  expect(panel.querySelectorAll('.mt-row.is-correct').length === 6, 'all six correct after retry');
+});
+
+await test('BIO_15_03 understanding check 6/6', async () => {
+  const p = await open(`${B15}/kidney-filtration`);
+  p.click(tab(p, 'Proveri razumevanje'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const panel = visiblePanel(p);
+  for (const answer of [1, 0, 1, 1, 1, 0]) {
+    panel.querySelectorAll('.mc-option')[answer].click();
+    expect(panel.querySelector('.mc-feedback.is-correct'), `answer ${answer} for "${panel.querySelector('.mc-question').textContent}"`);
+    panel.querySelector('.mc-nav .btn-primary').click();
+  }
+  expect(panel.querySelector('.mc-score').textContent === '6/6', panel.querySelector('.mc-score').textContent);
+});
+
+await test('BIO_15_05 sweating: two independent controls drive indicators and drawing', async () => {
+  const p = await open(`${B15}/sweating`);
+  await waitFor(() => p.$('.cd-svg'));
+  const svgEl = p.$('.cd-svg');
+  const values = () => p.$$('.cd-value').map((v) => v.textContent).join();
+  const pick = (label) => p.click(byText(p.$$('.cd-options .seg'), label));
+  expect(values() === 'Malo,Malo,Malo' && svgEl.dataset.temp === 'mild' && svgEl.dataset.activity === 'rest', `start ${values()}`);
+  pick('Veoma toplo');
+  expect(values() === 'Malo,Umereno,Umereno' && svgEl.dataset.temp === 'hot', `hot at rest: ${values()}`);
+  pick('Intenzivno vežbanje');
+  expect(values() === 'Mnogo,Mnogo,Mnogo' && svgEl.dataset.sweat === '2' && svgEl.dataset.heat === '2', `hot + intense: ${values()}`);
+  expect(p.text('.cd-explain').includes('mnogo znoja'), 'explanation follows');
+  expect(p.win.getComputedStyle(svgEl.querySelector('.d2')).display !== 'none', 'many droplets shown');
+  pick('Hladno');
+  expect(values() === 'Mnogo,Umereno,Umereno', `cold + intense: ${values()}`);
+  expect(byText(p.$$('.cd-options .seg'), 'Intenzivno vežbanje').getAttribute('aria-pressed') === 'true', 'activity choice kept');
+  pick('Mirovanje');
+  expect(p.win.getComputedStyle(svgEl.querySelector('.d2')).display === 'none', 'few droplets when cold and resting');
+  expect(!/\d/.test(p.text('.cd-indicators')), 'no invented numbers');
+  expect(p.text('.cd-note').includes('Isparavanjem znoja sa površine kože telo gubi toplotu'), 'key sentence shown');
+});
+
+await test('BIO_15_05 scenarios 4/4 and odor scene with shower', async () => {
+  const p = await open(`${B15}/sweating`);
+  p.click(tab(p, 'Scenariji'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  let panel = visiblePanel(p);
+  for (const answer of [0, 0, 1, 1]) {
+    panel.querySelectorAll('.mc-option')[answer].click();
+    expect(panel.querySelector('.mc-feedback.is-correct'), `answer ${answer} for "${panel.querySelector('.mc-question').textContent}"`);
+    panel.querySelector('.mc-nav .btn-primary').click();
+  }
+  expect(panel.querySelector('.mc-score').textContent === '4/4', panel.querySelector('.mc-score').textContent);
+
+  p.click(tab(p, 'Neprijatan miris'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.ss-svg'));
+  panel = visiblePanel(p);
+  const drawing = panel.querySelector('.ss-svg');
+  byText([...panel.querySelectorAll('.sim-state')], '3. Miris').click();
+  expect(drawing.dataset.state === 'odor' && panel.querySelector('.sim-description').textContent.includes('bakterije razgrađuju'), 'odor step');
+  byText([...panel.querySelectorAll('.sim-state')], 'Prikaži efekat tuširanja').click();
+  expect(drawing.dataset.state === 'shower' && panel.querySelector('.sim-description').textContent.includes('nisu sve bakterije štetne'), 'shower step');
+  expect(p.win.getComputedStyle(drawing.querySelector('.few')).display !== 'none', 'some bacteria stay after the shower');
+});
+
+await test('BIO_15_05 human and dog cooling', async () => {
+  const p = await open(`${B15}/sweating`);
+  p.click(tab(p, 'Kako se pas rashlađuje?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.xp-hotspot').length === 5);
+  const panel = visiblePanel(p);
+  svgClick(p, panel.querySelector('.xp-svg [data-source-id="dog-panting"] path'));
+  expect(panel.querySelector('.xp-info h3').textContent === 'Pas: dahtanje' && panel.querySelector('.xp-info').textContent.includes('sa jezika'), 'panting explained');
+  byText([...panel.querySelectorAll('.xp-hotspot')], 'Pas: jastučići šapa').click();
+  expect(panel.querySelector('.xp-info').textContent.includes('glavni način je dahtanje'), 'dogs have some sweat glands, panting is main');
+  for (const answer of [1, 1]) {
+    panel.querySelectorAll('.mc-option')[answer].click();
+    expect(panel.querySelector('.mc-feedback.is-correct'), `dog answer ${answer}`);
+    panel.querySelector('.mc-nav .btn-primary').click();
+  }
+});
+
+await test('BIO_15_06 organ cards, organ ↔ function 4/4', async () => {
+  const p = await open(`${B15}/excretion-functions`);
+  await waitFor(() => p.$$('.xp-hotspot').length === 4);
+  svgClick(p, p.$('.xp-svg [data-source-id="lungs"] rect'));
+  expect(p.text('.xp-info h3') === 'Pluća' && p.text('.xp-info').includes('ugljen-dioksid'), 'lungs card');
+  p.click(tab(p, '1. Organ i funkcija'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 4);
+  const panel = visiblePanel(p);
+  expect(panel.querySelectorAll('.mt-item img.mt-image').length === 4, 'organ cards have pictures');
+  tapMatch(panel, 'Bubrezi', 'Filtriraju krv i stvaraju mokraću.');
+  tapMatch(panel, 'Koža', 'Izlučuje znoj preko znojnih žlezda.');
+  tapMatch(panel, 'Pluća', 'Izbacuju ugljen-dioksid iz organizma.');
+  tapMatch(panel, 'Jetra', 'Prerađuje mnoge štetne materije.');
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovore').click();
+  expect(panel.querySelectorAll('.mt-row.is-correct').length === 4, '4/4');
+});
+
+await test('BIO_15_06 multi-select roles: partial, explained, retry, first try kept', async () => {
+  const p = await open(`${B15}/excretion-functions`);
+  p.click(tab(p, '3. Uloge sistema'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.msel-row').length === 8);
+  const panel = visiblePanel(p);
+  const row = (t) => [...panel.querySelectorAll('.msel-row')].find((r) => r.querySelector('.msel-label').textContent.startsWith(t));
+  const tick = (t, on = true) => {
+    const input = row(t).querySelector('input');
+    if (input.checked !== on) input.click();
+  };
+  const check = byText([...panel.querySelectorAll('.btn')], 'Proveri odgovor');
+  expect(check.disabled, 'check disabled before any tick');
+  ['Odstranjuje štetne', 'Reguliše količinu vode', 'Reguliše zapreminu', 'Vari hranu'].forEach((t) => tick(t));
+  check.click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno označeno: 6/8', panel.querySelector('.result .score').textContent);
+  expect(row('Vari hranu').classList.contains('is-wrong') && row('Vari hranu').textContent.includes('sistem za varenje'), 'wrong tick explained');
+  expect(row('Reguliše količinu soli').classList.contains('is-missed') && row('Reguliše količinu soli').textContent.includes('nisi označila'), 'missed statement explained');
+  expect(row('Odstranjuje štetne').classList.contains('is-correct'), 'correct tick marked');
+  byText([...panel.querySelectorAll('.btn')], 'Pokušaj ponovo').click();
+  tick('Vari hranu', false);
+  tick('Reguliše količinu soli');
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovor').click();
+  expect(panel.querySelector('.result').textContent.includes('Tačno označeno: 8/8') && panel.querySelector('.result').textContent.includes('Iz prvog pokušaja: 6/8'), panel.querySelector('.result').textContent);
+  byText([...panel.querySelectorAll('.btn')], 'Ponovi vežbu').click();
+  byText([...panel.querySelectorAll('.btn')], 'Prikaži rešenje').click();
+  expect(panel.querySelectorAll('.msel-row.is-correct').length === 4 && panel.querySelector('.result').textContent.includes('Ovo je tačno rešenje'), 'solution shows the 4 roles');
+});
+
+await test('BIO_15_06 pathways and organ systems', async () => {
+  const p = await open(`${B15}/excretion-functions`);
+  p.click(tab(p, '2. Kako se odstranjuju?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 3);
+  let panel = visiblePanel(p);
+  tapMatch(panel, 'Ugljen-dioksid', 'Izdisanjem');
+  tapMatch(panel, 'Otpadne materije iz krvi', 'Mokrenjem');
+  tapMatch(panel, 'Voda i soli iz znojnih žlezda', 'Znojenjem');
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovore').click();
+  expect(panel.querySelectorAll('.mt-row.is-correct').length === 3, '3/3');
+  p.click(tab(p, '4. Sistemi organa'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 4);
+  panel = visiblePanel(p);
+  byText([...panel.querySelectorAll('.btn')], 'Prikaži rešenje').click();
+  const rowOf = (label) => [...panel.querySelectorAll('.mt-row')].find((r) => r.querySelector('.mt-select-label').textContent === label);
+  expect(rowOf('Sistem za izlučivanje').querySelector('select').selectedOptions[0].textContent.startsWith('Odstranjuje otpadne materije'), 'excretory system function');
+});
+
 // ---------------------------------------------------------------- content-wide checks
 await test('All catalog exercises load; no Cyrillic in content', async () => {
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
   const ids = catalog.lessons.flatMap((l) => l.exercises.map((e) => e.id));
-  expect(ids.length >= 18, 'catalog lists BIO_12 to BIO_15');
+  expect(ids.length >= 21, 'catalog lists BIO_12 to BIO_15');
   for (const id of ids) {
     const raw = await (await fetch(new URL(`content/${id}.json`, BASE))).text();
     expect(!/[Ѐ-ӿ]/.test(raw), `Cyrillic text in ${id}`);

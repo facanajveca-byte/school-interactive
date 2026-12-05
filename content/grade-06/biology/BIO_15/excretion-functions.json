@@ -1,0 +1,150 @@
+{
+  "exerciseId": "BIO_15_06",
+  "type": "modes",
+  "subtitle": "BIO_15 · Izlučivanje kod čoveka i životinja",
+  "title": "Vežba 6 – Organi i njihove funkcije",
+  "instructions": "Bubrezi nisu jedini organi koji učestvuju u odstranjivanju štetnih i nepotrebnih materija. Upoznaj ih, pa reši četiri zadatka.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Organi",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Klikni na karticu organa ili na dugme sa njegovim nazivom.",
+          "scenes": [
+            {
+              "id": "organs",
+              "image": "images/excretion-organs.svg",
+              "alt": "Četiri ilustrovane kartice: bubrezi, koža, pluća i jetra.",
+              "intro": "U odstranjivanju štetnih i nepotrebnih materija učestvuje više organa.",
+              "hotspots": [
+                { "id": "kidneys", "target": "kidneys", "title": "Bubrezi",
+                  "text": "Filtriraju krv i stvaraju mokraću. Mokraćom se odstranjuju otpadne materije i višak vode i soli." },
+                { "id": "skin", "target": "skin", "title": "Koža",
+                  "text": "Izlučuje znoj preko znojnih žlezda. Znojem se odstranjuju voda, soli i male količine otpadnih materija." },
+                { "id": "lungs", "target": "lungs", "title": "Pluća",
+                  "text": "Izbacuju ugljen-dioksid iz organizma, pri izdisaju." },
+                { "id": "liver", "target": "liver", "title": "Jetra",
+                  "text": "Prerađuje mnoge štetne materije, pa ih organizam lakše odstranjuje." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organ-function",
+      "label": "1. Organ i funkcija",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Poveži svaki organ sa njegovom funkcijom.",
+          "categories": [
+            { "id": "filter", "label": "Filtriraju krv i stvaraju mokraću." },
+            { "id": "sweat", "label": "Izlučuje znoj preko znojnih žlezda." },
+            { "id": "co2", "label": "Izbacuju ugljen-dioksid iz organizma." },
+            { "id": "process", "label": "Prerađuje mnoge štetne materije." }
+          ],
+          "items": [
+            { "id": "kidneys", "label": "Bubrezi", "image": "images/organ-kidneys.svg", "answer": "filter",
+              "explanation": "U bubrezima se filtrira krv i nastaje mokraća." },
+            { "id": "skin", "label": "Koža", "image": "images/organ-skin.svg", "answer": "sweat",
+              "explanation": "Koža ima znojne žlezde koje izlučuju znoj." },
+            { "id": "lungs", "label": "Pluća", "image": "images/organ-lungs.svg", "answer": "co2",
+              "explanation": "Pluća pri izdisaju izbacuju ugljen-dioksid." },
+            { "id": "liver", "label": "Jetra", "image": "images/organ-liver.svg", "answer": "process",
+              "explanation": "Jetra prerađuje mnoge štetne materije." }
+          ],
+          "shuffle": true,
+          "text": { "itemsHeading": "Organi", "categoriesHeading": "Funkcije", "placeholder": "Izaberi funkciju",
+            "hint": "Izaberi organ sa leve strane, a zatim njegovu funkciju sa desne strane. Organ možeš i da prevučeš." }
+        }
+      ]
+    },
+    {
+      "id": "pathways",
+      "label": "2. Kako se odstranjuju?",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Poveži materiju sa glavnim načinom na koji se odstranjuje iz organizma.",
+          "categories": [
+            { "id": "exhale", "label": "Izdisanjem" },
+            { "id": "urinate", "label": "Mokrenjem" },
+            { "id": "sweat", "label": "Znojenjem" }
+          ],
+          "items": [
+            { "id": "co2", "label": "Ugljen-dioksid", "answer": "exhale",
+              "explanation": "Ugljen-dioksid iz krvi prelazi u pluća i izbacuje se izdisanjem." },
+            { "id": "waste", "label": "Otpadne materije iz krvi", "answer": "urinate",
+              "explanation": "Bubrezi izdvajaju otpadne materije iz krvi u mokraću, koja se izbacuje mokrenjem." },
+            { "id": "water-salt", "label": "Voda i soli iz znojnih žlezda", "answer": "sweat",
+              "explanation": "Znojne žlezde izlučuju vodu i soli znojenjem." }
+          ],
+          "shuffle": true,
+          "text": { "itemsHeading": "Materije", "categoriesHeading": "Način", "placeholder": "Izaberi način",
+            "hint": "Izaberi materiju sa leve strane, a zatim način sa desne strane. Materiju možeš i da prevučeš." }
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "label": "3. Uloge sistema",
+      "parts": [
+        {
+          "type": "multi-select",
+          "question": "Koje su uloge sistema za izlučivanje? Označi sve tačne tvrdnje.",
+          "statements": [
+            { "text": "Odstranjuje štetne i nepotrebne materije.", "correct": true,
+              "explanation": "To je glavna uloga sistema za izlučivanje." },
+            { "text": "Reguliše količinu vode u organizmu.", "correct": true,
+              "explanation": "Bubrezi uklanjaju samo višak vode, pa održavaju pravu količinu." },
+            { "text": "Reguliše zapreminu krvi.", "correct": true,
+              "explanation": "Kada bubrezi regulišu količinu vode, regulišu i zapreminu krvi." },
+            { "text": "Reguliše količinu soli u organizmu.", "correct": true,
+              "explanation": "Bubrezi uklanjaju višak soli, a potrebna količina ostaje." },
+            { "text": "Stvara kiseonik.", "correct": false,
+              "explanation": "Kiseonik ne stvara naše telo – unosimo ga disanjem, a stvaraju ga biljke." },
+            { "text": "Pokreće skeletne mišiće.", "correct": false,
+              "explanation": "Skeletne mišiće pokreće nervni sistem; to nije uloga sistema za izlučivanje." },
+            { "text": "Vari hranu u želucu.", "correct": false,
+              "explanation": "Hranu vari sistem za varenje." },
+            { "text": "Prenosi nervne impulse.", "correct": false,
+              "explanation": "Nervne impulse prenosi nervni sistem." }
+          ],
+          "text": { "rightTick": "Tačno – ovo jeste uloga sistema za izlučivanje." }
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "label": "4. Sistemi organa",
+      "parts": [
+        {
+          "type": "matching",
+          "instructions": "Koji sistem obavlja koju funkciju? Poveži.",
+          "categories": [
+            { "id": "nutrients", "label": "Obezbeđuje hranljive materije." },
+            { "id": "oxygen", "label": "Obezbeđuje kiseonik i odstranjuje ugljen-dioksid." },
+            { "id": "transport", "label": "Prenosi materije kroz organizam." },
+            { "id": "excretion", "label": "Odstranjuje otpadne materije i reguliše količinu vode i soli." }
+          ],
+          "items": [
+            { "id": "digestive", "label": "Sistem za varenje", "answer": "nutrients",
+              "explanation": "Sistem za varenje razlaže hranu i obezbeđuje hranljive materije." },
+            { "id": "respiratory", "label": "Sistem za disanje", "answer": "oxygen",
+              "explanation": "Sistem za disanje unosi kiseonik i izbacuje ugljen-dioksid." },
+            { "id": "transport", "label": "Transportni sistem", "answer": "transport",
+              "explanation": "Krv i krvni sudovi prenose materije kroz ceo organizam." },
+            { "id": "excretory", "label": "Sistem za izlučivanje", "answer": "excretion",
+              "explanation": "Sistem za izlučivanje odstranjuje otpadne materije i reguliše količinu vode i soli." }
+          ],
+          "shuffle": true,
+          "text": { "itemsHeading": "Sistemi", "categoriesHeading": "Funkcije", "placeholder": "Izaberi funkciju",
+            "hint": "Izaberi sistem sa leve strane, a zatim funkciju sa desne strane. Sistem možeš i da prevučeš." }
+        }
+      ]
+    }
+  ]
+}
