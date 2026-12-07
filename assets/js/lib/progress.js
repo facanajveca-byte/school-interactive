@@ -94,7 +94,7 @@ export function exerciseStore(id) {
 // Engines whose checks report a score. A part of another type counts only if it has a question
 // set (simulation "knowledgeCheck", interactive diagram "assessment").
 const SCORED = new Set(['image-labeling', 'ordering', 'matching', 'venn-diagram', 'multiple-choice',
-  'question-set', 'picture-quiz', 'multi-select', 'assessment']);
+  'question-set', 'picture-quiz', 'multi-select', 'assessment', 'revision']);
 
 const isScored = (part) => SCORED.has(part.type) || Boolean(part.knowledgeCheck)
   || (part.type === 'interactive-diagram' && Boolean(part.assessment));

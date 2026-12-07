@@ -33,6 +33,7 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   multi-select.js               "Označi sve tačne tvrdnje": checkboxes, each statement explained
   assessment.js                 final check: question bank, session covers all topics, results after submit
   scenario.js                   situation → question → result, with a qualitative indicator
+  revision.js                   "Veliko ponavljanje": oral revision of a lesson (any subject)
   registry.js                   map of "type" → engine module
 assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
@@ -48,6 +49,7 @@ content/grade-06/biology/BIO_13/ respiratory-organs, air-path, animal-respiratio
                                 breathing-simulation, gas-exchange, venn-diagram, quiz
 content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy,
                                 blood-circulation, animal-circulation, pulse-experiment
+content/grade-06/history/IST_10/ revision
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -362,6 +364,41 @@ next; only the correct answer plays the result (BIO_12 insulin and glucagon).
 
 The drawing gets `data-state` and `data-level`; its own CSS shows each state. A wrong option is
 disabled and explained; the situation stays until the right one is chosen. Not scored.
+
+### `revision`
+
+"Veliko ponavljanje": oral revision of a whole lesson, for any subject. Only the data changes
+from lesson to lesson; the engine has no lesson content in it.
+
+```json
+{
+  "type": "revision",
+  "title": "Vežba 6 – Veliko ponavljanje",
+  "lessonLink": { "href": "index.html#IST_10", "label": "Vrati se na lekciju" },
+  "topics": [{ "id": "france", "title": "Francuska" }],
+  "questions": [{
+    "id": "10.8", "topicId": "france",
+    "question": "Po čemu je značajan Filip IV Lepi?",
+    "answer": "Sazvao je Skupštinu državnih staleža 1302. godine.",
+    "keyPoints": ["Skupština državnih staleža", "1302."],
+    "keywords": ["…"], "hint": "…",
+    "table": { "columns": ["Vladar", "Država"], "rows": [["Oton I", "Sveto rimsko carstvo"]] }
+  }]
+}
+```
+
+`answer` is plain text: a blank line starts a paragraph, lines starting with `- ` form a list.
+`keywords`, `hint` and `table` are optional. Each question is rated by a person, never by
+keyword matching: known, uncertain, needs_review (or still unanswered); a rating can be changed.
+
+Views (`&mode=` opens one): `self` (reveal, then Znam odgovor / Nisam sigurna / Moram da
+ponovim), `parent` (answer and key facts revealed separately; Potpuno tačno / Delimično tačno /
+Netačno), `quick` (shuffled flashcards), `review` (queue of uncertain and wrong questions; a
+known answer leaves it, repeated misses suggest re-reading the lesson part) and `report`
+(counts per topic, list to repeat, "Kopiraj pitanja za ponavljanje", reset with confirmation).
+Topic and status filters and random order apply to the first three. Ratings are saved per
+exercise; without storage they last while the page is open. Opening the report records
+"known / total" for the progress page.
 
 ### `question-set`
 

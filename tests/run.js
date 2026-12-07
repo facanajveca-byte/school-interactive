@@ -2078,6 +2078,197 @@ await test('BIO_12_17 detective: eight cases and twelve mistakes with correction
   expect(answerPanelQuiz(visiblePanel(p), mistakes.map((q) => q.correct)) === '12/12', 'mistakes');
 });
 
+// ---------------------------------------------------------------- IST_10: revision (Veliko ponavljanje)
+const H10 = 'grade-06/history/IST_10';
+const RV_READY = '.card .rv-views';
+const rvSaved = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
+const rvStats = (p) => Object.fromEntries(p.$$('.rv-stat').map((el) => [el.className.match(/is-(\w+)/)[1], Number(el.querySelector('dd').textContent)]));
+const rvId = (p) => p.text('.rv-topic').split(' · ')[0];
+const rvRate = (p, status) => p.click(p.$(`.rv-rate-btn[data-status="${status}"]`));
+const rvView = (p, label) => p.click(byText(p.$$('.rv-views .seg'), label));
+const rvNext = (p) => p.click(byText(p.$$('.rv-nav .btn'), 'Sledeće pitanje →'));
+
+await test('IST_10_06 revision: 38 questions in 7 topics, answer hidden until revealed, ratings can change, counters add up', async () => {
+  const p = await open(`${H10}/revision`, RV_READY);
+  const json = await loadJson(`${H10}/revision`);
+  expect(json.type === 'revision' && json.questions.length === 38, '38 questions');
+  const perTopic = json.topics.map((t) => json.questions.filter((q) => q.topicId === t.id).length).join();
+  expect(perTopic === '3,6,7,5,7,7,3', `questions per topic ${perTopic}`);
+  expect(json.questions.every((q, i) => q.id === `10.${i + 1}` && q.keyPoints.length), 'ids 10.1–10.38 in order, each with key points');
+  expect(!JSON.stringify(json).includes('Elena') && !JSON.stringify(json).includes('Procv at'), 'no child name, no typo');
+  let s = rvStats(p);
+  expect(s.total === 38 && s.unanswered === 38 && s.known === 0, `start ${JSON.stringify(s)}`);
+
+  expect(rvId(p) === '10.1' && !p.$('.rv-answer') && !p.$('.rv-rate-btn'), 'answer and rating hidden at first');
+  expect(p.text('.rv-instruction') === 'Odgovori naglas svojim rečima, a zatim proveri odgovor.', 'instruction');
+  p.click(p.$('.rv-reveal'));
+  expect(p.text('.rv-answer').includes('Tokom XII i XIII veka') && p.$$('.rv-points li').length === 3, 'answer and key points');
+  rvRate(p, 'known');
+  s = rvStats(p);
+  expect(s.known === 1 && s.unanswered === 37 && p.text('.rv-badge') === 'Znam', 'rated known');
+  rvRate(p, 'needs_review');
+  s = rvStats(p);
+  expect(s.known === 0 && s.needs_review === 1 && s.known + s.uncertain + s.needs_review + s.unanswered === 38, 'changed rating updates counters');
+  expect(p.$('.rv-rate-btn[data-status="needs_review"]').getAttribute('aria-pressed') === 'true', 'current rating shown');
+
+  // Every question can be reached; rate them in a pattern.
+  const seen = [rvId(p)];
+  for (let i = 1; i < 38; i += 1) {
+    rvNext(p);
+    seen.push(rvId(p));
+    p.click(p.$('.rv-reveal'));
+    rvRate(p, ['known', 'known', 'uncertain', 'needs_review'][i % 4]);
+  }
+  expect(new Set(seen).size === 38 && seen[37] === '10.38', 'all 38 questions reachable in order');
+  expect(byText(p.$$('.rv-nav .btn'), 'Pogledaj rezultat'), 'last question leads to the result');
+  p.click(p.$$('.rv-nav .btn')[0]);
+  p.click(p.$$('.rv-nav .btn')[0]);
+  p.click(p.$('.rv-reveal'));
+  expect(rvId(p) === '10.36' && p.$$('.rv-answer .rv-table tbody tr').length === 9, '10.36 answer is a table of 9 rulers');
+  s = rvStats(p);
+  expect(s.known + s.uncertain + s.needs_review + s.unanswered === 38 && s.unanswered === 0, `all answered ${JSON.stringify(s)}`);
+  const before = JSON.stringify(s);
+
+  // Saved: reopening keeps every rating.
+  const again = await open(`${H10}/revision`, RV_READY, false);
+  expect(JSON.stringify(rvStats(again)) === before, 'ratings restored after reload');
+  expect(again.text('.rv-bar-value') === '38/38', 'answered bar');
+});
+
+await test('IST_10_06 revision: topic and status filters, random order, parent examination', async () => {
+  const p = await open(`${H10}/revision`, RV_READY);
+  p.choose(p.$('.rv-topic-filter'), 'hre');
+  expect(p.text('.rv-pos') === 'Pitanje 1 od 7' && rvId(p) === '10.22', 'Sveto rimsko carstvo: 7 questions');
+  // Rate the first two, then filter by status.
+  p.click(p.$('.rv-reveal')); rvRate(p, 'uncertain');
+  rvNext(p); p.click(p.$('.rv-reveal')); rvRate(p, 'needs_review');
+  p.choose(p.$('.rv-status-filter'), 'uncertain');
+  expect(p.text('.rv-pos') === 'Pitanje 1 od 1' && rvId(p) === '10.22', 'only the uncertain one');
+  p.choose(p.$('.rv-status-filter'), 'needs_review');
+  expect(rvId(p) === '10.23', 'only the one to repeat');
+  p.choose(p.$('.rv-status-filter'), 'unanswered');
+  expect(p.text('.rv-pos') === 'Pitanje 1 od 5', 'five unanswered in the topic');
+  p.choose(p.$('.rv-topic-filter'), 'russia');
+  p.choose(p.$('.rv-status-filter'), 'uncertain');
+  expect(p.$('.rv-empty') && p.text('.rv-empty').startsWith('Nema pitanja'), 'empty filter message');
+  p.choose(p.$('.rv-topic-filter'), 'all');
+  p.choose(p.$('.rv-status-filter'), 'all');
+  p.$('.rv-random').click();
+  const order = [rvId(p)];
+  for (let i = 1; i < 38; i += 1) { rvNext(p); order.push(rvId(p)); }
+  expect(new Set(order).size === 38 && order.join() !== Array.from({ length: 38 }, (_, i) => `10.${i + 1}`).join(), 'random order covers all 38');
+
+  rvView(p, 'Ispitivanje sa roditeljem');
+  expect(p.$('.rv-question.is-large') && p.text('.rv-instruction').startsWith('Dete odgovara naglas'), 'parent view, neutral wording');
+  expect(!p.$('.rv-answer') && p.$$('.rv-rate-btn').map((b) => b.textContent).join() === 'Potpuno tačno,Delimično tačno,Netačno', 'parent can rate without revealing');
+  const first = rvId(p);
+  p.click(p.$('.rv-toggle[data-reveal="keyPoints"]'));
+  expect(p.$('.rv-points.is-checklist') && !p.$$('.rv-answer h3').some((x) => x.textContent === 'Odgovor'), 'key facts alone, as a checklist');
+  p.click(p.$('.rv-toggle[data-reveal="answer"]'));
+  expect(p.$$('.rv-answer h3').some((x) => x.textContent === 'Odgovor') && p.$('.rv-points.is-checklist'), 'answer and key facts together');
+  p.click(p.$('.rv-toggle[data-reveal="keyPoints"]'));
+  expect(!p.$('.rv-points'), 'key facts hidden independently');
+  rvRate(p, 'uncertain');
+  expect(p.text('.rv-badge') === 'Nisam sigurna', 'Delimično tačno → uncertain');
+  rvRate(p, 'known');
+  expect(p.text('.rv-badge') === 'Znam' && rvId(p) === first, 'Potpuno tačno → known, stays on the question');
+});
+
+await test('IST_10_06 revision: flashcards, review queue until mastered, report, copy and reset', async () => {
+  const id = `${H10}/revision`;
+  const p = await open(id, RV_READY);
+  rvView(p, 'Brzo ponavljanje');
+  expect(p.$('.rv-flash').getAttribute('aria-expanded') === 'false' && !p.$('.rv-flash-answer'), 'card shows the question');
+  p.click(p.$('.rv-flash'));
+  expect(p.$('.rv-flash').getAttribute('aria-expanded') === 'true' && p.$('.rv-flash-answer'), 'card turned over');
+  expect(p.$$('.rv-rate-btn').length === 2, 'known or repeat');
+  const q1 = rvId(p);
+  rvRate(p, 'needs_review');
+  rvNext(p);
+  expect(p.$('.rv-flash').getAttribute('aria-expanded') === 'false', 'next card starts on the question');
+  const q2 = rvId(p);
+  rvRate(p, 'known');
+
+  // Self study: one more uncertain question.
+  rvView(p, 'Samostalno ponavljanje');
+  while (rvId(p) === q1 || rvId(p) === q2) rvNext(p);
+  p.click(p.$('.rv-reveal')); rvRate(p, 'uncertain');
+
+  rvView(p, 'Ponovi greške');
+  expect(p.text('.rv-queue') === 'U redu za ponavljanje: 2', p.text('.rv-queue'));
+  const done = new Set();
+  let guard = 0;
+  while (p.$('.rv-card') && guard < 10) {
+    guard += 1;
+    const current = rvId(p);
+    p.click(p.$('.rv-reveal'));
+    if (current === q1 && guard < 4) {
+      rvRate(p, 'needs_review');
+      expect(p.text('.rv-review-feedback').includes('ostaje u redu'), 'stays in the queue');
+    } else {
+      rvRate(p, 'known');
+      expect(p.text('.rv-review-feedback').includes('uklonjeno'), 'removed from the queue');
+      done.add(current);
+    }
+    if (current === q1 && guard === 3) expect(p.text('.rv-suggest').includes('Ponovo pročitaj deo lekcije'), 'suggests the lesson after repeated misses');
+    p.click(byText(p.$$('.rv-nav .btn'), 'Sledeće pitanje →'));
+  }
+  expect(done.size === 2 && p.text('.rv-review-end').includes('sva su naučena'), 'queue emptied');
+  rvView(p, 'Samostalno ponavljanje');
+  rvView(p, 'Ponovi greške');
+  expect(p.text('.rv-review-end').startsWith('Još nema pitanja'), 'nothing left to review');
+
+  // Mark two to repeat, then the report.
+  rvView(p, 'Samostalno ponavljanje');
+  p.click(p.$('.rv-reveal')); rvRate(p, 'needs_review');
+  rvNext(p); p.click(p.$('.rv-reveal')); rvRate(p, 'uncertain');
+  rvView(p, 'Rezultat');
+  const stat = (key) => p.$(`.rv-report-stats [data-stat="${key}"] dd`).textContent;
+  expect(stat('total') === '38' && Number(stat('known')) + Number(stat('uncertain')) + Number(stat('needs_review')) + Number(stat('unanswered')) === 38, 'report adds up to 38');
+  expect(p.$$('.rv-topics tbody tr').length === 7 && p.$$('.rv-topics tr.is-weak .rv-weak-tag').length >= 1, 'topics with a weak marker');
+  expect(p.$$('.rv-repeat li').length === 2, 'two questions to repeat');
+  expect(rvSaved().exercises[id].results.main.last.total === 38, 'result saved for the progress page');
+  p.click(p.$('.rv-copy-btn'));
+  await waitFor(() => p.$('.rv-copy-status'));
+  const copied = p.$('.rv-copy-text').value;
+  expect(copied.startsWith('Vežba 6 – Veliko ponavljanje – pitanja za ponavljanje') && copied.includes('Moram da ponovim:') && /10\.\d+ – /.test(copied) && !copied.includes('Odgovor:'), copied);
+  p.$('.rv-include').click();
+  expect(p.$('.rv-copy-text').value.includes('Odgovor:'), 'answers included on request');
+
+  p.click(p.$('.rv-reset-btn'));
+  expect(p.text('.rv-confirm').includes('Da li si sigurna?'), 'reset asks first');
+  p.click(byText(p.$$('.rv-confirm .btn'), 'Odustani'));
+  expect(rvStats(p).unanswered < 38, 'cancel keeps progress');
+  p.click(p.$('.rv-reset-btn'));
+  p.click(p.$('.rv-reset-yes'));
+  expect(rvStats(p).unanswered === 38 && Object.keys(rvSaved().exercises[id].state.revision.statuses).length === 0, 'reset clears everything');
+});
+
+await test('Revision engine works with any lesson data and without storage', async () => {
+  const { mount } = await import(new URL('assets/js/engines/revision.js', BASE).href);
+  const root = document.createElement('div');
+  document.body.append(root);
+  mount(root, {
+    type: 'revision', title: 'Proba',
+    topics: [{ id: 'plants', title: 'Biljke' }, { id: 'animals', title: 'Životinje' }],
+    questions: [
+      { id: 'a1', topicId: 'plants', question: 'Šta je fotosinteza?', answer: 'Proces …', keyPoints: ['svetlost'], hint: 'Seti se lista.' },
+      { id: 'b1', topicId: 'animals', question: 'Šta je kičma?', answer: '- prva\n- druga', keyPoints: [] },
+    ],
+  }, {});
+  const $ = (s) => root.querySelector(s);
+  expect($('.rv-pos').textContent === 'Pitanje 1 od 2' && $('.rv-nostorage'), 'another dataset, no storage note');
+  $('.rv-hint .btn').click();
+  expect($('.rv-hint p').textContent === 'Seti se lista.', 'hint');
+  $('.rv-reveal').click();
+  $('.rv-rate-btn[data-status="known"]').click();
+  expect(root.querySelector('.rv-stat.is-known dd').textContent === '1', 'works in memory');
+  [...root.querySelectorAll('.rv-nav .btn')].find((b) => b.textContent.startsWith('Sledeće')).click();
+  $('.rv-reveal').click();
+  expect(root.querySelectorAll('.rv-answer ul li').length === 2, 'list answer');
+  root.remove();
+});
+
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 

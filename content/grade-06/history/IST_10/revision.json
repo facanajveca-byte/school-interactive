@@ -1,0 +1,524 @@
+{
+  "exerciseId": "IST_10_06",
+  "lessonId": "IST_10",
+  "type": "revision",
+  "subtitle": "IST_10 · Procvat evropskih država u srednjem veku",
+  "title": "Vežba 6 – Veliko ponavljanje",
+  "instructions": "Ponovi celu lekciju iz glave: prvo odgovori naglas, pa tek onda pogledaj odgovor. Pitanja možeš da ponavljaš sama ili sa roditeljem.",
+  "lessonLink": {
+    "href": "index.html#IST_10",
+    "label": "Vrati se na lekciju"
+  },
+  "topics": [
+    {
+      "id": "general",
+      "title": "Opšti pojmovi"
+    },
+    {
+      "id": "france",
+      "title": "Francuska"
+    },
+    {
+      "id": "england",
+      "title": "Engleska"
+    },
+    {
+      "id": "hundred-years-war",
+      "title": "Stogodišnji rat"
+    },
+    {
+      "id": "hre",
+      "title": "Sveto rimsko carstvo"
+    },
+    {
+      "id": "russia",
+      "title": "Rusija"
+    },
+    {
+      "id": "connections",
+      "title": "Povezivanje gradiva"
+    }
+  ],
+  "questions": [
+    {
+      "id": "10.1",
+      "topicId": "general",
+      "question": "Kada i zašto dolazi do procvata evropskih država?",
+      "answer": "Tokom XII i XIII veka. Prestanak velikih upada drugih naroda omogućio je bezbednije puteve, razvoj trgovine, privrede, gradova i kulture.",
+      "keyPoints": [
+        "XII i XIII vek",
+        "prestanak upada",
+        "razvoj trgovine i gradova"
+      ]
+    },
+    {
+      "id": "10.2",
+      "topicId": "general",
+      "question": "Šta su monarhija, republika i dinastija?",
+      "answer": "Monarhija je država na čijem čelu se nalazi monarh, na primer kralj ili car.\nRepublika je država na čijem čelu nije nasledni monarh.\nDinastija je vladarska porodica čiji članovi nasleđuju presto.",
+      "keyPoints": [
+        "monarhija – kralj ili car",
+        "republika – nema naslednog monarha",
+        "dinastija – vladarska porodica"
+      ]
+    },
+    {
+      "id": "10.3",
+      "topicId": "general",
+      "question": "Koje dinastije vladaju Francuskom, Engleskom i Svetim rimskim carstvom u obrađenom periodu?",
+      "answer": "Kapeti u Francuskoj, Plantageneti u Engleskoj i Hoenštaufeni u Svetom rimskom carstvu tokom perioda njegovog velikog uspona.",
+      "keyPoints": [
+        "Kapeti",
+        "Plantageneti",
+        "Hoenštaufeni"
+      ]
+    },
+    {
+      "id": "10.4",
+      "topicId": "france",
+      "question": "Kako je nastala Francuska i koja je dinastija nasledila Karolinge?",
+      "answer": "Francuska je nastala u zapadnom delu nekadašnje Franačke države. Karolinge je nasledila dinastija Kapeta.",
+      "keyPoints": [
+        "zapadni deo Franačke",
+        "Kapeti"
+      ]
+    },
+    {
+      "id": "10.5",
+      "topicId": "france",
+      "question": "Zašto su Kapeti smatrani legitimnim vladarima?",
+      "answer": "Zato što su Sen Deni i Rems bili važna verska i vladarska središta povezana sa prethodnim franačkim vladarima i krunisanjem francuskih kraljeva, što je doprinosilo njihovom legitimitetu.",
+      "keyPoints": [
+        "Sen Deni",
+        "Rems",
+        "tradicija prethodnih vladara",
+        "krunisanje"
+      ]
+    },
+    {
+      "id": "10.6",
+      "topicId": "france",
+      "question": "Koji su najvažniji vladari dinastije Kapeta?",
+      "answer": "Filip II Avgust, Luj IX Sveti i Filip IV Lepi.",
+      "keyPoints": [
+        "Filip II Avgust",
+        "Luj IX Sveti",
+        "Filip IV Lepi"
+      ]
+    },
+    {
+      "id": "10.7",
+      "topicId": "france",
+      "question": "Po čemu je značajan Filip II Avgust?",
+      "answer": "Postavio je čvrste temelje francuske monarhije, proširio kraljevske posede, oduzeo Englezima veliki deo teritorija i pobedio protivnike kod Buvina 1214. godine.",
+      "keyPoints": [
+        "jačanje monarhije",
+        "širenje poseda",
+        "Buvin 1214."
+      ]
+    },
+    {
+      "id": "10.8",
+      "topicId": "france",
+      "question": "Po čemu je značajan Filip IV Lepi?",
+      "answer": "Sazvao je Skupštinu državnih staleža 1302. godine.",
+      "keyPoints": [
+        "Skupština državnih staleža",
+        "1302."
+      ]
+    },
+    {
+      "id": "10.9",
+      "topicId": "france",
+      "question": "Ko je činio Skupštinu državnih staleža i koja je bila njena uloga?",
+      "answer": "Činili su je predstavnici plemstva, sveštenstva i građanstva. Bila je savetodavno telo koje je kralju pružalo podršku za njegove odluke i prikupljanje poreza.",
+      "keyPoints": [
+        "tri staleža – plemstvo, sveštenstvo, građanstvo",
+        "savetodavna uloga"
+      ]
+    },
+    {
+      "id": "10.10",
+      "topicId": "england",
+      "question": "Koja plemena i kada naseljavaju Britaniju?",
+      "answer": "Angli i Sasi, krajem V veka.",
+      "keyPoints": [
+        "Angli",
+        "Sasi",
+        "V vek"
+      ]
+    },
+    {
+      "id": "10.11",
+      "topicId": "england",
+      "question": "Ko je Vilijem Osvajač i šta se dogodilo 1066. godine?",
+      "answer": "Normandijski vojvoda Vilijem Osvajač pobedio je anglosaksonskog kralja Harolda u bici kod Hejstingsa i postao engleski kralj.",
+      "keyPoints": [
+        "normandijski vojvoda",
+        "Harold",
+        "Hejstings",
+        "1066."
+      ]
+    },
+    {
+      "id": "10.12",
+      "topicId": "england",
+      "question": "Šta je Knjiga Strašnog suda?",
+      "answer": "Dokument u kojem je sačuvan popis zemljišnih poseda izvršen po naređenju Vilijema Osvajača.",
+      "keyPoints": [
+        "popis zemljišnih poseda",
+        "Vilijem Osvajač"
+      ]
+    },
+    {
+      "id": "10.13",
+      "topicId": "england",
+      "question": "Ko su Ričard Lavlje Srce i Jovan bez Zemlje?",
+      "answer": "Engleski kraljevi i braća iz dinastije Plantageneta. Ričard je bio poznati vitez i učesnik krstaških ratova, dok je Jovan poznat po prihvatanju Velike povelje sloboda.",
+      "keyPoints": [
+        "braća",
+        "Plantageneti",
+        "krstaški ratovi",
+        "Velika povelja sloboda"
+      ]
+    },
+    {
+      "id": "10.14",
+      "topicId": "england",
+      "question": "Zašto je Jovan bez Zemlje bio nepopularan?",
+      "answer": "Zbog vojnih neuspeha, gubitka teritorija, visokih poreza i samovoljnog vladanja.",
+      "keyPoints": [
+        "vojni porazi",
+        "gubitak teritorija",
+        "porezi"
+      ]
+    },
+    {
+      "id": "10.15",
+      "topicId": "england",
+      "question": "Kada je doneta Velika povelja sloboda i zašto je značajna?",
+      "answer": "Doneta je 1215. godine. Ograničila je kraljevsku vlast i utvrdila da kralj mora da poštuje zakon.",
+      "keyPoints": [
+        "1215.",
+        "ograničavanje vlasti",
+        "poštovanje zakona"
+      ]
+    },
+    {
+      "id": "10.16",
+      "topicId": "england",
+      "question": "Kada se razvija engleski parlament i koja dva doma ima?",
+      "answer": "Razvija se tokom XIII veka, a posebno je značajna 1265. godina. Kasnije se deli na Gornji dom, odnosno Dom lordova, i Donji dom, odnosno Dom komuna.",
+      "keyPoints": [
+        "XIII vek",
+        "1265.",
+        "Dom lordova",
+        "Dom komuna"
+      ]
+    },
+    {
+      "id": "10.17",
+      "topicId": "hundred-years-war",
+      "question": "Između kojih država i kada je vođen Stogodišnji rat?",
+      "answer": "Između Francuske i Engleske, od 1337. do 1453. godine.",
+      "keyPoints": [
+        "Francuska",
+        "Engleska",
+        "1337–1453."
+      ]
+    },
+    {
+      "id": "10.18",
+      "topicId": "hundred-years-war",
+      "question": "Koji je uzrok Stogodišnjeg rata i ko ga je pokrenuo?",
+      "answer": "Borba za francusku krunu i teritorije. Rat je pokrenuo engleski kralj Edvard III.",
+      "keyPoints": [
+        "francuska kruna",
+        "teritorije",
+        "Edvard III"
+      ]
+    },
+    {
+      "id": "10.19",
+      "topicId": "hundred-years-war",
+      "question": "Ko je Jovanka Orleanka i kakvu je ulogu imala?",
+      "answer": "Bila je devojka siromašnog porekla koja je učestvovala u oslobađanju Orleana, podigla moral francuske vojske i postala simbol francuskog otpora.",
+      "keyPoints": [
+        "Orlean",
+        "moral vojske",
+        "francuski otpor"
+      ]
+    },
+    {
+      "id": "10.20",
+      "topicId": "hundred-years-war",
+      "question": "Kako je završio život Jovanke Orleanke?",
+      "answer": "Zarobljena je, predata Englezima, osuđena za jeres i spaljena u Ruanu 1431. godine.",
+      "keyPoints": [
+        "jeres",
+        "Ruan",
+        "1431."
+      ]
+    },
+    {
+      "id": "10.21",
+      "topicId": "hundred-years-war",
+      "question": "Kako je završen Stogodišnji rat?",
+      "answer": "Završen je pobedom Francuske 1453. godine. Engleska je izgubila gotovo sve svoje posede u Francuskoj.",
+      "keyPoints": [
+        "pobeda Francuske",
+        "1453.",
+        "gubitak engleskih poseda"
+      ]
+    },
+    {
+      "id": "10.22",
+      "topicId": "hre",
+      "question": "Kako je nastalo Sveto rimsko carstvo?",
+      "answer": "Nastalo je u istočnim delovima nekadašnje Franačke države, povezivanjem nemačkih vojvodstava pod kraljevskom vlašću.",
+      "keyPoints": [
+        "istočni deo Franačke",
+        "nemačka vojvodstva"
+      ]
+    },
+    {
+      "id": "10.23",
+      "topicId": "hre",
+      "question": "Ko je Oton I i zašto je važna 962. godina?",
+      "answer": "Oton I bio je nemački kralj kojeg je papa 962. godine krunisao za cara. Ta godina smatra se godinom nastanka Svetog rimskog carstva.",
+      "keyPoints": [
+        "Oton I",
+        "papa",
+        "962.",
+        "nastanak carstva"
+      ]
+    },
+    {
+      "id": "10.24",
+      "topicId": "hre",
+      "question": "Ko je Fridrih I Barbarosa i kojoj dinastiji pripada?",
+      "answer": "Bio je jedan od najznačajnijih vladara Svetog rimskog carstva iz dinastije Hoenštaufena. Njegov nadimak znači Riđobradi. Vladao je od 1152. do 1190. godine.",
+      "keyPoints": [
+        "Hoenštaufeni",
+        "Riđobradi",
+        "Sveto rimsko carstvo"
+      ]
+    },
+    {
+      "id": "10.25",
+      "topicId": "hre",
+      "question": "Šta je Fridrih I Barbarosa postigao tokom vladavine?",
+      "answer": "Nastojao je da ojača carsku vlast, uspostavi red i mir u carstvu, ratovao je protiv gradova u severnoj Italiji i sukobljavao se sa papom.",
+      "keyPoints": [
+        "carska vlast",
+        "red i mir",
+        "italijanski gradovi",
+        "sukob sa papom"
+      ]
+    },
+    {
+      "id": "10.26",
+      "topicId": "hre",
+      "question": "Kako je završio život Fridriha I Barbarose?",
+      "answer": "Bio je jedan od predvodnika Trećeg krstaškog rata, ali se udavio prilikom prelaska reke 1190. godine, pre nego što je stigao u Svetu zemlju.",
+      "keyPoints": [
+        "Treći krstaški rat",
+        "udavio se",
+        "nije stigao u Svetu zemlju"
+      ]
+    },
+    {
+      "id": "10.27",
+      "topicId": "hre",
+      "question": "Zašto su se sukobljavali carevi i pape?",
+      "answer": "Zato što su se borili za prevlast i uticaj u srednjovekovnom društvu.",
+      "keyPoints": [
+        "borba za vlast",
+        "politički i crkveni uticaj"
+      ]
+    },
+    {
+      "id": "10.28",
+      "topicId": "hre",
+      "question": "Šta predstavlja put u Kanosu?",
+      "answer": "Događaj iz 1077. godine kada je car Hajnrih IV otišao kod pape Grigorija VII da moli za oproštaj nakon što je izopšten iz crkve. Predstavlja simbol političkog poniženja.",
+      "keyPoints": [
+        "Hajnrih IV",
+        "Grigorije VII",
+        "1077.",
+        "poniženje"
+      ]
+    },
+    {
+      "id": "10.29",
+      "topicId": "russia",
+      "question": "Kada i kako je nastala Kijevska Rusija i ko je Rjurik?",
+      "answer": "Nastala je u drugoj polovini IX veka povezivanjem istočnoslovenskih i normanskih plemena. Rjurik se smatra začetnikom prve ruske dinastije. Središte države postao je Kijev.",
+      "keyPoints": [
+        "IX vek",
+        "Sloveni i Normani",
+        "Rjurik",
+        "Kijev"
+      ]
+    },
+    {
+      "id": "10.30",
+      "topicId": "russia",
+      "question": "Ko je knez Vladimir i kada je primio hrišćanstvo?",
+      "answer": "Bio je vladar Kijevske Rusije koji je 988. godine primio hrišćanstvo iz Vizantije.",
+      "keyPoints": [
+        "Vladimir",
+        "988.",
+        "Vizantija"
+      ]
+    },
+    {
+      "id": "10.31",
+      "topicId": "russia",
+      "question": "Zašto je primanje hrišćanstva bilo značajno?",
+      "answer": "Doprinelo je povezivanju stanovništva, jačanju države, razvoju kulture i pismenosti i povezivanju sa Vizantijom.",
+      "keyPoints": [
+        "jačanje države",
+        "kultura",
+        "pismenost",
+        "Vizantija"
+      ]
+    },
+    {
+      "id": "10.32",
+      "topicId": "russia",
+      "question": "Ko je Aleksandar Nevski i po čemu je dobio nadimak?",
+      "answer": "Bio je značajan ruski knez iz XIII veka. Nadimak je dobio po reci Nevi, na kojoj je 1240. godine pobedio Šveđane.",
+      "keyPoints": [
+        "ruski knez",
+        "Neva",
+        "Šveđani"
+      ]
+    },
+    {
+      "id": "10.33",
+      "topicId": "russia",
+      "question": "Protiv koga se borio Aleksandar Nevski?",
+      "answer": "Protiv Šveđana i nemačkih vitezova. Šveđane je pobedio na Nevi 1240, a nemačke vitezove na Čudskom jezeru 1242. godine.",
+      "keyPoints": [
+        "Šveđani",
+        "nemački vitezovi",
+        "Neva",
+        "Čudsko jezero"
+      ]
+    },
+    {
+      "id": "10.34",
+      "topicId": "russia",
+      "question": "Zašto je Aleksandar Nevski sklopio mir sa Mongolima?",
+      "answer": "Da bi sačuvao ruske zemlje, omogućio njihov opstanak i odbranio pravoslavlje u vreme mongolske prevlasti.",
+      "keyPoints": [
+        "očuvanje ruskih zemalja",
+        "opstanak",
+        "pravoslavlje"
+      ]
+    },
+    {
+      "id": "10.35",
+      "topicId": "russia",
+      "question": "Šta je tatarsko ropstvo?",
+      "answer": "Period mongolske prevlasti nad ruskim zemljama, koji je započeo u XIII veku, a postepeno se završio do XV veka.",
+      "keyPoints": [
+        "mongolska prevlast",
+        "ruske zemlje"
+      ]
+    },
+    {
+      "id": "10.36",
+      "topicId": "connections",
+      "question": "Poveži najvažnije vladare sa državama i događajima.",
+      "keyPoints": [
+        "Francuska: Filip II Avgust, Filip IV Lepi",
+        "Engleska: Vilijem Osvajač, Jovan bez Zemlje, Edvard III",
+        "Sveto rimsko carstvo: Oton I, Fridrih I Barbarosa",
+        "Rusija: knez Vladimir, Aleksandar Nevski"
+      ],
+      "table": {
+        "columns": [
+          "Vladar",
+          "Država",
+          "Događaj"
+        ],
+        "rows": [
+          [
+            "Filip II Avgust",
+            "Francuska",
+            "Bitka kod Buvina"
+          ],
+          [
+            "Filip IV Lepi",
+            "Francuska",
+            "Skupština državnih staleža"
+          ],
+          [
+            "Vilijem Osvajač",
+            "Engleska",
+            "Bitka kod Hejstingsa"
+          ],
+          [
+            "Jovan bez Zemlje",
+            "Engleska",
+            "Velika povelja sloboda"
+          ],
+          [
+            "Edvard III",
+            "Engleska",
+            "Početak Stogodišnjeg rata"
+          ],
+          [
+            "Oton I",
+            "Sveto rimsko carstvo",
+            "Nastanak carstva"
+          ],
+          [
+            "Fridrih I Barbarosa",
+            "Sveto rimsko carstvo",
+            "Treći krstaški rat i jačanje carske vlasti"
+          ],
+          [
+            "Knez Vladimir",
+            "Rusija",
+            "Primanje hrišćanstva"
+          ],
+          [
+            "Aleksandar Nevski",
+            "Rusija",
+            "Odbrana ruskih zemalja"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "10.37",
+      "topicId": "connections",
+      "question": "Koje su najvažnije godine ove lekcije?",
+      "answer": "- 962. – Nastanak Svetog rimskog carstva.\n- 988. – Primanje hrišćanstva u Kijevskoj Rusiji.\n- 1066. – Bitka kod Hejstingsa.\n- 1214. – Bitka kod Buvina.\n- 1215. – Velika povelja sloboda.\n- 1265. – Značajno sazivanje engleskog parlamenta.\n- 1337–1453. – Stogodišnji rat.",
+      "keyPoints": [
+        "962.",
+        "988.",
+        "1066.",
+        "1214.",
+        "1215.",
+        "1265.",
+        "1337–1453."
+      ]
+    },
+    {
+      "id": "10.38",
+      "topicId": "connections",
+      "question": "Koja je razlika između jačanja kraljevske vlasti u Francuskoj i njenog ograničavanja u Engleskoj?",
+      "answer": "U Francuskoj su Kapeti širili svoje posede, potčinjavali feudalce i jačali kraljevsku vlast.\n\nU Engleskoj je plemstvo Velikom poveljom sloboda ograničilo samovolju kralja, a razvojem parlamenta omogućeno je učešće predstavnika različitih društvenih grupa u državnim odlukama.",
+      "keyPoints": [
+        "Francuska – jačanje vlasti",
+        "Engleska – ograničavanje vlasti",
+        "Velika povelja sloboda",
+        "parlament"
+      ]
+    }
+  ]
+}

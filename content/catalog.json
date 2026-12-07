@@ -187,6 +187,18 @@
           "title": "Vežba 9 – Završna provera znanja"
         }
       ]
+    },
+    {
+      "grade": "6. razred",
+      "subject": "Istorija",
+      "code": "IST_10",
+      "title": "Procvat evropskih država u srednjem veku",
+      "exercises": [
+        {
+          "id": "grade-06/history/IST_10/revision",
+          "title": "Vežba 6 – Veliko ponavljanje"
+        }
+      ]
     }
   ]
 }

@@ -17,4 +17,5 @@ export const ENGINES = {
   'multi-select': () => import('./multi-select.js'),
   assessment: () => import('./assessment.js'),
   scenario: () => import('./scenario.js'),
+  revision: () => import('./revision.js'),
 };
