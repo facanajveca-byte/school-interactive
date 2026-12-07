@@ -55,7 +55,8 @@ content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy
                                 blood-circulation, animal-circulation, pulse-experiment
 content/grade-06/history/IST_10/ rulers-states, who-am-i, timeline, cause-effect,
                                 france-england, revision
-content/grade-06/history/IST_11/ timeline, historical-figures, cause-and-effect, final-challenge
+content/grade-06/history/IST_11/ timeline, historical-figures, cause-and-effect, slavic-scripts,
+                                christianization-of-serbs, final-challenge
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -596,3 +597,10 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000/ (opening the files directly does not work because of `fetch`).
+
+## Credits
+
+Letter shapes in `content/grade-06/history/IST_11/images/scripts.svg` and `sample-*.svg`
+are glyph outlines taken from fonts, not photographs of manuscripts:
+Glagolitic from Noto Sans Glagolitic (SIL Open Font License 1.1),
+Cyrillic from PT Serif (ParaType Free Font License).

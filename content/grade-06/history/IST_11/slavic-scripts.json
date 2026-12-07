@@ -1,0 +1,463 @@
+{
+  "exerciseId": "IST_11_04",
+  "type": "modes",
+  "subtitle": "IST_11 · Pokrštavanje Slovena",
+  "title": "Vežba 4 – Glagoljica ili ćirilica?",
+  "instructions": "Dva slovenska pisma: kako su nastala, po čemu se razlikuju i kojim spomenicima su zapisana.",
+  "modes": [
+    {
+      "id": "compare",
+      "label": "Uči: uporedi pisma",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Dodirni pismo da pročitaš kako je nastalo i po čemu se razlikuje od drugog. Oblici slova su tačni (preuzeti iz fontova), ali to nisu fotografije rukopisa.",
+          "text": {
+            "pick": "Dodirni deo slike ili dugme sa imenom pisma.",
+            "parts": "Pisma"
+          },
+          "scenes": [
+            {
+              "id": "scripts",
+              "image": "images/scripts.svg",
+              "alt": "Dve table: levo glagoljica (prva četiri slova i reči „iskoni bě slovo“), desno ćirilica (prva četiri slova i iste reči).",
+              "hotspots": [
+                {
+                  "id": "glagolitic",
+                  "target": "glagolitic",
+                  "title": "Glagoljica",
+                  "text": [
+                    "Glagoljica je prvo slovensko pismo. Stvorio ju je Konstantin – Ćirilo, da bi bogoslužbene knjige mogle da budu zapisane na slovenskom jeziku.",
+                    "To je posebno oblikovano slovensko pismo – složenije za upotrebu."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Redosled nastanka",
+                      "value": "Prvo slovensko pismo"
+                    },
+                    {
+                      "label": "Nastanak",
+                      "value": "Stvorio ju je Konstantin – Ćirilo"
+                    },
+                    {
+                      "label": "Složenost",
+                      "value": "Složenija"
+                    },
+                    {
+                      "label": "Osnova",
+                      "value": "Posebno oblikovano slovensko pismo"
+                    },
+                    {
+                      "label": "Književni spomenik",
+                      "value": "Marijino jevanđelje"
+                    }
+                  ]
+                },
+                {
+                  "id": "cyrillic",
+                  "target": "cyrillic",
+                  "title": "Ćirilica",
+                  "text": [
+                    "Ćirilica je nastala kasnije, na osnovu grčkog (uncijalnog) pisma, i bila je jednostavnija za upotrebu. Ime je dobila po Ćirilu.",
+                    "U svesci se Kliment Ohridski navodi kao tvorac ćirilice. Istoričari nisu pouzdano utvrdili njenog pojedinačnog autora, ali je poznato da je nastala u krugu učenika Ćirila i Metodija."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Redosled nastanka",
+                      "value": "Nastala kasnije"
+                    },
+                    {
+                      "label": "Nastanak",
+                      "value": "U krugu Ćirilovih učenika"
+                    },
+                    {
+                      "label": "Složenost",
+                      "value": "Jednostavnija"
+                    },
+                    {
+                      "label": "Osnova",
+                      "value": "Grčko uncijalno pismo"
+                    },
+                    {
+                      "label": "Književni spomenik",
+                      "value": "Miroslavljevo jevanđelje"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "label": "Razvrstaj osobine",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Da li osobina pripada glagoljici, ćirilici ili oba pisma?",
+          "categories": [
+            {
+              "id": "glag",
+              "label": "Glagoljica"
+            },
+            {
+              "id": "cyr",
+              "label": "Ćirilica"
+            },
+            {
+              "id": "both",
+              "label": "Oba pisma"
+            }
+          ],
+          "items": [
+            {
+              "id": "g1",
+              "label": "Prvo slovensko pismo",
+              "answer": "glag",
+              "explanation": "Glagoljica je nastala prva."
+            },
+            {
+              "id": "g2",
+              "label": "Stvorio je Ćirilo",
+              "answer": "glag",
+              "explanation": "Konstantin – Ćirilo stvorio je glagoljicu."
+            },
+            {
+              "id": "g3",
+              "label": "Složenija za upotrebu",
+              "answer": "glag",
+              "explanation": "Oblici glagoljice su složeni i teži za pisanje."
+            },
+            {
+              "id": "g4",
+              "label": "Njome je napisano Marijino jevanđelje",
+              "answer": "glag",
+              "explanation": "Marijino jevanđelje (XI vek) pisano je glagoljicom."
+            },
+            {
+              "id": "c1",
+              "label": "Nastala kasnije",
+              "answer": "cyr",
+              "explanation": "Ćirilica je nastala posle glagoljice, krajem IX i početkom X veka."
+            },
+            {
+              "id": "c2",
+              "label": "Dobila ime po Ćirilu",
+              "answer": "cyr",
+              "explanation": "Ime je dobila po Ćirilu, a nastala je u krugu njegovih učenika."
+            },
+            {
+              "id": "c3",
+              "label": "Nastala na osnovu grčkog pisma",
+              "answer": "cyr",
+              "explanation": "Zato mnoga slova liče na grčka."
+            },
+            {
+              "id": "c4",
+              "label": "Jednostavnija za upotrebu",
+              "answer": "cyr",
+              "explanation": "Zato je vremenom potisnula glagoljicu."
+            },
+            {
+              "id": "c5",
+              "label": "Njome je napisano Miroslavljevo jevanđelje",
+              "answer": "cyr",
+              "explanation": "Miroslavljevo jevanđelje (XII vek) pisano je ćirilicom."
+            },
+            {
+              "id": "c6",
+              "label": "Njome je napisan Temnićki natpis",
+              "answer": "cyr",
+              "explanation": "Temnićki natpis je jedan od najstarijih srpskih spomenika staroslovenske pismenosti."
+            },
+            {
+              "id": "b1",
+              "label": "Slovenska pisma",
+              "answer": "both",
+              "explanation": "Oba pisma nastala su za slovenski jezik."
+            },
+            {
+              "id": "b2",
+              "label": "Doprinela razvoju slovenske pismenosti",
+              "answer": "both",
+              "explanation": "Sa sopstvenim pismom Sloveni su mogli da pišu i čitaju na svom jeziku."
+            },
+            {
+              "id": "b3",
+              "label": "Korišćena za zapisivanje verskih tekstova",
+              "answer": "both",
+              "explanation": "Prve knjige na oba pisma bile su verske."
+            },
+            {
+              "id": "b4",
+              "label": "Doprinela razvoju slovenske kulture",
+              "answer": "both",
+              "explanation": "Razvile su se književnost i obrazovanje na slovenskom jeziku."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Započni ponovo",
+            "itemsHeading": "Osobine",
+            "categoriesHeading": "Pismo",
+            "placeholder": "Izaberi pismo",
+            "hint": "Izaberi osobinu, a zatim pismo. Osobinu možeš i da prevučeš.",
+            "toReviewHeading": "Osobine koje treba ponoviti"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recognize",
+      "label": "Prepoznaj pismo",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "retryWrong": true,
+          "instructions": "Pogledaj slova i reci koje je pismo. Ne moraš da pamtiš pojedinačna slova – posle odgovora pročitaj po čemu se pismo prepoznaje. Oblici slova su tačni (preuzeti iz fontova), ali to nisu fotografije rukopisa.",
+          "questions": [
+            {
+              "question": "Koje pismo je prikazano? (primer 1)",
+              "options": [
+                "Glagoljica",
+                "Ćirilica"
+              ],
+              "correct": 0,
+              "image": {
+                "src": "images/sample-1.svg",
+                "alt": "Primer slova broj 1"
+              },
+              "explanation": "Prva tri slova glagoljice: az, buki, vedi (a, b, v). Glagoljicu prepoznaješ po zaobljenim, složenim oblicima sa krugovima, petljama i trouglovima – slova ne liče ni na grčka ni na današnja."
+            },
+            {
+              "question": "Koje pismo je prikazano? (primer 2)",
+              "options": [
+                "Glagoljica",
+                "Ćirilica"
+              ],
+              "correct": 1,
+              "image": {
+                "src": "images/sample-2.svg",
+                "alt": "Primer slova broj 2"
+              },
+              "explanation": "Prva tri slova ćirilice: A, B, V. Ćirilicu prepoznaješ po jednostavnijim slovima koja liče na grčka i na današnju ćirilicu."
+            },
+            {
+              "question": "Koje pismo je prikazano? (primer 3)",
+              "options": [
+                "Glagoljica",
+                "Ćirilica"
+              ],
+              "correct": 0,
+              "image": {
+                "src": "images/sample-3.svg",
+                "alt": "Primer slova broj 3"
+              },
+              "explanation": "Glagoljska slova za g, d i e. Glagoljicu prepoznaješ po zaobljenim, složenim oblicima sa krugovima, petljama i trouglovima – slova ne liče ni na grčka ni na današnja."
+            },
+            {
+              "question": "Koje pismo je prikazano? (primer 4)",
+              "options": [
+                "Glagoljica",
+                "Ćirilica"
+              ],
+              "correct": 1,
+              "image": {
+                "src": "images/sample-4.svg",
+                "alt": "Primer slova broj 4"
+              },
+              "explanation": "Ćirilska slova G, D, E – liče na grčka (Γ, Δ, Ε). Ćirilicu prepoznaješ po jednostavnijim slovima koja liče na grčka i na današnju ćirilicu."
+            },
+            {
+              "question": "Koje pismo je prikazano? (primer 5)",
+              "options": [
+                "Glagoljica",
+                "Ćirilica"
+              ],
+              "correct": 0,
+              "image": {
+                "src": "images/sample-5.svg",
+                "alt": "Primer slova broj 5"
+              },
+              "explanation": "Glagoljska slova za š, c i č. Glagoljicu prepoznaješ po zaobljenim, složenim oblicima sa krugovima, petljama i trouglovima – slova ne liče ni na grčka ni na današnja."
+            },
+            {
+              "question": "Koje pismo je prikazano? (primer 6)",
+              "options": [
+                "Glagoljica",
+                "Ćirilica"
+              ],
+              "correct": 1,
+              "image": {
+                "src": "images/sample-6.svg",
+                "alt": "Primer slova broj 6"
+              },
+              "explanation": "Ćirilska slova Š, C, Č. Ćirilicu prepoznaješ po jednostavnijim slovima koja liče na grčka i na današnju ćirilicu."
+            },
+            {
+              "question": "Koje pismo je prikazano? (primer 7)",
+              "options": [
+                "Glagoljica",
+                "Ćirilica"
+              ],
+              "correct": 0,
+              "image": {
+                "src": "images/sample-7.svg",
+                "alt": "Primer slova broj 7"
+              },
+              "explanation": "Ovo je glagoljicom zapisano „iskoni bě slovo“ – „U početku beše Reč“. Glagoljicu prepoznaješ po zaobljenim, složenim oblicima sa krugovima, petljama i trouglovima – slova ne liče ni na grčka ni na današnja."
+            },
+            {
+              "question": "Koje pismo je prikazano? (primer 8)",
+              "options": [
+                "Glagoljica",
+                "Ćirilica"
+              ],
+              "correct": 1,
+              "image": {
+                "src": "images/sample-8.svg",
+                "alt": "Primer slova broj 8"
+              },
+              "explanation": "„iskoni bě slovo“ – „U početku beše Reč“. Slovo jat (ě u reči bě) postojalo je u staroj ćirilici, a danas ga nema. Ćirilicu prepoznaješ po jednostavnijim slovima koja liče na grčka i na današnju ćirilicu."
+            }
+          ],
+          "text": {
+            "next": "Sledeće",
+            "previous": "Prethodno",
+            "finish": "Prikaži rezultat",
+            "restart": "Ponovi vežbu",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške"
+          }
+        }
+      ]
+    },
+    {
+      "id": "monuments",
+      "label": "Istorijski spomenici",
+      "parts": [
+        {
+          "type": "cards",
+          "title": "Spomenici pismenosti",
+          "columns": 1,
+          "instructions": "Otvori svaku karticu.",
+          "cards": [
+            {
+              "id": "marija",
+              "title": "Marijino jevanđelje",
+              "subtitle": "XI vek · glagoljica",
+              "icon": "images/icon-scholar.svg",
+              "facts": [
+                "Nastalo je u XI veku.",
+                "Pisano je glagoljicom.",
+                "Jedan je od najstarijih sačuvanih književnih spomenika srpske pismenosti."
+              ],
+              "memo": "Marijino – glagoljica – XI vek."
+            },
+            {
+              "id": "miroslav",
+              "title": "Miroslavljevo jevanđelje",
+              "subtitle": "XII vek · ćirilica",
+              "icon": "images/icon-scholar.svg",
+              "facts": [
+                "Nastalo je u XII veku.",
+                "Pisano je ćirilicom.",
+                "Nastalo je po narudžbini humskog kneza Miroslava.",
+                "Čuva se u Narodnom muzeju u Beogradu."
+              ],
+              "memo": "Miroslavljevo – ćirilica – XII vek – knez Miroslav."
+            },
+            {
+              "id": "temnic",
+              "title": "Temnićki natpis",
+              "subtitle": "ćirilica",
+              "icon": "images/icon-scholar.svg",
+              "facts": [
+                "Jedan je od najstarijih srpskih spomenika staroslovenske pismenosti.",
+                "Napisan je ćirilicom.",
+                "To je natpis, a ne knjiga."
+              ],
+              "memo": "Temnićki natpis – ćirilica. Tačnu godinu ne moraš da znaš."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "title": "Poveži podatak sa spomenikom",
+          "instructions": "Kom spomeniku pripada podatak?",
+          "categories": [
+            {
+              "id": "marija",
+              "label": "Marijino jevanđelje"
+            },
+            {
+              "id": "miroslav",
+              "label": "Miroslavljevo jevanđelje"
+            },
+            {
+              "id": "temnic",
+              "label": "Temnićki natpis"
+            }
+          ],
+          "items": [
+            {
+              "id": "a1",
+              "label": "Pisano glagoljicom",
+              "answer": "marija",
+              "explanation": "Marijino jevanđelje je glagoljsko."
+            },
+            {
+              "id": "a2",
+              "label": "Nastalo u XI veku",
+              "answer": "marija",
+              "explanation": "Marijino jevanđelje je iz XI veka."
+            },
+            {
+              "id": "a3",
+              "label": "Nastalo u XII veku",
+              "answer": "miroslav",
+              "explanation": "Miroslavljevo jevanđelje je iz XII veka."
+            },
+            {
+              "id": "a4",
+              "label": "Naručio ga je humski knez Miroslav",
+              "answer": "miroslav",
+              "explanation": "Po njemu je jevanđelje i dobilo ime."
+            },
+            {
+              "id": "a5",
+              "label": "Čuva se u Narodnom muzeju u Beogradu",
+              "answer": "miroslav",
+              "explanation": "Miroslavljevo jevanđelje čuva se u Narodnom muzeju u Beogradu."
+            },
+            {
+              "id": "a6",
+              "label": "Natpis (a ne knjiga) napisan ćirilicom",
+              "answer": "temnic",
+              "explanation": "Temnićki natpis je jedan od najstarijih srpskih spomenika staroslovenske pismenosti."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Započni ponovo",
+            "itemsHeading": "Podaci",
+            "categoriesHeading": "Spomenici",
+            "placeholder": "Izaberi spomenik",
+            "hint": "Izaberi podatak, a zatim spomenik.",
+            "toReviewHeading": "Za ponavljanje"
+          }
+        }
+      ]
+    }
+  ]
+}

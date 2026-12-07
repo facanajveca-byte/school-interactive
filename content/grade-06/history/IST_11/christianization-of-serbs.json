@@ -1,0 +1,477 @@
+{
+  "exerciseId": "IST_11_05",
+  "type": "modes",
+  "subtitle": "IST_11 · Pokrštavanje Slovena",
+  "title": "Vežba 5 – Pokrštavanje Srba",
+  "instructions": "Dva talasa pokrštavanja Srba: kada, za vreme koga i kako to znamo.",
+  "modes": [
+    {
+      "id": "waves",
+      "label": "Uči: dva talasa",
+      "intro": "Pokrštavanje Srba bilo je dugotrajan proces. Stanovništvo nije prihvatilo novu veru istovremeno.",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Dodirni talas da pročitaš više.",
+          "text": {
+            "pick": "Dodirni deo slike ili dugme sa nazivom talasa.",
+            "parts": "Talasi pokrštavanja"
+          },
+          "scenes": [
+            {
+              "id": "waves",
+              "image": "images/waves.svg",
+              "alt": "Dve table: levo prvi talas pokrštavanja – VII vek, car Iraklije, početak; desno drugi i najjači talas – IX vek, knez Mutimir.",
+              "hotspots": [
+                {
+                  "id": "first",
+                  "target": "first",
+                  "title": "Prvi talas – VII vek",
+                  "text": [
+                    "Sredinom VII veka, za vreme vizantijskog cara Iraklija, poslati su sveštenici da šire hrišćanstvo među Srbima.",
+                    "To je bio početak pokrštavanja Srba.",
+                    "Pokrštavanje Srba bilo je dugotrajan proces. Stanovništvo nije prihvatilo novu veru istovremeno."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Vreme",
+                      "value": "VII vek (sredina VII veka)"
+                    },
+                    {
+                      "label": "Vladar",
+                      "value": "Vizantijski car Iraklije"
+                    },
+                    {
+                      "label": "Značaj",
+                      "value": "Početak pokrštavanja Srba"
+                    }
+                  ]
+                },
+                {
+                  "id": "second",
+                  "target": "second",
+                  "title": "Drugi i najjači talas – IX vek",
+                  "text": [
+                    "U drugoj polovini IX veka, za vreme srpskog kneza Mutimira, dogodio se najjači talas hristijanizacije Srba.",
+                    "Hrišćanstvo se tada u većoj meri prihvata među Srbima.",
+                    "Pokrštavanje Srba bilo je dugotrajan proces. Stanovništvo nije prihvatilo novu veru istovremeno."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Vreme",
+                      "value": "IX vek (druga polovina IX veka)"
+                    },
+                    {
+                      "label": "Vladar",
+                      "value": "Srpski knez Mutimir"
+                    },
+                    {
+                      "label": "Značaj",
+                      "value": "Najjači talas hristijanizacije Srba"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "label": "Razvrstaj činjenice",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Kom talasu pokrštavanja pripada činjenica?",
+          "categories": [
+            {
+              "id": "first",
+              "label": "Prvi talas"
+            },
+            {
+              "id": "second",
+              "label": "Drugi i najjači talas"
+            }
+          ],
+          "items": [
+            {
+              "id": "w1",
+              "label": "VII vek",
+              "answer": "first"
+            },
+            {
+              "id": "w2",
+              "label": "Sredina VII veka",
+              "answer": "first"
+            },
+            {
+              "id": "w3",
+              "label": "Car Iraklije",
+              "answer": "first"
+            },
+            {
+              "id": "w4",
+              "label": "Početak pokrštavanja",
+              "answer": "first"
+            },
+            {
+              "id": "w5",
+              "label": "IX vek",
+              "answer": "second"
+            },
+            {
+              "id": "w6",
+              "label": "Druga polovina IX veka",
+              "answer": "second"
+            },
+            {
+              "id": "w7",
+              "label": "Knez Mutimir",
+              "answer": "second"
+            },
+            {
+              "id": "w8",
+              "label": "Najjači talas pokrštavanja",
+              "answer": "second"
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Započni ponovo",
+            "itemsHeading": "Činjenice",
+            "categoriesHeading": "Talas",
+            "placeholder": "Izaberi talas",
+            "hint": "Izaberi činjenicu, a zatim talas. Činjenicu možeš i da prevučeš.",
+            "toReviewHeading": "Činjenice koje treba ponoviti"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "label": "Istoričar istražuje",
+      "parts": [
+        {
+          "type": "cards",
+          "title": "Tabla sa dokazima",
+          "instructions": "Otvori dokaz i otkrij šta istoričar iz njega zaključuje.",
+          "cards": [
+            {
+              "id": "names",
+              "title": "Hrišćanska imena",
+              "facts": [
+                "Stefan i Petar pojavljuju se u srpskoj vladarskoj porodici tokom IX veka."
+              ],
+              "reveal": {
+                "label": "Šta zaključuje istoričar?",
+                "text": "Hrišćanstvo je bilo prihvaćeno među pripadnicima viših slojeva društva.",
+                "tag": "Dokaz širenja hrišćanstva"
+              }
+            },
+            {
+              "id": "churches",
+              "title": "Crkve",
+              "facts": [
+                "Crkva Svetih Petra i Pavla u Rasu i Crkva Svetog Trifuna u Kotoru."
+              ],
+              "reveal": {
+                "label": "Šta zaključuje istoričar?",
+                "text": "Crkve su svedočanstva širenja hrišćanstva u srpskim zemljama.",
+                "tag": "Dokaz širenja hrišćanstva"
+              }
+            },
+            {
+              "id": "pagania",
+              "title": "Paganija",
+              "facts": [
+                "Neretljanska oblast između Neretve i Cetine nazivana je Paganija."
+              ],
+              "reveal": {
+                "label": "Šta zaključuje istoričar?",
+                "text": "Deo stanovništva dugo je čuvao stara paganska verovanja.",
+                "tag": "Trag starih verovanja"
+              }
+            },
+            {
+              "id": "customs",
+              "title": "Stari običaji",
+              "facts": [
+                "Neki stari običaji zadržani su i nakon prihvatanja hrišćanstva."
+              ],
+              "reveal": {
+                "label": "Šta zaključuje istoričar?",
+                "text": "Prelazak na novu veru bio je postepen.",
+                "tag": "Trag starih verovanja"
+              }
+            }
+          ],
+          "text": {
+            "opened": "Istraženo: {count}/{total}",
+            "openAll": "Otvori sve dokaze",
+            "closeAll": "Zatvori sve dokaze",
+            "allSeen": "Istražila si sve dokaze. Neki pokazuju širenje hrišćanstva, a neki da su se stara verovanja dugo čuvala."
+          }
+        },
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "title": "Šta dokaz pokazuje?",
+          "instructions": "Razvrstaj dokaze: da li pokazuju širenje hrišćanstva ili da su se stara verovanja dugo čuvala?",
+          "categories": [
+            {
+              "id": "christian",
+              "label": "Dokaz širenja hrišćanstva"
+            },
+            {
+              "id": "old",
+              "label": "Trag starih verovanja"
+            }
+          ],
+          "items": [
+            {
+              "id": "names",
+              "label": "Hrišćanska imena",
+              "answer": "christian",
+              "explanation": "Hrišćanstvo je bilo prihvaćeno među pripadnicima viših slojeva društva."
+            },
+            {
+              "id": "churches",
+              "label": "Crkve",
+              "answer": "christian",
+              "explanation": "Crkve su svedočanstva širenja hrišćanstva u srpskim zemljama."
+            },
+            {
+              "id": "pagania",
+              "label": "Paganija",
+              "answer": "old",
+              "explanation": "Deo stanovništva dugo je čuvao stara paganska verovanja."
+            },
+            {
+              "id": "customs",
+              "label": "Stari običaji",
+              "answer": "old",
+              "explanation": "Prelazak na novu veru bio je postepen."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Započni ponovo",
+            "itemsHeading": "Dokazi",
+            "categoriesHeading": "Šta pokazuje",
+            "placeholder": "Izaberi",
+            "hint": "Izaberi dokaz, a zatim šta pokazuje.",
+            "toReviewHeading": "Za ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "truefalse",
+      "label": "Tačno ili netačno",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "retryWrong": true,
+          "instructions": "Da li je tvrdnja tačna? Kod netačnih tvrdnji pročitaj ispravljenu verziju.",
+          "questions": [
+            {
+              "question": "Prvi talas pokrštavanja Srba dogodio se u VII veku.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "U VII veku, za vreme cara Iraklija."
+            },
+            {
+              "question": "Prvi talas pokrštavanja Srba dogodio se za vreme kneza Mutimira.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Ispravno: Prvi talas dogodio se za vreme vizantijskog cara Iraklija; Mutimir je vezan za najjači talas."
+            },
+            {
+              "question": "Car Iraklije povezan je sa prvim talasom pokrštavanja Srba.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Iraklije je bio vizantijski car u VII veku."
+            },
+            {
+              "question": "Najjači talas pokrštavanja Srba dogodio se u IX veku.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "U drugoj polovini IX veka."
+            },
+            {
+              "question": "Najjači talas dogodio se za vreme kneza Rastislava.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Ispravno: Najjači talas dogodio se za vreme srpskog kneza Mutimira; Rastislav je vladao Velikomoravskom kneževinom."
+            },
+            {
+              "question": "Knez Mutimir vladao je u vreme najjačeg talasa pokrštavanja Srba.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Druga polovina IX veka."
+            },
+            {
+              "question": "Svi Srbi prihvatili su hrišćanstvo istovremeno.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Ispravno: Pokrštavanje je bilo dugotrajan proces – stanovništvo nije prihvatilo novu veru istovremeno."
+            },
+            {
+              "question": "Stanovnici Paganije dugo su čuvali stara verovanja.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Zato je ta oblast i nazvana Paganija."
+            },
+            {
+              "question": "U vreme pokrštavanja Srba već je postojala zvanična podela na pravoslavnu i katoličku crkvu.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Ispravno: Do te podele (velikog crkvenog raskola) došlo je tek 1054. godine."
+            },
+            {
+              "question": "Pojava hrišćanskih imena može biti dokaz prihvatanja hrišćanstva.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Na primer, imena Stefan i Petar u srpskoj vladarskoj porodici u IX veku."
+            },
+            {
+              "question": "Veliki crkveni raskol dogodio se 1054. godine.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Tada se crkva podelila na pravoslavnu i katoličku."
+            }
+          ],
+          "text": {
+            "next": "Sledeće",
+            "previous": "Prethodno",
+            "finish": "Prikaži rezultat",
+            "restart": "Ponovi vežbu",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške"
+          }
+        }
+      ]
+    },
+    {
+      "id": "serbs-rus",
+      "label": "Srbi ili Rusi?",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Ne mešaj Mutimira i Vladimira, IX vek i 988. godinu. Da li podatak pripada Srbima, Rusima ili i jednima i drugima?",
+          "categories": [
+            {
+              "id": "serbs",
+              "label": "Srbi"
+            },
+            {
+              "id": "rus",
+              "label": "Rusi"
+            },
+            {
+              "id": "both",
+              "label": "I Srbi i Rusi"
+            }
+          ],
+          "items": [
+            {
+              "id": "r1",
+              "label": "Najjači talas pokrštavanja u IX veku",
+              "answer": "serbs",
+              "explanation": "Srbi – druga polovina IX veka."
+            },
+            {
+              "id": "r2",
+              "label": "Pokrštavanje 988. godine",
+              "answer": "rus",
+              "explanation": "Rusi su primili hrišćanstvo 988. godine."
+            },
+            {
+              "id": "r3",
+              "label": "Knez Mutimir",
+              "answer": "serbs",
+              "explanation": "Srpski knez u vreme najjačeg talasa pokrštavanja."
+            },
+            {
+              "id": "r4",
+              "label": "Knez Vladimir",
+              "answer": "rus",
+              "explanation": "Ruski knez koji je primio hrišćanstvo."
+            },
+            {
+              "id": "r5",
+              "label": "Car Iraklije i prvi talas u VII veku",
+              "answer": "serbs",
+              "explanation": "Prvi talas pokrštavanja Srba."
+            },
+            {
+              "id": "r6",
+              "label": "Vizantijski car Vasilije II",
+              "answer": "rus",
+              "explanation": "Vizantijski car u vreme pokrštavanja Rusa."
+            },
+            {
+              "id": "r7",
+              "label": "Carigrad kao važan duhovni centar",
+              "answer": "both",
+              "explanation": "I Srbi i Rusi primili su hrišćanstvo pod uticajem Carigrada (Vizantije)."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Započni ponovo",
+            "itemsHeading": "Podaci",
+            "categoriesHeading": "Narod",
+            "placeholder": "Izaberi",
+            "hint": "Izaberi podatak, a zatim narod.",
+            "toReviewHeading": "Za ponavljanje"
+          }
+        }
+      ]
+    }
+  ]
+}

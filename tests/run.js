@@ -3022,7 +3022,121 @@ await test('IST_11_03 cause and effect: story step by step with two causes side 
 
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
   const order = catalog.lessons.find((l) => l.code === 'IST_11').exercises.map((x) => x.id.split('/').pop());
-  expect(order.join(',') === 'timeline,historical-figures,cause-and-effect,final-challenge', order.join(','));
+  expect(order.join(',') === 'timeline,historical-figures,cause-and-effect,slavic-scripts,christianization-of-serbs,final-challenge', order.join(','));
+});
+
+// ---------------------------------------------------------------- IST_11 phase 3: scripts, Christianization of the Serbs
+await test('IST_11_04 scripts: two panels with real letters, features sorted in three groups, script recognised, monuments', async () => {
+  const id = `${H11}/slavic-scripts`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.xp-hotspot').length === 2);
+  byText(p.$$('.xp-hotspot'), 'Ćirilica').click();
+  expect(p.text('.xp-info').includes('nisu pouzdano utvrdili') && p.text('.xp-info').includes('Grčko uncijalno pismo'), 'Cyrillic with the note about its author');
+  svgClick(p, p.$('.xp-svg [data-source-id="glagolitic"] rect'));
+  expect(p.text('.xp-info').includes('Marijino jevanđelje') && p.text('.xp-info').includes('Prvo slovensko pismo'), 'Glagolitic from the drawing');
+  expect(p.$$('.xp-svg path').length > 30, 'letters are drawn shapes, not a font on the device');
+
+  p.click(tab(p, 'Razvrstaj osobine'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 14);
+  let panel = visiblePanel(p);
+  const sort = partOf(json, 'sort');
+  expect(['glag', 'cyr', 'both'].map((c) => sort.items.filter((i) => i.answer === c).length).join(',') === '4,6,4', '4 + 6 + 4 features');
+  sort.items.forEach((i) => histMatch(panel, i.label, i.id === 'b1' ? 'Ćirilica' : sort.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 13/14', panel.querySelector('.result').textContent);
+
+  p.click(tab(p, 'Prepoznaj pismo'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-qimage'));
+  panel = visiblePanel(p);
+  const rec = partOf(json, 'recognize').questions;
+  expect(rec.length === 8 && rec.filter((q) => q.correct === 0).length === 4 && rec.every((q) => q.options.join() === 'Glagoljica,Ćirilica'), 'eight samples, two answers');
+  expect(rec.every((q) => /prepoznaješ po/.test(q.explanation)), 'every answer says how to recognise the script');
+  expect(answerShuffled(panel, rec, [1]) === '7/8', 'recognised');
+
+  p.click(tab(p, 'Istorijski spomenici'));
+  await waitFor(() => bdPart(p, 'monuments.0')?.querySelector('.cd-card'));
+  const cardsPart = bdPart(p, 'monuments.0');
+  expect(cardsPart.querySelectorAll('.cd-card').length === 3, 'three monuments');
+  cardsPart.querySelector('[data-card="miroslav"] .cd-head').click();
+  expect(cardsPart.querySelector('[data-card="miroslav"]').textContent.includes('Narodnom muzeju u Beogradu'), 'Miroslav Gospel kept in Belgrade');
+  panel = bdPart(p, 'monuments.1');
+  const mon = json.modes.find((m) => m.id === 'monuments').parts[1];
+  mon.items.forEach((i) => histMatch(panel, i.label, mon.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 6/6', 'monuments matched');
+  expect(!JSON.stringify(mon).match(/Temnićki[^"]*\d{3,4}\./), 'no exact date for the Temnić inscription');
+});
+
+await test('IST_11_05 Serbs: two waves, facts sorted, evidence board, true/false with corrections, Serbs or Rus', async () => {
+  const id = `${H11}/christianization-of-serbs`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.xp-hotspot').length === 2);
+  expect(p.text('.md-intro').includes('dugotrajan proces'), 'shared explanation');
+  byText(p.$$('.xp-hotspot'), 'Drugi i najjači talas – IX vek').click();
+  expect(p.text('.xp-info').includes('Mutimir') && p.text('.xp-info').includes('druga polovina IX veka'), 'second wave');
+
+  p.click(tab(p, 'Razvrstaj činjenice'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 8);
+  let panel = visiblePanel(p);
+  const sort = partOf(json, 'sort');
+  sort.items.forEach((i) => histMatch(panel, i.label, i.id === 'w7' ? 'Prvi talas' : sort.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 7/8' && panel.querySelector('.result').textContent.includes('Knez Mutimir'), 'Mutimir belongs to the second wave');
+
+  p.click(tab(p, 'Istoričar istražuje'));
+  await waitFor(() => bdPart(p, 'evidence.0')?.querySelector('.cd-card'));
+  const board = bdPart(p, 'evidence.0');
+  board.querySelector('[data-card="pagania"] .cd-head').click();
+  expect(board.querySelector('.tl-progress').textContent === 'Istraženo: 0/4', 'opening is not yet investigating');
+  board.querySelector('[data-card="pagania"] .cd-reveal').click();
+  const answer = board.querySelector('[data-card="pagania"] .cd-answer').textContent;
+  expect(answer.includes('Trag starih verovanja') && answer.includes('stara paganska verovanja'), answer);
+  expect(board.querySelector('.tl-progress').textContent === 'Istraženo: 1/4', 'one investigated');
+  panel = bdPart(p, 'evidence.1');
+  const ev = json.modes.find((m) => m.id === 'evidence').parts[1];
+  ev.items.forEach((i) => histMatch(panel, i.label, ev.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 4/4', 'evidence sorted');
+
+  p.click(tab(p, 'Tačno ili netačno'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  const tf = partOf(json, 'truefalse').questions;
+  expect(tf.length === 11 && tf.filter((q) => q.correct === 1).length === 4 && tf.filter((q) => q.correct === 1).every((q) => q.explanation.startsWith('Ispravno:')), '11 statements, 4 false ones corrected');
+  expect(answerShuffled(panel, tf) === '11/11', 'true or false');
+
+  p.click(tab(p, 'Srbi ili Rusi?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 7);
+  panel = visiblePanel(p);
+  const sr = partOf(json, 'serbs-rus');
+  sr.items.forEach((i) => histMatch(panel, i.label, sr.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 7/7', 'Serbs or Rus');
+});
+
+await test('IST_11 all six exercises: same facts everywhere, no uncertain attribution scored, no other lessons, no names of children', async () => {
+  const slugs = ['timeline', 'historical-figures', 'cause-and-effect', 'slavic-scripts', 'christianization-of-serbs', 'final-challenge'];
+  const all = await Promise.all(slugs.map((s) => loadJson(`${H11}/${s}`)));
+  const text = JSON.stringify(all);
+  expect(!/Elena/.test(text), 'no child names');
+  expect(!/Vilijem|Kapet|Plantagenet|Stogodišnj/.test(text), 'nothing from other history lessons');
+  for (const wrong of [/Moravsk[a-z]* misij[a-z]* [^"]{0,30}(869|988|1054)\. godine/, /Mutimir[^".]{0,40}VII vek/, /Iraklij[^".]{0,40}IX vek/, /Marijino jevanđelje[^"]{0,30}ćiril/, /Miroslavljevo jevanđelje[^"]{0,30}glagolj/]) {
+    expect(!wrong.test(text), `inconsistent fact: ${wrong}`);
+  }
+  // Scored questions never take "Kliment created Cyrillic" as the right answer.
+  const scored = [];
+  const walk = (node) => {
+    if (Array.isArray(node)) node.forEach(walk);
+    else if (node && typeof node === 'object') {
+      if (Array.isArray(node.options) && node.correct !== undefined) scored.push([node.options].flat()[Array.isArray(node.correct) ? node.correct[0] : node.correct]);
+      Object.values(node).forEach(walk);
+    }
+  };
+  walk(all);
+  expect(scored.length > 60 && !scored.some((o) => /Kliment/.test(o) && /ćiril/i.test(o)), 'Cyrillic author never scored');
+  for (const [slug, json] of slugs.map((s, i) => [s, all[i]])) expect(json.subtitle === 'IST_11 · Pokrštavanje Slovena' && json.type === 'modes', `${slug} header`);
 });
 
 // ---------------------------------------------------------------- progress saved in the browser
