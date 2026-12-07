@@ -2880,6 +2880,151 @@ await test('IST_11_06 final challenge: quick revision of 15 with the key facts, 
   expect(typed.length === 3 && typed.every((q) => q.explanation), 'three typed answers');
 });
 
+// ---------------------------------------------------------------- IST_11 phase 2: timeline, figures, cause and effect
+await test('IST_11_01 timeline: periods marked, five key dates, details; events placed on years and periods; years guessed; which came first', async () => {
+  const id = `${H11}/timeline`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => visiblePanel(p)?.querySelector('.tl-row'));
+  let panel = visiblePanel(p);
+  expect(panel.querySelectorAll('.tl-row').length === 11, '11 events');
+  expect([...panel.querySelectorAll('.tl-row.is-key')].map((r) => r.dataset.event).join(',') === 'iraklije,mission,mutimir,rus,schism', 'five key dates');
+  expect(panel.querySelectorAll('.tl-tag.is-approx').length === 7 && panel.querySelector('.tl.has-periods, .card.tl.has-periods'), 'periods marked as approximate');
+  expect(panel.querySelector('.tl-note').textContent.includes('nije precizno utvrđen'), 'overlap explained');
+  const more = panel.querySelector('[data-event="cyrillic"] .tl-more');
+  more.querySelector('summary').click();
+  expect(more.open && more.textContent.includes('nisu pouzdano utvrdili'), 'more about Cyrillic');
+  expect(panel.querySelector('[data-event="mission"] .tl-person').textContent === 'Ćirilo, Metodije, Rastislav', 'figures');
+
+  p.click(tab(p, 'Postavi događaje'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.tl-card'));
+  panel = visiblePanel(p);
+  expect(panel.querySelectorAll('.tl-card').length === 5, 'key dates first');
+  const putTl = (card, slot) => { panel.querySelector(`[data-card="${card}"]`).click(); panel.querySelector(`[data-slot="${slot}"]`).click(); };
+  putTl('iraklije', 'mutimir');
+  putTl('mutimir', 'iraklije');
+  ['mission', 'rus', 'schism'].forEach((e) => putTl(e, e));
+  panel.querySelector('.tl-check').click();
+  let result = panel.querySelector('.tl-result').textContent;
+  expect(result.includes('Tačno iz prvog pokušaja: 3/5') && result.includes('Uspešnost: 60%') && result.includes('VII vek Prvi talas pokrštavanja Srba'), result);
+  panel.querySelector('.tl-retry').click();
+  putTl('iraklije', 'iraklije');
+  putTl('mutimir', 'mutimir');
+  panel.querySelector('.tl-check').click();
+  result = panel.querySelector('.tl-result').textContent;
+  expect(result.includes('Tačno iz prvog pokušaja: 3/5') && result.includes('Savladano: 5/5'), result);
+  byText([...panel.querySelectorAll('.tl-levels .seg')], 'Cela lenta').click();
+  expect(panel.querySelectorAll('.tl-card').length === 11 && panel.querySelector('[data-slot="marija"]').closest('.tl-row').querySelector('.tl-year').textContent === 'XI vek', 'whole line with periods');
+
+  p.click(tab(p, 'Pogodi godinu'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  const guess = partOf(json, 'guess').questions;
+  expect(guess.find((q) => q.question === 'Kada je počela Moravska misija?').explanation.includes('na poziv kneza Rastislava'), 'mission explained');
+  expect(answerShuffled(panel, guess) === `${guess.length}/${guess.length}`, 'all years');
+
+  p.click(tab(p, 'Šta je bilo ranije?'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  const earlier = partOf(json, 'earlier').questions;
+  expect(earlier.length === 5 && earlier.every((q) => q.options.length === 2), 'five pairs');
+  expect(answerShuffled(panel, earlier, [0]) === '4/5', 'which came first');
+});
+
+await test('IST_11_02 who is who: figure cards with symbols, figures matched to deeds (Kliment and Naum together), who am I, do not mix them up', async () => {
+  const id = `${H11}/historical-figures`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => visiblePanel(p)?.querySelector('.cd-card'));
+  let panel = visiblePanel(p);
+  expect(panel.querySelectorAll('.cd-card').length === 11 && panel.querySelectorAll('.cd-icon').length === 11, '11 figures with symbols');
+  const rastislav = panel.querySelector('[data-card="rastislav"] .cd-head');
+  expect(rastislav.getAttribute('aria-expanded') === 'false', 'closed at first');
+  rastislav.click();
+  const opened = panel.querySelector('[data-card="rastislav"]');
+  expect(opened.querySelector('.cd-head').getAttribute('aria-expanded') === 'true' && opened.textContent.includes('863') && opened.querySelector('.cd-memo'), 'Rastislav opened');
+  expect(panel.querySelector('.tl-progress').textContent === 'Pogledano: 1/11', 'one seen');
+  byText([...panel.querySelectorAll('.btn')], 'Otvori sve kartice').click();
+  expect(panel.querySelector('.cd-done') && !panel.textContent.includes('null'), 'all seen');
+  expect(panel.querySelector('[data-card="clement"]').textContent.includes('nisu pouzdano utvrdili'), 'Cyrillic attribution careful');
+
+  p.click(tab(p, 'Poveži ličnost i delo'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 10);
+  panel = visiblePanel(p);
+  const m = partOf(json, 'match');
+  expect(m.items.some((i) => i.label === 'Kliment Ohridski i Naum') && !m.items.some((i) => i.label === 'Naum'), 'Kliment and Naum on one card');
+  m.items.forEach((i) => histMatch(panel, i.label, m.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 10/10', panel.querySelector('.result').textContent);
+
+  p.click(tab(p, 'Ko sam ja?'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  const who = partOf(json, 'who').questions;
+  expect(who.length === 9 && who.some((q) => q.options[q.correct] === 'Kliment i Naum'), 'nine figures speak');
+  answerShuffled(panel, who);
+  expect(panel.querySelector('.mc-result'), 'who am I finished');
+
+  p.click(tab(p, 'Nemoj da ih pomešaš'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  const confuse = partOf(json, 'confuse').questions;
+  const q = confuse.find((x) => x.question === panel.querySelector('.mc-question').textContent);
+  const wrong = [...panel.querySelectorAll('.mc-option')].find((o) => optionText(o) !== q.options[q.correct]);
+  const why = q.optionFeedback[q.options.indexOf(optionText(wrong))];
+  wrong.click();
+  expect(panel.textContent.includes(why), 'a mixed-up figure is explained');
+});
+
+await test('IST_11_03 cause and effect: story step by step with two causes side by side, story filled in, causes matched, why questions', async () => {
+  const id = `${H11}/cause-and-effect`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => bdPart(p, 'story.0')?.querySelector('.bd-next'));
+  let part = bdPart(p, 'story.0');
+  expect(part.querySelectorAll('.bd-node').length === 1 && part.querySelector('.tl-progress').textContent === 'Korak 1 od 11', 'first step only');
+  for (let i = 0; i < 3; i += 1) part.querySelector('.bd-next').click();
+  expect(part.querySelectorAll('.bd-node').length === 4 && part.querySelector('.bd-branches').querySelectorAll(':scope > .bd-chain').length === 2, 'two causes side by side');
+  expect(part.querySelector('[data-node="s4"]').textContent.includes('franačke crkve'), 'political reason as its own branch');
+  part.querySelector('.bd-all').click();
+  expect(part.querySelectorAll('.bd-node').length === 11 && part.querySelector('.bd-explanation').textContent.includes('ne tačan vremenski redosled'), 'whole story');
+  part.querySelector('.bd-restart').click();
+  expect(part.querySelectorAll('.bd-node').length === 1, 'story again');
+  expect(rvSaved().exercises[id].parts === 3, 'the story is not scored');
+
+  p.click(tab(p, 'Dopuni priču'));
+  await waitFor(() => bdPart(p, 'fill.0')?.querySelector('.bd-slot'));
+  part = bdPart(p, 'fill.0');
+  expect(part.querySelector('.bd-prompt').textContent === 'Rastislav je želeo da smanji uticaj ___.', 'sentence with a gap');
+  bdPut(part, 'vizantijske crkve', 'f2');
+  bdPut(part, 'vizantijskog cara', 'f3');
+  bdPut(part, 'Ćirila i Metodija', 'f4');
+  bdPut(part, 'glagoljicu', 'f5');
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 3/4', bdScore(part));
+  expect(part.querySelector('.bd-slot-wrap.is-wrong .bd-feedback').textContent === 'Ovde ide: franačke crkve', 'right word named');
+
+  p.click(tab(p, 'Poveži uzrok i posledicu'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 8);
+  const panel = visiblePanel(p);
+  const pairs = partOf(json, 'pairs');
+  pairs.items.forEach((i) => histMatch(panel, i.label, pairs.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 8/8', 'eight pairs');
+
+  p.click(tab(p, 'Zašto?'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const whyPanel = visiblePanel(p);
+  const why = partOf(json, 'why').questions;
+  expect(why.length === 6 && why.every((q) => q.optionFeedback.slice(1).every(Boolean)), 'six reasoning questions, wrong answers explained');
+  answerShuffled(whyPanel, why);
+  expect(whyPanel.querySelector('.mc-result'), 'why finished');
+
+  const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
+  const order = catalog.lessons.find((l) => l.code === 'IST_11').exercises.map((x) => x.id.split('/').pop());
+  expect(order.join(',') === 'timeline,historical-figures,cause-and-effect,final-challenge', order.join(','));
+});
+
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 

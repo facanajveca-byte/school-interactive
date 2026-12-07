@@ -1,0 +1,509 @@
+{
+  "exerciseId": "IST_11_02",
+  "type": "modes",
+  "subtitle": "IST_11 · Pokrštavanje Slovena",
+  "title": "Vežba 2 – Ko je ko u istoriji?",
+  "instructions": "Poveži istorijske ličnosti sa njihovim ulogama, delima, zemljama i vremenom.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Uči: kartice",
+      "parts": [
+        {
+          "type": "cards",
+          "instructions": "Dodirni karticu da je otvoriš. Simboli označavaju ulogu (knez, car, misionar, učenik) – to nisu portreti.",
+          "cards": [
+            {
+              "id": "rastislav",
+              "title": "Knez Rastislav",
+              "subtitle": "Vladar Velikomoravske kneževine",
+              "icon": "images/icon-prince.svg",
+              "facts": [
+                "Želeo je da smanji uticaj franačke crkve.",
+                "Pozvao je vizantijske misionare.",
+                "Njegov poziv doveo je do Moravske misije 863. godine."
+              ],
+              "memo": "Rastislav je pozvao, a Ćirilo i Metodije su došli."
+            },
+            {
+              "id": "cyril",
+              "title": "Konstantin – Ćirilo",
+              "subtitle": "Vizantijski misionar iz Soluna, Metodijev brat",
+              "icon": "images/icon-missionary.svg",
+              "facts": [
+                "Svetovno ime mu je bilo Konstantin; ime Ćirilo dobio je kada se zamonašio.",
+                "Stvorio je glagoljicu, prvo slovensko pismo.",
+                "Sa Metodijem je 863. godine krenuo u Moravsku misiju; umro je u Rimu 869. godine."
+              ],
+              "memo": "Ćirilo je stvorio glagoljicu, a ćirilica je dobila ime po njemu."
+            },
+            {
+              "id": "methodius",
+              "title": "Metodije",
+              "subtitle": "Ćirilov brat, vizantijski misionar iz Soluna",
+              "icon": "images/icon-missionary.svg",
+              "facts": [
+                "Sa Ćirilom je krenuo u Moravsku misiju 863. godine.",
+                "Posle Ćirilove smrti (869) nastavio je misionarski rad."
+              ],
+              "memo": "Metodije je nastavio ono što su braća zajedno započela."
+            },
+            {
+              "id": "clement",
+              "title": "Kliment Ohridski",
+              "subtitle": "Učenik Ćirila i Metodija",
+              "icon": "images/icon-scholar.svg",
+              "facts": [
+                "Kada su učenici proterani iz Moravske, nastavio je njihov rad na Balkanu (područje Bugarske i Makedonije).",
+                "Širio je hrišćanstvo i slovensku pismenost.",
+                "U svesci se navodi kao tvorac ćirilice – istoričari to nisu pouzdano utvrdili."
+              ],
+              "memo": "Kliment i Naum su učenici koji su nastavili rad na Balkanu."
+            },
+            {
+              "id": "naum",
+              "title": "Naum",
+              "subtitle": "Učenik Ćirila i Metodija",
+              "icon": "images/icon-scholar.svg",
+              "facts": [
+                "Širio je hrišćanstvo i slovensku pismenost na Balkanu.",
+                "Radio je zajedno sa Klimentom."
+              ],
+              "memo": "Kliment i Naum su učenici koji su nastavili rad na Balkanu."
+            },
+            {
+              "id": "boris",
+              "title": "Knez Boris",
+              "subtitle": "Bugarski knez",
+              "icon": "images/icon-prince.svg",
+              "facts": [
+                "Primio je u Bugarsku učenike Ćirila i Metodija koji su proterani iz Moravske."
+              ],
+              "memo": "Boris je primio proterane učenike."
+            },
+            {
+              "id": "heraclius",
+              "title": "Car Iraklije",
+              "subtitle": "Vizantijski car, VII vek",
+              "icon": "images/icon-emperor.svg",
+              "facts": [
+                "U njegovo vreme dogodio se prvi talas pokrštavanja Srba.",
+                "Poslati su sveštenici da šire hrišćanstvo među Srbima."
+              ],
+              "memo": "VII vek – Iraklije – prvi talas."
+            },
+            {
+              "id": "mutimir",
+              "title": "Knez Mutimir",
+              "subtitle": "Srpski knez, druga polovina IX veka",
+              "icon": "images/icon-prince.svg",
+              "facts": [
+                "U njegovo vreme dogodio se najjači talas pokrštavanja Srba."
+              ],
+              "memo": "IX vek – Mutimir – najjači talas."
+            },
+            {
+              "id": "vladimir",
+              "title": "Knez Vladimir",
+              "subtitle": "Ruski knez",
+              "icon": "images/icon-prince.svg",
+              "facts": [
+                "Primio je hrišćanstvo iz Vizantije 988. godine."
+              ],
+              "memo": "Rusi – 988. godina – Vladimir."
+            },
+            {
+              "id": "basil",
+              "title": "Vasilije II",
+              "subtitle": "Vizantijski car",
+              "icon": "images/icon-emperor.svg",
+              "facts": [
+                "Bio je vizantijski car u vreme pokrštavanja Rusa (988)."
+              ],
+              "memo": "Vasilije II je car, a Vladimir je knez koji je primio hrišćanstvo."
+            },
+            {
+              "id": "miroslav",
+              "title": "Knez Miroslav",
+              "subtitle": "Humski knez, brat Stefana Nemanje",
+              "icon": "images/icon-prince.svg",
+              "facts": [
+                "Po njegovoj narudžbini nastalo je Miroslavljevo jevanđelje (XII vek), pisano ćirilicom.",
+                "Jevanđelje se čuva u Narodnom muzeju u Beogradu."
+              ],
+              "memo": "Miroslav je naručio Miroslavljevo jevanđelje."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "label": "Poveži ličnost i delo",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Poveži ličnost sa njenom ulogom ili delom. Kliment i Naum su na jednoj kartici jer su radili isto.",
+          "categories": [
+            {
+              "id": "rastislav",
+              "label": "Pozvao je vizantijske misionare u Velikomoravsku kneževinu"
+            },
+            {
+              "id": "cyril",
+              "label": "Stvorio je glagoljicu, prvo slovensko pismo"
+            },
+            {
+              "id": "methodius",
+              "label": "Nastavio je misionarski rad posle Ćirilove smrti"
+            },
+            {
+              "id": "clement-naum",
+              "label": "Učenici Ćirila i Metodija koji su nastavili njihov rad na Balkanu"
+            },
+            {
+              "id": "boris",
+              "label": "Primio je proterane učenike Ćirila i Metodija u Bugarsku"
+            },
+            {
+              "id": "heraclius",
+              "label": "Vizantijski car u vreme prvog talasa pokrštavanja Srba"
+            },
+            {
+              "id": "mutimir",
+              "label": "Srpski knez u vreme najjačeg talasa pokrštavanja Srba"
+            },
+            {
+              "id": "vladimir",
+              "label": "Ruski knez koji je primio hrišćanstvo 988. godine"
+            },
+            {
+              "id": "basil",
+              "label": "Vizantijski car povezan sa pokrštavanjem Rusa"
+            },
+            {
+              "id": "miroslav",
+              "label": "Naručio je izradu Miroslavljevog jevanđelja"
+            }
+          ],
+          "items": [
+            {
+              "id": "rastislav",
+              "label": "Knez Rastislav",
+              "answer": "rastislav",
+              "explanation": "Pozvao je vizantijske misionare u Velikomoravsku kneževinu."
+            },
+            {
+              "id": "cyril",
+              "label": "Konstantin – Ćirilo",
+              "answer": "cyril",
+              "explanation": "Stvorio je glagoljicu, prvo slovensko pismo."
+            },
+            {
+              "id": "methodius",
+              "label": "Metodije",
+              "answer": "methodius",
+              "explanation": "Nastavio je misionarski rad posle Ćirilove smrti."
+            },
+            {
+              "id": "clement-naum",
+              "label": "Kliment Ohridski i Naum",
+              "answer": "clement-naum",
+              "explanation": "Učenici Ćirila i Metodija koji su nastavili njihov rad na Balkanu."
+            },
+            {
+              "id": "boris",
+              "label": "Knez Boris",
+              "answer": "boris",
+              "explanation": "Primio je proterane učenike Ćirila i Metodija u Bugarsku."
+            },
+            {
+              "id": "heraclius",
+              "label": "Car Iraklije",
+              "answer": "heraclius",
+              "explanation": "Vizantijski car u vreme prvog talasa pokrštavanja Srba."
+            },
+            {
+              "id": "mutimir",
+              "label": "Knez Mutimir",
+              "answer": "mutimir",
+              "explanation": "Srpski knez u vreme najjačeg talasa pokrštavanja Srba."
+            },
+            {
+              "id": "vladimir",
+              "label": "Knez Vladimir",
+              "answer": "vladimir",
+              "explanation": "Ruski knez koji je primio hrišćanstvo 988. godine."
+            },
+            {
+              "id": "basil",
+              "label": "Vasilije II",
+              "answer": "basil",
+              "explanation": "Vizantijski car povezan sa pokrštavanjem Rusa."
+            },
+            {
+              "id": "miroslav",
+              "label": "Knez Miroslav",
+              "answer": "miroslav",
+              "explanation": "Naručio je izradu Miroslavljevog jevanđelja."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Započni ponovo",
+            "itemsHeading": "Ličnosti",
+            "categoriesHeading": "Uloga ili delo",
+            "placeholder": "Izaberi delo",
+            "hint": "Izaberi ličnost, a zatim njeno delo. Ličnost možeš i da prevučeš.",
+            "toReviewHeading": "Ličnosti koje treba ponoviti"
+          }
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "label": "Ko sam ja?",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "learning": true,
+          "shuffle": true,
+          "shuffleOptions": true,
+          "instructions": "Ličnost priča o sebi. Prepoznaj ko govori – možeš da pokušaš više puta.",
+          "figure": {
+            "image": "images/mystery.svg",
+            "alt": "Nepoznata osoba u senci, sa znakom pitanja",
+            "size": "small"
+          },
+          "questions": [
+            {
+              "question": "„Vladao sam Velikomoravskom kneževinom i zatražio pomoć od vizantijskog cara.“ Ko sam ja?",
+              "options": [
+                "Knez Rastislav",
+                "Knez Mutimir",
+                "Knez Boris",
+                "Knez Vladimir"
+              ],
+              "correct": 0,
+              "explanation": "Knez Rastislav pozvao je vizantijske misionare – tako je 863. počela Moravska misija."
+            },
+            {
+              "question": "„Moje svetovno ime bilo je Konstantin. Stvorio sam prvo slovensko pismo.“ Ko sam ja?",
+              "options": [
+                "Ćirilo",
+                "Metodije",
+                "Kliment i Naum",
+                "Knez Rastislav"
+              ],
+              "correct": 0,
+              "explanation": "Konstantin je Ćirilovo svetovno ime; stvorio je glagoljicu."
+            },
+            {
+              "question": "„Nakon smrti svog brata nastavio sam misionarski rad.“ Ko sam ja?",
+              "options": [
+                "Metodije",
+                "Ćirilo",
+                "Kliment i Naum",
+                "Knez Boris"
+              ],
+              "correct": 0,
+              "explanation": "Metodije je posle Ćirilove smrti 869. nastavio misiju."
+            },
+            {
+              "question": "„Bili smo učenici Ćirila i Metodija i nastavili smo njihov rad na Balkanu.“ Ko sam ja?",
+              "options": [
+                "Kliment i Naum",
+                "Ćirilo",
+                "Metodije",
+                "Knez Boris"
+              ],
+              "correct": 0,
+              "explanation": "Kliment Ohridski i Naum širili su hrišćanstvo i slovensku pismenost na Balkanu."
+            },
+            {
+              "question": "„Primio sam proterane učenike Ćirila i Metodija u Bugarsku.“ Ko sam ja?",
+              "options": [
+                "Knez Boris",
+                "Knez Rastislav",
+                "Knez Mutimir",
+                "Car Iraklije"
+              ],
+              "correct": 0,
+              "explanation": "Bugarski knez Boris primio je učenike koji su proterani iz Moravske."
+            },
+            {
+              "question": "„Za vreme moje vladavine dogodio se prvi talas pokrštavanja Srba.“ Ko sam ja?",
+              "options": [
+                "Car Iraklije",
+                "Knez Mutimir",
+                "Knez Vladimir",
+                "Knez Rastislav"
+              ],
+              "correct": 0,
+              "explanation": "Prvi talas pokrštavanja Srba bio je u VII veku, za vreme vizantijskog cara Iraklija."
+            },
+            {
+              "question": "„Za vreme moje vladavine dogodio se najjači talas pokrštavanja Srba.“ Ko sam ja?",
+              "options": [
+                "Knez Mutimir",
+                "Car Iraklije",
+                "Knez Rastislav",
+                "Knez Vladimir"
+              ],
+              "correct": 0,
+              "explanation": "Najjači talas bio je u drugoj polovini IX veka, za vreme srpskog kneza Mutimira."
+            },
+            {
+              "question": "„Za vreme moje vladavine Rusi su primili hrišćanstvo 988. godine.“ Ko sam ja?",
+              "options": [
+                "Knez Vladimir",
+                "Knez Mutimir",
+                "Knez Boris",
+                "Car Iraklije"
+              ],
+              "correct": 0,
+              "explanation": "Ruski knez Vladimir primio je hrišćanstvo iz Vizantije 988. godine."
+            },
+            {
+              "question": "„Bio sam humski knez i brat Stefana Nemanje. Po mojoj narudžbini nastalo je poznato jevanđelje.“ Ko sam ja?",
+              "options": [
+                "Knez Miroslav",
+                "Knez Mutimir",
+                "Knez Boris",
+                "Knez Vladimir"
+              ],
+              "correct": 0,
+              "explanation": "Miroslavljevo jevanđelje nastalo je u XII veku po narudžbini kneza Miroslava."
+            }
+          ],
+          "text": {
+            "next": "Sledeće",
+            "previous": "Prethodno",
+            "finish": "Prikaži rezultat",
+            "restart": "Ponovi vežbu",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške"
+          }
+        }
+      ]
+    },
+    {
+      "id": "confuse",
+      "label": "Nemoj da ih pomešaš",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "learning": true,
+          "shuffle": true,
+          "shuffleOptions": true,
+          "instructions": "Ličnosti koje se lako pomešaju. Kod pogrešnog odgovora pročitaj ko je ta osoba zapravo.",
+          "questions": [
+            {
+              "question": "Ko je pozvao Ćirila i Metodija?",
+              "options": [
+                "Rastislav",
+                "Mutimir",
+                "Vladimir"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Mutimir je srpski knez iz vremena najjačeg talasa pokrštavanja Srba.",
+                "Vladimir je ruski knez koji je primio hrišćanstvo 988."
+              ],
+              "explanation": "Tačan odgovor: Rastislav."
+            },
+            {
+              "question": "Ko je stvorio glagoljicu?",
+              "options": [
+                "Ćirilo",
+                "Metodije",
+                "Naum"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Metodije je Ćirilov brat koji je nastavio misiju posle Ćirilove smrti.",
+                "Naum je Ćirilov i Metodijev učenik."
+              ],
+              "explanation": "Tačan odgovor: Ćirilo."
+            },
+            {
+              "question": "Ko je nastavio misiju posle Ćirilove smrti?",
+              "options": [
+                "Metodije",
+                "Rastislav",
+                "Boris"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Rastislav je knez koji je pozvao misionare.",
+                "Boris je bugarski knez koji je primio proterane učenike."
+              ],
+              "explanation": "Tačan odgovor: Metodije."
+            },
+            {
+              "question": "Ko je bio vizantijski car u vreme prvog talasa pokrštavanja Srba?",
+              "options": [
+                "Iraklije",
+                "Mutimir",
+                "Vladimir"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Mutimir nije car, već srpski knez – iz vremena najjačeg talasa.",
+                "Vladimir je ruski knez."
+              ],
+              "explanation": "Tačan odgovor: Iraklije."
+            },
+            {
+              "question": "Ko je bio srpski knez u vreme najjačeg talasa pokrštavanja?",
+              "options": [
+                "Mutimir",
+                "Rastislav",
+                "Iraklije"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Rastislav je vladao Velikomoravskom kneževinom.",
+                "Iraklije je vizantijski car iz vremena prvog talasa (VII vek)."
+              ],
+              "explanation": "Tačan odgovor: Mutimir."
+            },
+            {
+              "question": "Ko je bio ruski knez 988. godine?",
+              "options": [
+                "Vladimir",
+                "Mutimir",
+                "Boris"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Mutimir je srpski knez.",
+                "Boris je bugarski knez."
+              ],
+              "explanation": "Tačan odgovor: Vladimir."
+            }
+          ],
+          "text": {
+            "next": "Sledeće",
+            "previous": "Prethodno",
+            "finish": "Prikaži rezultat",
+            "restart": "Ponovi vežbu",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške"
+          }
+        }
+      ]
+    }
+  ]
+}

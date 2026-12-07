@@ -1,0 +1,387 @@
+{
+  "exerciseId": "IST_11_03",
+  "type": "modes",
+  "subtitle": "IST_11 · Pokrštavanje Slovena",
+  "title": "Vežba 3 – Uzrok i posledica",
+  "instructions": "Priča o Moravskoj misiji: zašto se nešto dogodilo i šta je iz toga proisteklo.",
+  "modes": [
+    {
+      "id": "story",
+      "label": "Uči: priča",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "chain",
+          "story": true,
+          "instructions": "Otkrivaj priču korak po korak. Dva razloga – jezik i Rastislavova politika – vode ka istoj odluci.",
+          "nodes": [
+            {
+              "id": "s1",
+              "kind": "cause",
+              "label": "Sloveni dolaze u dodir sa hrišćanstvom.",
+              "note": "Hrišćanstvo se širi iz dva velika središta – Rima i Carigrada."
+            },
+            {
+              "branches": [
+                [
+                  {
+                    "id": "s2",
+                    "kind": "cause",
+                    "label": "Hrišćanstvo se propoveda na grčkom i latinskom jeziku.",
+                    "note": "To su jezici misionara, ne Slovena."
+                  },
+                  {
+                    "id": "s3",
+                    "kind": "consequence",
+                    "label": "Sloveni teško razumeju novu veru.",
+                    "note": "Zato sporo prihvataju hrišćanstvo i čuvaju stara verovanja."
+                  }
+                ],
+                [
+                  {
+                    "id": "s4",
+                    "kind": "cause",
+                    "label": "Rastislav želi da smanji uticaj franačke crkve.",
+                    "note": "Ovo je drugi, politički razlog – nezavisan od jezika."
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "s5",
+              "kind": "event",
+              "label": "Rastislav traži misionare od vizantijskog cara.",
+              "note": "Oba razloga vode ka istoj odluci."
+            },
+            {
+              "id": "s6",
+              "kind": "event",
+              "label": "Vizantijski car šalje Ćirila i Metodija.",
+              "note": "Braća iz Soluna znala su slovenski jezik."
+            },
+            {
+              "id": "s7",
+              "kind": "event",
+              "label": "Ćirilo stvara glagoljicu.",
+              "note": "Prvo slovensko pismo."
+            },
+            {
+              "id": "s8",
+              "kind": "event",
+              "label": "Bogoslužbene knjige prevode se na slovenski jezik."
+            },
+            {
+              "id": "s9",
+              "kind": "event",
+              "label": "Moravska misija počinje 863. godine."
+            },
+            {
+              "id": "s10",
+              "kind": "consequence",
+              "label": "Hrišćanstvo postaje pristupačnije Slovenima.",
+              "note": "Novu veru sada mogu da razumeju na svom jeziku."
+            },
+            {
+              "id": "s11",
+              "kind": "consequence",
+              "label": "Razvijaju se slovenska pismenost i kultura."
+            }
+          ],
+          "explanation": "Ovo je objašnjenje uzroka i posledica, a ne tačan vremenski redosled – neki koraci su se odvijali istovremeno.",
+          "text": {
+            "storyRestart": "Započni ponovo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fill",
+      "label": "Dopuni priču",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Dopuni rečenice karticama. Među karticama ima i onih koje ne pripadaju priči.",
+          "nodes": [
+            {
+              "branches": [
+                [
+                  {
+                    "id": "f1",
+                    "kind": "cause",
+                    "label": "Sloveni teško razumeju hrišćanstvo na grčkom i latinskom jeziku."
+                  }
+                ],
+                [
+                  {
+                    "id": "f2",
+                    "kind": "cause",
+                    "label": "franačke crkve",
+                    "prompt": "Rastislav je želeo da smanji uticaj ___.",
+                    "blank": true
+                  }
+                ]
+              ]
+            },
+            {
+              "id": "f3",
+              "kind": "event",
+              "label": "vizantijskog cara",
+              "prompt": "Zbog toga je zatražio misionare od ___.",
+              "blank": true
+            },
+            {
+              "id": "f4",
+              "kind": "event",
+              "label": "Ćirila i Metodija",
+              "prompt": "Vizantijski car poslao je ___.",
+              "blank": true
+            },
+            {
+              "id": "f5",
+              "kind": "event",
+              "label": "glagoljicu",
+              "prompt": "Da bi zapisao prevedene knjige, Ćirilo je stvorio ___.",
+              "blank": true
+            },
+            {
+              "id": "f6",
+              "kind": "consequence",
+              "label": "Hrišćanstvo postaje pristupačnije Slovenima, a razvijaju se slovenska pismenost i kultura."
+            }
+          ],
+          "distractors": [
+            "vizantijske crkve",
+            "rimskog pape",
+            "Klimenta i Nauma",
+            "ćirilicu"
+          ],
+          "explanation": "Rastislav je zbog franačke crkve tražio misionare od vizantijskog cara, car je poslao Ćirila i Metodija, a Ćirilo je stvorio glagoljicu.",
+          "text": {
+            "restart": "Započni ponovo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pairs",
+      "label": "Poveži uzrok i posledicu",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Poveži uzrok sa njegovom posledicom.",
+          "categories": [
+            {
+              "id": "p0",
+              "label": "Sporo prihvataju hrišćanstvo"
+            },
+            {
+              "id": "p1",
+              "label": "Traži misionare iz Vizantije"
+            },
+            {
+              "id": "p2",
+              "label": "Nastaje glagoljica"
+            },
+            {
+              "id": "p3",
+              "label": "Sloveni lakše razumeju novu veru"
+            },
+            {
+              "id": "p4",
+              "label": "Franačko sveštenstvo protivi se Moravskoj misiji"
+            },
+            {
+              "id": "p5",
+              "label": "Postepeno potiskuje glagoljicu"
+            },
+            {
+              "id": "p6",
+              "label": "Razvijaju se pismenost i književnost"
+            },
+            {
+              "id": "p7",
+              "label": "Nastavljaju misionarski rad na Balkanu"
+            }
+          ],
+          "items": [
+            {
+              "id": "p0",
+              "label": "Sloveni ne razumeju grčki i latinski",
+              "answer": "p0",
+              "explanation": "Teško je prihvatiti veru koja se propoveda na nepoznatom jeziku."
+            },
+            {
+              "id": "p1",
+              "label": "Rastislav želi da smanji uticaj franačke crkve",
+              "answer": "p1",
+              "explanation": "Zato se obratio vizantijskom caru, a ne Francima."
+            },
+            {
+              "id": "p2",
+              "label": "Potrebno je zapisati knjige na slovenskom jeziku",
+              "answer": "p2",
+              "explanation": "Ćirilo je stvorio glagoljicu da bi se knjige zapisale na slovenskom."
+            },
+            {
+              "id": "p3",
+              "label": "Hrišćanstvo se propoveda na slovenskom jeziku",
+              "answer": "p3",
+              "explanation": "Na svom jeziku Sloveni razumeju šta se propoveda."
+            },
+            {
+              "id": "p4",
+              "label": "Slabi uticaj franačkog sveštenstva",
+              "answer": "p4",
+              "explanation": "Misija je slabila uticaj franačkih sveštenika, pa su joj se protivili."
+            },
+            {
+              "id": "p5",
+              "label": "Ćirilica je jednostavnija za upotrebu",
+              "answer": "p5",
+              "explanation": "Jednostavnije pismo lakše se koristi, pa se vremenom više upotrebljava."
+            },
+            {
+              "id": "p6",
+              "label": "Sloveni dobijaju sopstveno pismo",
+              "answer": "p6",
+              "explanation": "Sa sopstvenim pismom nastaju knjige i obrazovanje na slovenskom jeziku."
+            },
+            {
+              "id": "p7",
+              "label": "Učenici Ćirila i Metodija proterani su iz Moravske",
+              "answer": "p7",
+              "explanation": "Kliment i Naum nastavili su rad na Balkanu, a knez Boris ih je primio u Bugarsku."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Započni ponovo",
+            "itemsHeading": "Uzroci",
+            "categoriesHeading": "Posledice",
+            "placeholder": "Izaberi posledicu",
+            "hint": "Izaberi uzrok, a zatim njegovu posledicu. Uzrok možeš i da prevučeš.",
+            "toReviewHeading": "Uzroci koje treba ponoviti"
+          }
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "label": "Zašto?",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "learning": true,
+          "shuffle": true,
+          "shuffleOptions": true,
+          "instructions": "Izaberi objašnjenje. Kod pogrešnog odgovora pročitaj zašto ne važi i pokušaj ponovo.",
+          "questions": [
+            {
+              "question": "Zašto je bilo važno da se hrišćanstvo širi na slovenskom jeziku?",
+              "options": [
+                "Zato što su Sloveni mogli da razumeju i lakše prihvate novu veru.",
+                "Zato što je to naredio franački kralj.",
+                "Zato što Sloveni nisu imali nikakvu veru."
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Franačka crkva je propovedala na latinskom i nije podržavala slovenski jezik.",
+                "Sloveni su imali stara, mnogobožačka verovanja."
+              ],
+              "explanation": "Zato što su Sloveni mogli da razumeju i lakše prihvate novu veru."
+            },
+            {
+              "question": "Zašto se Rastislav obratio Vizantiji, a ne Franačkoj?",
+              "options": [
+                "Želeo je da smanji uticaj franačke crkve i da se hrišćanstvo širi na slovenskom jeziku.",
+                "Zato što Franačka nije bila hrišćanska država.",
+                "Zato što je Vizantija osvojila Moravsku."
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Franačka je bila hrišćanska – Rastislav je upravo želeo da smanji uticaj franačke crkve.",
+                "Vizantija nije osvojila Moravsku; Rastislav je sam zatražio misionare."
+              ],
+              "explanation": "Želeo je da smanji uticaj franačke crkve i da se hrišćanstvo širi na slovenskom jeziku."
+            },
+            {
+              "question": "Zašto je Ćirilo stvorio glagoljicu?",
+              "options": [
+                "Da bi bogoslužbene knjige mogle da budu zapisane na slovenskom jeziku.",
+                "Da bi Sloveni mogli da čitaju grčke knjige.",
+                "Da bi zamenila ćirilicu."
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Glagoljica je nastala za slovenski jezik, ne za grčki.",
+                "Glagoljica je nastala pre ćirilice."
+              ],
+              "explanation": "Da bi bogoslužbene knjige mogle da budu zapisane na slovenskom jeziku."
+            },
+            {
+              "question": "Zašto se franačko sveštenstvo protivilo Moravskoj misiji?",
+              "options": [
+                "Zato što je misija slabila njegov uticaj među Slovenima.",
+                "Zato što Ćirilo i Metodije nisu bili hrišćani.",
+                "Zato što je misija počela u Franačkoj."
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Ćirilo i Metodije bili su hrišćanski misionari iz Vizantije.",
+                "Misija je počela u Velikomoravskoj kneževini."
+              ],
+              "explanation": "Zato što je misija slabila njegov uticaj među Slovenima."
+            },
+            {
+              "question": "Zašto je pokrštavanje imalo politički značaj?",
+              "options": [
+                "Zato što su hrišćanske države širenjem vere širile i svoj politički i kulturni uticaj.",
+                "Zato što su pokršteni vladari morali da napuste presto.",
+                "Zato što pokrštavanje nije imalo veze sa državama."
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Pokršteni vladari ostajali su na vlasti – često su prvi primali hrišćanstvo.",
+                "Imalo je: sa verom se širio i uticaj Rima ili Carigrada."
+              ],
+              "explanation": "Zato što su hrišćanske države širenjem vere širile i svoj politički i kulturni uticaj."
+            },
+            {
+              "question": "Zašto je nastanak slovenskih pisama bio važan?",
+              "options": [
+                "Omogućio je razvoj pismenosti, književnosti, obrazovanja i kulture na slovenskom jeziku.",
+                "Omogućio je Slovenima da nauče latinski jezik.",
+                "Pisma su služila samo za trgovačke račune."
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Slovenska pisma služila su slovenskom jeziku.",
+                "Prve knjige bile su verske, a zatim i književnost i obrazovanje."
+              ],
+              "explanation": "Omogućio je razvoj pismenosti, književnosti, obrazovanja i kulture na slovenskom jeziku."
+            }
+          ],
+          "text": {
+            "next": "Sledeće",
+            "previous": "Prethodno",
+            "finish": "Prikaži rezultat",
+            "restart": "Ponovi vežbu",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške"
+          }
+        }
+      ]
+    }
+  ]
+}

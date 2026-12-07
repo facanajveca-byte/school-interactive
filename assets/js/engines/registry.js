@@ -21,4 +21,5 @@ export const ENGINES = {
   timeline: () => import('./timeline.js'),
   recall: () => import('./recall.js'),
   builder: () => import('./builder.js'),
+  cards: () => import('./cards.js'),
 };

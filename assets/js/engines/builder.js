@@ -9,7 +9,11 @@
 //
 // {
 //   type: "builder", layout: "chain" | "groups",
-//   nodes: [{ id, kind?: "cause" | "event" | "consequence", label, blank?: true }],   // chain
+//   nodes: [{ id, kind?: "cause" | "event" | "consequence", label, blank?: true,     // chain
+//             prompt?: "Rastislav je želeo da smanji uticaj ___.",   // sentence shown above a blank
+//             note?: "…" }                                             // story: shown with the step
+//           | { branches: [[node, …], [node, …]] }],   // causes side by side that lead to the next node
+//   story?: true,          // chain without blanks, revealed step by step ("Sledeći korak"), not scored
 //   center?: { kind?, label },
 //   groups: [{ id, title, note?, side?: "left" | "right", size, accepts: ["card label", …] }],
 //   distractors?: ["card label", …], wrongNotes?: { "card label": "why it does not belong" },
@@ -44,12 +48,19 @@ const DEFAULT_TEXT = {
   someWrong: 'Mesta označena sa ✗ nisu tačna. „Ponovi greške“ vraća te kartice, a tačne ostaju.',
   solutionShown: 'Ovo je tačan odgovor.',
   explanation: 'Objašnjenje',
+  step: 'Korak {current} od {total}',
+  nextStep: 'Sledeći korak',
+  wholeStory: 'Prikaži celu priču',
+  storyRestart: 'Počni ispočetka',
+  storyDone: 'To je cela priča.',
 };
+
+const flatten = (nodes) => nodes.flatMap((n) => (n.branches ? n.branches.flat() : [n]));
 
 function validate(config) {
   assert(config.layout === 'chain' || config.layout === 'groups', 'layout must be "chain" or "groups"');
   if (config.layout === 'chain') {
-    assert(Array.isArray(config.nodes) && config.nodes.some((n) => n.blank), 'a chain needs nodes, some of them blank');
+    assert(Array.isArray(config.nodes) && (config.story || flatten(config.nodes).some((n) => n.blank)), 'a chain needs nodes, some of them blank');
   } else {
     assert(Array.isArray(config.groups) && config.groups.length > 0, 'groups must be a non-empty array');
     for (const g of config.groups) assert(g.id && g.size > 0 && g.accepts?.length >= g.size, `group "${g.id}" needs size and enough accepted cards`);
@@ -60,10 +71,11 @@ export function mount(root, config) {
   validate(config);
   const text = { ...DEFAULT_TEXT, ...config.text, kinds: { ...DEFAULT_TEXT.kinds, ...config.text?.kinds } };
   const chain = config.layout === 'chain';
+  if (config.story) { mountStory(root, config, text); return; }
 
   // Places to fill: { id, accepts: Set(labels), answer (for the solution) }.
   const slots = chain
-    ? config.nodes.filter((n) => n.blank).map((n) => ({ id: n.id, accepts: new Set([n.label]), answers: [n.label] }))
+    ? flatten(config.nodes).filter((n) => n.blank).map((n) => ({ id: n.id, accepts: new Set([n.label]), answers: [n.label] }))
     : config.groups.flatMap((g) => Array.from({ length: g.size }, (_, i) => ({ id: `${g.id}.${i}`, group: g.id, index: i, accepts: new Set(g.accepts), answers: g.accepts })));
   const slotById = new Map(slots.map((s) => [s.id, s]));
   const cards = [...new Set([...slots.flatMap((s) => s.answers), ...(config.distractors ?? [])])];
@@ -223,17 +235,11 @@ export function mount(root, config) {
   }
 
   const kindBadge = (kind) => (kind ? h('span', { class: `bd-kind is-${kind}` }, text.kinds[kind] ?? kind) : null);
-  const arrow = (symbol = '↓') => h('div', { class: 'bd-arrow', 'aria-hidden': 'true' }, symbol);
 
   function chainView() {
-    const items = [];
-    config.nodes.forEach((node, i) => {
-      if (i) items.push(h('li', { class: 'bd-link', 'aria-hidden': 'true' }, arrow()));
-      items.push(h('li', { class: `bd-node is-${node.kind ?? 'plain'}` },
-        kindBadge(node.kind),
-        node.blank ? slotButton(slotById.get(node.id)) : h('span', { class: 'bd-node-label' }, node.label)));
-    });
-    return h('ol', { class: 'bd-chain' }, items);
+    return chainList(config.nodes, (node) => [
+      node.prompt ? h('span', { class: 'bd-prompt' }, node.prompt) : null,
+      node.blank ? slotButton(slotById.get(node.id)) : h('span', { class: 'bd-node-label' }, node.label)], text);
   }
 
   function groupBox(g) {
@@ -306,4 +312,56 @@ export function mount(root, config) {
   }
 
   start();
+}
+
+// A chain drawn as a list: nodes with arrows between them; a "branches" node puts its chains side
+// by side (both lead to the next node). content(node) gives what is inside a node.
+function chainList(nodes, content, text) {
+  const kindBadge = (kind) => (kind ? h('span', { class: `bd-kind is-${kind}` }, text.kinds[kind] ?? kind) : null);
+  const items = [];
+  nodes.forEach((node, i) => {
+    if (i) items.push(h('li', { class: 'bd-link', 'aria-hidden': 'true' }, h('div', { class: 'bd-arrow' }, '↓')));
+    if (node.branches) {
+      items.push(h('li', { class: 'bd-branches' }, node.branches.map((branch) => chainList(branch, content, text))));
+      return;
+    }
+    items.push(h('li', { class: `bd-node is-${node.kind ?? 'plain'}`, 'data-node': node.id }, kindBadge(node.kind), content(node)));
+  });
+  return h('ol', { class: 'bd-chain' }, items);
+}
+
+// Story: the finished chain, revealed one step at a time (learning, not scored).
+function mountStory(root, config, text) {
+  const steps = flatten(config.nodes);
+  let shown = 1;
+  const body = h('div', { class: 'bd-body bd-story' });
+  const live = liveRegion();
+  root.replaceChildren(h('div', { class: 'card bd' }, exerciseHeader(config), body, live));
+
+  const visible = (nodes) => nodes
+    .map((n) => (n.branches ? { branches: n.branches.map(visible).filter((b) => b.length) } : n))
+    .filter((n) => (n.branches ? n.branches.length : steps.indexOf(n) < shown));
+
+  function render(focus) {
+    const done = shown >= steps.length;
+    body.replaceChildren(...[
+      h('p', { class: 'tl-progress' }, format(text.step, { current: shown, total: steps.length })),
+      chainList(visible(config.nodes), (node) => [
+        h('span', { class: 'bd-node-label' }, node.label),
+        node.note ? h('span', { class: 'bd-note' }, node.note) : null], text),
+      h('div', { class: 'actions' },
+        !done ? h('button', { type: 'button', class: 'btn btn-primary bd-next', onclick: () => { shown += 1; announce(); render('.bd-next'); } }, text.nextStep) : null,
+        !done ? h('button', { type: 'button', class: 'btn btn-secondary bd-all', onclick: () => { shown = steps.length; render('.bd-restart'); } }, text.wholeStory) : null,
+        h('button', { type: 'button', class: `btn ${done ? 'btn-primary' : 'btn-secondary'} bd-restart`, onclick: () => { shown = 1; render('.bd-next'); } }, text.storyRestart)),
+      done ? h('div', { class: 'result is-success bd-result' },
+        h('p', {}, text.storyDone),
+        config.explanation ? h('p', { class: 'bd-explanation' }, h('strong', {}, `${text.explanation}: `), config.explanation) : null) : null,
+    ].filter(Boolean));
+    if (focus) body.querySelector(focus)?.focus({ preventScroll: true });
+  }
+  function announce() {
+    const step = steps[shown - 1];
+    live.textContent = `${step.label}${step.note ? `. ${step.note}` : ''}`;
+  }
+  render();
 }

@@ -1,0 +1,473 @@
+{
+  "exerciseId": "IST_11_01",
+  "type": "modes",
+  "subtitle": "IST_11 · Pokrštavanje Slovena",
+  "title": "Vežba 1 – Istorijska vremenska lenta",
+  "instructions": "Od VII do XII veka: poveži godine i vekove sa događajima i ličnostima.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Uči",
+      "parts": [
+        {
+          "type": "timeline",
+          "task": "explore",
+          "sequenceNote": "Događaji su poređani hronološki, ali razmak ne odgovara broju godina. Oznaka „približno“ znači da je u pitanju razdoblje (vek ili deo veka), a ne tačna godina – redosled događaja koji se preklapaju nije precizno utvrđen.",
+          "instructions": "Pročitaj lentu. Pet najvažnijih godina označeno je sa ★. Otvori „Saznaj više“ za dodatne podatke.",
+          "events": [
+            {
+              "id": "iraklije",
+              "year": 650,
+              "yearLabel": "VII vek",
+              "label": "Prvi talas pokrštavanja Srba",
+              "person": "Car Iraklije",
+              "note": "U vreme vizantijskog cara Iraklija poslati su sveštenici da šire hrišćanstvo među Srbima.",
+              "approx": true,
+              "more": "To je bio tek početak: stanovništvo nije prihvatilo novu veru odjednom.",
+              "key": true
+            },
+            {
+              "id": "moravia",
+              "year": 830,
+              "yearLabel": "Prva polovina IX veka",
+              "label": "Nastanak Velikomoravske kneževine",
+              "person": "Zapadni Sloveni",
+              "note": "Država Zapadnih Slovena na području Češke, Moravske i Panonske nizije.",
+              "approx": true
+            },
+            {
+              "id": "mission",
+              "year": 863,
+              "yearLabel": "863.",
+              "label": "Početak Moravske misije",
+              "person": "Ćirilo, Metodije, Rastislav",
+              "note": "Na poziv kneza Rastislava braća Ćirilo i Metodije krenula su u Velikomoravsku kneževinu.",
+              "more": "Rastislav je želeo da smanji uticaj franačke crkve i da se hrišćanstvo širi na slovenskom jeziku.",
+              "key": true
+            },
+            {
+              "id": "cyril",
+              "year": 869,
+              "yearLabel": "869.",
+              "label": "Smrt Ćirila u Rimu",
+              "person": "Ćirilo",
+              "note": "Posle Ćirilove smrti misionarski rad nastavio je njegov brat Metodije."
+            },
+            {
+              "id": "mutimir",
+              "year": 875,
+              "yearLabel": "Druga polovina IX veka",
+              "label": "Najjači talas pokrštavanja Srba",
+              "person": "Knez Mutimir",
+              "note": "Za vreme kneza Mutimira hrišćanstvo se među Srbima prihvata u većoj meri.",
+              "approx": true,
+              "more": "Tada se u srpskoj vladarskoj porodici pojavljuju hrišćanska imena, kao što su Stefan i Petar.",
+              "key": true
+            },
+            {
+              "id": "cyrillic",
+              "year": 895,
+              "yearLabel": "Kraj IX i početak X veka",
+              "label": "Nastanak i razvoj ćirilice",
+              "person": "Učenici Ćirila i Metodija",
+              "note": "Ćirilica je dobila ime po Ćirilu, a nastala je u krugu njegovih učenika, na osnovu grčkog pisma.",
+              "approx": true,
+              "more": "U svesci se Kliment Ohridski navodi kao tvorac ćirilice. Istoričari nisu pouzdano utvrdili njenog pojedinačnog autora, ali je poznato da je nastala u krugu učenika Ćirila i Metodija."
+            },
+            {
+              "id": "moravia-end",
+              "year": 906,
+              "yearLabel": "Početak X veka",
+              "label": "Nestanak Velikomoravske kneževine",
+              "person": "Naleti Mađara",
+              "note": "Velikomoravska kneževina nestala je pod naletima Mađara.",
+              "approx": true
+            },
+            {
+              "id": "rus",
+              "year": 988,
+              "yearLabel": "988.",
+              "label": "Pokrštavanje Rusa",
+              "person": "Knez Vladimir",
+              "note": "Knez Vladimir primio je hrišćanstvo iz Vizantije.",
+              "more": "Vizantijski car u to vreme bio je Vasilije II.",
+              "key": true
+            },
+            {
+              "id": "marija",
+              "year": 1001,
+              "yearLabel": "XI vek",
+              "label": "Nastanak Marijinog jevanđelja",
+              "person": "Pismo: glagoljica",
+              "note": "Jedan od najstarijih sačuvanih spomenika srpske pismenosti, pisan glagoljicom.",
+              "approx": true
+            },
+            {
+              "id": "schism",
+              "year": 1054,
+              "yearLabel": "1054.",
+              "label": "Veliki crkveni raskol",
+              "person": "Podela crkve",
+              "note": "Hrišćanska crkva podelila se na pravoslavnu (istočnu) i katoličku (zapadnu).",
+              "key": true
+            },
+            {
+              "id": "miroslav",
+              "year": 1101,
+              "yearLabel": "XII vek",
+              "label": "Nastanak Miroslavljevog jevanđelja",
+              "person": "Pismo: ćirilica · knez Miroslav",
+              "note": "Nastalo je po narudžbini humskog kneza Miroslava; čuva se u Narodnom muzeju u Beogradu.",
+              "approx": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "label": "Postavi događaje",
+      "parts": [
+        {
+          "type": "timeline",
+          "task": "place",
+          "sequenceNote": "Događaji su poređani hronološki, ali razmak ne odgovara broju godina. Oznaka „približno“ znači da je u pitanju razdoblje (vek ili deo veka), a ne tačna godina – redosled događaja koji se preklapaju nije precizno utvrđen.",
+          "instructions": "Postavi svaki događaj na njegovu godinu ili vek.",
+          "events": [
+            {
+              "id": "iraklije",
+              "year": 650,
+              "yearLabel": "VII vek",
+              "label": "Prvi talas pokrštavanja Srba",
+              "person": "Car Iraklije",
+              "note": "U vreme vizantijskog cara Iraklija poslati su sveštenici da šire hrišćanstvo među Srbima.",
+              "approx": true,
+              "more": "To je bio tek početak: stanovništvo nije prihvatilo novu veru odjednom.",
+              "key": true
+            },
+            {
+              "id": "moravia",
+              "year": 830,
+              "yearLabel": "Prva polovina IX veka",
+              "label": "Nastanak Velikomoravske kneževine",
+              "person": "Zapadni Sloveni",
+              "note": "Država Zapadnih Slovena na području Češke, Moravske i Panonske nizije.",
+              "approx": true
+            },
+            {
+              "id": "mission",
+              "year": 863,
+              "yearLabel": "863.",
+              "label": "Početak Moravske misije",
+              "person": "Ćirilo, Metodije, Rastislav",
+              "note": "Na poziv kneza Rastislava braća Ćirilo i Metodije krenula su u Velikomoravsku kneževinu.",
+              "more": "Rastislav je želeo da smanji uticaj franačke crkve i da se hrišćanstvo širi na slovenskom jeziku.",
+              "key": true
+            },
+            {
+              "id": "cyril",
+              "year": 869,
+              "yearLabel": "869.",
+              "label": "Smrt Ćirila u Rimu",
+              "person": "Ćirilo",
+              "note": "Posle Ćirilove smrti misionarski rad nastavio je njegov brat Metodije."
+            },
+            {
+              "id": "mutimir",
+              "year": 875,
+              "yearLabel": "Druga polovina IX veka",
+              "label": "Najjači talas pokrštavanja Srba",
+              "person": "Knez Mutimir",
+              "note": "Za vreme kneza Mutimira hrišćanstvo se među Srbima prihvata u većoj meri.",
+              "approx": true,
+              "more": "Tada se u srpskoj vladarskoj porodici pojavljuju hrišćanska imena, kao što su Stefan i Petar.",
+              "key": true
+            },
+            {
+              "id": "cyrillic",
+              "year": 895,
+              "yearLabel": "Kraj IX i početak X veka",
+              "label": "Nastanak i razvoj ćirilice",
+              "person": "Učenici Ćirila i Metodija",
+              "note": "Ćirilica je dobila ime po Ćirilu, a nastala je u krugu njegovih učenika, na osnovu grčkog pisma.",
+              "approx": true,
+              "more": "U svesci se Kliment Ohridski navodi kao tvorac ćirilice. Istoričari nisu pouzdano utvrdili njenog pojedinačnog autora, ali je poznato da je nastala u krugu učenika Ćirila i Metodija."
+            },
+            {
+              "id": "moravia-end",
+              "year": 906,
+              "yearLabel": "Početak X veka",
+              "label": "Nestanak Velikomoravske kneževine",
+              "person": "Naleti Mađara",
+              "note": "Velikomoravska kneževina nestala je pod naletima Mađara.",
+              "approx": true
+            },
+            {
+              "id": "rus",
+              "year": 988,
+              "yearLabel": "988.",
+              "label": "Pokrštavanje Rusa",
+              "person": "Knez Vladimir",
+              "note": "Knez Vladimir primio je hrišćanstvo iz Vizantije.",
+              "more": "Vizantijski car u to vreme bio je Vasilije II.",
+              "key": true
+            },
+            {
+              "id": "marija",
+              "year": 1001,
+              "yearLabel": "XI vek",
+              "label": "Nastanak Marijinog jevanđelja",
+              "person": "Pismo: glagoljica",
+              "note": "Jedan od najstarijih sačuvanih spomenika srpske pismenosti, pisan glagoljicom.",
+              "approx": true
+            },
+            {
+              "id": "schism",
+              "year": 1054,
+              "yearLabel": "1054.",
+              "label": "Veliki crkveni raskol",
+              "person": "Podela crkve",
+              "note": "Hrišćanska crkva podelila se na pravoslavnu (istočnu) i katoličku (zapadnu).",
+              "key": true
+            },
+            {
+              "id": "miroslav",
+              "year": 1101,
+              "yearLabel": "XII vek",
+              "label": "Nastanak Miroslavljevog jevanđelja",
+              "person": "Pismo: ćirilica · knez Miroslav",
+              "note": "Nastalo je po narudžbini humskog kneza Miroslava; čuva se u Narodnom muzeju u Beogradu.",
+              "approx": true
+            }
+          ],
+          "levels": [
+            {
+              "id": "key",
+              "label": "Najvažnije godine",
+              "events": [
+                "iraklije",
+                "mission",
+                "mutimir",
+                "rus",
+                "schism"
+              ]
+            },
+            {
+              "id": "all",
+              "label": "Cela lenta",
+              "events": [
+                "iraklije",
+                "moravia",
+                "mission",
+                "cyril",
+                "mutimir",
+                "cyrillic",
+                "moravia-end",
+                "rus",
+                "marija",
+                "schism",
+                "miroslav"
+              ]
+            }
+          ],
+          "text": {
+            "restart": "Započni ponovo",
+            "showSolution": "Prikaži odgovor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guess",
+      "label": "Pogodi godinu",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Izaberi godinu ili vek. Posle odgovora pročitaj objašnjenje.",
+          "questions": [
+            {
+              "question": "Kada je počela Moravska misija?",
+              "options": [
+                "863. godine",
+                "869. godine",
+                "988. godine",
+                "1054. godine"
+              ],
+              "correct": 0,
+              "explanation": "Ćirilo i Metodije krenuli su 863. godine u Velikomoravsku kneževinu na poziv kneza Rastislava."
+            },
+            {
+              "question": "Kada je Ćirilo umro u Rimu?",
+              "options": [
+                "869. godine",
+                "863. godine",
+                "988. godine",
+                "1054. godine"
+              ],
+              "correct": 0,
+              "explanation": "Ćirilo je umro 869. godine; misiju je zatim nastavio Metodije."
+            },
+            {
+              "question": "Kada su Rusi primili hrišćanstvo?",
+              "options": [
+                "988. godine",
+                "863. godine",
+                "869. godine",
+                "1054. godine"
+              ],
+              "correct": 0,
+              "explanation": "Knez Vladimir primio je hrišćanstvo 988. godine."
+            },
+            {
+              "question": "Kada je došlo do velikog crkvenog raskola?",
+              "options": [
+                "1054. godine",
+                "988. godine",
+                "863. godine",
+                "869. godine"
+              ],
+              "correct": 0,
+              "explanation": "Godine 1054. crkva se podelila na pravoslavnu i katoličku."
+            },
+            {
+              "question": "Kada je bio prvi talas pokrštavanja Srba?",
+              "options": [
+                "U VII veku",
+                "U IX veku",
+                "U XI veku",
+                "U XII veku"
+              ],
+              "correct": 0,
+              "explanation": "Prvi talas bio je u VII veku, za vreme vizantijskog cara Iraklija."
+            },
+            {
+              "question": "Kada je bio najjači talas pokrštavanja Srba?",
+              "options": [
+                "U drugoj polovini IX veka",
+                "U VII veku",
+                "Početkom X veka",
+                "U XII veku"
+              ],
+              "correct": 0,
+              "explanation": "Najjači talas bio je u drugoj polovini IX veka, za vreme kneza Mutimira."
+            },
+            {
+              "question": "Kada je nastala Velikomoravska kneževina?",
+              "options": [
+                "U prvoj polovini IX veka",
+                "U VII veku",
+                "Početkom X veka",
+                "U XI veku"
+              ],
+              "correct": 0,
+              "explanation": "Nastala je u prvoj polovini IX veka, a nestala početkom X veka pod naletima Mađara."
+            },
+            {
+              "question": "U kom veku je nastalo Marijino jevanđelje?",
+              "options": [
+                "U XI veku",
+                "U XII veku",
+                "U IX veku",
+                "U VII veku"
+              ],
+              "correct": 0,
+              "explanation": "Marijino jevanđelje nastalo je u XI veku i pisano je glagoljicom."
+            },
+            {
+              "question": "U kom veku je nastalo Miroslavljevo jevanđelje?",
+              "options": [
+                "U XII veku",
+                "U XI veku",
+                "U IX veku",
+                "U VII veku"
+              ],
+              "correct": 0,
+              "explanation": "Miroslavljevo jevanđelje nastalo je u XII veku i pisano je ćirilicom."
+            }
+          ],
+          "text": {
+            "next": "Sledeće",
+            "previous": "Prethodno",
+            "finish": "Prikaži rezultat",
+            "restart": "Ponovi vežbu",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške"
+          }
+        }
+      ]
+    },
+    {
+      "id": "earlier",
+      "label": "Šta je bilo ranije?",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Od dva događaja izaberi onaj koji se dogodio ranije.",
+          "questions": [
+            {
+              "question": "Šta se dogodilo ranije: Prvi talas pokrštavanja Srba ili Moravska misija?",
+              "options": [
+                "Prvi talas pokrštavanja Srba",
+                "Moravska misija"
+              ],
+              "correct": 0,
+              "explanation": "Prvi talas pokrštavanja Srba: VII vek – Moravska misija: 863.."
+            },
+            {
+              "question": "Šta se dogodilo ranije: Moravska misija ili Smrt Ćirila?",
+              "options": [
+                "Moravska misija",
+                "Smrt Ćirila"
+              ],
+              "correct": 0,
+              "explanation": "Moravska misija: 863. – Smrt Ćirila: 869.."
+            },
+            {
+              "question": "Šta se dogodilo ranije: Pokrštavanje Rusa ili Veliki crkveni raskol?",
+              "options": [
+                "Pokrštavanje Rusa",
+                "Veliki crkveni raskol"
+              ],
+              "correct": 0,
+              "explanation": "Pokrštavanje Rusa: 988. – Veliki crkveni raskol: 1054.."
+            },
+            {
+              "question": "Šta se dogodilo ranije: Nastanak Marijinog jevanđelja ili Nastanak Miroslavljevog jevanđelja?",
+              "options": [
+                "Nastanak Marijinog jevanđelja",
+                "Nastanak Miroslavljevog jevanđelja"
+              ],
+              "correct": 0,
+              "explanation": "Nastanak Marijinog jevanđelja: XI vek – Nastanak Miroslavljevog jevanđelja: XII vek."
+            },
+            {
+              "question": "Šta se dogodilo ranije: Prvi talas pokrštavanja Srba ili Najjači talas pokrštavanja Srba?",
+              "options": [
+                "Prvi talas pokrštavanja Srba",
+                "Najjači talas pokrštavanja Srba"
+              ],
+              "correct": 0,
+              "explanation": "Prvi talas pokrštavanja Srba: VII vek – Najjači talas pokrštavanja Srba: druga polovina IX veka."
+            }
+          ],
+          "text": {
+            "next": "Sledeće",
+            "previous": "Prethodno",
+            "finish": "Prikaži rezultat",
+            "restart": "Ponovi vežbu",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške"
+          }
+        }
+      ]
+    }
+  ]
+}

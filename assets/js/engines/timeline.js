@@ -11,7 +11,11 @@
 //   type: "timeline", task: "explore" | "place", sequenceNote?: "…",
 //   accents?: [{ id, label }],          // e.g. states – coloured by position (max 6), always named
 //   spans?: [{ from, to, label }],      // a bar beside the years from..to (e.g. a war)
-//   events: [{ id, year, yearLabel?, label, accent?, extra?: true, note? }],
+//   events: [{ id, year, yearLabel?, label, accent?, extra?: true, note?,
+//              approx?: true,           // a period, not an exact year ("VII vek"): marked "približno"
+//              key?: true,              // one of the most important dates: marked "Zapamti"
+//              person?: "…",            // historical figure, shown under the label
+//              more?: "…" }],           // explore: opened with "Saznaj više"
 //   levels?: [{ id, label, events: [ids] }]   // place: a choice of sets, the first is default
 // }
 
@@ -42,6 +46,10 @@ const DEFAULT_TEXT = {
   someWrong: 'Godine označene sa ✗ nemaju pravi događaj. „Ponovi greške“ vraća te događaje, a tačni ostaju.',
   solutionShown: 'Ovo je tačan raspored.',
   toReview: 'Ponovi ove događaje:',
+  approx: 'približno',
+  key: 'Zapamti',
+  more: 'Saznaj više',
+  percent: 'Uspešnost: {percent}%',
 };
 
 const ROMAN = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
@@ -80,7 +88,7 @@ export function mount(root, config) {
 
   const body = h('div', { class: 'tl-body' });
   const live = liveRegion();
-  root.replaceChildren(h('div', { class: 'card tl' },
+  root.replaceChildren(h('div', { class: `card tl${config.events.some((e) => e.approx) ? ' has-periods' : ''}` },
     exerciseHeader(config),
     place && config.levels?.length > 1 ? h('div', { class: 'segmented tl-levels', role: 'group', 'aria-label': text.levels },
       config.levels.map((l) => h('button', { type: 'button', class: 'seg', 'data-level': l.id, onclick: () => { level = l; start(); } }, l.label))) : null,
@@ -123,10 +131,10 @@ export function mount(root, config) {
       const inSpan = spans.some((s) => e.year >= s.from && e.year <= s.to);
       const accent = accents.get(e.accent);
       rows.push(h('li', {
-        class: `tl-row${inSpan ? ' in-span' : ''}${accent ? ` tl-accent-${accent.index}` : ''}${e.extra ? ' is-extra' : ''}`,
+        class: `tl-row${inSpan ? ' in-span' : ''}${accent ? ` tl-accent-${accent.index}` : ''}${e.extra ? ' is-extra' : ''}${e.key ? ' is-key' : ''}`,
         'data-event': e.id,
       },
-      h('span', { class: 'tl-year' }, yearLabel(e)),
+      h('span', { class: `tl-year${e.approx ? ' is-approx' : ''}` }, yearLabel(e)),
       content(e)));
     });
     return h('ol', { class: 'tl-line' }, rows);
@@ -144,8 +152,13 @@ export function mount(root, config) {
   function exploreView() {
     return [legend(), note(), line((e) => h('div', { class: 'tl-event' },
       h('span', { class: 'tl-label' }, e.label),
-      h('span', { class: 'tl-tags' }, accentTag(e), e.extra ? h('span', { class: 'tl-tag is-extra' }, text.extra) : null),
-      e.note ? h('span', { class: 'tl-event-note' }, e.note) : null))];
+      e.person ? h('span', { class: 'tl-person' }, e.person) : null,
+      h('span', { class: 'tl-tags' }, accentTag(e),
+        e.key ? h('span', { class: 'tl-tag is-key' }, `★ ${text.key}`) : null,
+        e.approx ? h('span', { class: 'tl-tag is-approx' }, text.approx) : null,
+        e.extra ? h('span', { class: 'tl-tag is-extra' }, text.extra) : null),
+      e.note ? h('span', { class: 'tl-event-note' }, e.note) : null,
+      e.more ? h('details', { class: 'tl-more' }, h('summary', {}, text.more), h('p', {}, e.more)) : null))];
   }
 
   // ---------------------------------------------------------------- place
@@ -298,6 +311,7 @@ export function mount(root, config) {
       ? h('div', { class: `result tl-result${s === total ? ' is-success' : ''}`, tabindex: '-1' },
         h('p', { class: 'score' }, solution ? text.solutionShown : format(text.firstAttempt, { score: firstScore, total })),
         solution ? null : h('ul', { class: 'mt-stats' },
+          h('li', {}, format(text.percent, { percent: Math.round((firstScore / total) * 100) })),
           h('li', {}, format(text.mastered, { count: s, total })),
           h('li', {}, format(text.mistakes, { count: total - s }))),
         solution ? null : h('p', {}, s === total ? text.allCorrect : text.someWrong),

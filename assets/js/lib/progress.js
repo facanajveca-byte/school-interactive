@@ -96,7 +96,7 @@ export function exerciseStore(id) {
 const SCORED = new Set(['image-labeling', 'ordering', 'matching', 'venn-diagram', 'multiple-choice',
   'question-set', 'picture-quiz', 'multi-select', 'assessment', 'revision', 'recall', 'builder']);
 
-const isScored = (part) => SCORED.has(part.type) || Boolean(part.knowledgeCheck)
+const isScored = (part) => (SCORED.has(part.type) && !(part.type === 'builder' && part.story)) || Boolean(part.knowledgeCheck)
   || (part.type === 'interactive-diagram' && Boolean(part.assessment))
   || (part.type === 'timeline' && part.task === 'place');
 

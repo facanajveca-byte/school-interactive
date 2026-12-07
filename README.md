@@ -37,6 +37,7 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   timeline.js                   events by century: explore, or place events on their years
   recall.js                     answer without options (aloud or typed, checked leniently)
   builder.js                    fill a diagram from cards: cause-effect chains, branching, institutions
+  cards.js                      cards that open on a tap: figures, artifacts, evidence
   registry.js                   map of "type" → engine module
 assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
@@ -54,7 +55,7 @@ content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy
                                 blood-circulation, animal-circulation, pulse-experiment
 content/grade-06/history/IST_10/ rulers-states, who-am-i, timeline, cause-effect,
                                 france-england, revision
-content/grade-06/history/IST_11/ final-challenge
+content/grade-06/history/IST_11/ timeline, historical-figures, cause-and-effect, final-challenge
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -463,6 +464,11 @@ phone). Evenly spaced, not to scale – say so in `sequenceNote`.
 odgovor", "Ponovi greške" (wrong cards go back), "Prikaži odgovor", "Počni ispočetka". Only the
 first check counts. Accents (max 6) are coloured by position and always named in a legend.
 
+An event may be a period: `"yearLabel": "Druga polovina IX veka", "approx": true` (sorted by
+`year`, marked "približno", wider year column). `"key": true` marks a date to remember (★),
+`"person"` names the figure, `"more"` opens with "Saznaj više" (explore). The place result also
+shows the first-attempt percentage.
+
 ### `recall`
 
 "Bez ponuđenih odgovora": a question without options, answered aloud or typed. Typed answers are
@@ -510,6 +516,22 @@ of it (on a phone everything is one column, centre first):
 ```
 
 Without `center` the boxes stand side by side – e.g. the two houses of a parliament.
+
+In a chain, `{ "branches": [[node, …], [node, …]] }` puts two causes side by side (both lead to the
+next node), and `"prompt": "Rastislav je želeo da smanji uticaj ___."` shows a sentence above a
+blank. `"story": true` (no blanks) reveals the chain step by step – "Sledeći korak", "Prikaži
+celu priču", each node's `note` – and is not scored.
+
+### `cards`
+
+Cards that open on a tap (figures, artifacts, evidence): `title`, `subtitle`, `icon`, `facts`,
+`memo` ("Zapamti:"), and an optional `reveal: { label, text, tag }` behind a button (e.g. what a
+historian concludes). "Otvori sve kartice"; counts the cards seen. Learning only.
+
+```json
+{ "type": "cards", "cards": [{ "id": "rastislav", "title": "Knez Rastislav", "subtitle": "Vladar Velikomoravske kneževine",
+  "icon": "images/icon-prince.svg", "facts": ["…"], "memo": "…" }] }
+```
 
 ### `question-set`
 
