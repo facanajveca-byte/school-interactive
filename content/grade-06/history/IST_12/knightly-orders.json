@@ -1,0 +1,375 @@
+{
+  "exerciseId": "IST_12_05",
+  "type": "modes",
+  "subtitle": "IST_12 · Krstaški ratovi",
+  "title": "Vežba 5 – Monaško-viteški redovi",
+  "instructions": "Prepoznaj tri važna monaško-viteška reda po znaku i nauči njihov zajednički zadatak.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "wide": true,
+          "scenes": [
+            {
+              "id": "orders",
+              "image": "images/orders.svg",
+              "alt": "Tri štita: templari – crveni krst na beloj podlozi; jovanovci – beli krst na crvenoj podlozi; tevtonci – crni krst na beloj podlozi.",
+              "intro": "Izaberi štit da pročitaš o tom redu.",
+              "hotspots": [
+                {
+                  "id": "templars",
+                  "target": "templars",
+                  "title": "Templari",
+                  "text": [
+                    "Znak: crveni krst na beloj podlozi.",
+                    "Nastali su nakon Prvog krstaškog rata.",
+                    "Njihov važan zadatak bio je zaštita hodočasnika.",
+                    "Učestvovali su u odbrani krstaških poseda."
+                  ]
+                },
+                {
+                  "id": "hospitallers",
+                  "target": "hospitallers",
+                  "title": "Jovanovci",
+                  "text": [
+                    "Znak: beli krst na crvenoj (ili tamnoj) podlozi.",
+                    "Poznati su i kao hospitalci.",
+                    "Brinuli su o bolesnicima i hodočasnicima.",
+                    "Učestvovali su u odbrani krstaških država."
+                  ]
+                },
+                {
+                  "id": "teutonic",
+                  "target": "teutonic",
+                  "title": "Tevtonci",
+                  "text": [
+                    "Znak: crni krst na beloj podlozi.",
+                    "Monaško-viteški red nemačkog porekla.",
+                    "Učestvovali su u vojnim i verskim aktivnostima."
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Zajedničko za sva tri reda",
+              "text": "Monaško-viteški redovi nastali su radi zaštite hodočasnika, trgovaca i krstaških poseda. Njihovi pripadnici povezivali su verski život sa vojničkom službom.",
+              "tone": "info"
+            },
+            {
+              "title": "Napomena o štitovima",
+              "text": "Štitovi su pojednostavljeni simboli po kojima se redovi lako prepoznaju. Tačan izgled štitova i krstova menjao se tokom vremena, pa se na starim slikama mogu videti i drugačiji oblici."
+            }
+          ],
+          "text": {
+            "parts": "Redovi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recognize",
+      "label": "Prepoznaj red",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "retryWrong": true,
+          "instructions": "Prepoznaj red po štitu, po opisu znaka ili po činjenici koja važi samo za taj red.",
+          "questions": [
+            {
+              "question": "Štit 1: koji red ima ovaj znak?",
+              "options": [
+                "Templari",
+                "Jovanovci",
+                "Tevtonci"
+              ],
+              "correct": 0,
+              "explanation": "Crveni krst na beloj podlozi – templari.",
+              "image": {
+                "src": "images/shield-templars.svg",
+                "alt": "Štit monaško-viteškog reda"
+              }
+            },
+            {
+              "question": "Štit 2: koji red ima ovaj znak?",
+              "options": [
+                "Templari",
+                "Jovanovci",
+                "Tevtonci"
+              ],
+              "correct": 1,
+              "explanation": "Beli krst na crvenoj podlozi – jovanovci.",
+              "image": {
+                "src": "images/shield-hospitallers.svg",
+                "alt": "Štit monaško-viteškog reda"
+              }
+            },
+            {
+              "question": "Štit 3: koji red ima ovaj znak?",
+              "options": [
+                "Templari",
+                "Jovanovci",
+                "Tevtonci"
+              ],
+              "correct": 2,
+              "explanation": "Crni krst na beloj podlozi – tevtonci.",
+              "image": {
+                "src": "images/shield-teutonic.svg",
+                "alt": "Štit monaško-viteškog reda"
+              }
+            },
+            {
+              "question": "Koji red prepoznaješ po crvenom krstu na beloj podlozi?",
+              "options": [
+                "Templari",
+                "Jovanovci",
+                "Tevtonci"
+              ],
+              "correct": 0,
+              "explanation": "Templari: crveni krst na beloj podlozi."
+            },
+            {
+              "question": "Koji red prepoznaješ po belom krstu na crvenoj ili tamnoj podlozi?",
+              "options": [
+                "Templari",
+                "Jovanovci",
+                "Tevtonci"
+              ],
+              "correct": 1,
+              "explanation": "Jovanovci: beli krst na crvenoj ili tamnoj podlozi."
+            },
+            {
+              "question": "Koji red prepoznaješ po crnom krstu na beloj podlozi?",
+              "options": [
+                "Templari",
+                "Jovanovci",
+                "Tevtonci"
+              ],
+              "correct": 2,
+              "explanation": "Tevtonci: crni krst na beloj podlozi."
+            },
+            {
+              "question": "Koji red se naziva i hospitalci?",
+              "options": [
+                "Templari",
+                "Jovanovci",
+                "Tevtonci"
+              ],
+              "correct": 1,
+              "explanation": "Jovanovci su poznati i kao hospitalci – brinuli su o bolesnicima i hodočasnicima."
+            },
+            {
+              "question": "Koji red je nemačkog porekla?",
+              "options": [
+                "Templari",
+                "Jovanovci",
+                "Tevtonci"
+              ],
+              "correct": 2,
+              "explanation": "Tevtonci su monaško-viteški red nemačkog porekla."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno",
+            "finish": "Završi vežbu",
+            "restart": "Počni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi pogrešne odgovore",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "label": "Red i znak",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Poveži red sa njegovim znakom.",
+          "categories": [
+            {
+              "id": "templars",
+              "label": "Crveni krst na beloj podlozi",
+              "image": "images/shield-templars.svg"
+            },
+            {
+              "id": "hospitallers",
+              "label": "Beli krst na crvenoj (ili tamnoj) podlozi",
+              "image": "images/shield-hospitallers.svg"
+            },
+            {
+              "id": "teutonic",
+              "label": "Crni krst na beloj podlozi",
+              "image": "images/shield-teutonic.svg"
+            }
+          ],
+          "items": [
+            {
+              "id": "templars",
+              "label": "Templari",
+              "answer": "templars",
+              "explanation": "Templari: crveni krst na beloj podlozi."
+            },
+            {
+              "id": "hospitallers",
+              "label": "Jovanovci",
+              "answer": "hospitallers",
+              "explanation": "Jovanovci: beli krst na crvenoj (ili tamnoj) podlozi."
+            },
+            {
+              "id": "teutonic",
+              "label": "Tevtonci",
+              "answer": "teutonic",
+              "explanation": "Tevtonci: crni krst na beloj podlozi."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}",
+            "itemsHeading": "Redovi",
+            "categoriesHeading": "Znaci",
+            "placeholder": "Izaberi znak",
+            "hint": "Izaberi red, a zatim njegov znak. Red možeš i da prevučeš.",
+            "toReviewHeading": "Za ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "label": "Koji je njihov zadatak?",
+      "intro": "Monaško-viteški redovi nastali su radi zaštite hodočasnika, trgovaca i krstaških poseda. Njihovi pripadnici povezivali su verski život sa vojničkom službom.",
+      "parts": [
+        {
+          "type": "multi-select",
+          "question": "Koji su zajednički zadaci sva tri reda? Označi sve tačne odgovore.",
+          "shuffle": true,
+          "statements": [
+            {
+              "text": "Zaštita hodočasnika",
+              "correct": true,
+              "explanation": "Hodočasnike su štitila sva tri reda."
+            },
+            {
+              "text": "Zaštita trgovaca",
+              "correct": true,
+              "explanation": "Redovi su štitili i trgovce na putevima ka Istoku."
+            },
+            {
+              "text": "Odbrana krstaških država",
+              "correct": true,
+              "explanation": "Redovi su učestvovali u odbrani krstaških država i poseda."
+            },
+            {
+              "text": "Organizovanje sabora u Klermonu",
+              "correct": false,
+              "explanation": "Sabor u Klermonu 1095. sazvao je papa Urban II – to nije zadatak viteških redova."
+            },
+            {
+              "text": "Upravljanje Vizantijskim carstvom",
+              "correct": false,
+              "explanation": "Vizantijom su upravljali vizantijski carevi, a ne viteški redovi."
+            },
+            {
+              "text": "Osnivanje islamskih država",
+              "correct": false,
+              "explanation": "Viteški redovi bili su hrišćanski redovi; branili su krstaške države."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Pokušaj ponovo",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo"
+          }
+        },
+        {
+          "type": "multi-select",
+          "question": "Šta je tačno za pripadnike monaško-viteških redova? Označi sve tačne odgovore.",
+          "shuffle": true,
+          "statements": [
+            {
+              "text": "Povezivali su verski život sa vojničkom službom",
+              "correct": true,
+              "explanation": "Bili su istovremeno monasi i vitezovi."
+            },
+            {
+              "text": "Nastali su radi zaštite hodočasnika, trgovaca i krstaških poseda",
+              "correct": true,
+              "explanation": "To je razlog nastanka sva tri reda."
+            },
+            {
+              "text": "Bili su samo trgovci",
+              "correct": false,
+              "explanation": "Nisu bili trgovci – štitili su trgovce."
+            },
+            {
+              "text": "Upravljali su Vizantijskim carstvom",
+              "correct": false,
+              "explanation": "Vizantijom su upravljali vizantijski carevi."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Pokušaj ponovo",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo"
+          }
+        },
+        {
+          "type": "multi-select",
+          "question": "Po čemu su se redovi razlikovali? Označi sve tačne odgovore.",
+          "shuffle": true,
+          "statements": [
+            {
+              "text": "Jovanovci su brinuli o bolesnicima i hodočasnicima",
+              "correct": true,
+              "explanation": "Zato se zovu i hospitalci."
+            },
+            {
+              "text": "Tevtonci su bili nemačkog porekla",
+              "correct": true,
+              "explanation": "Tevtonci su red nemačkog porekla."
+            },
+            {
+              "text": "Templari su nosili crveni krst na beloj podlozi",
+              "correct": true,
+              "explanation": "To je znak po kome prepoznaješ templare."
+            },
+            {
+              "text": "Tevtonci su nosili beli krst na crvenoj podlozi",
+              "correct": false,
+              "explanation": "Tevtonci: crni krst na beloj podlozi. Beli krst na crvenoj podlozi je znak jovanovaca."
+            },
+            {
+              "text": "Templari su se nazivali i hospitalci",
+              "correct": false,
+              "explanation": "Hospitalci su jovanovci, a ne templari."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Pokušaj ponovo",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo"
+          }
+        }
+      ]
+    }
+  ]
+}

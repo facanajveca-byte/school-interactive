@@ -57,7 +57,8 @@ content/grade-06/history/IST_10/ rulers-states, who-am-i, timeline, cause-effect
                                 france-england, revision
 content/grade-06/history/IST_11/ timeline, historical-figures, cause-and-effect, slavic-scripts,
                                 christianization-of-serbs, final-challenge
-content/grade-06/history/IST_12/ timeline, historical-figures, compare-crusades
+content/grade-06/history/IST_12/ timeline, crusades-map, historical-figures, compare-crusades,
+                                knightly-orders
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -247,6 +248,12 @@ must select parts by class, never by `#id`. Every hotspot also gets a
 button, so nothing depends on clicking the picture. A scene's `data` becomes data-* attributes on the
 drawing (a shared drawing can show one stage). When an element belongs to several hotspots
 (a skin layer and its cells), clicking it picks the most specific one (the hotspot with fewest targets). `"wide": true` puts a wide drawing above the buttons.
+
+A map with routes: `"layers": [{ "id", "label", "target", "color", "dash": true, "on": true, "text" }]`
+in a scene gives toggle buttons above the drawing; a layer's parts are hidden while it is off and
+switching it on shows its `text`. A hotspot with `"layer"` exists only while that layer is on, and
+`"byLayer": { "<layer id>": "…" }` adds a paragraph for every layer that is on. `"views": [{ "id",
+"label", "viewBox" }]` adds buttons that zoom to a part of the drawing (readable on a phone).
 
 ### `pathway`
 
@@ -611,6 +618,9 @@ python3 -m http.server 8000
 Then open http://localhost:8000/ (opening the files directly does not work because of `fetch`).
 
 ## Credits
+
+Coastlines and rivers in `content/grade-06/history/IST_12/images/crusades-map.svg` come from
+Natural Earth (public domain); the routes are representative and the borders approximate.
 
 Letter shapes in `content/grade-06/history/IST_11/images/scripts.svg` and `sample-*.svg`
 are glyph outlines taken from fonts, not photographs of manuscripts:

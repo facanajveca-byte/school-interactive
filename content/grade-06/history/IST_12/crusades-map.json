@@ -1,0 +1,416 @@
+{
+  "exerciseId": "IST_12_02",
+  "type": "modes",
+  "subtitle": "IST_12 · Krstaški ratovi",
+  "title": "Vežba 2 – Interaktivna karta krstaških ratova",
+  "instructions": "Gde su se vodili krstaški ratovi, odakle su krstaši dolazili i zašto su Jerusalim i Carigrad bili važni?",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "wide": true,
+          "scenes": [
+            {
+              "id": "map",
+              "image": "images/crusades-map.svg",
+              "alt": "Karta zapadne Evrope, Balkana, Sredozemnog mora, Male Azije, Palestine i Egipta sa gradovima Klermon, Venecija, Đenova, Niš, Carigrad, Antiohija, Edesa, Tripoli i Jerusalim.",
+              "intro": "Uključi i isključi slojeve iznad karte; dugmad „Evropa i Balkan“ i „Istok i Sveta zemlja“ uvećavaju deo karte. Izaberi grad (ili dugme ispod karte) da pročitaš šta se tamo dogodilo – tekst zavisi od uključenih slojeva. Pravci su približni: vojske nisu išle istim putem.",
+              "layers": [
+                {
+                  "id": "first",
+                  "label": "Prvi krstaški rat",
+                  "target": "layer-first",
+                  "color": "#2f5bb7",
+                  "on": true,
+                  "text": [
+                    "Prvi krstaški rat (1096–1099.): vojske su iz zapadne Evrope krenule različitim putevima – kopnom preko Balkanskog poluostrva ili preko Italije i mora – i okupile se kod Carigrada. Zatim su prošle kroz Malu Aziju i Antiohiju do glavnog cilja.",
+                    "1099. – Krstaši osvajaju Jerusalim."
+                  ]
+                },
+                {
+                  "id": "third",
+                  "label": "Treći krstaški rat",
+                  "target": "layer-third",
+                  "color": "#b3262e",
+                  "dash": true,
+                  "text": [
+                    "Treći krstaški rat (1189–1192.): pohod vladara Engleske, Francuske i Svetog rimskog carstva. Fridrih I Barbarosa išao je kopnom preko Balkana – u Nišu se susreo sa Stefanom Nemanjom – ali nije stigao do Palestine (✗ na karti). Ričard Lavlje Srce i Filip II Avgust putovali su morem.",
+                    "Jerusalim, koji je Saladin osvojio 1187, krstaši nisu ponovo osvojili – rat se završio primirjem."
+                  ]
+                },
+                {
+                  "id": "fourth",
+                  "label": "Četvrti krstaški rat",
+                  "target": "layer-fourth",
+                  "color": "#a77b06",
+                  "dash": true,
+                  "text": [
+                    "Četvrti krstaški rat (1202–1204.): krstaši su krenuli iz Venecije, koja je obezbedila brodove. Prvobitni cilj bila je Sveta zemlja (tanka isprekidana linija i ✗), ali je pohod preusmeren ka Carigradu.",
+                    "1204. – Osvajanje Carigrada i stvaranje Latinskog carstva. Do Jerusalima ovi krstaši nisu stigli."
+                  ]
+                },
+                {
+                  "id": "states",
+                  "label": "Krstaške države",
+                  "target": "layer-states",
+                  "color": "#2f7d4f",
+                  "text": [
+                    "Krstaške države nastale su kao posledica Prvog krstaškog rata i kasnijeg krstaškog širenja, na istočnoj obali Sredozemnog mora. Granice su približne.",
+                    "Najznačajnija je bila Jerusalimska kraljevina, sa središtem u Jerusalimu. Izaberi državu (1–4) da saznaš više."
+                  ]
+                }
+              ],
+              "hotspots": [
+                {
+                  "id": "klermon",
+                  "target": "city-klermon",
+                  "title": "Klermon",
+                  "text": "Grad u Francuskoj. Na saboru u Klermonu 1095. papa Urban II pozvao je u krstaški rat."
+                },
+                {
+                  "id": "venecija",
+                  "target": "city-venecija",
+                  "title": "Venecija",
+                  "text": "Trgovački grad na Jadranskom moru.",
+                  "byLayer": {
+                    "fourth": "Venecija je obezbedila brodove za Četvrti krstaški rat i uticala da pohod bude preusmeren ka Carigradu – Vizantija joj je bila prepreka u trgovini na istočnom Sredozemlju."
+                  }
+                },
+                {
+                  "id": "djenova",
+                  "target": "city-djenova",
+                  "title": "Đenova",
+                  "text": "Trgovački grad na obali Sredozemnog mora. Krstaški ratovi ojačali su trgovinu Đenove i Venecije sa Istokom."
+                },
+                {
+                  "id": "nis",
+                  "target": "city-nis",
+                  "title": "Niš",
+                  "text": "Grad na Balkanskom poluostrvu, na putu kojim su prolazile krstaške vojske koje su išle kopnom.",
+                  "byLayer": {
+                    "first": "Kroz ovaj kraj prolazio je jedan od kopnenih pravaca ka Carigradu.",
+                    "third": "Na putu ka Svetoj zemlji Fridrih I Barbarosa susreo se sa Stefanom Nemanjom u Nišu."
+                  }
+                },
+                {
+                  "id": "carigrad",
+                  "target": "city-carigrad",
+                  "title": "Carigrad",
+                  "text": "Prestonica Vizantije, hrišćanskog carstva na istoku.",
+                  "byLayer": {
+                    "first": "Krstaške vojske okupile su se kod Carigrada i odatle prešle u Malu Aziju.",
+                    "fourth": "1204. – Osvajanje Carigrada i stvaranje Latinskog carstva."
+                  }
+                },
+                {
+                  "id": "antiohija",
+                  "target": "city-antiohija",
+                  "title": "Antiohija",
+                  "text": "Grad na putu krstaša ka Jerusalimu; središte Kneževine Antiohije.",
+                  "byLayer": {
+                    "first": "Krstaši Prvog krstaškog rata prošli su kroz Antiohiju na putu ka Jerusalimu.",
+                    "states": "Središte Kneževine Antiohije."
+                  }
+                },
+                {
+                  "id": "edesa",
+                  "target": "city-edesa",
+                  "title": "Edesa",
+                  "text": "Središte Grofovije Edese, krstaške države.",
+                  "byLayer": {
+                    "states": "Grofovija Edesa nastala je tokom Prvog krstaškog rata; bila je najdalje od mora."
+                  }
+                },
+                {
+                  "id": "tripoli",
+                  "target": "city-tripoli",
+                  "title": "Tripoli",
+                  "text": "Središte Grofovije Tripoli, krstaške države na obali mora.",
+                  "byLayer": {
+                    "states": "Grofovija Tripoli nastala je u vreme krstaškog širenja posle Prvog krstaškog rata."
+                  }
+                },
+                {
+                  "id": "jerusalim",
+                  "target": "city-jerusalim",
+                  "title": "Jerusalim",
+                  "text": "Sveti grad, u kome se nalazi Hristov grob – glavni cilj krstaša.",
+                  "byLayer": {
+                    "first": "1099. – Krstaši osvajaju Jerusalim.",
+                    "third": "Jerusalim je 1187. godine osvojio Saladin. Krstaši ga u Trećem krstaškom ratu nisu ponovo osvojili.",
+                    "fourth": "Četvrti krstaški rat nije stigao do Jerusalima – završio se osvajanjem Carigrada.",
+                    "states": "Središte Jerusalimske kraljevine, najznačajnije krstaške države."
+                  }
+                },
+                {
+                  "id": "route-first",
+                  "target": "route-first",
+                  "layer": "first",
+                  "title": "Pravac: Prvi krstaški rat",
+                  "button": "Pravac: Prvi krstaški rat",
+                  "text": "Prikazana su tri približna pravca: dva iz zapadne Evrope do Carigrada (kopnom i preko Italije) i jedan od Carigrada do Jerusalima. Vojske nisu išle istim putem."
+                },
+                {
+                  "id": "route-third",
+                  "target": "route-third",
+                  "layer": "third",
+                  "title": "Pravci: Treći krstaški rat",
+                  "button": "Pravci: Treći krstaški rat",
+                  "text": "Kopneni pravac Fridriha I Barbarose (preko Niša, završava se sa ✗ u Maloj Aziji) i morski pravac Ričarda i Filipa ka obali Svete zemlje."
+                },
+                {
+                  "id": "route-fourth",
+                  "target": "route-fourth",
+                  "layer": "fourth",
+                  "title": "Pravac: Četvrti krstaški rat",
+                  "button": "Pravac: Četvrti krstaški rat",
+                  "text": "Iz Venecije brodovima ka Carigradu. Tanka isprekidana linija sa ✗ pokazuje prvobitni cilj – Svetu zemlju – koji nije ostvaren."
+                },
+                {
+                  "id": "state-edesa",
+                  "target": "state-edesa",
+                  "layer": "states",
+                  "button": "1 Grofovija Edesa",
+                  "title": "Grofovija Edesa",
+                  "text": "Krstaška država koja je nastala tokom Prvog krstaškog rata, najdalje od mora."
+                },
+                {
+                  "id": "state-antiohija",
+                  "target": "state-antiohija",
+                  "layer": "states",
+                  "button": "2 Kneževina Antiohija",
+                  "title": "Kneževina Antiohija",
+                  "text": "Krstaška država sa središtem u Antiohiji, nastala posle osvajanja tog grada u Prvom krstaškom ratu."
+                },
+                {
+                  "id": "state-tripoli",
+                  "target": "state-tripoli",
+                  "layer": "states",
+                  "button": "3 Grofovija Tripoli",
+                  "title": "Grofovija Tripoli",
+                  "text": "Krstaška država na obali mora, nastala u vreme krstaškog širenja posle Prvog krstaškog rata."
+                },
+                {
+                  "id": "state-jerusalim",
+                  "target": "state-jerusalim",
+                  "layer": "states",
+                  "button": "4 Jerusalimska kraljevina",
+                  "title": "Jerusalimska kraljevina",
+                  "text": "Najznačajnija krstaška država, sa središtem u Jerusalimu. Nastala je posle osvajanja Jerusalima 1099. – to nije isto što i Latinsko carstvo (1204)."
+                }
+              ],
+              "views": [
+                {
+                  "id": "all",
+                  "label": "Cela karta",
+                  "viewBox": "0 0 800 614"
+                },
+                {
+                  "id": "west",
+                  "label": "Evropa i Balkan",
+                  "viewBox": "0 40 530 400"
+                },
+                {
+                  "id": "east",
+                  "label": "Istok i Sveta zemlja",
+                  "viewBox": "420 230 380 384"
+                }
+              ]
+            }
+          ],
+          "text": {
+            "parts": "Gradovi, pravci i države",
+            "layers": "Slojevi karte",
+            "views": "Uvećaj deo karte"
+          }
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "label": "Pronađi mesto",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "image": "images/crusades-map.svg",
+          "alt": "Karta zapadne Evrope, Balkana, Sredozemnog mora, Male Azije, Palestine i Egipta sa gradovima Klermon, Venecija, Đenova, Niš, Carigrad, Antiohija, Edesa, Tripoli i Jerusalim.",
+          "state": "quiz",
+          "shuffle": true,
+          "instructions": "Imena gradova su sakrivena. Klikni ili dodirni krug na karti koji je odgovor na pitanje.",
+          "hotspots": [
+            {
+              "id": "klermon",
+              "target": "city-klermon",
+              "label": "Klermon"
+            },
+            {
+              "id": "venecija",
+              "target": "city-venecija",
+              "label": "Venecija"
+            },
+            {
+              "id": "djenova",
+              "target": "city-djenova",
+              "label": "Đenova"
+            },
+            {
+              "id": "nis",
+              "target": "city-nis",
+              "label": "Niš"
+            },
+            {
+              "id": "carigrad",
+              "target": "city-carigrad",
+              "label": "Carigrad"
+            },
+            {
+              "id": "antiohija",
+              "target": "city-antiohija",
+              "label": "Antiohija"
+            },
+            {
+              "id": "edesa",
+              "target": "city-edesa",
+              "label": "Edesa"
+            },
+            {
+              "id": "tripoli",
+              "target": "city-tripoli",
+              "label": "Tripoli"
+            },
+            {
+              "id": "jerusalim",
+              "target": "city-jerusalim",
+              "label": "Jerusalim"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Gde je papa Urban II pozvao u krstaški rat?",
+              "answer": "klermon",
+              "explanation": "Klermon (Francuska): na saboru 1095. papa Urban II pozvao je u krstaški rat."
+            },
+            {
+              "question": "Koji grad su krstaši osvojili 1099. godine?",
+              "answer": "jerusalim",
+              "explanation": "Jerusalim: 1099. krstaši ga osvajaju – glavni cilj Prvog krstaškog rata."
+            },
+            {
+              "question": "Koji grad je osvojen 1204. godine?",
+              "answer": "carigrad",
+              "explanation": "Carigrad: 1204. osvojili su ga krstaši Četvrtog krstaškog rata; nastaje Latinsko carstvo."
+            },
+            {
+              "question": "Koji grad je obezbedio brodove za Četvrti krstaški rat?",
+              "answer": "venecija",
+              "explanation": "Venecija: dala je brodove i uticala da pohod bude preusmeren ka Carigradu."
+            },
+            {
+              "question": "Gde su se susreli Stefan Nemanja i Fridrih Barbarosa?",
+              "answer": "nis",
+              "explanation": "Niš: tu su se susreli tokom Trećeg krstaškog rata."
+            },
+            {
+              "question": "Gde se nalazio centar Jerusalimske kraljevine?",
+              "answer": "jerusalim",
+              "explanation": "Jerusalim: središte najznačajnije krstaške države."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "finish": "Završi vežbu",
+            "restart": "Počni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "showSolution": "Prikaži rešenje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "label": "Pitanja o karti",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Odgovori uz pomoć karte iz dela „Učenje“.",
+          "questions": [
+            {
+              "question": "Kroz koji grad na Balkanskom poluostrvu su prolazile krstaške vojske koje su išle kopnom?",
+              "options": [
+                "Niš",
+                "Venecija",
+                "Đenova",
+                "Klermon"
+              ],
+              "correct": 0,
+              "explanation": "Kopneni put ka Carigradu vodio je preko Balkanskog poluostrva, kroz Niš."
+            },
+            {
+              "question": "Koji krstaški rat nije ni stigao do Svete zemlje?",
+              "options": [
+                "Četvrti krstaški rat",
+                "Prvi krstaški rat",
+                "Treći krstaški rat"
+              ],
+              "correct": 0,
+              "explanation": "Četvrti krstaški rat preusmeren je ka Carigradu i tu se završio."
+            },
+            {
+              "question": "Kako su Ričard Lavlje Srce i Filip II Avgust putovali ka Svetoj zemlji?",
+              "options": [
+                "Morem, preko Sredozemnog mora",
+                "Kopnom, preko Niša",
+                "Preko Crnog mora"
+              ],
+              "correct": 0,
+              "explanation": "Ričard i Filip išli su morem; kopnom, preko Niša, išao je Fridrih I Barbarosa."
+            },
+            {
+              "question": "Gde su nastale krstaške države?",
+              "options": [
+                "Na istočnoj obali Sredozemnog mora",
+                "Na Balkanskom poluostrvu",
+                "U Egiptu",
+                "U Francuskoj"
+              ],
+              "correct": 0,
+              "explanation": "Krstaške države (Edesa, Antiohija, Tripoli, Jerusalim) nastale su na istoku, oko Svete zemlje."
+            },
+            {
+              "question": "Zašto je Carigrad bio važan na putu krstaša u Prvom krstaškom ratu?",
+              "options": [
+                "Tu su se okupljale vojske pre prelaska u Malu Aziju",
+                "Tu je održan sabor na kome je papa pozvao u rat",
+                "Tu se nalazio Hristov grob"
+              ],
+              "correct": 0,
+              "explanation": "Kod Carigrada su se okupile krstaške vojske i odatle su prešle u Malu Aziju. Sabor je bio u Klermonu, a Hristov grob je u Jerusalimu."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno",
+            "finish": "Završi vežbu",
+            "restart": "Počni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi pogrešne odgovore",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    }
+  ]
+}

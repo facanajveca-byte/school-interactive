@@ -3278,8 +3278,8 @@ await test('IST_12_04 compare: three crusade cards, 16 cards sorted, table with 
   expect(changed && !part.querySelector('.bd-result') && blanks().length === 6, 'a new attempt hides other cells');
 });
 
-await test('IST_12 phase 1: same facts everywhere, no Second Crusade, no child names', async () => {
-  const slugs = ['timeline', 'historical-figures', 'compare-crusades'];
+await test('IST_12 exercises: same facts everywhere, no Second Crusade, no child names', async () => {
+  const slugs = ['timeline', 'crusades-map', 'historical-figures', 'compare-crusades', 'knightly-orders'];
   const all = await Promise.all(slugs.map((s) => loadJson(`${H12}/${s}`)));
   const text = JSON.stringify(all);
   expect(!/Elena/.test(text), 'no child names');
@@ -3288,6 +3288,97 @@ await test('IST_12 phase 1: same facts everywhere, no Second Crusade, no child n
     expect(!wrong.test(text), `inconsistent fact: ${wrong}`);
   }
   for (const [slug, json] of slugs.map((s, i) => [s, all[i]])) expect(json.subtitle === 'IST_12 · Krstaški ratovi' && json.type === 'modes', `${slug} header`);
+});
+
+// ---------------------------------------------------------------- IST_12 phase 2: map of the crusades, monastic military orders
+await test('IST_12_02 map: four layers switched on and off, city texts per layer, zoomed views, cities found on a map without names', async () => {
+  const id = `${H12}/crusades-map`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.xp-layer').length === 4 && p.$('.xp-svg'));
+  const layer = (l) => p.$(`.xp-layer[data-layer="${l}"]`);
+  const shown = (svgId) => p.$(`.xp-svg [data-source-id="${svgId}"]`).style.display !== 'none';
+  const spotButton = (label) => p.$$('.xp-hotspot').find((b) => b.textContent === label);
+  expect(layer('first').getAttribute('aria-pressed') === 'true' && shown('layer-first') && !shown('layer-third') && !shown('layer-states'), 'only the First Crusade at the start');
+  expect(spotButton('Pravac: Prvi krstaški rat') && !spotButton('Pravci: Treći krstaški rat').offsetParent && !spotButton('4 Jerusalimska kraljevina').offsetParent, 'buttons of hidden layers are hidden');
+  layer('third').click();
+  expect(shown('layer-third') && p.text('.xp-info').includes('Barbarosa') && p.text('.xp-info').includes('primirjem'), 'Third Crusade layer explained');
+  spotButton('Niš').click();
+  expect(p.text('.xp-info').includes('Na putu ka Svetoj zemlji Fridrih I Barbarosa susreo se sa Stefanom Nemanjom u Nišu.'), 'Niš in the Third Crusade');
+  svgClick(p, p.$('.xp-svg [data-source-id="city-jerusalim"] .ring'));
+  const jer = p.text('.xp-info');
+  expect(jer.includes('1099. – Krstaši osvajaju Jerusalim.') && jer.includes('Jerusalim je 1187. godine osvojio Saladin. Krstaši ga u Trećem krstaškom ratu nisu ponovo osvojili.'), jer);
+  layer('first').click();
+  layer('third').click();
+  layer('fourth').click();
+  expect(!shown('layer-first') && shown('layer-fourth') && p.text('.xp-info').includes('1204. – Osvajanje Carigrada i stvaranje Latinskog carstva.'), 'Fourth Crusade layer');
+  layer('states').click();
+  spotButton('4 Jerusalimska kraljevina').click();
+  expect(p.text('.xp-info').includes('Najznačajnija krstaška država') && p.text('.xp-info').includes('Latinsko carstvo'), 'Kingdom of Jerusalem is not the Latin Empire');
+  layer('states').click();
+  expect(!spotButton('4 Jerusalimska kraljevina').offsetParent && !p.$('.xp-hotspot[aria-pressed="true"]'), 'switching a layer off clears its selection');
+  p.$('.xp-views [data-view="east"]').click();
+  expect(p.$('.xp-svg').getAttribute('viewBox') === '420 230 380 384', 'zoomed to the east');
+  expect(!/null/.test(p.text('.xp-info')), 'no empty values');
+
+  p.click(tab(p, 'Pronađi mesto'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.pq-svg .pq-target'));
+  const quiz = visiblePanel(p);
+  expect(quiz.querySelector('.pq-svg').dataset.state === 'quiz', 'city names hidden');
+  const { questions } = partOf(json, 'find');
+  expect(questions.length === 6, 'six places');
+  for (let i = 0; i < questions.length; i += 1) {
+    const q = pqAnswer(quiz, questions);
+    if (i === 0) svgClick(p, pqPart(quiz, q.answer === 'nis' ? 'carigrad' : 'nis'));
+    svgClick(p, pqPart(quiz, q.answer));
+    expect(quiz.querySelector('.pq-feedback.is-correct') && quiz.querySelector('.pq-feedback').textContent.includes(q.explanation.split(':')[0]), `found ${q.answer}`);
+    quiz.querySelector('.actions .btn-primary').click();
+  }
+  expect(quiz.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 5/6', quiz.querySelector('.result .score').textContent);
+
+  p.click(tab(p, 'Pitanja o karti'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  expect(answerShuffled(visiblePanel(p), partOf(json, 'questions').questions).includes('5/5'), 'map questions');
+});
+
+await test('IST_12_05 orders: three shields, recognised by picture and description, matched, shared tasks ticked', async () => {
+  const id = `${H12}/knightly-orders`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.xp-hotspot').length === 3);
+  svgClick(p, p.$('.xp-svg [data-source-id="hospitallers"] rect'));
+  expect(p.text('.xp-info').includes('hospitalci') && p.text('.xp-info').includes('beli krst'), 'Hospitallers');
+  expect(p.$$('.xp-card').some((c) => c.textContent.includes('menjao se tokom vremena')), 'designs changed over time');
+
+  p.click(tab(p, 'Prepoznaj red'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const rec = partOf(json, 'recognize').questions;
+  expect(rec.filter((q) => q.image).length === 3 && new Set(rec.map((q) => q.question)).size === rec.length, 'three shields, distinct questions');
+  expect(answerShuffled(visiblePanel(p), rec, [0]).includes('7/8'), 'recognised');
+
+  p.click(tab(p, 'Red i znak'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 3);
+  let panel = visiblePanel(p);
+  const m = partOf(json, 'match');
+  m.items.forEach((i) => histMatch(panel, i.label, m.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 3/3', 'matched');
+
+  p.click(tab(p, 'Koji je njihov zadatak?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.md-part').length === 3 && visiblePanel(p).querySelector('.msel-row'));
+  panel = visiblePanel(p).querySelector('.md-part');
+  const parts = json.modes.find((x) => x.id === 'tasks').parts;
+  expect(parts[0].statements.filter((s) => s.correct).map((s) => s.text).join() === 'Zaštita hodočasnika,Zaštita trgovaca,Odbrana krstaških država', 'shared tasks');
+  for (const s of parts[0].statements) {
+    if (s.correct || s.text === 'Upravljanje Vizantijskim carstvom') [...panel.querySelectorAll('.msel-row')].find((r) => r.querySelector('.msel-label').textContent === s.text).querySelector('input').click();
+  }
+  histButton(panel, 'Proveri odgovor').click();
+  const row = [...panel.querySelectorAll('.msel-row')].find((r) => r.textContent.includes('Upravljanje Vizantijskim'));
+  expect(row.classList.contains('is-wrong') && row.textContent.includes('vizantijski carevi'), 'wrong tick explained');
+  expect(panel.querySelector('.result .score').textContent === 'Tačno označeno: 5/6', panel.querySelector('.result .score').textContent);
+  // Orders are never told apart only by a task they share.
+  const distinct = parts[2].statements.filter((s) => s.correct).map((s) => s.text);
+  expect(distinct.every((t) => !/Zaštita hodočasnika|Odbrana krstaških/.test(t)), 'distinguishing statements are specific');
 });
 
 // ---------------------------------------------------------------- progress saved in the browser
