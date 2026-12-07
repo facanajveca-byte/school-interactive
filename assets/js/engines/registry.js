@@ -20,4 +20,5 @@ export const ENGINES = {
   revision: () => import('./revision.js'),
   timeline: () => import('./timeline.js'),
   recall: () => import('./recall.js'),
+  builder: () => import('./builder.js'),
 };

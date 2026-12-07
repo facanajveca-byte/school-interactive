@@ -1,0 +1,309 @@
+// Builder: a diagram with empty places, filled with cards from a shuffled pool (tap a card, then a
+// place – or drag the card). Used for cause-and-effect chains, branching consequences and
+// "assemble the institution" tasks.
+//
+//   layout "chain"  – nodes one under the other with arrows; nodes with "blank": true are empty.
+//   layout "groups" – boxes with a number of places each ("size"); any accepted card fits any place
+//                     of its box. Optional "center" node: boxes with side "left"/"right" point at it
+//                     from both sides; boxes without a side hang below it (a branching diagram).
+//
+// {
+//   type: "builder", layout: "chain" | "groups",
+//   nodes: [{ id, kind?: "cause" | "event" | "consequence", label, blank?: true }],   // chain
+//   center?: { kind?, label },
+//   groups: [{ id, title, note?, side?: "left" | "right", size, accepts: ["card label", …] }],
+//   distractors?: ["card label", …], wrongNotes?: { "card label": "why it does not belong" },
+//   explanation?: "shown once everything is right (or the answer is shown)"
+// }
+//
+// "Proveri odgovor" marks every place; "Ponovi greške" sends the wrong cards back; "Prikaži
+// odgovor" fills in everything; "Počni ispočetka" starts again. Only the first check counts.
+
+import { h, assert, format, exerciseHeader, liveRegion, shuffle, resultMark } from '../lib/dom.js';
+import { reportResult } from '../lib/progress.js';
+
+const DEFAULT_TEXT = {
+  kinds: { cause: 'Uzrok', event: 'Događaj', consequence: 'Posledica' },
+  pool: 'Ponuđene kartice',
+  poolEmpty: 'Sve kartice su postavljene.',
+  slotEmpty: 'Ovde postavi karticu',
+  hint: 'Izaberi karticu, a zatim prazno mesto. Karticu možeš i da prevučeš. Dodirom na postavljenu karticu vraćaš je među ponuđene.',
+  selected: 'Izabrano: {label} – sada izaberi prazno mesto.',
+  placed: 'Postavljeno: {label}',
+  progress: 'Popunjeno: {done}/{total}',
+  check: 'Proveri odgovor',
+  retry: 'Ponovi greške',
+  showSolution: 'Prikaži odgovor',
+  restart: 'Počni ispočetka',
+  correctHere: 'Ovde ide: {label}',
+  notHere: 'Ova kartica ne pripada ovde.',
+  firstAttempt: 'Tačno iz prvog pokušaja: {score}/{total}',
+  mastered: 'Savladano: {count}/{total}',
+  mistakes: 'Broj grešaka: {count}',
+  allCorrect: 'Sve je na svom mestu!',
+  someWrong: 'Mesta označena sa ✗ nisu tačna. „Ponovi greške“ vraća te kartice, a tačne ostaju.',
+  solutionShown: 'Ovo je tačan odgovor.',
+  explanation: 'Objašnjenje',
+};
+
+function validate(config) {
+  assert(config.layout === 'chain' || config.layout === 'groups', 'layout must be "chain" or "groups"');
+  if (config.layout === 'chain') {
+    assert(Array.isArray(config.nodes) && config.nodes.some((n) => n.blank), 'a chain needs nodes, some of them blank');
+  } else {
+    assert(Array.isArray(config.groups) && config.groups.length > 0, 'groups must be a non-empty array');
+    for (const g of config.groups) assert(g.id && g.size > 0 && g.accepts?.length >= g.size, `group "${g.id}" needs size and enough accepted cards`);
+  }
+}
+
+export function mount(root, config) {
+  validate(config);
+  const text = { ...DEFAULT_TEXT, ...config.text, kinds: { ...DEFAULT_TEXT.kinds, ...config.text?.kinds } };
+  const chain = config.layout === 'chain';
+
+  // Places to fill: { id, accepts: Set(labels), answer (for the solution) }.
+  const slots = chain
+    ? config.nodes.filter((n) => n.blank).map((n) => ({ id: n.id, accepts: new Set([n.label]), answers: [n.label] }))
+    : config.groups.flatMap((g) => Array.from({ length: g.size }, (_, i) => ({ id: `${g.id}.${i}`, group: g.id, index: i, accepts: new Set(g.accepts), answers: g.accepts })));
+  const slotById = new Map(slots.map((s) => [s.id, s]));
+  const cards = [...new Set([...slots.flatMap((s) => s.answers), ...(config.distractors ?? [])])];
+  const total = slots.length;
+
+  let pool = [];
+  let placed = new Map(); // slot id -> card label
+  let selected = null;
+  let checked = false;
+  let solution = false;
+  let firstScore = null;
+
+  const body = h('div', { class: 'bd-body' });
+  const live = liveRegion();
+  root.replaceChildren(h('div', { class: 'card bd' }, exerciseHeader(config), body, live));
+
+  const owner = () => new Map([...placed].map(([slot, card]) => [card, slot]));
+  const isRight = (slotId) => {
+    const card = placed.get(slotId);
+    if (!card || !slotById.get(slotId).accepts.has(card)) return false;
+    // In a box the same card may be accepted by several places: count it once.
+    return [...placed].find(([, c]) => c === card)[0] === slotId;
+  };
+  const score = () => slots.filter((s) => isRight(s.id)).length;
+
+  function start() {
+    pool = shuffle(cards);
+    placed = new Map();
+    selected = null;
+    checked = false;
+    solution = false;
+    firstScore = null;
+    render();
+  }
+
+  function choose(card) {
+    if (checked) return;
+    selected = card;
+    live.textContent = format(text.selected, { label: card });
+    render('[data-slot]:not(.is-filled)');
+  }
+
+  function put(card, slotId) {
+    const from = owner().get(card);
+    if (from) placed.delete(from);
+    placed.set(slotId, card);
+    selected = null;
+    live.textContent = format(text.placed, { label: card });
+  }
+
+  function slotClick(slotId) {
+    if (checked) return;
+    if (selected) {
+      put(selected, slotId);
+      const next = pool.find((c) => !owner().has(c));
+      render(next ? `[data-card="${CSS.escape(next)}"]` : '.bd-check');
+      return;
+    }
+    if (placed.has(slotId)) {
+      const card = placed.get(slotId);
+      placed.delete(slotId);
+      selected = card;
+      render(`[data-card="${CSS.escape(card)}"]`);
+    }
+  }
+
+  function startDrag(event, card, button) {
+    if (checked || event.button !== 0) return;
+    const sx = event.clientX;
+    const sy = event.clientY;
+    let ghost = null;
+    let over = null;
+    const slotAt = (x, y) => document.elementFromPoint(x, y)?.closest('.bd-slot');
+    const onMove = (e) => {
+      if (!ghost) {
+        if (Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return;
+        ghost = h('div', { class: 'mt-ghost' }, card);
+        document.body.append(ghost);
+        button.classList.add('is-dragging');
+      }
+      e.preventDefault();
+      ghost.style.left = `${e.clientX}px`;
+      ghost.style.top = `${e.clientY}px`;
+      const target = slotAt(e.clientX, e.clientY);
+      if (target !== over) {
+        over?.classList.remove('is-drop-target');
+        target?.classList.add('is-drop-target');
+        over = target;
+      }
+    };
+    const onEnd = (e) => {
+      button.removeEventListener('pointermove', onMove);
+      button.removeEventListener('pointerup', onEnd);
+      button.removeEventListener('pointercancel', onEnd);
+      if (!ghost) return;
+      ghost.remove();
+      button.classList.remove('is-dragging');
+      over?.classList.remove('is-drop-target');
+      button.dataset.dragged = '1';
+      setTimeout(() => { delete button.dataset.dragged; }, 0);
+      const target = e.type === 'pointerup' ? slotAt(e.clientX, e.clientY) : null;
+      if (target) {
+        put(card, target.dataset.slot);
+        render('.bd-pool .bd-card, .bd-check');
+      }
+    };
+    try { button.setPointerCapture(event.pointerId); } catch { /* synthetic pointer */ }
+    button.addEventListener('pointermove', onMove);
+    button.addEventListener('pointerup', onEnd);
+    button.addEventListener('pointercancel', onEnd);
+  }
+
+  function check() {
+    checked = true;
+    selected = null;
+    const s = score();
+    if (firstScore === null) {
+      firstScore = s;
+      reportResult(root, s, total);
+    }
+    live.textContent = format(text.firstAttempt, { score: firstScore, total });
+    render('.bd-result');
+  }
+
+  function retryWrong() {
+    for (const slot of slots) if (!isRight(slot.id)) placed.delete(slot.id);
+    checked = false;
+    render('.bd-pool .bd-card, .bd-check');
+  }
+
+  function showSolution() {
+    placed = new Map();
+    if (chain) for (const slot of slots) placed.set(slot.id, slot.answers[0]);
+    else for (const g of config.groups) g.accepts.slice(0, g.size).forEach((card, i) => placed.set(`${g.id}.${i}`, card));
+    checked = true;
+    solution = true;
+    selected = null;
+    render('.bd-result');
+  }
+
+  // ---------------------------------------------------------------- drawing
+  function slotButton(slot) {
+    const card = placed.get(slot.id);
+    const right = checked && isRight(slot.id);
+    const wrong = checked && !right;
+    let note = null;
+    if (wrong && card && config.wrongNotes?.[card]) note = config.wrongNotes[card];
+    else if (wrong && chain) note = format(text.correctHere, { label: slot.answers[0] });
+    else if (wrong && card) note = text.notHere;
+    return h('div', { class: `bd-slot-wrap${right ? ' is-correct' : ''}${wrong ? ' is-wrong' : ''}` },
+      h('button', {
+        type: 'button', class: `bd-slot${card ? ' is-filled' : ''}${selected ? ' is-armed' : ''}`, 'data-slot': slot.id, disabled: checked,
+        onclick: () => slotClick(slot.id),
+      }, card ?? text.slotEmpty),
+      checked ? h('span', { class: 'bd-mark' }, resultMark(right)) : null,
+      note ? h('span', { class: 'bd-feedback' }, note) : null);
+  }
+
+  const kindBadge = (kind) => (kind ? h('span', { class: `bd-kind is-${kind}` }, text.kinds[kind] ?? kind) : null);
+  const arrow = (symbol = '↓') => h('div', { class: 'bd-arrow', 'aria-hidden': 'true' }, symbol);
+
+  function chainView() {
+    const items = [];
+    config.nodes.forEach((node, i) => {
+      if (i) items.push(h('li', { class: 'bd-link', 'aria-hidden': 'true' }, arrow()));
+      items.push(h('li', { class: `bd-node is-${node.kind ?? 'plain'}` },
+        kindBadge(node.kind),
+        node.blank ? slotButton(slotById.get(node.id)) : h('span', { class: 'bd-node-label' }, node.label)));
+    });
+    return h('ol', { class: 'bd-chain' }, items);
+  }
+
+  function groupBox(g) {
+    return h('section', { class: `bd-group${g.side ? ` is-${g.side}` : ''}` },
+      h('h3', { class: 'bd-group-title' },
+        g.side === 'right' ? h('span', { class: 'bd-side-arrow', 'aria-hidden': 'true' }, '← ') : null,
+        g.title,
+        g.side === 'left' ? h('span', { class: 'bd-side-arrow', 'aria-hidden': 'true' }, ' →') : null),
+      g.note ? h('p', { class: 'bd-group-note' }, g.note) : null,
+      h('div', { class: 'bd-slots' }, slots.filter((s) => s.group === g.id).map(slotButton)));
+  }
+
+  function groupsView() {
+    const center = config.center
+      ? h('div', { class: `bd-node bd-center is-${config.center.kind ?? 'plain'}` }, kindBadge(config.center.kind), h('span', { class: 'bd-node-label' }, config.center.label))
+      : null;
+    const left = config.groups.filter((g) => g.side === 'left');
+    const right = config.groups.filter((g) => g.side === 'right');
+    const below = config.groups.filter((g) => !g.side);
+    if (left.length || right.length) {
+      return h('div', { class: 'bd-compass' },
+        h('div', { class: 'bd-col' }, left.map(groupBox)),
+        h('div', { class: 'bd-col bd-col-center' }, center),
+        h('div', { class: 'bd-col' }, right.map(groupBox)));
+    }
+    return h('div', { class: 'bd-tree' },
+      center,
+      center ? h('div', { class: 'bd-fan', 'aria-hidden': 'true' }, '↙ ↓ ↘') : null,
+      h('div', { class: 'bd-groups' }, below.map(groupBox)));
+  }
+
+  function render(focus) {
+    const free = pool.filter((c) => !owner().has(c));
+    const done = placed.size;
+    const s = score();
+    const poolEl = h('div', { class: 'bd-pool' },
+      h('h3', { class: 'mt-heading' }, text.pool),
+      free.length
+        ? h('ul', { class: 'bd-cards' }, free.map((card) => {
+          const button = h('button', {
+            type: 'button', class: 'bd-card', 'data-card': card, 'aria-pressed': String(selected === card), disabled: checked,
+            onclick: () => { if (!button.dataset.dragged) choose(card); },
+          }, card);
+          button.addEventListener('pointerdown', (ev) => startDrag(ev, card, button));
+          return h('li', {}, button);
+        }))
+        : h('p', { class: 'muted' }, text.poolEmpty));
+    const allRight = s === total;
+    body.replaceChildren(...[
+      h('p', { class: 'mt-hint' }, text.hint),
+      h('p', { class: 'tl-progress' }, format(text.progress, { done, total })),
+      h('div', { class: 'bd-layout' }, chain ? chainView() : groupsView(), poolEl),
+      selected ? h('p', { class: 'tl-selected', role: 'status' }, format(text.selected, { label: selected })) : null,
+      h('div', { class: 'actions' },
+        !checked ? h('button', { type: 'button', class: 'btn btn-primary bd-check', disabled: done < total, onclick: check }, text.check) : null,
+        checked && !solution && !allRight ? h('button', { type: 'button', class: 'btn btn-primary bd-retry', onclick: retryWrong }, text.retry) : null,
+        h('button', { type: 'button', class: 'btn btn-secondary bd-solution', onclick: showSolution }, text.showSolution),
+        h('button', { type: 'button', class: 'btn btn-secondary bd-restart', onclick: start }, text.restart)),
+      checked ? h('div', { class: `result bd-result${allRight ? ' is-success' : ''}`, tabindex: '-1' },
+        h('p', { class: 'score' }, solution ? text.solutionShown : format(text.firstAttempt, { score: firstScore, total })),
+        solution ? null : h('ul', { class: 'mt-stats' },
+          h('li', {}, format(text.mastered, { count: s, total })),
+          h('li', {}, format(text.mistakes, { count: total - s }))),
+        solution ? null : h('p', {}, allRight ? text.allCorrect : text.someWrong),
+        (allRight || solution) && config.explanation
+          ? h('p', { class: 'bd-explanation' }, h('strong', {}, `${text.explanation}: `), config.explanation)
+          : null) : null,
+    ].filter(Boolean));
+    if (focus) body.querySelector(focus)?.focus({ preventScroll: true });
+  }
+
+  start();
+}

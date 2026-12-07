@@ -36,6 +36,7 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   revision.js                   "Veliko ponavljanje": oral revision of a lesson (any subject)
   timeline.js                   events by century: explore, or place events on their years
   recall.js                     answer without options (aloud or typed, checked leniently)
+  builder.js                    fill a diagram from cards: cause-effect chains, branching, institutions
   registry.js                   map of "type" → engine module
 assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
@@ -51,7 +52,8 @@ content/grade-06/biology/BIO_13/ respiratory-organs, air-path, animal-respiratio
                                 breathing-simulation, gas-exchange, venn-diagram, quiz
 content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy,
                                 blood-circulation, animal-circulation, pulse-experiment
-content/grade-06/history/IST_10/ rulers-states, who-am-i, timeline, revision
+content/grade-06/history/IST_10/ rulers-states, who-am-i, timeline, cause-effect,
+                                france-england, revision
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -158,6 +160,8 @@ A category may have `"image"` (shown on its button, e.g. a coat of arms) and `"d
 `"firstAttempt": true` counts only the first check (reported to the progress page); later checks
 show "Tačno iz prvog pokušaja", "Savladano", "Broj grešaka" and the items missed at first
 (`text.toReviewHeading`, e.g. "Vladari koje treba ponoviti").
+`"pick": 6` uses 6 random items each start ("Počni ispočetka" brings others) and only the
+categories those items need – good for a "final challenge" drawn from a larger set of pairs.
 
 ### `venn-diagram`
 
@@ -451,6 +455,40 @@ name) against `answer` and `accept`; "Prikaži odgovor" reveals it and the stude
 { "type": "recall", "shuffle": true,
   "questions": [{ "question": "…", "answer": "Fridrih I Barbarosa", "accept": ["Fridrih Barbarosa", "Barbarosa"], "explanation": "…" }] }
 ```
+
+### `builder`
+
+A diagram with empty places, filled with cards from a shuffled pool: tap a card, then a place
+(or drag it); tapping a placed card sends it back. Distractor cards are allowed. "Proveri
+odgovor" marks every place (a wrong card shows `wrongNotes[card]`, or the right card in a chain);
+"Ponovi greške" sends only the wrong cards back; "Prikaži odgovor"; "Počni ispočetka". Only the
+first check is reported. `explanation` appears once everything is right or the answer is shown.
+
+Cause → event → consequence chain (`kind` gives the coloured label Uzrok / Događaj / Posledica):
+
+```json
+{ "type": "builder", "layout": "chain",
+  "nodes": [
+    { "id": "n0", "kind": "cause", "label": "Prestanak velikih upada u Evropu" },
+    { "id": "n1", "kind": "event", "label": "Putevi postaju bezbedniji", "blank": true },
+    { "id": "n2", "kind": "consequence", "label": "Razvoj trgovine, privrede i gradova", "blank": true }
+  ],
+  "distractors": ["Put u Kanosu"], "explanation": "…" }
+```
+
+Boxes with places (`size`); any card from `accepts` fits any place of its box. With a `center`
+node, boxes without `side` branch below it; boxes with `side: "left"/"right"` stand on both sides
+of it (on a phone everything is one column, centre first):
+
+```json
+{ "type": "builder", "layout": "groups",
+  "center": { "kind": "event", "label": "Knez Vladimir prima hrišćanstvo 988." },
+  "groups": [{ "id": "cons", "title": "Posledice", "size": 4, "accepts": ["Jačanje države", "…"] }],
+  "distractors": ["Osvajanje Engleske"],
+  "wrongNotes": { "Osvajanje Engleske": "Englesku je 1066. osvojio Vilijem Osvajač." } }
+```
+
+Without `center` the boxes stand side by side – e.g. the two houses of a parliament.
 
 ### `question-set`
 

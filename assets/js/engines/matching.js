@@ -24,7 +24,7 @@ const DEFAULT_TEXT = {
   score: 'Rezultat: {score}/{total}',
   progress: 'Povezano: {done}/{total}',
   allCorrect: 'Sve veze su tačne!',
-  someWrong: 'Pogledaj objašnjenja kod netačnih veza. „Pokušaj ponovo" zadržava tačne veze.',
+  someWrong: 'Pogledaj objašnjenja kod netačnih veza. „{retry}" zadržava tačne veze.',
   solutionShown: 'Ovo je tačno rešenje.',
   correctAnswer: 'Tačno je:',
   hint: 'Izaberi pojam sa leve strane, a zatim odgovarajući odgovor sa desne strane. Pojam možeš i da prevučeš.',
@@ -55,7 +55,11 @@ export function mount(root, config, { baseUrl } = {}) {
   const uid = uniqueId('mt');
   const categoryById = new Map(config.categories.map((c) => [c.id, c]));
   const doShuffle = config.shuffle !== false;
-  const total = config.items.length;
+  // "pick": n – each start uses n random items and only the categories they need.
+  const pick = config.pick && config.pick < config.items.length ? config.pick : 0;
+  let items = config.items;
+  let categoriesInUse = config.categories;
+  let total = items.length;
 
   let assignments = new Map(); // item id -> category id
   let selectedItem = null;
@@ -94,7 +98,7 @@ export function mount(root, config, { baseUrl } = {}) {
       'select',
       { id: selectId, class: 'mt-select', onchange: () => assign(item, row.select.value || null, false) },
       h('option', { value: '' }, text.placeholder),
-      config.categories.map((c) => h('option', { value: c.id }, c.label)),
+      categoriesInUse.map((c) => h('option', { value: c.id }, c.label)),
     );
     row.status = h('span', { class: 'mt-status' });
     row.feedback = h('p', { class: 'mt-feedback', hidden: true });
@@ -126,8 +130,15 @@ export function mount(root, config, { baseUrl } = {}) {
   }
 
   function layout() {
-    shownOrder = doShuffle ? shuffle(config.items) : [...config.items];
-    const categories = doShuffle ? shuffle(config.categories) : config.categories;
+    if (pick) {
+      items = shuffle(config.items).slice(0, pick);
+      const used = new Set(items.map((i) => i.answer));
+      categoriesInUse = config.categories.filter((c) => used.has(c.id));
+      total = items.length;
+      progressBar.setAttribute('aria-valuemax', total);
+    }
+    shownOrder = doShuffle ? shuffle(items) : [...items];
+    const categories = doShuffle ? shuffle(categoriesInUse) : categoriesInUse;
     itemRows.clear();
     categoryButtons.clear();
     itemList.replaceChildren(...shownOrder.map(buildItem));
@@ -152,7 +163,7 @@ export function mount(root, config, { baseUrl } = {}) {
   ));
 
   function update() {
-    for (const item of config.items) {
+    for (const item of items) {
       const row = itemRows.get(item.id);
       const categoryId = assignments.get(item.id) ?? null;
       row.chip.textContent = categoryId ? `→ ${categoryById.get(categoryId).label}` : text.notAssigned;
@@ -266,7 +277,7 @@ export function mount(root, config, { baseUrl } = {}) {
     checked = true;
     selectedItem = null;
     let score = 0;
-    for (const item of config.items) {
+    for (const item of items) {
       const row = itemRows.get(item.id);
       const correct = assignments.get(item.id) === item.answer;
       if (correct) score += 1;
@@ -281,17 +292,17 @@ export function mount(root, config, { baseUrl } = {}) {
     const allCorrect = score === total;
     const scoreText = format(text.score, { score, total });
     if (config.firstAttempt && !solution && !firstResult) {
-      firstResult = new Map(config.items.map((item) => [item.id, assignments.get(item.id) === item.answer]));
+      firstResult = new Map(items.map((item) => [item.id, assignments.get(item.id) === item.answer]));
     }
     const firstScore = firstResult ? [...firstResult.values()].filter(Boolean).length : 0;
-    const missedFirst = firstResult ? config.items.filter((item) => !firstResult.get(item.id)) : [];
+    const missedFirst = firstResult ? items.filter((item) => !firstResult.get(item.id)) : [];
     result.className = `result ${allCorrect ? 'is-success' : 'is-partial'}`;
     result.replaceChildren(
       h('p', { class: 'score' }, solution ? text.solutionShown : (config.firstAttempt && firstResult ? format(text.firstAttempt, { score: firstScore, total }) : scoreText)),
       config.firstAttempt && firstResult && !solution ? h('ul', { class: 'mt-stats' },
         h('li', {}, format(text.mastered, { count: score, total })),
         h('li', {}, format(text.mistakes, { count: total - score }))) : null,
-      solution ? null : h('p', {}, allCorrect ? text.allCorrect : text.someWrong),
+      solution ? null : h('p', {}, allCorrect ? text.allCorrect : format(text.someWrong, { retry: text.retry })),
       config.firstAttempt && missedFirst.length && !solution
         ? h('div', { class: 'mt-review' }, h('p', { class: 'mt-review-title' }, text.toReviewHeading), h('p', {}, missedFirst.map((i) => i.label).join(', ')))
         : null,
@@ -314,12 +325,12 @@ export function mount(root, config, { baseUrl } = {}) {
 
   function showSolution() {
     clearMarks();
-    assignments = new Map(config.items.map((i) => [i.id, i.answer]));
+    assignments = new Map(items.map((i) => [i.id, i.answer]));
     mark(true);
   }
 
   function retryWrong() {
-    for (const item of config.items) {
+    for (const item of items) {
       if (assignments.get(item.id) !== item.answer) assignments.delete(item.id);
     }
     checked = false;

@@ -1,0 +1,594 @@
+{
+  "exerciseId": "IST_10_04",
+  "type": "modes",
+  "subtitle": "IST_10 · Procvat evropskih država u srednjem veku",
+  "title": "Vežba 4 – Uzrok i posledica",
+  "instructions": "Istorijski događaji su povezani: jedan uzrok vodi do događaja, a događaj do posledice. Složi lance i objasni zašto se nešto dogodilo.",
+  "modes": [
+    {
+      "id": "rise",
+      "label": "Procvat država",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Popuni prazna mesta u lancu: šta je uzrok, šta se zatim dogodilo i kakva je posledica. Među karticama ima i onih koje ne pripadaju ovom lancu.",
+          "nodes": [
+            {
+              "id": "n0",
+              "kind": "cause",
+              "label": "Prestanak velikih upada u Evropu"
+            },
+            {
+              "id": "n1",
+              "kind": "event",
+              "label": "Putevi postaju bezbedniji",
+              "blank": true
+            },
+            {
+              "id": "n2",
+              "kind": "consequence",
+              "label": "Razvoj trgovine, privrede i gradova",
+              "blank": true
+            },
+            {
+              "id": "n3",
+              "kind": "consequence",
+              "label": "Procvat evropskih država u XII i XIII veku"
+            }
+          ],
+          "distractors": [
+            "Početak Stogodišnjeg rata",
+            "Put u Kanosu"
+          ]
+        },
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "instructions": "Izaberi odgovor.",
+          "questions": [
+            {
+              "question": "Zašto je prestanak velikih upada omogućio razvoj evropskih država?",
+              "options": [
+                "Zato što su bezbedniji putevi omogućili razvoj trgovine, privrede i gradova.",
+                "Zato što su vladari prestali da ubiraju poreze.",
+                "Zato što je papa krunisao sve evropske vladare.",
+                "Zato što su sve države dobile parlament."
+              ],
+              "correct": 0,
+              "explanation": "Bez upada putevi su bili bezbedniji, trgovina i privreda su se razvijale, a gradovi rasli – to je jačalo i države."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Rezultat",
+            "restart": "Počni ispočetka",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "france",
+      "label": "Francuska",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Popuni prazna mesta u lancu: šta je uzrok, šta se zatim dogodilo i kakva je posledica. Među karticama ima i onih koje ne pripadaju ovom lancu.",
+          "nodes": [
+            {
+              "id": "n0",
+              "kind": "cause",
+              "label": "Kapeti u početku imaju mali kraljevski domen"
+            },
+            {
+              "id": "n1",
+              "kind": "event",
+              "label": "Šire teritoriju diplomatijom i ratovima",
+              "blank": true
+            },
+            {
+              "id": "n2",
+              "kind": "event",
+              "label": "Potčinjavaju moćne feudalce",
+              "blank": true
+            },
+            {
+              "id": "n3",
+              "kind": "consequence",
+              "label": "Jača kraljevska vlast",
+              "blank": true
+            }
+          ],
+          "distractors": [
+            "Ograničavanje kraljevske vlasti",
+            "Kralj prihvata Veliku povelju sloboda"
+          ],
+          "explanation": "Kapeti su korak po korak širili kraljevski domen i potčinjavali feudalce, pa je kraljevska vlast u Francuskoj jačala.",
+          "title": "Jačanje Francuske"
+        },
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Popuni prazna mesta u lancu.",
+          "nodes": [
+            {
+              "id": "n0",
+              "kind": "cause",
+              "label": "Filipu IV Lepom potrebna je podrška staleža za njegove odluke"
+            },
+            {
+              "id": "n1",
+              "kind": "event",
+              "label": "Kralj saziva Skupštinu državnih staleža 1302.",
+              "blank": true
+            },
+            {
+              "id": "n2",
+              "kind": "consequence",
+              "label": "Predstavnici staleža pružaju podršku kralju",
+              "blank": true
+            }
+          ],
+          "distractors": [
+            "Papa izopštava kralja",
+            "Parlament ograničava kralja"
+          ],
+          "explanation": "Skupština državnih staleža bila je savetodavno telo: kralj je od nje dobijao podršku, a nije mu ograničavala vlast.",
+          "title": "Skupština državnih staleža"
+        }
+      ]
+    },
+    {
+      "id": "england",
+      "label": "Engleska",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Popuni prazna mesta u lancu: šta je uzrok, šta se zatim dogodilo i kakva je posledica. Među karticama ima i onih koje ne pripadaju ovom lancu.",
+          "nodes": [
+            {
+              "id": "n0",
+              "kind": "cause",
+              "label": "Vojni porazi i gubitak teritorija u Francuskoj"
+            },
+            {
+              "id": "n1",
+              "kind": "event",
+              "label": "Visoki porezi i nezadovoljstvo plemstva",
+              "blank": true
+            },
+            {
+              "id": "n2",
+              "kind": "event",
+              "label": "Jovan bez Zemlje prihvata Veliku povelju sloboda 1215.",
+              "blank": true
+            },
+            {
+              "id": "n3",
+              "kind": "consequence",
+              "label": "Ograničavanje kraljevske vlasti",
+              "blank": true
+            }
+          ],
+          "distractors": [
+            "Jačanje kraljevske vlasti",
+            "Sazivanje Skupštine državnih staleža"
+          ]
+        },
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "instructions": "Izaberi odgovor.",
+          "questions": [
+            {
+              "question": "Da li je Velika povelja sloboda povećala ili ograničila vlast kralja?",
+              "options": [
+                "Ograničila",
+                "Povećala"
+              ],
+              "correct": 0,
+              "explanation": "Kralj više nije mogao da vlada potpuno samovoljno, već je morao da poštuje određena pravila i zakone."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Rezultat",
+            "restart": "Počni ispočetka",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "war",
+      "label": "Stogodišnji rat",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Popuni prazna mesta u lancu.",
+          "nodes": [
+            {
+              "id": "n0",
+              "kind": "cause",
+              "label": "Prestanak direktne muške linije Kapeta i teritorijalni sukobi Engleske i Francuske"
+            },
+            {
+              "id": "n1",
+              "kind": "event",
+              "label": "Edvard III polaže pravo na francusku krunu",
+              "blank": true
+            },
+            {
+              "id": "n2",
+              "kind": "consequence",
+              "label": "Početak Stogodišnjeg rata 1337.",
+              "blank": true
+            }
+          ],
+          "distractors": [
+            "Put u Kanosu 1077.",
+            "Velika povelja sloboda 1215."
+          ],
+          "explanation": "Kad je ugašena direktna muška linija Kapeta, engleski kralj Edvard III zatražio je francusku krunu. Uz stare sporove oko teritorija, to je 1337. dovelo do rata.",
+          "title": "Početak rata"
+        },
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Popuni prazna mesta u lancu: šta je uzrok, šta se zatim dogodilo i kakva je posledica. Među karticama ima i onih koje ne pripadaju ovom lancu.",
+          "nodes": [
+            {
+              "id": "n0",
+              "kind": "cause",
+              "label": "Engleske pobede i težak položaj Francuske"
+            },
+            {
+              "id": "n1",
+              "kind": "event",
+              "label": "Pojava Jovanke Orleanke",
+              "blank": true
+            },
+            {
+              "id": "n2",
+              "kind": "event",
+              "label": "Oslobađanje Orleana i podizanje morala francuske vojske",
+              "blank": true
+            },
+            {
+              "id": "n3",
+              "kind": "event",
+              "label": "Preokret u ratu",
+              "blank": true
+            },
+            {
+              "id": "n4",
+              "kind": "consequence",
+              "label": "Konačna pobeda Francuske 1453."
+            }
+          ],
+          "distractors": [
+            "Sklapanje mira sa Mongolima",
+            "Krunisanje Otona I"
+          ],
+          "explanation": "Jovanka Orleanka nije doživela kraj rata – Englezi su je zarobili i spaljena je 1431. godine. Ipak, preokret koji je pokrenula doveo je do konačne pobede Francuske 1453.",
+          "title": "Jovanka Orleanka i kraj rata"
+        }
+      ]
+    },
+    {
+      "id": "pope",
+      "label": "Car i papa",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Popuni prazna mesta u lancu: šta je uzrok, šta se zatim dogodilo i kakva je posledica. Među karticama ima i onih koje ne pripadaju ovom lancu.",
+          "nodes": [
+            {
+              "id": "n0",
+              "kind": "cause",
+              "label": "Borba cara i pape za prevlast"
+            },
+            {
+              "id": "n1",
+              "kind": "event",
+              "label": "Sukob cara Hajnriha IV i pape Grigorija VII",
+              "blank": true
+            },
+            {
+              "id": "n2",
+              "kind": "event",
+              "label": "Papa izopštava cara iz crkve",
+              "blank": true
+            },
+            {
+              "id": "n3",
+              "kind": "consequence",
+              "label": "Put u Kanosu 1077.",
+              "blank": true
+            }
+          ],
+          "distractors": [
+            "Krunisanje Otona I 962.",
+            "Početak Stogodišnjeg rata"
+          ]
+        },
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "instructions": "Izaberi odgovor.",
+          "questions": [
+            {
+              "question": "Šta simbolično predstavlja put u Kanosu?",
+              "options": [
+                "Političko poniženje cara",
+                "Pobedu cara nad papom",
+                "Početak krstaških ratova",
+                "Krunisanje cara"
+              ],
+              "correct": 0,
+              "explanation": "Car je morao da dođe pred papu kao pokajnik i moli za oproštaj – to je bilo veliko poniženje carske vlasti."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Rezultat",
+            "restart": "Počni ispočetka",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "russia",
+      "label": "Rusija",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "groups",
+          "title": "Primanje hrišćanstva",
+          "instructions": "Koje su posledice primanja hrišćanstva? Postavi četiri tačne posledice. Tri kartice ne pripadaju ovde.",
+          "center": {
+            "kind": "event",
+            "label": "Knez Vladimir prima hrišćanstvo iz Vizantije 988. godine."
+          },
+          "groups": [
+            {
+              "id": "cons",
+              "title": "Posledice",
+              "size": 4,
+              "accepts": [
+                "Povezivanje stanovništva",
+                "Jačanje države",
+                "Razvoj kulture i pismenosti",
+                "Povezivanje sa Vizantijom"
+              ]
+            }
+          ],
+          "distractors": [
+            "Nastanak engleskog parlamenta",
+            "Početak Stogodišnjeg rata",
+            "Osvajanje Engleske"
+          ],
+          "wrongNotes": {
+            "Nastanak engleskog parlamenta": "Parlament je nastao u Engleskoj i nema veze sa primanjem hrišćanstva u Rusiji.",
+            "Početak Stogodišnjeg rata": "Stogodišnji rat počeo je 1337. između Engleske i Francuske.",
+            "Osvajanje Engleske": "Englesku je 1066. osvojio Vilijem Osvajač – to nije posledica događaja u Rusiji."
+          },
+          "explanation": "Zajednička vera povezala je stanovništvo i ojačala državu, a iz Vizantije su stigli crkvena kultura i pismenost.",
+          "text": {
+            "pool": "Ponuđene posledice"
+          }
+        },
+        {
+          "type": "builder",
+          "layout": "groups",
+          "title": "Aleksandar Nevski – zapad i istok",
+          "instructions": "Kako je Aleksandar Nevski postupio prema protivnicima sa zapada, a kako prema Mongolima sa istoka?",
+          "center": {
+            "label": "Rusija – Aleksandar Nevski"
+          },
+          "groups": [
+            {
+              "id": "swedes",
+              "title": "Zapad: Šveđani",
+              "side": "left",
+              "size": 1,
+              "accepts": [
+                "Vojni otpor i pobeda na Nevi"
+              ]
+            },
+            {
+              "id": "knights",
+              "title": "Zapad: nemački vitezovi",
+              "side": "left",
+              "size": 1,
+              "accepts": [
+                "Vojni otpor i pobeda na Čudskom jezeru"
+              ]
+            },
+            {
+              "id": "mongols",
+              "title": "Istok: Mongoli",
+              "side": "right",
+              "size": 1,
+              "accepts": [
+                "Sklapanje mira i prihvatanje vrhovne vlasti"
+              ]
+            }
+          ],
+          "distractors": [
+            "Prihvatanje Velike povelje sloboda"
+          ],
+          "wrongNotes": {
+            "Prihvatanje Velike povelje sloboda": "Veliku povelju sloboda prihvatio je engleski kralj Jovan bez Zemlje."
+          },
+          "explanation": "Protiv Šveđana i nemačkih vitezova Aleksandar Nevski se borio i pobedio, a sa moćnim Mongolima sklopio je mir."
+        },
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "instructions": "Izaberi odgovor.",
+          "questions": [
+            {
+              "question": "Zašto je Aleksandar Nevski prema Zapadu i Istoku postupao različito?",
+              "options": [
+                "Da bi sačuvao ruske zemlje, omogućio njihov opstanak i odbranio pravoslavlje.",
+                "Da bi osvojio Švedsku i nemačke zemlje.",
+                "Zato što su Mongoli bili slabiji od nemačkih vitezova.",
+                "Da bi primio katoličku veru."
+              ],
+              "correct": 0,
+              "explanation": "Napade sa zapada odbio je oružjem, a sa Mongolima je sklopio mir. Tako je sačuvao ruske zemlje i pravoslavlje."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Rezultat",
+            "restart": "Počni ispočetka",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "label": "Završni izazov",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "pick": 6,
+          "instructions": "Poveži uzrok sa njegovom posledicom. Svaki put dobijaš drugi izbor parova – „Počni ispočetka“ donosi nove.",
+          "categories": [
+            {
+              "id": "p1",
+              "label": "Bezbedniji putevi i razvoj trgovine"
+            },
+            {
+              "id": "p2",
+              "label": "Jačanje kraljevske vlasti u Francuskoj"
+            },
+            {
+              "id": "p3",
+              "label": "Jovan bez Zemlje prihvata Veliku povelju sloboda 1215."
+            },
+            {
+              "id": "p4",
+              "label": "Edvard III polaže pravo na francusku krunu"
+            },
+            {
+              "id": "p5",
+              "label": "Preokret u Stogodišnjem ratu"
+            },
+            {
+              "id": "p6",
+              "label": "Put u Kanosu 1077."
+            },
+            {
+              "id": "p7",
+              "label": "Razvoj kulture i pismenosti u Rusiji"
+            },
+            {
+              "id": "p8",
+              "label": "Pobede na Nevi i na Čudskom jezeru"
+            },
+            {
+              "id": "p9",
+              "label": "Sklapanje mira i prihvatanje vrhovne mongolske vlasti"
+            },
+            {
+              "id": "p10",
+              "label": "Sazivanje Skupštine državnih staleža 1302."
+            }
+          ],
+          "items": [
+            {
+              "id": "p1",
+              "label": "Prestanak velikih upada u Evropu",
+              "answer": "p1",
+              "explanation": "Kad su upadi prestali, putevi su postali bezbedniji, pa su se razvili trgovina, privreda i gradovi."
+            },
+            {
+              "id": "p2",
+              "label": "Kapeti potčinjavaju moćne feudalce",
+              "answer": "p2",
+              "explanation": "Šireći domen i potčinjavajući feudalce, Kapeti su ojačali kraljevsku vlast."
+            },
+            {
+              "id": "p3",
+              "label": "Vojni porazi, visoki porezi i nezadovoljstvo plemstva",
+              "answer": "p3",
+              "explanation": "Nezadovoljno plemstvo primoralo je Jovana bez Zemlje da prihvati Veliku povelju sloboda."
+            },
+            {
+              "id": "p4",
+              "label": "Prestanak direktne muške linije Kapeta",
+              "answer": "p4",
+              "explanation": "Kad je ugašena direktna muška linija Kapeta, Edvard III je zatražio francusku krunu – to je vodilo u Stogodišnji rat 1337."
+            },
+            {
+              "id": "p5",
+              "label": "Jovanka Orleanka oslobađa Orlean",
+              "answer": "p5",
+              "explanation": "Oslobađanje Orleana podiglo je moral francuske vojske i donelo preokret u ratu."
+            },
+            {
+              "id": "p6",
+              "label": "Sukob Hajnriha IV i pape Grigorija VII",
+              "answer": "p6",
+              "explanation": "Papa je izopštio cara, pa je Hajnrih IV 1077. otišao u Kanosu da moli za oproštaj."
+            },
+            {
+              "id": "p7",
+              "label": "Knez Vladimir prima hrišćanstvo 988.",
+              "answer": "p7",
+              "explanation": "Sa hrišćanstvom iz Vizantije u Rusiju su stigli crkvena kultura i pismenost."
+            },
+            {
+              "id": "p8",
+              "label": "Napadi Šveđana i nemačkih vitezova",
+              "answer": "p8",
+              "explanation": "Aleksandar Nevski pružio je vojni otpor i pobedio Šveđane na Nevi i nemačke vitezove na Čudskom jezeru."
+            },
+            {
+              "id": "p9",
+              "label": "Moćni Mongoli na istoku",
+              "answer": "p9",
+              "explanation": "Prema Mongolima Aleksandar Nevski je izabrao mir, da bi sačuvao ruske zemlje."
+            },
+            {
+              "id": "p10",
+              "label": "Filipu IV Lepom potrebna je podrška staleža",
+              "answer": "p10",
+              "explanation": "Da bi dobio podršku za svoje odluke, Filip IV Lepi sazvao je Skupštinu državnih staleža."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Počni ispočetka",
+            "itemsHeading": "Uzroci",
+            "categoriesHeading": "Posledice",
+            "placeholder": "Izaberi posledicu",
+            "hint": "Izaberi uzrok, a zatim njegovu posledicu. Uzrok možeš i da prevučeš.",
+            "toReviewHeading": "Uzroci koje treba ponoviti"
+          }
+        }
+      ]
+    }
+  ]
+}

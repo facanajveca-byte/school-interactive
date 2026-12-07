@@ -1,0 +1,534 @@
+{
+  "exerciseId": "IST_10_05",
+  "type": "modes",
+  "subtitle": "IST_10 · Procvat evropskih država u srednjem veku",
+  "title": "Vežba 5 – Francuska ili Engleska?",
+  "instructions": "U Francuskoj je kraljevska vlast jačala, a u Engleskoj je bila ograničena. Uporedi dve države i njihove ustanove.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Dodirni Francusku ili Englesku da pročitaš kako se razvijala kraljevska vlast.",
+          "text": {
+            "pick": "Dodirni deo slike ili dugme sa imenom države.",
+            "parts": "Države"
+          },
+          "scenes": [
+            {
+              "id": "compare",
+              "image": "images/compare.svg",
+              "alt": "Podeljena slika: levo Francuska – jačanje kraljevske vlasti i Skupština državnih staleža sa tri staleža; desno Engleska – ograničavanje kraljevske vlasti, Velika povelja sloboda 1215. i parlament sa dva doma.",
+              "hotspots": [
+                {
+                  "id": "france",
+                  "target": "france",
+                  "title": "Francuska – jačanje kraljevske vlasti",
+                  "text": [
+                    "Kapeti su postepeno širili kraljevski domen, potčinjavali moćne feudalce i ujedinjavali državu pod kraljevskom vlašću.",
+                    "Filip IV Lepi sazvao je 1302. Skupštinu državnih staleža – savetodavno telo koje je kralju pružalo podršku."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Dinastija",
+                      "value": "Kapeti"
+                    },
+                    {
+                      "label": "Vladari",
+                      "value": "Filip II Avgust, Filip IV Lepi"
+                    },
+                    {
+                      "label": "Ustanova",
+                      "value": "Skupština državnih staleža (plemstvo, sveštenstvo, predstavnici građanstva)"
+                    },
+                    {
+                      "label": "Važna mesta",
+                      "value": "Rems (krunisanje) i Sen Deni (grobnica kraljeva)"
+                    }
+                  ]
+                },
+                {
+                  "id": "england",
+                  "target": "england",
+                  "title": "Engleska – ograničavanje kraljevske vlasti",
+                  "text": [
+                    "Nezadovoljno plemstvo primoralo je Jovana bez Zemlje da 1215. prihvati Veliku povelju sloboda. Kralj je morao da poštuje pravila i zakone.",
+                    "Parlament je učestvovao u donošenju državnih odluka. Godine 1265. pozvani su i predstavnici gradova i grofovija, a vremenom su se razvila dva doma: Dom lordova i Dom komuna."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Dinastija",
+                      "value": "Plantageneti (posle Vilijema Osvajača)"
+                    },
+                    {
+                      "label": "Vladar",
+                      "value": "Jovan bez Zemlje"
+                    },
+                    {
+                      "label": "Ustanova",
+                      "value": "Parlament – Dom lordova i Dom komuna"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "classify",
+      "label": "A · Razvrstaj",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Da li pojam pripada Francuskoj ili Engleskoj?",
+          "categories": [
+            {
+              "id": "france",
+              "label": "Francuska",
+              "image": "images/emblem-france.svg"
+            },
+            {
+              "id": "england",
+              "label": "Engleska",
+              "image": "images/emblem-england.svg"
+            }
+          ],
+          "items": [
+            {
+              "id": "kapeti",
+              "label": "Dinastija Kapeta",
+              "answer": "france",
+              "explanation": "Kapeti su vladali Francuskom i jačali kraljevsku vlast."
+            },
+            {
+              "id": "filip2",
+              "label": "Filip II Avgust",
+              "answer": "france",
+              "explanation": "Francuski kralj koji je ojačao monarhiju (Buvin, 1214)."
+            },
+            {
+              "id": "filip4",
+              "label": "Filip IV Lepi",
+              "answer": "france",
+              "explanation": "Francuski kralj koji je sazvao Skupštinu državnih staleža."
+            },
+            {
+              "id": "skupstina",
+              "label": "Skupština državnih staleža",
+              "answer": "france",
+              "explanation": "Francusko savetodavno telo koje je kralju pružalo podršku."
+            },
+            {
+              "id": "s1302",
+              "label": "Sazivanje Skupštine državnih staleža 1302.",
+              "answer": "france",
+              "explanation": "Skupštinu je 1302. sazvao Filip IV Lepi."
+            },
+            {
+              "id": "sendeni",
+              "label": "Sen Deni i Rems",
+              "answer": "france",
+              "explanation": "U Sen Deniju su sahranjivani francuski kraljevi, a u Remsu su krunisani."
+            },
+            {
+              "id": "plantageneti",
+              "label": "Dinastija Plantageneta",
+              "answer": "england",
+              "explanation": "Plantageneti su vladali Engleskom."
+            },
+            {
+              "id": "vilijem",
+              "label": "Vilijem Osvajač",
+              "answer": "england",
+              "explanation": "Postao je engleski kralj posle bitke kod Hejstingsa 1066."
+            },
+            {
+              "id": "jovan",
+              "label": "Jovan bez Zemlje",
+              "answer": "england",
+              "explanation": "Engleski kralj koji je prihvatio Veliku povelju sloboda."
+            },
+            {
+              "id": "povelja",
+              "label": "Velika povelja sloboda",
+              "answer": "england",
+              "explanation": "Engleski dokument koji je ograničio kraljevsku vlast."
+            },
+            {
+              "id": "lordovi",
+              "label": "Dom lordova",
+              "answer": "england",
+              "explanation": "Gornji dom engleskog parlamenta."
+            },
+            {
+              "id": "komune",
+              "label": "Dom komuna",
+              "answer": "england",
+              "explanation": "Donji dom engleskog parlamenta."
+            },
+            {
+              "id": "p1215",
+              "label": "Velika povelja sloboda 1215.",
+              "answer": "england",
+              "explanation": "Jovan bez Zemlje prihvatio ju je 1215. godine."
+            },
+            {
+              "id": "p1265",
+              "label": "Značajno sazivanje parlamenta 1265.",
+              "answer": "england",
+              "explanation": "Godine 1265. u parlament su pozvani i predstavnici gradova i grofovija."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Počni ispočetka",
+            "itemsHeading": "Pojmovi",
+            "categoriesHeading": "Država",
+            "placeholder": "Izaberi državu",
+            "hint": "Izaberi pojam, a zatim državu. Pojam možeš i da prevučeš.",
+            "toReviewHeading": "Pojmovi koje treba ponoviti"
+          }
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "label": "B · Jačanje ili ograničavanje",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Da li je ovo jačalo ili ograničavalo kraljevsku vlast?",
+          "categories": [
+            {
+              "id": "up",
+              "label": "Jačanje kraljevske vlasti",
+              "image": "images/emblem-france.svg",
+              "description": "kao u Francuskoj"
+            },
+            {
+              "id": "down",
+              "label": "Ograničavanje kraljevske vlasti",
+              "image": "images/emblem-england.svg",
+              "description": "kao u Engleskoj"
+            }
+          ],
+          "items": [
+            {
+              "id": "domen",
+              "label": "Širenje kraljevskog domena",
+              "answer": "up",
+              "explanation": "Što je veći domen, kralj ima više zemlje, prihoda i moći."
+            },
+            {
+              "id": "feudalci",
+              "label": "Potčinjavanje moćnih feudalaca",
+              "answer": "up",
+              "explanation": "Feudalci više ne mogu da se suprotstave kralju."
+            },
+            {
+              "id": "ujedinjenje",
+              "label": "Ujedinjavanje države pod kraljevskom vlašću",
+              "answer": "up",
+              "explanation": "Cela zemlja sluša jednog vladara."
+            },
+            {
+              "id": "podrska",
+              "label": "Dobijanje podrške staleža za kraljeve odluke",
+              "answer": "up",
+              "explanation": "Skupština državnih staleža podržavala je kraljeve odluke."
+            },
+            {
+              "id": "povelja",
+              "label": "Prihvatanje Velike povelje sloboda",
+              "answer": "down",
+              "explanation": "Povelja je kralja obavezala na određena pravila."
+            },
+            {
+              "id": "zakon",
+              "label": "Obaveza kralja da poštuje zakon",
+              "answer": "down",
+              "explanation": "Kralj više nije iznad svih pravila."
+            },
+            {
+              "id": "samovolja",
+              "label": "Ograničavanje samovolje kralja",
+              "answer": "down",
+              "explanation": "Kralj ne može da odlučuje sasvim po svojoj volji."
+            },
+            {
+              "id": "parlament",
+              "label": "Učešće parlamenta u donošenju državnih odluka",
+              "answer": "down",
+              "explanation": "O važnim pitanjima kralj ne odlučuje sam."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Počni ispočetka",
+            "itemsHeading": "Pojave",
+            "categoriesHeading": "Kraljevska vlast",
+            "placeholder": "Izaberi",
+            "hint": "Izaberi pojavu, a zatim da li je jačala ili ograničavala vlast.",
+            "toReviewHeading": "Za ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "institutions",
+      "label": "C · Ustanove",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "groups",
+          "title": "Skupština državnih staleža (Francuska)",
+          "instructions": "Ko je činio Skupštinu državnih staleža? Popuni tri dela.",
+          "groups": [
+            {
+              "id": "estates",
+              "title": "Skupština državnih staleža",
+              "size": 3,
+              "accepts": [
+                "Plemstvo",
+                "Sveštenstvo",
+                "Predstavnici građanstva"
+              ]
+            }
+          ],
+          "distractors": [
+            "Kralj",
+            "Dom lordova"
+          ],
+          "wrongNotes": {
+            "Kralj": "Kralj je sazivao Skupštinu, ali nije bio jedan od staleža.",
+            "Dom lordova": "Dom lordova je deo engleskog parlamenta."
+          },
+          "explanation": "Skupština državnih staleža bila je savetodavno telo koje je kralju pružalo podršku.",
+          "text": {
+            "pool": "Ponuđeni delovi"
+          }
+        },
+        {
+          "type": "builder",
+          "layout": "groups",
+          "title": "Parlament (Engleska)",
+          "instructions": "Ko je sedeo u kom domu parlamenta?",
+          "groups": [
+            {
+              "id": "lords",
+              "title": "Gornji dom – Dom lordova",
+              "size": 2,
+              "accepts": [
+                "Plemstvo",
+                "Visoko sveštenstvo"
+              ]
+            },
+            {
+              "id": "commons",
+              "title": "Donji dom – Dom komuna",
+              "size": 2,
+              "accepts": [
+                "Predstavnici gradova",
+                "Predstavnici grofovija"
+              ]
+            }
+          ],
+          "distractors": [
+            "Kralj"
+          ],
+          "wrongNotes": {
+            "Kralj": "Kralj nije bio član nijednog doma; parlament je učestvovao u donošenju odluka zajedno sa njim."
+          },
+          "explanation": "Parlament se razvijao postepeno. Godine 1265. pozvani su i predstavnici gradova i grofovija, a podela na Dom lordova i Dom komuna ustalila se kasnije.",
+          "text": {
+            "pool": "Ponuđeni delovi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "truefalse",
+      "label": "D · Tačno ili netačno",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "retryWrong": true,
+          "instructions": "Da li je tvrdnja tačna? Kod netačnih tvrdnji pročitaj ispravljenu verziju.",
+          "questions": [
+            {
+              "question": "Velika povelja sloboda povećala je samovolju kralja.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Ispravno: Velika povelja sloboda ograničila je samovolju kralja."
+            },
+            {
+              "question": "Filip IV Lepi sazvao je Skupštinu državnih staleža.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Sazvao ju je 1302. godine."
+            },
+            {
+              "question": "Kapeti su vladali Engleskom.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Ispravno: Kapeti su vladali Francuskom."
+            },
+            {
+              "question": "Plantageneti su vladali Engleskom.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Iz te dinastije su Ričard Lavlje Srce i Jovan bez Zemlje."
+            },
+            {
+              "question": "Dom lordova i Dom komuna deo su engleskog parlamenta.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Dom lordova je gornji, a Dom komuna donji dom."
+            },
+            {
+              "question": "Jovan bez Zemlje prihvatio je Veliku povelju sloboda 1215. godine.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Na to ga je primoralo nezadovoljno plemstvo."
+            },
+            {
+              "question": "Skupštinu državnih staleža činilo je samo plemstvo.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Ispravno: Skupštinu su činili plemstvo, sveštenstvo i predstavnici građanstva."
+            },
+            {
+              "question": "Velika povelja sloboda ograničila je kraljevsku vlast.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Kralj je morao da poštuje određena pravila i zakone."
+            },
+            {
+              "question": "Filip II Avgust doprineo je jačanju francuske monarhije.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Proširio je kraljevski domen i pobedio protivnike kod Buvina 1214."
+            },
+            {
+              "question": "Parlament i Skupština državnih staleža imali su potpuno istu ulogu.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Ispravno: Engleski parlament ograničavao je kraljevu vlast, a francuska Skupština državnih staleža pružala je kralju podršku."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Rezultat",
+            "restart": "Počni ispočetka",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blanks",
+      "label": "E · Dopuni rečenicu",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Izaberi reč koja nedostaje u rečenici.",
+          "questions": [
+            {
+              "question": "U Francuskoj su Kapeti nastojali da ___ kraljevsku vlast.",
+              "options": [
+                "ojačaju",
+                "ograniče",
+                "ukinu"
+              ],
+              "correct": 0,
+              "explanation": "Kapeti su širili domen i potčinjavali feudalce da bi ojačali kraljevsku vlast."
+            },
+            {
+              "question": "U Engleskoj je Velika povelja sloboda ___ kraljevsku vlast.",
+              "options": [
+                "ograničila",
+                "ojačala",
+                "ukinula"
+              ],
+              "correct": 0,
+              "explanation": "Kralj je morao da poštuje pravila i zakone."
+            },
+            {
+              "question": "Filip IV Lepi sazvao je ___.",
+              "options": [
+                "Skupštinu državnih staleža",
+                "Dom komuna",
+                "Veliku povelju sloboda"
+              ],
+              "correct": 0,
+              "explanation": "Skupštinu državnih staleža Filip IV Lepi sazvao je 1302. godine."
+            },
+            {
+              "question": "Jovan bez Zemlje prihvatio je ___.",
+              "options": [
+                "Veliku povelju sloboda",
+                "Skupštinu državnih staleža",
+                "francusku krunu"
+              ],
+              "correct": 0,
+              "explanation": "Jovan bez Zemlje prihvatio je Veliku povelju sloboda 1215. godine."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Rezultat",
+            "restart": "Počni ispočetka",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}"
+          }
+        }
+      ]
+    }
+  ]
+}

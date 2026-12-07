@@ -2506,6 +2506,226 @@ await test('IST_10_03 timeline: centuries and the war bar; years placed, retried
   expect(answerShuffled(panel, war) === '1/1' && panel.querySelector('.mc-result') && war[0].explanation.includes('116 godina, ali sa prekidima'), '116 years');
 });
 
+// ---------------------------------------------------------------- IST_10 phase 3: cause and effect, France or England
+const bdPart = (p, key) => p.$(`.md-part[data-part="${key}"]`);
+const bdCard = (part, label) => [...part.querySelectorAll('.bd-card')].find((b) => b.textContent === label);
+const bdSlots = (part) => [...part.querySelectorAll('.bd-slot')];
+const bdPut = (part, label, slot) => {
+  const card = bdCard(part, label);
+  expect(card, `card "${label}" is in the pool`);
+  card.click();
+  const place = part.querySelector(`.bd-slot[data-slot="${slot}"]`);
+  expect(place, `place ${slot}`);
+  place.click();
+};
+const bdButton = (part, cls) => { const b = part.querySelector(`.bd-${cls}`); expect(b, `button ${cls}`); return b; };
+const bdScore = (part) => part.querySelector('.bd-result .score')?.textContent;
+const partsOf = (json, modeId) => json.modes.find((m) => m.id === modeId).parts;
+// Fills every place of a groups builder with its accepted cards.
+const bdFillGroups = (part, cfg) => {
+  for (const g of cfg.groups) g.accepts.slice(0, g.size).forEach((card, i) => bdPut(part, card, `${g.id}.${i}`));
+};
+
+await test('IST_10_04 cause and effect: chains filled by tap or drag, wrong cards explained, only the first check counts', async () => {
+  const id = `${H10}/cause-effect`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => bdPart(p, 'rise.0')?.querySelector('.bd-slot'));
+  let part = bdPart(p, 'rise.0');
+  const rise = partsOf(json, 'rise')[0];
+  expect(part.querySelectorAll('.bd-node').length === 4 && part.querySelectorAll('.bd-arrow').length === 3, 'four nodes and three arrows');
+  expect(['Uzrok', 'Događaj', 'Posledica'].every((k) => [...part.querySelectorAll('.bd-kind')].some((b) => b.textContent === k)), 'node kinds named');
+  expect(part.querySelectorAll('.bd-card').length === 4, 'two answers and two distractors in the pool');
+  expect(bdButton(part, 'check').disabled && part.querySelector('.tl-progress').textContent === 'Popunjeno: 0/2', 'check waits for every place');
+
+  // A placed card goes back to the pool when tapped.
+  bdPut(part, 'Put u Kanosu', 'n1');
+  expect(part.querySelector('[data-slot="n1"]').textContent === 'Put u Kanosu' && !bdCard(part, 'Put u Kanosu'), 'card placed');
+  part.querySelector('[data-slot="n1"]').click();
+  expect(bdCard(part, 'Put u Kanosu')?.getAttribute('aria-pressed') === 'true' && !part.querySelector('[data-slot="n1"]').classList.contains('is-filled'), 'card back and selected');
+  bdPut(part, 'Put u Kanosu', 'n1');
+
+  // Drag the right card onto the other place.
+  const card = bdCard(part, 'Razvoj trgovine, privrede i gradova');
+  const target = part.querySelector('[data-slot="n2"]');
+  target.scrollIntoView();
+  const from = card.getBoundingClientRect();
+  const to = target.getBoundingClientRect();
+  p.pointer(card, 'pointerdown', from.left + 10, from.top + 10);
+  p.pointer(card, 'pointermove', to.left + 20, to.top + 10);
+  p.pointer(card, 'pointerup', to.left + 20, to.top + 10);
+  expect(part.querySelector('[data-slot="n2"]').textContent === 'Razvoj trgovine, privrede i gradova', 'dragged onto the place');
+
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 1/2', bdScore(part));
+  expect(part.querySelector('.bd-slot-wrap.is-wrong .bd-feedback').textContent === 'Ovde ide: Putevi postaju bezbedniji', 'right card named');
+  expect(rvSaved().exercises[id].results['rise.0'].last.score === 1, 'first check saved');
+  bdButton(part, 'retry').click();
+  expect(!part.querySelector('[data-slot="n1"]').classList.contains('is-filled') && part.querySelector('[data-slot="n2"]').classList.contains('is-filled'), 'only the wrong card goes back');
+  bdPut(part, 'Putevi postaju bezbedniji', 'n1');
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 1/2' && part.querySelector('.bd-result').textContent.includes('Savladano: 2/2'), part.querySelector('.bd-result').textContent);
+  expect(rvSaved().exercises[id].results['rise.0'].attempts === 1, 'second check not reported');
+  bdButton(part, 'restart').click();
+  expect(part.querySelector('.tl-progress').textContent === 'Popunjeno: 0/2' && !part.querySelector('.bd-result'), 'restart empties the chain');
+  expect(rise.nodes.filter((n) => n.blank).length === 2, 'json blanks');
+
+  // The question under the chain.
+  let quiz = bdPart(p, 'rise.1');
+  expect(answerShuffled(quiz, partsOf(json, 'rise')[1].questions) === '1/1', 'why the states flourished');
+
+  p.click(tab(p, 'Engleska'));
+  await waitFor(() => bdPart(p, 'england.0')?.offsetParent && bdPart(p, 'england.0').querySelector('.bd-slot'));
+  part = bdPart(p, 'england.0');
+  bdButton(part, 'solution').click();
+  expect(bdScore(part) === 'Ovo je tačan odgovor.' && part.querySelectorAll('.bd-slot-wrap.is-correct').length === 3, 'solution fills the chain');
+  quiz = bdPart(p, 'england.1');
+  const charter = partsOf(json, 'england')[1].questions[0];
+  expect(charter.options[charter.correct] === 'Ograničila' && charter.explanation.includes('samovoljno'), 'charter limited the king');
+
+  p.click(tab(p, 'Stogodišnji rat'));
+  await waitFor(() => bdPart(p, 'war.1')?.offsetParent && bdPart(p, 'war.1').querySelector('.bd-slot'));
+  part = bdPart(p, 'war.1');
+  bdButton(part, 'solution').click();
+  const joan = part.querySelector('.bd-explanation').textContent;
+  expect(joan.includes('nije doživela kraj rata') && joan.includes('1431') && joan.includes('1453'), joan);
+
+  p.click(tab(p, 'Car i papa'));
+  await waitFor(() => bdPart(p, 'pope.0')?.querySelector('.bd-slot'));
+  const canossa = partsOf(json, 'pope')[1].questions[0];
+  expect(canossa.options[canossa.correct] === 'Političko poniženje cara', 'Canossa = humiliation');
+
+  p.click(tab(p, 'Rusija'));
+  await waitFor(() => bdPart(p, 'russia.0')?.offsetParent && bdPart(p, 'russia.0').querySelector('.bd-slot'));
+  part = bdPart(p, 'russia.0');
+  const faith = partsOf(json, 'russia')[0];
+  expect(part.querySelector('.bd-center').textContent.includes('988') && part.querySelector('.bd-fan'), 'branching from the centre');
+  expect(part.querySelectorAll('.bd-card').length === 7, 'four consequences and three distractors');
+  bdPut(part, 'Nastanak engleskog parlamenta', 'cons.0');
+  ['Jačanje države', 'Razvoj kulture i pismenosti', 'Povezivanje sa Vizantijom'].forEach((c, i) => bdPut(part, c, `cons.${i + 1}`));
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 3/4', bdScore(part));
+  expect(part.querySelector('.bd-slot-wrap.is-wrong .bd-feedback').textContent === faith.wrongNotes['Nastanak engleskog parlamenta'], 'why the distractor is wrong');
+  bdButton(part, 'retry').click();
+  bdPut(part, 'Povezivanje stanovništva', 'cons.0');
+  bdButton(part, 'check').click();
+  expect(part.querySelector('.bd-result').textContent.includes('Savladano: 4/4') && part.querySelector('.bd-explanation'), 'all consequences, explanation shown');
+
+  part = bdPart(p, 'russia.1');
+  const nevsky = partsOf(json, 'russia')[1];
+  expect(part.querySelector('.bd-compass') && part.querySelectorAll('.bd-group.is-left').length === 2 && part.querySelectorAll('.bd-group.is-right').length === 1, 'west and east around Russia');
+  bdFillGroups(part, nevsky);
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 3/3', bdScore(part));
+  const why = partsOf(json, 'russia')[2].questions[0];
+  expect(why.options[why.correct].includes('odbranio pravoslavlje'), 'why Nevsky chose peace and war');
+
+  p.click(tab(p, 'Završni izazov'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 6);
+  let panel = visiblePanel(p);
+  const fin = partOf(json, 'final');
+  expect(fin.items.length === 10 && fin.pick === 6, 'six of ten pairs');
+  expect(panel.querySelectorAll('.mt-category').length === 6 && panel.querySelectorAll('.mt-select option').length === 6 * 7, 'only the consequences in play');
+  const shown = () => [...panel.querySelectorAll('.mt-item-label')].map((el) => el.textContent);
+  const firstSet = shown().join('|');
+  let changed = false;
+  for (let i = 0; i < 6 && !changed; i += 1) {
+    histButton(panel, 'Počni ispočetka').click();
+    changed = shown().join('|') !== firstSet;
+  }
+  expect(changed, 'a new start brings other pairs');
+  const items = shown();
+  items.forEach((label, i) => {
+    const item = fin.items.find((x) => x.label === label);
+    const answer = i === 0 ? fin.categories.find((c) => c.id !== item.answer && panel.querySelector(`.mt-category[data-category="${c.id}"]`)) : fin.categories.find((c) => c.id === item.answer);
+    histMatch(panel, label, answer.label);
+  });
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 5/6', panel.querySelector('.result').textContent);
+  expect(panel.querySelector('.result').textContent.includes('„Ponovi greške" zadržava'), 'message names the retry button');
+  expect([...panel.querySelectorAll('.mt-row.is-wrong .mt-feedback')].length === 1 && [...panel.querySelectorAll('.mt-row.is-wrong .mt-feedback')].every((f) => !f.hidden && f.textContent.length > 20), 'wrong links explained');
+  expect(rvSaved().exercises[id].results['final.0'].last.total === 6, 'six pairs reported');
+});
+
+await test('IST_10_05 France or England: split screen, sorting, institutions assembled, true/false with corrections, missing words', async () => {
+  const id = `${H10}/france-england`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.xp-hotspot').length === 2);
+  byText(p.$$('.xp-hotspot'), 'Engleska – ograničavanje kraljevske vlasti').click();
+  expect(p.text('.xp-info').includes('Dom komuna') && p.text('.xp-info').includes('1215'), 'England explained');
+  svgClick(p, p.$('.xp-svg [data-source-id="france"] rect'));
+  expect(p.text('.xp-info').includes('Skupština državnih staleža'), 'France from the drawing');
+
+  p.click(tab(p, 'A · Razvrstaj'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 14);
+  let panel = visiblePanel(p);
+  const a = partOf(json, 'classify');
+  expect(a.items.filter((i) => i.answer === 'france').length === 6 && a.items.filter((i) => i.answer === 'england').length === 8, '6 French, 8 English');
+  expect(panel.querySelectorAll('.mt-category-image').length === 2, 'emblems');
+  a.items.forEach((i) => histMatch(panel, i.label, i.id === 'sendeni' ? 'Engleska' : a.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 13/14', panel.querySelector('.result').textContent);
+  expect(panel.querySelector('.mt-row.is-wrong .mt-feedback').textContent.includes('Remsu'), 'Reims explained');
+
+  p.click(tab(p, 'B · Jačanje ili ograničavanje'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 8);
+  panel = visiblePanel(p);
+  const b = partOf(json, 'power');
+  b.items.forEach((i) => histMatch(panel, i.label, b.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 8/8', 'strengthen or limit');
+  expect(b.items.every((i) => i.explanation), 'every item explained');
+
+  p.click(tab(p, 'C · Ustanove'));
+  await waitFor(() => bdPart(p, 'institutions.0')?.offsetParent && bdPart(p, 'institutions.0').querySelector('.bd-slot'));
+  let part = bdPart(p, 'institutions.0');
+  const [estates, parliament] = partsOf(json, 'institutions');
+  bdPut(part, 'Kralj', 'estates.0');
+  bdPut(part, 'Plemstvo', 'estates.1');
+  bdPut(part, 'Sveštenstvo', 'estates.2');
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 2/3', bdScore(part));
+  expect(part.querySelector('.bd-slot-wrap.is-wrong .bd-feedback').textContent.includes('nije bio jedan od staleža'), 'the king is not an estate');
+  bdButton(part, 'solution').click();
+  expect(part.querySelector('.bd-explanation').textContent.includes(estates.explanation), 'advisory body');
+
+  part = bdPart(p, 'institutions.1');
+  bdPut(part, 'Predstavnici gradova', 'lords.0');
+  bdPut(part, 'Visoko sveštenstvo', 'lords.1');
+  bdPut(part, 'Plemstvo', 'commons.0');
+  bdPut(part, 'Predstavnici grofovija', 'commons.1');
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 2/4', bdScore(part));
+  expect([...part.querySelectorAll('.bd-slot-wrap.is-wrong .bd-feedback')].every((f) => f.textContent === 'Ova kartica ne pripada ovde.'), 'wrong house');
+  bdButton(part, 'retry').click();
+  bdPut(part, 'Plemstvo', 'lords.0');
+  bdPut(part, 'Predstavnici gradova', 'commons.0');
+  bdButton(part, 'check').click();
+  expect(part.querySelector('.bd-result').textContent.includes('Savladano: 4/4'), 'houses right after retry');
+  expect(part.querySelector('.bd-explanation').textContent.includes('postepeno') && !parliament.explanation.includes('1265. osnovani'), 'gradual development');
+
+  p.click(tab(p, 'D · Tačno ili netačno'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  const d = partOf(json, 'truefalse');
+  expect(d.questions.length === 10 && d.questions.filter((q) => q.correct === 1).length === 4, 'ten statements, four false');
+  expect(d.questions.filter((q) => q.correct === 1).every((q) => q.explanation.startsWith('Ispravno:')), 'false statements corrected');
+  expect(answerShuffled(panel, d.questions, [0]) === '9/10', 'true or false');
+  expect(panel.querySelector('.mc-retry'), 'retry the mistakes');
+
+  p.click(tab(p, 'E · Dopuni rečenicu'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  const e = partOf(json, 'blanks');
+  expect(e.questions.map((q) => q.options[q.correct]).join('|') === 'ojačaju|ograničila|Skupštinu državnih staleža|Veliku povelju sloboda', 'missing words');
+  expect(answerShuffled(panel, e.questions) === '4/4', 'all sentences');
+
+  const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
+  const order = catalog.lessons.find((l) => l.code === 'IST_10').exercises.map((x) => x.id.split('/').pop());
+  expect(order.join(',') === 'rulers-states,who-am-i,timeline,cause-effect,france-england,revision', order.join(','));
+});
+
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 
