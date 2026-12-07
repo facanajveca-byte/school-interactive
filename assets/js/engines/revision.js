@@ -455,7 +455,9 @@ export function mount(root, config, { store } = {}) {
     const value = copyText();
     textArea.value = value;
     try {
-      await navigator.clipboard.writeText(value);
+      // Some embeds never answer the clipboard request; after a moment show the text instead.
+      const wait = new Promise((resolve, reject) => { setTimeout(() => reject(new Error('clipboard timeout')), 1500); });
+      await Promise.race([navigator.clipboard.writeText(value), wait]);
       copyState = 'copied';
     } catch {
       copyState = 'fallback';

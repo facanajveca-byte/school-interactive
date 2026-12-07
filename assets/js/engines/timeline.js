@@ -153,9 +153,9 @@ export function mount(root, config) {
 
   function choose(cardId) {
     if (checked) return;
-    selected = selected === cardId ? null : cardId;
-    if (selected) live.textContent = format(text.selected, { label: byId.get(selected).label });
-    render(selected ? `[data-slot]` : `[data-card="${cardId}"]`);
+    selected = cardId; // a tap always chooses (never un-chooses) the card
+    live.textContent = format(text.selected, { label: byId.get(selected).label });
+    render('[data-slot]');
   }
 
   function put(cardId, slotId) {
