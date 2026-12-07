@@ -6,6 +6,8 @@
 //   layout "groups" – boxes with a number of places each ("size"); any accepted card fits any place
 //                     of its box. Optional "center" node: boxes with side "left"/"right" point at it
 //                     from both sides; boxes without a side hang below it (a branching diagram).
+//   layout "table"  – a comparison table; on every start "hide" random cells (at least one per row)
+//                     are emptied and their contents become the cards. Cell texts must be unique.
 //
 // {
 //   type: "builder", layout: "chain" | "groups",
@@ -16,6 +18,7 @@
 //   story?: true,          // chain without blanks, revealed step by step ("Sledeći korak"), not scored
 //   center?: { kind?, label },
 //   groups: [{ id, title, note?, side?: "left" | "right", size, accepts: ["card label", …] }],
+//   corner?: "Osobina", columns: ["…"], rows: [{ label, cells: ["…", …] }], hide: 6,   // table
 //   distractors?: ["card label", …], wrongNotes?: { "card label": "why it does not belong" },
 //   explanation?: "shown once everything is right (or the answer is shown)"
 // }
@@ -58,8 +61,14 @@ const DEFAULT_TEXT = {
 const flatten = (nodes) => nodes.flatMap((n) => (n.branches ? n.branches.flat() : [n]));
 
 function validate(config) {
-  assert(config.layout === 'chain' || config.layout === 'groups', 'layout must be "chain" or "groups"');
-  if (config.layout === 'chain') {
+  assert(['chain', 'groups', 'table'].includes(config.layout), 'layout must be "chain", "groups" or "table"');
+  if (config.layout === 'table') {
+    assert(Array.isArray(config.columns) && Array.isArray(config.rows) && config.rows.length > 0, 'a table needs columns and rows');
+    const cells = config.rows.flatMap((r) => r.cells);
+    assert(config.rows.every((r) => r.cells.length === config.columns.length), 'every row needs one cell per column');
+    assert(new Set(cells).size === cells.length, 'table cells must be unique');
+    assert(config.hide >= config.rows.length && config.hide <= cells.length, 'hide must be at least one cell per row');
+  } else if (config.layout === 'chain') {
     assert(Array.isArray(config.nodes) && (config.story || flatten(config.nodes).some((n) => n.blank)), 'a chain needs nodes, some of them blank');
   } else {
     assert(Array.isArray(config.groups) && config.groups.length > 0, 'groups must be a non-empty array');
@@ -71,15 +80,37 @@ export function mount(root, config) {
   validate(config);
   const text = { ...DEFAULT_TEXT, ...config.text, kinds: { ...DEFAULT_TEXT.kinds, ...config.text?.kinds } };
   const chain = config.layout === 'chain';
+  const table = config.layout === 'table';
   if (config.story) { mountStory(root, config, text); return; }
 
   // Places to fill: { id, accepts: Set(labels), answer (for the solution) }.
-  const slots = chain
-    ? flatten(config.nodes).filter((n) => n.blank).map((n) => ({ id: n.id, accepts: new Set([n.label]), answers: [n.label] }))
-    : config.groups.flatMap((g) => Array.from({ length: g.size }, (_, i) => ({ id: `${g.id}.${i}`, group: g.id, index: i, accepts: new Set(g.accepts), answers: g.accepts })));
-  const slotById = new Map(slots.map((s) => [s.id, s]));
-  const cards = [...new Set([...slots.flatMap((s) => s.answers), ...(config.distractors ?? [])])];
-  const total = slots.length;
+  // A table hides different cells on every start, so these are set by layoutSlots().
+  let slots = [];
+  let slotById = new Map();
+  let cards = [];
+  let total = 0;
+
+  function hiddenCells() {
+    const cellId = (r, c) => `${r}.${c}`;
+    const picked = config.rows.map((row, r) => cellId(r, Math.floor(Math.random() * row.cells.length)));
+    const rest = shuffle(config.rows.flatMap((row, r) => row.cells.map((_, c) => cellId(r, c))).filter((id) => !picked.includes(id)));
+    return new Set([...picked, ...rest.slice(0, config.hide - picked.length)]);
+  }
+
+  function layoutSlots() {
+    if (chain) {
+      slots = flatten(config.nodes).filter((n) => n.blank).map((n) => ({ id: n.id, accepts: new Set([n.label]), answers: [n.label] }));
+    } else if (table) {
+      const hidden = hiddenCells();
+      slots = config.rows.flatMap((row, r) => row.cells.map((cell, c) => ({ id: `${r}.${c}`, accepts: new Set([cell]), answers: [cell] })))
+        .filter((slot) => hidden.has(slot.id));
+    } else {
+      slots = config.groups.flatMap((g) => Array.from({ length: g.size }, (_, i) => ({ id: `${g.id}.${i}`, group: g.id, index: i, accepts: new Set(g.accepts), answers: g.accepts })));
+    }
+    slotById = new Map(slots.map((s) => [s.id, s]));
+    cards = [...new Set([...slots.flatMap((s) => s.answers), ...(config.distractors ?? [])])];
+    total = slots.length;
+  }
 
   let pool = [];
   let placed = new Map(); // slot id -> card label
@@ -102,6 +133,7 @@ export function mount(root, config) {
   const score = () => slots.filter((s) => isRight(s.id)).length;
 
   function start() {
+    layoutSlots();
     pool = shuffle(cards);
     placed = new Map();
     selected = null;
@@ -208,7 +240,7 @@ export function mount(root, config) {
 
   function showSolution() {
     placed = new Map();
-    if (chain) for (const slot of slots) placed.set(slot.id, slot.answers[0]);
+    if (chain || table) for (const slot of slots) placed.set(slot.id, slot.answers[0]);
     else for (const g of config.groups) g.accepts.slice(0, g.size).forEach((card, i) => placed.set(`${g.id}.${i}`, card));
     checked = true;
     solution = true;
@@ -223,7 +255,7 @@ export function mount(root, config) {
     const wrong = checked && !right;
     let note = null;
     if (wrong && card && config.wrongNotes?.[card]) note = config.wrongNotes[card];
-    else if (wrong && chain) note = format(text.correctHere, { label: slot.answers[0] });
+    else if (wrong && (chain || table)) note = format(text.correctHere, { label: slot.answers[0] });
     else if (wrong && card) note = text.notHere;
     return h('div', { class: `bd-slot-wrap${right ? ' is-correct' : ''}${wrong ? ' is-wrong' : ''}` },
       h('button', {
@@ -240,6 +272,17 @@ export function mount(root, config) {
     return chainList(config.nodes, (node) => [
       node.prompt ? h('span', { class: 'bd-prompt' }, node.prompt) : null,
       node.blank ? slotButton(slotById.get(node.id)) : h('span', { class: 'bd-node-label' }, node.label)], text);
+  }
+
+  function tableView() {
+    return h('div', { class: 'bd-table-wrap' }, h('table', { class: 'bd-table' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, config.corner ?? ''), config.columns.map((c) => h('th', { scope: 'col' }, c)))),
+      h('tbody', {}, config.rows.map((row, r) => h('tr', {},
+        h('th', { scope: 'row' }, row.label),
+        row.cells.map((cell, c) => {
+          const slot = slotById.get(`${r}.${c}`);
+          return h('td', { 'data-col': config.columns[c], class: slot ? 'is-blank' : '' }, slot ? slotButton(slot) : cell);
+        }))))));
   }
 
   function groupBox(g) {
@@ -291,7 +334,7 @@ export function mount(root, config) {
     body.replaceChildren(...[
       h('p', { class: 'mt-hint' }, text.hint),
       h('p', { class: 'tl-progress' }, format(text.progress, { done, total })),
-      h('div', { class: 'bd-layout' }, chain ? chainView() : groupsView(), poolEl),
+      h('div', { class: 'bd-layout' }, chain ? chainView() : table ? tableView() : groupsView(), poolEl),
       selected ? h('p', { class: 'tl-selected', role: 'status' }, format(text.selected, { label: selected })) : null,
       h('div', { class: 'actions' },
         !checked ? h('button', { type: 'button', class: 'btn btn-primary bd-check', disabled: done < total, onclick: check }, text.check) : null,

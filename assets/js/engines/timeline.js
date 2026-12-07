@@ -10,11 +10,13 @@
 // {
 //   type: "timeline", task: "explore" | "place", sequenceNote?: "…",
 //   accents?: [{ id, label }],          // e.g. states – coloured by position (max 6), always named
-//   spans?: [{ from, to, label }],      // a bar beside the years from..to (e.g. a war)
+//   spans?: [{ from, to, label, accent? }],  // a bar beside the years from..to (e.g. a war), in its accent colour
 //   events: [{ id, year, yearLabel?, label, accent?, extra?: true, note?,
 //              approx?: true,           // a period, not an exact year ("VII vek"): marked "približno"
 //              key?: true,              // one of the most important dates: marked "Zapamti"
 //              person?: "…",            // historical figure, shown under the label
+//              endYear?: 1099,          // lasts several years: shown as "1096–1099." and marked "traje više godina"
+//              icon?: "images/…svg",    // explore: a small picture beside the event
 //              more?: "…" }],           // explore: opened with "Saznaj više"
 //   levels?: [{ id, label, events: [ids] }]   // place: a choice of sets, the first is default
 // }
@@ -47,6 +49,7 @@ const DEFAULT_TEXT = {
   solutionShown: 'Ovo je tačan raspored.',
   toReview: 'Ponovi ove događaje:',
   approx: 'približno',
+  range: 'traje više godina',
   key: 'Zapamti',
   more: 'Saznaj više',
   percent: 'Uspešnost: {percent}%',
@@ -68,13 +71,13 @@ function validate(config) {
   for (const level of config.levels ?? []) assert(level.events.every((id) => ids.has(id)), `level "${level.id}" has an unknown event`);
 }
 
-export function mount(root, config) {
+export function mount(root, config, { baseUrl } = {}) {
   validate(config);
   const text = { ...DEFAULT_TEXT, ...config.text };
   const accents = new Map((config.accents ?? []).map((a, i) => [a.id, { ...a, index: i + 1 }]));
   const byId = new Map(config.events.map((e) => [e.id, e]));
   const place = config.task === 'place';
-  const yearLabel = (e) => e.yearLabel ?? `${e.year}.`;
+  const yearLabel = (e) => e.yearLabel ?? (e.endYear ? `${e.year}–${e.endYear}.` : `${e.year}.`);
 
   let level = config.levels?.[0] ?? null;
   let events = [];
@@ -88,7 +91,7 @@ export function mount(root, config) {
 
   const body = h('div', { class: 'tl-body' });
   const live = liveRegion();
-  root.replaceChildren(h('div', { class: `card tl${config.events.some((e) => e.approx) ? ' has-periods' : ''}` },
+  root.replaceChildren(h('div', { class: `card tl${config.events.some((e) => e.approx || e.endYear) ? ' has-periods' : ''}` },
     exerciseHeader(config),
     place && config.levels?.length > 1 ? h('div', { class: 'segmented tl-levels', role: 'group', 'aria-label': text.levels },
       config.levels.map((l) => h('button', { type: 'button', class: 'seg', 'data-level': l.id, onclick: () => { level = l; start(); } }, l.label))) : null,
@@ -125,13 +128,16 @@ export function mount(root, config) {
       }
       for (const span of spans) {
         if (e.year >= span.from && !events.some((x) => x.year >= span.from && x.year < e.year)) {
-          rows.push(h('li', { class: 'tl-span-label' }, span.label));
+          const spanAccent = accents.get(span.accent);
+          rows.push(h('li', { class: `tl-span-label${spanAccent ? ` tl-accent-${spanAccent.index}` : ''}` }, span.label));
         }
       }
-      const inSpan = spans.some((s) => e.year >= s.from && e.year <= s.to);
+      const span = spans.find((s) => e.year >= s.from && e.year <= s.to);
+      const inSpan = Boolean(span);
+      const spanAccent = accents.get(span?.accent);
       const accent = accents.get(e.accent);
       rows.push(h('li', {
-        class: `tl-row${inSpan ? ' in-span' : ''}${accent ? ` tl-accent-${accent.index}` : ''}${e.extra ? ' is-extra' : ''}${e.key ? ' is-key' : ''}`,
+        class: `tl-row${inSpan ? ' in-span' : ''}${spanAccent ? ` tl-span-${spanAccent.index}` : ''}${accent ? ` tl-accent-${accent.index}` : ''}${e.extra ? ' is-extra' : ''}${e.key ? ' is-key' : ''}${e.endYear ? ' is-range' : ''}`,
         'data-event': e.id,
       },
       h('span', { class: `tl-year${e.approx ? ' is-approx' : ''}` }, yearLabel(e)),
@@ -150,12 +156,14 @@ export function mount(root, config) {
 
   // ---------------------------------------------------------------- explore
   function exploreView() {
-    return [legend(), note(), line((e) => h('div', { class: 'tl-event' },
+    return [legend(), note(), line((e) => h('div', { class: `tl-event${e.icon ? ' has-icon' : ''}` },
+      e.icon ? h('img', { class: 'tl-icon', src: new URL(e.icon, baseUrl).href, alt: '' }) : null,
       h('span', { class: 'tl-label' }, e.label),
       e.person ? h('span', { class: 'tl-person' }, e.person) : null,
       h('span', { class: 'tl-tags' }, accentTag(e),
         e.key ? h('span', { class: 'tl-tag is-key' }, `★ ${text.key}`) : null,
         e.approx ? h('span', { class: 'tl-tag is-approx' }, text.approx) : null,
+        e.endYear ? h('span', { class: 'tl-tag is-range' }, `⟷ ${text.range}`) : null,
         e.extra ? h('span', { class: 'tl-tag is-extra' }, text.extra) : null),
       e.note ? h('span', { class: 'tl-event-note' }, e.note) : null,
       e.more ? h('details', { class: 'tl-more' }, h('summary', {}, text.more), h('p', {}, e.more)) : null))];

@@ -1,0 +1,265 @@
+{
+  "exerciseId": "IST_12_04",
+  "type": "modes",
+  "subtitle": "IST_12 · Krstaški ratovi",
+  "title": "Vežba 4 – Uporedi krstaške ratove",
+  "instructions": "Razlikuj Prvi, Treći i Četvrti krstaški rat: povod, cilj, ishod i posledice.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "intro": "Ne mešaj: 1099. krstaši osvajaju Jerusalim (Prvi krstaški rat) · 1187. Saladin ponovo osvaja Jerusalim · 1204. krstaši osvajaju Carigrad, ne Jerusalim (Četvrti krstaški rat).",
+      "parts": [
+        {
+          "type": "cards",
+          "columns": 1,
+          "instructions": "Otvori svaku karticu i uporedi ratove po istom redu: period, povod, cilj, ishod, posledica.",
+          "cards": [
+            {
+              "id": "first",
+              "title": "Prvi krstaški rat",
+              "icon": "images/shield-1.svg",
+              "facts": [
+                "Period: 1096–1099.",
+                "Povod: osvajanja Turaka Seldžuka i pad Jerusalima pod njihovu vlast.",
+                "Pokretač: papa Urban II.",
+                "Cilj: osvajanje Jerusalima i oslobađanje Hristovog groba.",
+                "Ishod: krstaši osvajaju Jerusalim 1099.",
+                "Posledica: nastanak krstaških država."
+              ],
+              "memo": "Prvi – cilj je ostvaren: Jerusalim je osvojen 1099."
+            },
+            {
+              "id": "third",
+              "title": "Treći krstaški rat",
+              "icon": "images/shield-3.svg",
+              "facts": [
+                "Period: 1189–1192.",
+                "Povod: Saladin osvaja Jerusalim 1187.",
+                "Učesnici: Ričard Lavlje Srce, Filip II Avgust i Fridrih I Barbarosa.",
+                "Cilj: ponovno osvajanje Jerusalima.",
+                "Ishod: primirje između Ričarda i Saladina.",
+                "Posledica: Jerusalim ostaje pod muslimanskom vlašću, ali hrišćanski hodočasnici mogu da posećuju svetinje."
+              ],
+              "memo": "Treći – Jerusalim nije ponovo osvojen; završio se primirjem."
+            },
+            {
+              "id": "fourth",
+              "title": "Četvrti krstaški rat",
+              "icon": "images/shield-4.svg",
+              "facts": [
+                "Period: 1202–1204.",
+                "Prvobitni cilj: pohod ka Svetoj zemlji.",
+                "Preusmeravanje: uticaj Venecije.",
+                "Stvarni cilj pohoda nakon preusmeravanja: Carigrad.",
+                "Ishod: osvajanje i pljačkanje Carigrada 1204.",
+                "Posledica: nastanak Latinskog carstva i privremeni pad Vizantije."
+              ],
+              "memo": "Četvrti – osvojen je Carigrad (hrišćanski grad), a ne Jerusalim."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "label": "Razvrstaj kartice",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Svaku karticu stavi kod krstaškog rata kome pripada.",
+          "categories": [
+            {
+              "id": "first",
+              "label": "Prvi krstaški rat",
+              "image": "images/shield-1.svg"
+            },
+            {
+              "id": "third",
+              "label": "Treći krstaški rat",
+              "image": "images/shield-3.svg"
+            },
+            {
+              "id": "fourth",
+              "label": "Četvrti krstaški rat",
+              "image": "images/shield-4.svg"
+            }
+          ],
+          "items": [
+            {
+              "id": "fi1",
+              "label": "1096–1099.",
+              "answer": "first",
+              "explanation": "Prvi krstaški rat trajao je 1096–1099."
+            },
+            {
+              "id": "fi2",
+              "label": "Papa Urban II",
+              "answer": "first",
+              "explanation": "Urban II je 1095. pozvao u Prvi krstaški rat."
+            },
+            {
+              "id": "fi3",
+              "label": "Osvajanje Jerusalima 1099.",
+              "answer": "first",
+              "explanation": "Krstaši su osvojili Jerusalim 1099, na kraju Prvog krstaškog rata. (Saladin ga je osvojio 1187.)"
+            },
+            {
+              "id": "fi4",
+              "label": "Nastanak Jerusalimske kraljevine",
+              "answer": "first",
+              "explanation": "Jerusalimska kraljevina nastala je posle Prvog krstaškog rata – nije isto što i Latinsko carstvo."
+            },
+            {
+              "id": "th1",
+              "label": "1189–1192.",
+              "answer": "third",
+              "explanation": "Treći krstaški rat trajao je 1189–1192."
+            },
+            {
+              "id": "th2",
+              "label": "Saladinovo osvajanje Jerusalima kao povod",
+              "answer": "third",
+              "explanation": "Saladin je osvojio Jerusalim 1187, pa je pokrenut Treći krstaški rat."
+            },
+            {
+              "id": "th3",
+              "label": "Ričard Lavlje Srce",
+              "answer": "third",
+              "explanation": "Engleski kralj Ričard predvodio je Treći krstaški rat."
+            },
+            {
+              "id": "th4",
+              "label": "Filip II Avgust",
+              "answer": "third",
+              "explanation": "Francuski kralj Filip II Avgust učestvovao je u Trećem krstaškom ratu."
+            },
+            {
+              "id": "th5",
+              "label": "Fridrih I Barbarosa",
+              "answer": "third",
+              "explanation": "Car Fridrih I Barbarosa krenuo je u Treći krstaški rat."
+            },
+            {
+              "id": "th6",
+              "label": "Primirje između Ričarda i Saladina",
+              "answer": "third",
+              "explanation": "Treći krstaški rat završio se primirjem 1192."
+            },
+            {
+              "id": "th7",
+              "label": "Hodočasnicima dozvoljena poseta Jerusalimu",
+              "answer": "third",
+              "explanation": "Posle primirja u Trećem krstaškom ratu hodočasnici su mogli da posećuju svetinje."
+            },
+            {
+              "id": "fo1",
+              "label": "1202–1204.",
+              "answer": "fourth",
+              "explanation": "Četvrti krstaški rat trajao je 1202–1204."
+            },
+            {
+              "id": "fo2",
+              "label": "Uticaj Venecije",
+              "answer": "fourth",
+              "explanation": "Venecija je uticala da Četvrti krstaški rat bude preusmeren ka Carigradu."
+            },
+            {
+              "id": "fo3",
+              "label": "Sukob između hrišćana",
+              "answer": "fourth",
+              "explanation": "U Četvrtom krstaškom ratu krstaši su napali hrišćanski Carigrad."
+            },
+            {
+              "id": "fo4",
+              "label": "Osvajanje Carigrada",
+              "answer": "fourth",
+              "explanation": "Carigrad je osvojen 1204, u Četvrtom krstaškom ratu."
+            },
+            {
+              "id": "fo5",
+              "label": "Nastanak Latinskog carstva",
+              "answer": "fourth",
+              "explanation": "Latinsko carstvo nastalo je 1204, posle osvajanja Carigrada."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}",
+            "itemsHeading": "Kartice",
+            "categoriesHeading": "Krstaški ratovi",
+            "placeholder": "Izaberi rat",
+            "hint": "Izaberi karticu, a zatim krstaški rat. Karticu možeš i da prevučeš.",
+            "toReviewHeading": "Za ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "label": "Popuni tabelu",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "table",
+          "hide": 6,
+          "instructions": "Popuni prazna polja tabele karticama iz ponude. Svaki novi pokušaj („Počni ponovo“) sakriva druga polja.",
+          "corner": "Osobina",
+          "columns": [
+            "Prvi",
+            "Treći",
+            "Četvrti"
+          ],
+          "rows": [
+            {
+              "label": "Period",
+              "cells": [
+                "1096–1099.",
+                "1189–1192.",
+                "1202–1204."
+              ]
+            },
+            {
+              "label": "Ključni događaj",
+              "cells": [
+                "Osvajanje Jerusalima",
+                "Primirje",
+                "Osvajanje Carigrada"
+              ]
+            },
+            {
+              "label": "Važna ličnost ili država",
+              "cells": [
+                "Urban II",
+                "Ričard i Saladin",
+                "Venecija"
+              ]
+            },
+            {
+              "label": "Posledica",
+              "cells": [
+                "Krstaške države",
+                "Slobodan pristup hodočasnicima",
+                "Latinsko carstvo"
+              ]
+            }
+          ],
+          "explanation": "Prvi krstaški rat ostvario je cilj (Jerusalim 1099), Treći se završio primirjem, a Četvrti je skrenuo ka Carigradu.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}",
+            "slotEmpty": "Popuni",
+            "pool": "Ponuđeni odgovori"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,8 @@
 // ("optionFeedback": ["", "why this is wrong", …] explains it); "Prikaži odgovor" reveals the
 // answer. The score counts only first attempts; "mastered" counts questions finally answered
 // without revealing. "hints": true shows a question's "hint" behind a button before answering.
+// A question with "clues": ["…", "…"] shows its clues one at a time ("Sledeći trag"); after the
+// answer all of them are shown.
 // The result offers "Ponovi greške": a round of the questions missed at the first attempt
 // (not reported to the progress page).
 
@@ -38,6 +40,8 @@ const DEFAULT_TEXT = {
   showAnswer: 'Prikaži odgovor',
   shownAnswer: 'Tačan odgovor:',
   hint: 'Pomoć',
+  nextClue: 'Sledeći trag',
+  clues: 'Tragovi',
   firstAttempt: 'Tačno iz prvog pokušaja: {score}/{total}',
   mastered: 'Savladano: {count}/{total}',
   retryWrong: 'Ponovi greške',
@@ -96,6 +100,7 @@ export function mount(root, config, { baseUrl } = {}) {
   let tried = questions.map(() => new Set()); // every choice (learning mode)
   let revealed = new Array(total).fill(false);
   let hinted = new Array(total).fill(false);
+  let clueCount = new Array(total).fill(1);
   let finished = false;
   let retryRound = false;
 
@@ -187,6 +192,7 @@ export function mount(root, config, { baseUrl } = {}) {
     tried = questions.map(() => new Set());
     revealed = new Array(total).fill(false);
     hinted = new Array(total).fill(false);
+    clueCount = new Array(total).fill(1);
     finished = false;
     retryRound = isRetry;
     live.textContent = '';
@@ -279,6 +285,17 @@ export function mount(root, config, { baseUrl } = {}) {
         }, text.hint),
         hinted[current] ? h('p', { class: 'mc-hint-text' }, q.hint) : null)
       : null;
+    const shownClues = q.clues ? (answered ? q.clues.length : clueCount[current]) : 0;
+    const clueBox = q.clues
+      ? h('div', { class: 'mc-clues' },
+        h('ol', { class: 'mc-clue-list', 'aria-label': text.clues }, q.clues.slice(0, shownClues).map((c) => h('li', {}, c))),
+        shownClues < q.clues.length
+          ? h('button', {
+            type: 'button', class: 'btn btn-secondary mc-next-clue',
+            onclick: () => { clueCount[current] += 1; live.textContent = q.clues[clueCount[current] - 1]; render('.mc-next-clue, .mc-option'); },
+          }, `${text.nextClue} (${shownClues + 1}/${q.clues.length})`)
+          : null)
+      : null;
     const revealButton = learning && !answered && tried[current].size
       ? h('button', { type: 'button', class: 'btn btn-secondary mc-reveal', onclick: reveal }, text.showAnswer)
       : null;
@@ -306,6 +323,7 @@ export function mount(root, config, { baseUrl } = {}) {
       ),
       q.image ? h('img', { class: 'mc-qimage', src: new URL(q.image.src, baseUrl).href, alt: q.image.alt ?? '' }) : null,
       h('h2', { class: 'mc-question', tabindex: '-1', 'data-focus': 'question' }, q.question),
+      clueBox,
       hintBox,
       h('div', { class: 'mc-options', role: 'group', 'aria-label': q.question }, options),
       feedback,

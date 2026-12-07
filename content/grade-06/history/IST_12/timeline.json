@@ -1,0 +1,432 @@
+{
+  "exerciseId": "IST_12_01",
+  "type": "modes",
+  "subtitle": "IST_12 · Krstaški ratovi",
+  "title": "Vežba 1 – Vremenska lenta krstaških ratova",
+  "instructions": "Poveži godine sa događajima i nauči redosled: od sabora u Klermonu do osvajanja Carigrada.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "intro": "Ne zbunjuj se oko godina Prvog krstaškog rata: 1095. – poziv pape Urbana II na saboru u Klermonu; 1096. – početak krstaškog pohoda; 1099. – osvajanje Jerusalima. U svesci piše 1095–1099. (od poziva), a u udžbeniku 1096–1099. (od polaska) – obe godine su tačne, samo označavaju različite događaje.",
+      "parts": [
+        {
+          "type": "timeline",
+          "task": "explore",
+          "sequenceNote": "Razmak između događaja ne odgovara broju godina. Ratovi koji traju više godina imaju šrafiranu karticu i obojenu traku sa desne strane. Dva događaja iz 1204. godine dogodila su se iste godine.",
+          "accents": [
+            {
+              "id": "first",
+              "label": "Prvi krstaški rat (1096–1099.)"
+            },
+            {
+              "id": "third",
+              "label": "Treći krstaški rat (1189–1192.)"
+            },
+            {
+              "id": "fourth",
+              "label": "Četvrti krstaški rat (1202–1204.)"
+            }
+          ],
+          "spans": [
+            {
+              "from": 1096,
+              "to": 1099,
+              "label": "Prvi krstaški rat traje: 1096–1099.",
+              "accent": "first"
+            },
+            {
+              "from": 1189,
+              "to": 1192,
+              "label": "Treći krstaški rat traje: 1189–1192.",
+              "accent": "third"
+            },
+            {
+              "from": 1202,
+              "to": 1204,
+              "label": "Četvrti krstaški rat traje: 1202–1204.",
+              "accent": "fourth"
+            }
+          ],
+          "instructions": "Pročitaj lentu odozgo nadole. Najvažnije godine označene su sa ★. Otvori „Saznaj više“ za objašnjenje.",
+          "events": [
+            {
+              "id": "clermont",
+              "year": 1095,
+              "label": "Sabor u Klermonu",
+              "person": "Papa Urban II",
+              "icon": "images/icon-pope.svg",
+              "accent": "first",
+              "note": "Papa Urban II pozvao je evropske plemiće i druge hrišćane da oslobode Jerusalim i Svetu zemlju.",
+              "more": "Ne zbunjuj se oko godina Prvog krstaškog rata: 1095. – poziv pape Urbana II na saboru u Klermonu; 1096. – početak krstaškog pohoda; 1099. – osvajanje Jerusalima. U svesci piše 1095–1099. (od poziva), a u udžbeniku 1096–1099. (od polaska) – obe godine su tačne, samo označavaju različite događaje.",
+              "key": true
+            },
+            {
+              "id": "first",
+              "year": 1096,
+              "endYear": 1099,
+              "label": "Prvi krstaški rat",
+              "person": "Pokretač: papa Urban II",
+              "icon": "images/icon-crusade.svg",
+              "accent": "first",
+              "note": "Krstaši kreću ka Svetoj zemlji. Pohod traje do osvajanja Jerusalima 1099. godine.",
+              "more": "Povod su bila osvajanja Turaka Seldžuka i pad Jerusalima pod njihovu vlast."
+            },
+            {
+              "id": "jerusalem",
+              "year": 1099,
+              "label": "Krstaši osvajaju Jerusalim",
+              "icon": "images/icon-city.svg",
+              "accent": "first",
+              "note": "Glavni cilj Prvog krstaškog rata je ostvaren. Posle toga nastaju krstaške države; najznačajnija je Jerusalimska kraljevina.",
+              "key": true
+            },
+            {
+              "id": "saladin",
+              "year": 1187,
+              "label": "Saladin ponovo osvaja Jerusalim",
+              "person": "Sultan Saladin",
+              "icon": "images/icon-sultan.svg",
+              "note": "Muslimanski sultan Saladin osvojio je Jerusalim. To je bio povod za Treći krstaški rat.",
+              "key": true
+            },
+            {
+              "id": "third",
+              "year": 1189,
+              "endYear": 1192,
+              "label": "Treći krstaški rat",
+              "person": "Ričard Lavlje Srce, Filip II Avgust, Fridrih I Barbarosa",
+              "icon": "images/icon-crusade.svg",
+              "accent": "third",
+              "note": "Pohod tri evropska vladara, sa ciljem da ponovo osvoje Jerusalim.",
+              "more": "Na putu ka Svetoj zemlji Fridrih I Barbarosa susreo se sa Stefanom Nemanjom u Nišu. Barbarosa nije stigao do Palestine."
+            },
+            {
+              "id": "truce",
+              "year": 1192,
+              "label": "Primirje između Ričarda i Saladina",
+              "person": "Ričard Lavlje Srce i Saladin",
+              "icon": "images/icon-truce.svg",
+              "accent": "third",
+              "note": "Jerusalim ostaje pod muslimanskom vlašću, ali hrišćanski hodočasnici mogu da posećuju svetinje.",
+              "key": true
+            },
+            {
+              "id": "fourth",
+              "year": 1202,
+              "endYear": 1204,
+              "label": "Četvrti krstaški rat",
+              "person": "Uticaj Venecije",
+              "icon": "images/icon-ship.svg",
+              "accent": "fourth",
+              "note": "Pohod je trebalo da ide ka Svetoj zemlji, ali je pod uticajem Venecije preusmeren ka Carigradu."
+            },
+            {
+              "id": "constantinople",
+              "year": 1204,
+              "label": "Krstaši osvajaju Carigrad",
+              "icon": "images/icon-domes.svg",
+              "accent": "fourth",
+              "note": "Krstaši su osvojili i opljačkali Carigrad, prestonicu hrišćanske Vizantije – do Jerusalima nisu stigli.",
+              "key": true
+            },
+            {
+              "id": "latin",
+              "year": 1204,
+              "label": "Nastanak Latinskog carstva",
+              "icon": "images/icon-emperor.svg",
+              "accent": "fourth",
+              "note": "Krstaši su osnovali Latinsko carstvo, a Vizantija je privremeno pala.",
+              "more": "Latinsko carstvo (1204) i Jerusalimska kraljevina (posle 1099) su dve različite države."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Poređaj događaje",
+      "parts": [
+        {
+          "type": "ordering",
+          "firstAttempt": true,
+          "instructions": "Poređaj događaje od najranijeg do najkasnijeg. Osvajanje Carigrada i nastanak Latinskog carstva dogodili su se iste godine, pa su na jednoj kartici.",
+          "items": [
+            {
+              "id": "o1",
+              "label": "Sabor u Klermonu"
+            },
+            {
+              "id": "o2",
+              "label": "Početak Prvog krstaškog rata"
+            },
+            {
+              "id": "o3",
+              "label": "Krstaši osvajaju Jerusalim"
+            },
+            {
+              "id": "o4",
+              "label": "Saladin osvaja Jerusalim"
+            },
+            {
+              "id": "o5",
+              "label": "Početak Trećeg krstaškog rata"
+            },
+            {
+              "id": "o6",
+              "label": "Primirje između Ričarda i Saladina"
+            },
+            {
+              "id": "o7",
+              "label": "Početak Četvrtog krstaškog rata"
+            },
+            {
+              "id": "o8",
+              "label": "Osvajanje Carigrada i nastanak Latinskog carstva"
+            }
+          ],
+          "correctOrder": [
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5",
+            "o6",
+            "o7",
+            "o8"
+          ],
+          "feedback": "Tačan redosled: Sabor u Klermonu (1095.) → Početak Prvog krstaškog rata (1096.) → Krstaši osvajaju Jerusalim (1099.) → Saladin osvaja Jerusalim (1187.) → Početak Trećeg krstaškog rata (1189.) → Primirje između Ričarda i Saladina (1192.) → Početak Četvrtog krstaškog rata (1202.) → Osvajanje Carigrada i nastanak Latinskog carstva (1204.).",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Pokušaj ponovo",
+            "showSolution": "Prikaži rešenje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "year",
+      "label": "Pronađi godinu",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Izaberi tačnu godinu. Posle odgovora pročitaj objašnjenje.",
+          "questions": [
+            {
+              "question": "Kada je održan sabor u Klermonu?",
+              "options": [
+                "1095.",
+                "1096.",
+                "1099.",
+                "1187."
+              ],
+              "correct": 0,
+              "explanation": "Na saboru u Klermonu 1095. papa Urban II pozvao je u krstaški rat. Pohod je počeo godinu dana kasnije, 1096."
+            },
+            {
+              "question": "Kada je počeo Prvi krstaški rat (polazak krstaša)?",
+              "options": [
+                "1096.",
+                "1095.",
+                "1099.",
+                "1189."
+              ],
+              "correct": 0,
+              "explanation": "Pohod je počeo 1096. U svesci piše 1095. jer se računa od papinog poziva u Klermonu."
+            },
+            {
+              "question": "Kada su krstaši osvojili Jerusalim?",
+              "options": [
+                "1099.",
+                "1095.",
+                "1187.",
+                "1204."
+              ],
+              "correct": 0,
+              "explanation": "Krstaši su osvojili Jerusalim 1099. – tako se završio Prvi krstaški rat."
+            },
+            {
+              "question": "Kada je Saladin ponovo osvojio Jerusalim?",
+              "options": [
+                "1187.",
+                "1099.",
+                "1192.",
+                "1204."
+              ],
+              "correct": 0,
+              "explanation": "Saladin je osvojio Jerusalim 1187. – to je bio povod za Treći krstaški rat."
+            },
+            {
+              "question": "Kada je počeo Treći krstaški rat?",
+              "options": [
+                "1189.",
+                "1187.",
+                "1192.",
+                "1202."
+              ],
+              "correct": 0,
+              "explanation": "Treći krstaški rat trajao je od 1189. do 1192. godine."
+            },
+            {
+              "question": "Kada je sklopljeno primirje između Ričarda i Saladina?",
+              "options": [
+                "1192.",
+                "1187.",
+                "1189.",
+                "1204."
+              ],
+              "correct": 0,
+              "explanation": "Primirje je sklopljeno 1192. i time je završen Treći krstaški rat."
+            },
+            {
+              "question": "Kada je počeo Četvrti krstaški rat?",
+              "options": [
+                "1202.",
+                "1192.",
+                "1204.",
+                "1189."
+              ],
+              "correct": 0,
+              "explanation": "Četvrti krstaški rat trajao je od 1202. do 1204. godine."
+            },
+            {
+              "question": "Kada su krstaši osvojili Carigrad?",
+              "options": [
+                "1204.",
+                "1099.",
+                "1187.",
+                "1202."
+              ],
+              "correct": 0,
+              "explanation": "Carigrad je osvojen 1204. u Četvrtom krstaškom ratu. Jerusalim su krstaši osvojili 1099."
+            },
+            {
+              "question": "Kada je nastalo Latinsko carstvo?",
+              "options": [
+                "1204.",
+                "1099.",
+                "1192.",
+                "1202."
+              ],
+              "correct": 0,
+              "explanation": "Latinsko carstvo nastalo je 1204, posle osvajanja Carigrada."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno",
+            "finish": "Završi vežbu",
+            "restart": "Počni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi pogrešne odgovore",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "war",
+      "label": "Koji je to rat?",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "retryWrong": true,
+          "instructions": "Prepoznaj krstaški rat po periodu ili po događaju.",
+          "questions": [
+            {
+              "question": "Koji krstaški rat je trajao 1096–1099?",
+              "options": [
+                "Prvi krstaški rat",
+                "Treći krstaški rat",
+                "Četvrti krstaški rat"
+              ],
+              "correct": 0,
+              "explanation": "1096–1099. je Prvi krstaški rat, koji je pokrenuo papa Urban II."
+            },
+            {
+              "question": "Koji krstaški rat je trajao 1189–1192?",
+              "options": [
+                "Prvi krstaški rat",
+                "Treći krstaški rat",
+                "Četvrti krstaški rat"
+              ],
+              "correct": 1,
+              "explanation": "1189–1192. je Treći krstaški rat, rat tri evropska vladara."
+            },
+            {
+              "question": "Koji krstaški rat je trajao 1202–1204?",
+              "options": [
+                "Prvi krstaški rat",
+                "Treći krstaški rat",
+                "Četvrti krstaški rat"
+              ],
+              "correct": 2,
+              "explanation": "1202–1204. je Četvrti krstaški rat, koji je završen osvajanjem Carigrada."
+            },
+            {
+              "question": "U kom ratu su krstaši osvojili Jerusalim?",
+              "options": [
+                "Prvi krstaški rat",
+                "Treći krstaški rat",
+                "Četvrti krstaški rat"
+              ],
+              "correct": 0,
+              "explanation": "Jerusalim su krstaši osvojili 1099, u Prvom krstaškom ratu."
+            },
+            {
+              "question": "Koji rat je pokrenut zato što je Saladin osvojio Jerusalim?",
+              "options": [
+                "Prvi krstaški rat",
+                "Treći krstaški rat",
+                "Četvrti krstaški rat"
+              ],
+              "correct": 1,
+              "explanation": "Saladinovo osvajanje Jerusalima 1187. bilo je povod za Treći krstaški rat."
+            },
+            {
+              "question": "U kom ratu su Ričard i Saladin sklopili primirje?",
+              "options": [
+                "Prvi krstaški rat",
+                "Treći krstaški rat",
+                "Četvrti krstaški rat"
+              ],
+              "correct": 1,
+              "explanation": "Primirje je sklopljeno 1192, na kraju Trećeg krstaškog rata."
+            },
+            {
+              "question": "U kom ratu su krstaši osvojili Carigrad?",
+              "options": [
+                "Prvi krstaški rat",
+                "Treći krstaški rat",
+                "Četvrti krstaški rat"
+              ],
+              "correct": 2,
+              "explanation": "Carigrad je osvojen 1204, u Četvrtom krstaškom ratu."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno",
+            "finish": "Završi vežbu",
+            "restart": "Počni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi pogrešne odgovore",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    }
+  ]
+}

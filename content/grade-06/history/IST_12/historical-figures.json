@@ -1,0 +1,542 @@
+{
+  "exerciseId": "IST_12_03",
+  "type": "modes",
+  "subtitle": "IST_12 · Krstaški ratovi",
+  "title": "Vežba 3 – Ko je ko u krstaškim ratovima?",
+  "instructions": "Poveži istorijske ličnosti sa njihovim državama, ulogama i događajima.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "cards",
+          "instructions": "Dodirni karticu da je otvoriš. Slike su simboli uloge ili grbovi država – to nisu portreti ovih ličnosti.",
+          "cards": [
+            {
+              "id": "urban",
+              "title": "Papa Urban II",
+              "subtitle": "Rimski papa",
+              "icon": "images/icon-pope.svg",
+              "facts": [
+                "Uloga: rimski papa.",
+                "Događaj: Sabor u Klermonu.",
+                "Godina: 1095.",
+                "Značaj: pokrenuo je krstaške ratove."
+              ],
+              "memo": "1095. – Klermon – Urban II poziva u krstaški rat."
+            },
+            {
+              "id": "saladin",
+              "title": "Saladin",
+              "subtitle": "Muslimanski sultan",
+              "icon": "images/icon-sultan.svg",
+              "facts": [
+                "Uloga: muslimanski sultan.",
+                "Značaj: ujedinio je veliki deo islamskog Istoka.",
+                "Događaj: ponovo je osvojio Jerusalim.",
+                "Godina: 1187.",
+                "Protivnik: Ričard Lavlje Srce."
+              ],
+              "memo": "1187. – Saladin osvaja Jerusalim; zatim počinje Treći krstaški rat."
+            },
+            {
+              "id": "richard",
+              "title": "Ričard Lavlje Srce",
+              "subtitle": "Engleski kralj",
+              "icon": "images/emblem-england.svg",
+              "facts": [
+                "Država: Engleska.",
+                "Uloga: engleski kralj.",
+                "Rat: Treći krstaški rat.",
+                "Značaj: sklopio je primirje sa Saladinom."
+              ],
+              "memo": "Ričard i Saladin – protivnici koji su sklopili primirje."
+            },
+            {
+              "id": "philip",
+              "title": "Filip II Avgust",
+              "subtitle": "Francuski kralj",
+              "icon": "images/emblem-france.svg",
+              "facts": [
+                "Država: Francuska.",
+                "Uloga: francuski kralj.",
+                "Rat: Treći krstaški rat.",
+                "Značaj: povukao se iz pohoda nakon sukoba sa engleskim kraljem."
+              ],
+              "memo": "Filip – Francuska – povukao se posle sukoba sa Ričardom."
+            },
+            {
+              "id": "frederick",
+              "title": "Fridrih I Barbarosa",
+              "subtitle": "Rimsko-nemački car",
+              "icon": "images/emblem-hre.svg",
+              "facts": [
+                "Država: Sveto rimsko carstvo.",
+                "Uloga: rimsko-nemački car.",
+                "Rat: Treći krstaški rat.",
+                "Značaj: susreo se sa Stefanom Nemanjom u Nišu i nije stigao do Palestine."
+              ],
+              "memo": "Barbarosa – Niš – Stefan Nemanja."
+            },
+            {
+              "id": "nemanja",
+              "title": "Stefan Nemanja",
+              "subtitle": "Srpski veliki župan",
+              "icon": "images/icon-prince.svg",
+              "facts": [
+                "Uloga: srpski veliki župan.",
+                "Značaj: susreo se sa Fridrihom I Barbarosom u Nišu tokom Trećeg krstaškog rata."
+              ],
+              "memo": "Nemanja nije bio krstaš – dočekao je Barbarosu u Nišu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "countries",
+      "label": "Vladar i država",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Poveži vladara sa državom kojom je vladao.",
+          "categories": [
+            {
+              "id": "england",
+              "label": "Engleska",
+              "image": "images/emblem-england.svg"
+            },
+            {
+              "id": "france",
+              "label": "Francuska",
+              "image": "images/emblem-france.svg"
+            },
+            {
+              "id": "hre",
+              "label": "Sveto rimsko carstvo",
+              "image": "images/emblem-hre.svg"
+            }
+          ],
+          "items": [
+            {
+              "id": "richard",
+              "label": "Ričard Lavlje Srce",
+              "answer": "england",
+              "explanation": "Ričard Lavlje Srce – Engleska."
+            },
+            {
+              "id": "philip",
+              "label": "Filip II Avgust",
+              "answer": "france",
+              "explanation": "Filip II Avgust – Francuska."
+            },
+            {
+              "id": "frederick",
+              "label": "Fridrih I Barbarosa",
+              "answer": "hre",
+              "explanation": "Fridrih I Barbarosa – Sveto rimsko carstvo."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}",
+            "itemsHeading": "Vladari",
+            "categoriesHeading": "Države",
+            "placeholder": "Izaberi državu",
+            "hint": "Izaberi vladara, a zatim njegovu državu. Vladara možeš i da prevučeš.",
+            "toReviewHeading": "Za ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "label": "Ličnost i događaj",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Poveži ličnost sa događajem ili ulogom po kojoj je poznata.",
+          "categories": [
+            {
+              "id": "urban",
+              "label": "Sabor u Klermonu"
+            },
+            {
+              "id": "saladin",
+              "label": "Osvajanje Jerusalima 1187."
+            },
+            {
+              "id": "richard",
+              "label": "Primirje sa Saladinom"
+            },
+            {
+              "id": "nemanja",
+              "label": "Susret sa Barbarosom u Nišu"
+            },
+            {
+              "id": "philip",
+              "label": "Francuski kralj u Trećem krstaškom ratu"
+            },
+            {
+              "id": "frederick",
+              "label": "Car koji nije stigao do Palestine"
+            }
+          ],
+          "items": [
+            {
+              "id": "urban",
+              "label": "Papa Urban II",
+              "answer": "urban",
+              "explanation": "Urban II je papa koji je 1095. u Klermonu pozvao u krstaški rat."
+            },
+            {
+              "id": "saladin",
+              "label": "Saladin",
+              "answer": "saladin",
+              "explanation": "Saladin je sultan koji je 1187. osvojio Jerusalim."
+            },
+            {
+              "id": "richard",
+              "label": "Ričard Lavlje Srce",
+              "answer": "richard",
+              "explanation": "Ričard Lavlje Srce je engleski kralj koji je sklopio primirje sa Saladinom."
+            },
+            {
+              "id": "nemanja",
+              "label": "Stefan Nemanja",
+              "answer": "nemanja",
+              "explanation": "Stefan Nemanja je srpski veliki župan koji se u Nišu susreo sa Barbarosom."
+            },
+            {
+              "id": "philip",
+              "label": "Filip II Avgust",
+              "answer": "philip",
+              "explanation": "Filip II Avgust je francuski kralj koji se povukao iz Trećeg krstaškog rata."
+            },
+            {
+              "id": "frederick",
+              "label": "Fridrih I Barbarosa",
+              "answer": "frederick",
+              "explanation": "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}",
+            "itemsHeading": "Ličnosti",
+            "categoriesHeading": "Događaj ili uloga",
+            "placeholder": "Izaberi događaj",
+            "hint": "Izaberi ličnost, a zatim događaj. Ličnost možeš i da prevučeš.",
+            "toReviewHeading": "Za ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guess",
+      "label": "Pogodi ličnost",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "learning": true,
+          "shuffle": true,
+          "shuffleOptions": true,
+          "instructions": "Tragovi se otvaraju jedan po jedan. Pokušaj da pogodiš ličnost sa što manje tragova – možeš da odgovoriš i pre poslednjeg traga.",
+          "figure": {
+            "image": "images/mystery.svg",
+            "alt": "Nepoznata osoba u senci, sa znakom pitanja",
+            "size": "small"
+          },
+          "questions": [
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Bio sam rimski papa.",
+                "Sazvao sam sabor u Klermonu.",
+                "Godine 1095. pozvao sam hrišćane u krstaški rat."
+              ],
+              "options": [
+                "Papa Urban II",
+                "Saladin",
+                "Stefan Nemanja",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Saladin je sultan koji je 1187. osvojio Jerusalim.",
+                "Stefan Nemanja je srpski veliki župan koji se u Nišu susreo sa Barbarosom.",
+                "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom."
+              ],
+              "explanation": "Urban II je papa koji je 1095. u Klermonu pozvao u krstaški rat."
+            },
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Moj poziv pokrenuo je krstaške ratove.",
+                "Pozvao sam hrišćane da oslobode Jerusalim i Hristov grob.",
+                "Bio sam poglavar rimske crkve."
+              ],
+              "options": [
+                "Papa Urban II",
+                "Ričard Lavlje Srce",
+                "Filip II Avgust",
+                "Saladin"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Ričard Lavlje Srce je engleski kralj koji je sklopio primirje sa Saladinom.",
+                "Filip II Avgust je francuski kralj koji se povukao iz Trećeg krstaškog rata.",
+                "Saladin je sultan koji je 1187. osvojio Jerusalim."
+              ],
+              "explanation": "Urban II je papa koji je 1095. u Klermonu pozvao u krstaški rat."
+            },
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Bio sam muslimanski sultan.",
+                "Ujedinio sam veliki deo islamskog Istoka.",
+                "Godine 1187. osvojio sam Jerusalim."
+              ],
+              "options": [
+                "Saladin",
+                "Papa Urban II",
+                "Ričard Lavlje Srce",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Urban II je papa koji je 1095. u Klermonu pozvao u krstaški rat.",
+                "Ričard Lavlje Srce je engleski kralj koji je sklopio primirje sa Saladinom.",
+                "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom."
+              ],
+              "explanation": "Saladin je sultan koji je 1187. osvojio Jerusalim."
+            },
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Moje osvajanje Jerusalima bilo je povod za Treći krstaški rat.",
+                "Moj protivnik bio je engleski kralj.",
+                "Sa Ričardom Lavljim Srcem sklopio sam primirje."
+              ],
+              "options": [
+                "Saladin",
+                "Filip II Avgust",
+                "Fridrih I Barbarosa",
+                "Stefan Nemanja"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Filip II Avgust je francuski kralj koji se povukao iz Trećeg krstaškog rata.",
+                "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom.",
+                "Stefan Nemanja je srpski veliki župan koji se u Nišu susreo sa Barbarosom."
+              ],
+              "explanation": "Saladin je sultan koji je 1187. osvojio Jerusalim."
+            },
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Bio sam kralj Engleske.",
+                "Učestvovao sam u Trećem krstaškom ratu.",
+                "Sklopio sam primirje sa Saladinom."
+              ],
+              "options": [
+                "Ričard Lavlje Srce",
+                "Filip II Avgust",
+                "Fridrih I Barbarosa",
+                "Papa Urban II"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Filip II Avgust je francuski kralj koji se povukao iz Trećeg krstaškog rata.",
+                "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom.",
+                "Urban II je papa koji je 1095. u Klermonu pozvao u krstaški rat."
+              ],
+              "explanation": "Ričard Lavlje Srce je engleski kralj koji je sklopio primirje sa Saladinom."
+            },
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Moj protivnik u Trećem krstaškom ratu bio je Saladin.",
+                "Francuski kralj se posle sukoba sa mnom povukao iz pohoda.",
+                "Moj nadimak je Lavlje Srce."
+              ],
+              "options": [
+                "Ričard Lavlje Srce",
+                "Filip II Avgust",
+                "Fridrih I Barbarosa",
+                "Saladin"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Filip II Avgust je francuski kralj koji se povukao iz Trećeg krstaškog rata.",
+                "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom.",
+                "Saladin je sultan koji je 1187. osvojio Jerusalim."
+              ],
+              "explanation": "Ričard Lavlje Srce je engleski kralj koji je sklopio primirje sa Saladinom."
+            },
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Bio sam kralj Francuske.",
+                "Učestvovao sam u Trećem krstaškom ratu.",
+                "Povukao sam se iz pohoda posle sukoba sa engleskim kraljem."
+              ],
+              "options": [
+                "Filip II Avgust",
+                "Ričard Lavlje Srce",
+                "Fridrih I Barbarosa",
+                "Papa Urban II"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Ričard Lavlje Srce je engleski kralj koji je sklopio primirje sa Saladinom.",
+                "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom.",
+                "Urban II je papa koji je 1095. u Klermonu pozvao u krstaški rat."
+              ],
+              "explanation": "Filip II Avgust je francuski kralj koji se povukao iz Trećeg krstaškog rata."
+            },
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Bio sam jedan od tri evropska vladara koji su predvodili Treći krstaški rat.",
+                "Sukobio sam se sa Ričardom Lavljim Srcem.",
+                "Moja država bila je Francuska."
+              ],
+              "options": [
+                "Filip II Avgust",
+                "Fridrih I Barbarosa",
+                "Ričard Lavlje Srce",
+                "Saladin"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom.",
+                "Ričard Lavlje Srce je engleski kralj koji je sklopio primirje sa Saladinom.",
+                "Saladin je sultan koji je 1187. osvojio Jerusalim."
+              ],
+              "explanation": "Filip II Avgust je francuski kralj koji se povukao iz Trećeg krstaškog rata."
+            },
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Bio sam rimsko-nemački car.",
+                "Krenuo sam u Treći krstaški rat.",
+                "Nisam stigao do Palestine."
+              ],
+              "options": [
+                "Fridrih I Barbarosa",
+                "Ričard Lavlje Srce",
+                "Filip II Avgust",
+                "Stefan Nemanja"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Ričard Lavlje Srce je engleski kralj koji je sklopio primirje sa Saladinom.",
+                "Filip II Avgust je francuski kralj koji se povukao iz Trećeg krstaškog rata.",
+                "Stefan Nemanja je srpski veliki župan koji se u Nišu susreo sa Barbarosom."
+              ],
+              "explanation": "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom."
+            },
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Vladao sam Svetim rimskim carstvom.",
+                "Na putu ka Svetoj zemlji prošao sam kroz Niš.",
+                "U Nišu sam se susreo sa Stefanom Nemanjom."
+              ],
+              "options": [
+                "Fridrih I Barbarosa",
+                "Stefan Nemanja",
+                "Filip II Avgust",
+                "Ričard Lavlje Srce"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Stefan Nemanja je srpski veliki župan koji se u Nišu susreo sa Barbarosom.",
+                "Filip II Avgust je francuski kralj koji se povukao iz Trećeg krstaškog rata.",
+                "Ričard Lavlje Srce je engleski kralj koji je sklopio primirje sa Saladinom."
+              ],
+              "explanation": "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom."
+            },
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Bio sam srpski veliki župan.",
+                "Moj susret sa jednim carem dogodio se tokom Trećeg krstaškog rata.",
+                "U Nišu sam se susreo sa Fridrihom I Barbarosom."
+              ],
+              "options": [
+                "Stefan Nemanja",
+                "Fridrih I Barbarosa",
+                "Filip II Avgust",
+                "Papa Urban II"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom.",
+                "Filip II Avgust je francuski kralj koji se povukao iz Trećeg krstaškog rata.",
+                "Urban II je papa koji je 1095. u Klermonu pozvao u krstaški rat."
+              ],
+              "explanation": "Stefan Nemanja je srpski veliki župan koji se u Nišu susreo sa Barbarosom."
+            },
+            {
+              "question": "Ko sam ja?",
+              "clues": [
+                "Nisam bio krstaš, ali sam dočekao jednog krstaškog vladara.",
+                "Taj vladar bio je rimsko-nemački car.",
+                "Bio sam srpski veliki župan."
+              ],
+              "options": [
+                "Stefan Nemanja",
+                "Fridrih I Barbarosa",
+                "Saladin",
+                "Ričard Lavlje Srce"
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Fridrih I Barbarosa je rimsko-nemački car koji se u Nišu susreo sa Stefanom Nemanjom.",
+                "Saladin je sultan koji je 1187. osvojio Jerusalim.",
+                "Ričard Lavlje Srce je engleski kralj koji je sklopio primirje sa Saladinom."
+              ],
+              "explanation": "Stefan Nemanja je srpski veliki župan koji se u Nišu susreo sa Barbarosom."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno",
+            "finish": "Završi vežbu",
+            "restart": "Počni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi pogrešne odgovore",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    }
+  ]
+}

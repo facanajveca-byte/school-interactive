@@ -2571,6 +2571,7 @@ await test('IST_10_04 cause and effect: chains filled by tap or drag, wrong card
   expect(rise.nodes.filter((n) => n.blank).length === 2, 'json blanks');
 
   // The question under the chain.
+  await waitFor(() => bdPart(p, 'rise.1')?.querySelector('.mc-question'));
   let quiz = bdPart(p, 'rise.1');
   expect(answerShuffled(quiz, partsOf(json, 'rise')[1].questions) === '1/1', 'why the states flourished');
 
@@ -3137,6 +3138,156 @@ await test('IST_11 all six exercises: same facts everywhere, no uncertain attrib
   walk(all);
   expect(scored.length > 60 && !scored.some((o) => /Kliment/.test(o) && /ćiril/i.test(o)), 'Cyrillic author never scored');
   for (const [slug, json] of slugs.map((s, i) => [s, all[i]])) expect(json.subtitle === 'IST_11 · Pokrštavanje Slovena' && json.type === 'modes', `${slug} header`);
+});
+
+// ---------------------------------------------------------------- IST_12 phase 1: timeline, historical figures, compare the crusades
+const H12 = 'grade-06/history/IST_12';
+
+await test('IST_12_01 timeline: wars as coloured bars, 1095/1096/1099 explained, events ordered, years and wars recognised', async () => {
+  const id = `${H12}/timeline`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.tl-row').length === 9);
+  expect(p.$$('.tl-century').map((c) => c.textContent).join() === 'XI. vek,XII. vek,XIII. vek', 'three centuries');
+  expect(p.$$('.tl-span-label').length === 3 && p.$$('.tl-span-label.tl-accent-2').length === 1, 'three wars, each in its colour');
+  expect(p.$$('.tl-row.is-range').length === 3 && p.$$('.tl-row.is-range .tl-tag.is-range').length === 3, 'multi-year wars marked');
+  expect(p.$('.tl-row[data-event="first"] .tl-year').textContent === '1096–1099.', 'war shown with its period');
+  expect(p.$$('.tl-row.in-span.tl-span-3').length === 3, 'Fourth Crusade bar covers 1202–1204');
+  expect(p.$$('.tl-icon').length === 9 && p.$$('.tl-icon').every((img) => img.src.includes('/IST_12/images/')), 'a picture for every event');
+  expect(p.text('.md-intro').includes('1095. – poziv pape Urbana II') && p.text('.md-intro').includes('obe godine su tačne'), 'notebook and textbook dates explained');
+
+  p.click(tab(p, 'Poređaj događaje'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.ord-item').length === 8);
+  const panel = visiblePanel(p);
+  const ord = partOf(json, 'order');
+  const target = ord.correctOrder.map((oid) => ord.items.find((i) => i.id === oid).label);
+  target.forEach((label, t) => {
+    for (let guard = 0; guard < 20; guard += 1) {
+      const items = [...panel.querySelectorAll('.ord-item')];
+      const idx = items.findIndex((el) => el.querySelector('.ord-label').textContent === label);
+      if (idx <= t) break;
+      items[idx].querySelectorAll('.ord-move')[0].click();
+    }
+  });
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent.includes('8/8'), panel.querySelector('.result').textContent);
+  expect(target.at(-1) === 'Osvajanje Carigrada i nastanak Latinskog carstva', 'events of 1204 on one card');
+
+  p.click(tab(p, 'Pronađi godinu'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const years = partOf(json, 'year').questions;
+  expect(years.find((q) => q.question === 'Kada su krstaši osvojili Jerusalim?').options[0] === '1099.', 'Jerusalem 1099');
+  expect(answerShuffled(visiblePanel(p), years, [2]).includes('8/9'), 'years');
+
+  p.click(tab(p, 'Koji je to rat?'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const wars = partOf(json, 'war').questions;
+  expect(wars.every((q) => q.options.join() === 'Prvi krstaški rat,Treći krstaški rat,Četvrti krstaški rat'), 'only the crusades of the lesson');
+  expect(answerShuffled(visiblePanel(p), wars).includes('7/7'), 'wars');
+});
+
+await test('IST_12_03 figures: six symbol cards, rulers and countries, deeds, clues revealed one at a time', async () => {
+  const id = `${H12}/historical-figures`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.cd-card').length === 6);
+  p.$('[data-card="frederick"] .cd-head').click();
+  expect(p.$('[data-card="frederick"]').textContent.includes('Stefanom Nemanjom u Nišu'), 'Barbarossa met Nemanja in Niš');
+  expect(visiblePanel(p).textContent.includes('to nisu portreti'), 'symbols, not portraits');
+
+  p.click(tab(p, 'Vladar i država'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 3);
+  let panel = visiblePanel(p);
+  histMatch(panel, 'Ričard Lavlje Srce', 'Francuska');
+  histMatch(panel, 'Filip II Avgust', 'Engleska');
+  histMatch(panel, 'Fridrih I Barbarosa', 'Sveto rimsko carstvo');
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 1/3', 'England and France swapped');
+  histButton(panel, 'Ponovi pogrešne odgovore').click();
+  histMatch(panel, 'Ričard Lavlje Srce', 'Engleska');
+  histMatch(panel, 'Filip II Avgust', 'Francuska');
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 1/3', 'a retry does not raise the score');
+
+  p.click(tab(p, 'Ličnost i događaj'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 6);
+  panel = visiblePanel(p);
+  const ev = partOf(json, 'events');
+  ev.items.forEach((i) => histMatch(panel, i.label, ev.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 6/6', 'deeds');
+
+  p.click(tab(p, 'Pogodi ličnost'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-clue-list'));
+  panel = visiblePanel(p);
+  const guess = partOf(json, 'guess').questions;
+  const names = ['Papa Urban II', 'Saladin', 'Ričard Lavlje Srce', 'Filip II Avgust', 'Fridrih I Barbarosa', 'Stefan Nemanja'];
+  expect(guess.length === 12 && names.every((n) => guess.filter((q) => q.options[0] === n).length === 2), 'two clue sets per figure');
+  const clueSet = () => guess.find((q) => q.clues[0] === panel.querySelector('.mc-clue-list li').textContent);
+  expect(panel.querySelectorAll('.mc-clue-list li').length === 1, 'one clue at first');
+  panel.querySelector('.mc-next-clue').click();
+  expect(panel.querySelectorAll('.mc-clue-list li').length === 2 && panel.querySelector('.mc-next-clue').textContent.includes('3/3'), 'second clue');
+  const q = clueSet();
+  [...panel.querySelectorAll('.mc-option')].find((o) => optionText(o) === q.options[q.correct]).click();
+  expect(panel.querySelectorAll('.mc-clue-list li').length === 3 && !panel.querySelector('.mc-next-clue'), 'all clues after the answer');
+});
+
+await test('IST_12_04 compare: three crusade cards, 16 cards sorted, table with random empty cells', async () => {
+  const id = `${H12}/compare-crusades`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.cd-card').length === 3);
+  expect(p.text('.md-intro').includes('1204. krstaši osvajaju Carigrad, ne Jerusalim'), 'the easy-to-mix years');
+  p.$('[data-card="third"] .cd-head').click();
+  expect(p.$('[data-card="third"]').textContent.includes('Jerusalim ostaje pod muslimanskom vlašću'), 'Third Crusade outcome');
+
+  p.click(tab(p, 'Razvrstaj kartice'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 16);
+  let panel = visiblePanel(p);
+  const sort = partOf(json, 'sort');
+  expect(['first', 'third', 'fourth'].map((c) => sort.items.filter((i) => i.answer === c).length).join() === '4,7,5', '4 + 7 + 5 cards');
+  sort.items.forEach((i) => histMatch(panel, i.label, i.label === 'Osvajanje Carigrada' ? 'Prvi krstaški rat' : sort.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 15/16', 'sorted');
+  expect([...panel.querySelectorAll('.mt-row.is-wrong .mt-feedback')].some((f) => f.textContent.includes('Carigrad je osvojen 1204')), 'mistake explained');
+
+  p.click(tab(p, 'Popuni tabelu'));
+  await waitFor(() => bdPart(p, 'table.0')?.querySelector('.bd-table'));
+  const part = bdPart(p, 'table.0');
+  const cfg = partOf(json, 'table');
+  const blanks = () => [...part.querySelectorAll('.bd-slot')].map((s) => s.dataset.slot);
+  expect(blanks().length === 6 && cfg.rows.every((_, r) => blanks().some((s) => s.startsWith(`${r}.`))), 'six empty cells, one in every row');
+  const cellOf = (slot) => { const [r, c] = slot.split('.').map(Number); return cfg.rows[r].cells[c]; };
+  const first = blanks();
+  // the first two cards swapped, the rest right
+  bdPut(part, cellOf(first[1]), first[0]);
+  bdPut(part, cellOf(first[0]), first[1]);
+  first.slice(2).forEach((slot) => bdPut(part, cellOf(slot), slot));
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 4/6', bdScore(part));
+  bdButton(part, 'retry').click();
+  bdPut(part, cellOf(first[0]), first[0]);
+  bdPut(part, cellOf(first[1]), first[1]);
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 4/6' && part.querySelector('.bd-result').textContent.includes('Prvi krstaški rat ostvario je cilj'), 'counted once, explanation');
+  let changed = false;
+  for (let i = 0; i < 6 && !changed; i += 1) {
+    bdButton(part, 'restart').click();
+    changed = blanks().join() !== first.join();
+  }
+  expect(changed && !part.querySelector('.bd-result') && blanks().length === 6, 'a new attempt hides other cells');
+});
+
+await test('IST_12 phase 1: same facts everywhere, no Second Crusade, no child names', async () => {
+  const slugs = ['timeline', 'historical-figures', 'compare-crusades'];
+  const all = await Promise.all(slugs.map((s) => loadJson(`${H12}/${s}`)));
+  const text = JSON.stringify(all);
+  expect(!/Elena/.test(text), 'no child names');
+  expect(!/Drugi krstaški|Peti krstaški/.test(text), 'only the First, Third and Fourth Crusade');
+  for (const wrong of [/Saladin[^".]{0,40}1099/, /1187[^".]{0,30}krstaši osvaj/, /Carigrad[^".]{0,30}1099/, /Jerusalim[^".·]{0,20}1204\./, /Ričard[^".]{0,30}francusk/i]) {
+    expect(!wrong.test(text), `inconsistent fact: ${wrong}`);
+  }
+  for (const [slug, json] of slugs.map((s, i) => [s, all[i]])) expect(json.subtitle === 'IST_12 · Krstaški ratovi' && json.type === 'modes', `${slug} header`);
 });
 
 // ---------------------------------------------------------------- progress saved in the browser

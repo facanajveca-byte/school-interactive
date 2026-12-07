@@ -57,6 +57,7 @@ content/grade-06/history/IST_10/ rulers-states, who-am-i, timeline, cause-effect
                                 france-england, revision
 content/grade-06/history/IST_11/ timeline, historical-figures, cause-and-effect, slavic-scripts,
                                 christianization-of-serbs, final-challenge
+content/grade-06/history/IST_12/ timeline, historical-figures, compare-crusades
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -99,6 +100,8 @@ More options (IST_10 "Ko sam ja?"):
 - `"learning": true` – a wrong option is crossed out and explained, the student tries again or
   presses "Prikaži odgovor"; the result shows the first-attempt score and the number mastered.
 - `"hints": true` shows each question's `"hint"` behind a "Pomoć" button before answering.
+- `"clues": ["…", "…", "…"]` on a question shows its clues one at a time ("Sledeći trag");
+  the student may answer before the last one; after the answer all clues are shown.
 - `"retryWrong": true` (always on in learning mode) adds "Ponovi greške": a round of the
   questions missed at the first attempt (not reported to the progress page).
 
@@ -470,6 +473,11 @@ An event may be a period: `"yearLabel": "Druga polovina IX veka", "approx": true
 `"person"` names the figure, `"more"` opens with "Saznaj više" (explore). The place result also
 shows the first-attempt percentage.
 
+`"endYear": 1099` marks an event that lasts several years ("1096–1099.", hatched card, "traje
+više godina"); `"icon": "images/…svg"` puts a small picture beside an event (explore). A span may
+name an accent (`"accent": "first"`): its label and bar take that colour, so several wars can be
+told apart.
+
 ### `recall`
 
 "Bez ponuđenih odgovora": a question without options, answered aloud or typed. Typed answers are
@@ -522,6 +530,10 @@ In a chain, `{ "branches": [[node, …], [node, …]] }` puts two causes side by
 next node), and `"prompt": "Rastislav je želeo da smanji uticaj ___."` shows a sentence above a
 blank. `"story": true` (no blanks) reveals the chain step by step – "Sledeći korak", "Prikaži
 celu priču", each node's `note` – and is not scored.
+
+`"layout": "table"` is a comparison table: `"corner"`, `"columns"`, `"rows": [{ "label", "cells"
+}]` and `"hide": 6`. Every start ("Počni ponovo") empties other random cells (at least one per
+row); their texts become the cards. Cell texts must be unique. On a phone the rows stack.
 
 ### `cards`
 
