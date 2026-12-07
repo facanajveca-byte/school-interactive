@@ -92,12 +92,13 @@ export function exerciseStore(id) {
 }
 
 // Engines whose checks report a score. A part of another type counts only if it has a question
-// set (simulation "knowledgeCheck", interactive diagram "assessment").
+// set (simulation "knowledgeCheck", interactive diagram "assessment") or a task (timeline "place").
 const SCORED = new Set(['image-labeling', 'ordering', 'matching', 'venn-diagram', 'multiple-choice',
-  'question-set', 'picture-quiz', 'multi-select', 'assessment', 'revision']);
+  'question-set', 'picture-quiz', 'multi-select', 'assessment', 'revision', 'recall']);
 
 const isScored = (part) => SCORED.has(part.type) || Boolean(part.knowledgeCheck)
-  || (part.type === 'interactive-diagram' && Boolean(part.assessment));
+  || (part.type === 'interactive-diagram' && Boolean(part.assessment))
+  || (part.type === 'timeline' && part.task === 'place');
 
 /** Keys of the scored parts of an exercise config ("main", or "<mode id>.<part index>"). */
 export function scoredParts(config) {

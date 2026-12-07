@@ -2,9 +2,18 @@
 // navigation that keeps earlier answers, final score with a review of mistakes.
 // Optional "figure": { "image": "images/x.svg", "alt": "…", "state": "…" } shows an inline SVG next
 // to the questions; each question may name SVG ids in "highlight" to point at a part of it.
+// "size": "small" keeps the picture small (a decoration, not something to study).
 // "state" (optional) is set as data-state on the drawing (e.g. a colourless variant).
 // A question may carry its own picture: "image": { "src": "images/x.svg", "alt": "…" }.
-// "shuffle": true mixes the question order on every start.
+// "shuffle": true mixes the question order on every start; "shuffleOptions": true mixes the
+// options of every question (the right one is followed, explanations stay with their option).
+//
+// Learning mode ("learning": true): a wrong option is crossed out and the student tries again
+// ("optionFeedback": ["", "why this is wrong", …] explains it); "Prikaži odgovor" reveals the
+// answer. The score counts only first attempts; "mastered" counts questions finally answered
+// without revealing. "hints": true shows a question's "hint" behind a button before answering.
+// The result offers "Ponovi greške": a round of the questions missed at the first attempt
+// (not reported to the progress page).
 
 import { h, assert, format, exerciseHeader, liveRegion, uniqueId, shuffle } from '../lib/dom.js';
 import { loadInlineSvg } from '../lib/svg-inline.js';
@@ -25,6 +34,15 @@ const DEFAULT_TEXT = {
   reviewTitle: 'Pitanja za ponavljanje',
   correctAnswer: 'Tačan odgovor:',
   shortcutHint: 'Možeš da odgovaraš i tasterima A, B, C, a strelicama da ideš napred i nazad.',
+  tryAgain: 'Pokušaj ponovo.',
+  showAnswer: 'Prikaži odgovor',
+  shownAnswer: 'Tačan odgovor:',
+  hint: 'Pomoć',
+  firstAttempt: 'Tačno iz prvog pokušaja: {score}/{total}',
+  mastered: 'Savladano: {count}/{total}',
+  retryWrong: 'Ponovi greške',
+  retryTitle: 'Ponavljanje grešaka',
+  retryDone: 'Sva pitanja iz ponavljanja su tačna!',
 };
 
 const LETTERS = 'ABCDEFGHIJ';
@@ -57,23 +75,39 @@ function validate(config) {
 export function mount(root, config, { baseUrl } = {}) {
   validate(config);
   const text = { ...DEFAULT_TEXT, ...config.text };
-  const order = () => (config.shuffle ? shuffle(config.questions) : config.questions);
+  const learning = Boolean(config.learning);
+  // A question with its options mixed; "correct" and "optionFeedback" follow the options.
+  const prepare = (q) => {
+    if (!config.shuffleOptions) return q;
+    const perm = shuffle(q.options.map((_, i) => i));
+    return {
+      ...q,
+      options: perm.map((i) => q.options[i]),
+      correct: perm.indexOf(q.correct),
+      optionFeedback: q.optionFeedback ? perm.map((i) => q.optionFeedback[i] ?? '') : undefined,
+    };
+  };
+  const order = (list = config.questions) => (config.shuffle ? shuffle(list) : list).map(prepare);
   let questions = order();
-  const total = questions.length;
+  let total = questions.length;
 
   let current = 0;
-  let answers = new Array(total).fill(null);
+  let answers = new Array(total).fill(null); // first choice
+  let tried = questions.map(() => new Set()); // every choice (learning mode)
+  let revealed = new Array(total).fill(false);
+  let hinted = new Array(total).fill(false);
   let finished = false;
+  let retryRound = false;
 
   const body = h('div', { class: 'mc-body' });
   const live = liveRegion();
-  const figure = config.figure ? h('div', { class: 'mc-figure' }) : null;
+  const figure = config.figure ? h('div', { class: `mc-figure${config.figure.size === 'small' ? ' is-small' : ''}` }) : null;
   let drawing = null;
   root.replaceChildren(h(
     'div',
     { class: 'card' },
     exerciseHeader(config),
-    figure ? h('div', { class: 'mc-layout' }, figure, body) : body,
+    figure ? h('div', { class: `mc-layout${config.figure.size === 'small' ? ' has-small-figure' : ''}` }, figure, body) : body,
     live,
   ));
   if (figure) {
@@ -101,25 +135,43 @@ export function mount(root, config, { baseUrl } = {}) {
 
   const isCorrect = (i) => answers[i] === questions[i].correct;
   const correctCount = () => answers.filter((_, i) => isCorrect(i)).length;
-  const answeredCount = () => answers.filter((a) => a !== null).length;
+  // Done: answered (quiz) or the right option found / revealed (learning).
+  const isDone = (i) => (learning ? tried[i].has(questions[i].correct) || revealed[i] : answers[i] !== null);
+  const answeredCount = () => questions.filter((_, i) => isDone(i)).length;
+  const masteredCount = () => questions.filter((q, i) => tried[i].has(q.correct) && !revealed[i]).length;
 
   function choose(index) {
-    if (finished || answers[current] !== null) return;
-    answers[current] = index;
+    if (finished || isDone(current)) return;
+    if (learning && tried[current].has(index)) return;
+    tried[current].add(index);
+    if (answers[current] === null) answers[current] = index;
     const q = questions[current];
-    live.textContent = `${isCorrect(current) ? text.correct : text.wrong} ${q.explanation ?? ''}`;
+    const right = index === q.correct;
+    if (learning && !right) {
+      live.textContent = `${text.wrong} ${q.optionFeedback?.[index] ?? ''} ${text.tryAgain}`;
+      render('.mc-option:not(:disabled)');
+      return;
+    }
+    live.textContent = `${right ? text.correct : text.wrong} ${q.explanation ?? ''}`;
+    render('[data-focus="next"]');
+  }
+
+  function reveal() {
+    revealed[current] = true;
+    const q = questions[current];
+    live.textContent = `${text.shownAnswer} ${q.options[q.correct]}. ${q.explanation ?? ''}`;
     render('[data-focus="next"]');
   }
 
   function go(delta) {
     const target = current + delta;
-    if (delta > 0 && answers[current] === null) return;
+    if (delta > 0 && !isDone(current)) return;
     if (target < 0) return;
     if (target >= total) {
       finished = true;
       live.textContent = '';
       render('[data-focus="result"]');
-      reportResult(body, correctCount(), total);
+      if (!retryRound) reportResult(body, correctCount(), total);
       return;
     }
     current = target;
@@ -127,13 +179,28 @@ export function mount(root, config, { baseUrl } = {}) {
     render('[data-focus="question"]');
   }
 
-  function restart() {
-    questions = order();
+  function startRound(list, isRetry) {
+    questions = order(list);
+    total = questions.length;
     current = 0;
     answers = new Array(total).fill(null);
+    tried = questions.map(() => new Set());
+    revealed = new Array(total).fill(false);
+    hinted = new Array(total).fill(false);
     finished = false;
+    retryRound = isRetry;
     live.textContent = '';
     render('[data-focus="question"]');
+  }
+
+  function restart() {
+    startRound(config.questions, false);
+  }
+
+  // Questions missed at the first attempt, back in their original (unshuffled) form.
+  function retryWrong() {
+    const missed = new Set(questions.filter((_, i) => !isCorrect(i)).map((q) => q.question));
+    startRound(config.questions.filter((q) => missed.has(q.question)), true);
   }
 
   function render(focusSelector) {
@@ -145,27 +212,32 @@ export function mount(root, config, { baseUrl } = {}) {
   function questionView() {
     const q = questions[current];
     const answer = answers[current];
-    const answered = answer !== null;
+    const answered = isDone(current);
     const isLast = current === total - 1;
     const done = answeredCount();
+    const lastTry = [...tried[current]].pop();
 
     const options = q.options.map((option, i) => {
       let state = '';
       let mark = null;
+      const crossed = learning && tried[current].has(i) && i !== q.correct;
       if (answered) {
         if (i === q.correct) {
           state = 'is-correct';
           mark = '✓';
-        } else if (i === answer) {
+        } else if (learning ? crossed : i === answer) {
           state = 'is-wrong';
           mark = '✗';
         } else {
           state = 'is-dim';
         }
+      } else if (crossed) {
+        state = 'is-wrong';
+        mark = '✗';
       }
       return h(
         'button',
-        { type: 'button', class: `mc-option ${state}`, disabled: answered, onclick: () => choose(i) },
+        { type: 'button', class: `mc-option ${state}`, disabled: answered || crossed, onclick: () => choose(i) },
         h('span', { class: 'mc-letter', 'aria-hidden': 'true' }, LETTERS[i]),
         h('span', { class: 'visually-hidden' }, `${LETTERS[i]}: `),
         h('span', { class: 'mc-text' }, option),
@@ -173,13 +245,42 @@ export function mount(root, config, { baseUrl } = {}) {
       );
     });
 
-    const feedback = answered
-      ? h(
+    let feedback = null;
+    if (answered && learning) {
+      const found = tried[current].has(q.correct) && !revealed[current];
+      feedback = h(
+        'div',
+        { class: `mc-feedback ${found ? 'is-correct' : 'is-wrong'}` },
+        h('strong', {}, found ? text.correct : `${text.shownAnswer} ${q.options[q.correct]}.`),
+        q.explanation ? ` ${q.explanation}` : null,
+      );
+    } else if (answered) {
+      feedback = h(
         'div',
         { class: `mc-feedback ${isCorrect(current) ? 'is-correct' : 'is-wrong'}` },
         h('strong', {}, isCorrect(current) ? text.correct : text.wrong),
         q.explanation ? ` ${q.explanation}` : null,
-      )
+        !isCorrect(current) && q.optionFeedback?.[answer] ? h('span', { class: 'mc-option-feedback' }, ` ${q.optionFeedback[answer]}`) : null,
+      );
+    } else if (learning && tried[current].size) {
+      feedback = h(
+        'div',
+        { class: 'mc-feedback is-wrong' },
+        h('strong', {}, text.wrong),
+        q.optionFeedback?.[lastTry] ? ` ${q.optionFeedback[lastTry]}` : null,
+        ` ${text.tryAgain}`,
+      );
+    }
+    const hintBox = config.hints && q.hint && !answered
+      ? h('div', { class: 'mc-hint-box' },
+        h('button', {
+          type: 'button', class: 'btn btn-secondary mc-hint-btn', 'aria-expanded': String(hinted[current]),
+          onclick: () => { hinted[current] = !hinted[current]; render('.mc-hint-btn'); },
+        }, text.hint),
+        hinted[current] ? h('p', { class: 'mc-hint-text' }, q.hint) : null)
+      : null;
+    const revealButton = learning && !answered && tried[current].size
+      ? h('button', { type: 'button', class: 'btn btn-secondary mc-reveal', onclick: reveal }, text.showAnswer)
       : null;
 
     return h(
@@ -205,8 +306,10 @@ export function mount(root, config, { baseUrl } = {}) {
       ),
       q.image ? h('img', { class: 'mc-qimage', src: new URL(q.image.src, baseUrl).href, alt: q.image.alt ?? '' }) : null,
       h('h2', { class: 'mc-question', tabindex: '-1', 'data-focus': 'question' }, q.question),
+      hintBox,
       h('div', { class: 'mc-options', role: 'group', 'aria-label': q.question }, options),
       feedback,
+      revealButton ? h('div', { class: 'actions mc-reveal-row' }, revealButton) : null,
       h(
         'div',
         { class: 'mc-nav' },
@@ -243,14 +346,20 @@ export function mount(root, config, { baseUrl } = {}) {
     return h(
       'div',
       { class: 'mc-result' },
-      h('h2', { tabindex: '-1', 'data-focus': 'result' }, text.resultTitle),
+      h('h2', { tabindex: '-1', 'data-focus': 'result' }, retryRound ? text.retryTitle : text.resultTitle),
       h('p', { class: 'mc-score' }, `${score}/${total}`),
+      learning ? h('p', { class: 'mc-first' }, format(text.firstAttempt, { score, total })) : null,
+      learning ? h('p', { class: 'mc-mastered' }, format(text.mastered, { count: masteredCount(), total })) : null,
       h('p', { class: 'mc-percent' }, format(text.percent, { percent })),
-      h('p', { class: 'mc-message' }, message),
+      h('p', { class: 'mc-message' }, retryRound && !mistakes.length ? text.retryDone : message),
       mistakes.length
         ? h('div', { class: 'mc-review' }, h('h3', {}, text.reviewTitle), h('ol', {}, mistakes))
         : null,
-      h('button', { type: 'button', class: 'btn btn-primary', onclick: restart }, text.restart),
+      h('div', { class: 'actions mc-result-actions' },
+        (config.retryWrong || learning) && mistakes.length
+          ? h('button', { type: 'button', class: 'btn btn-primary mc-retry', onclick: retryWrong }, text.retryWrong)
+          : null,
+        h('button', { type: 'button', class: `btn ${(config.retryWrong || learning) && mistakes.length ? 'btn-secondary' : 'btn-primary'} mc-restart`, onclick: restart }, text.restart)),
     );
   }
 

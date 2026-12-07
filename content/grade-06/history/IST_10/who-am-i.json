@@ -1,0 +1,706 @@
+{
+  "exerciseId": "IST_10_02",
+  "type": "modes",
+  "subtitle": "IST_10 · Procvat evropskih država u srednjem veku",
+  "title": "Vežba 2 – Ko sam ja?",
+  "instructions": "Istorijske ličnosti same pričaju o sebi. Prepoznaj ko govori i zapamti zašto je ta osoba važna.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "learning": true,
+          "hints": true,
+          "shuffleOptions": true,
+          "instructions": "Možeš da pokušaš više puta i da otvoriš pomoć. Posle odgovora pročitaj objašnjenje.",
+          "figure": {
+            "image": "images/mystery.svg",
+            "alt": "Nepoznata osoba u senci, sa znakom pitanja",
+            "size": "small"
+          },
+          "questions": [
+            {
+              "question": "Ojačao sam francusku monarhiju, proširio kraljevske posede i pobedio protivnike kod Buvina 1214. godine. Ko sam ja?",
+              "options": [
+                "Filip II Avgust",
+                "Filip IV Lepi",
+                "Jovan bez Zemlje",
+                "Oton I"
+              ],
+              "correct": 0,
+              "hint": "Francuski kralj iz dinastije Kapeta; vladao je od 1180. do 1223. godine.",
+              "explanation": "Filip II Avgust postavio je čvrste temelje francuske monarhije i oduzeo Englezima veliki deo teritorija.",
+              "optionFeedback": [
+                "",
+                "Filip IV Lepi je sazvao Skupštinu državnih staleža 1302. godine.",
+                "Jovan bez Zemlje je bio engleski kralj koji je izgubio veliki deo poseda u Francuskoj.",
+                "Oton I je krunisan za cara Svetog rimskog carstva 962. godine."
+              ]
+            },
+            {
+              "question": "Sazvao sam Skupštinu državnih staleža 1302. godine. Ko sam ja?",
+              "options": [
+                "Luj IX Sveti",
+                "Filip IV Lepi",
+                "Edvard III",
+                "Filip II Avgust"
+              ],
+              "correct": 1,
+              "hint": "Francuski kralj iz dinastije Kapeta; vladao je od 1285. do 1314. godine.",
+              "explanation": "Filip IV Lepi sazvao je predstavnike plemstva, sveštenstva i građanstva da bi dobio podršku za svoje odluke.",
+              "optionFeedback": [
+                "Luj IX Sveti je poznat po pobožnosti i nastojanju da uspostavi pravednu vlast.",
+                "",
+                "Edvard III je engleski kralj koji je pokrenuo Stogodišnji rat.",
+                "Filip II Avgust je pobedio protivnike kod Buvina 1214. godine."
+              ]
+            },
+            {
+              "question": "Bio sam normandijski vojvoda. Prešao sam Lamanš, pobedio kralja Harolda i postao engleski kralj 1066. godine. Ko sam ja?",
+              "options": [
+                "Ričard Lavlje Srce",
+                "Vilijem Osvajač",
+                "Jovan bez Zemlje",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 1,
+              "hint": "Njegov nadimak govori šta je uradio sa Engleskom.",
+              "explanation": "Vilijem Osvajač pobedio je u bici kod Hejstingsa. Po njegovom naređenju popisani su zemljišni posedi – u Knjizi Strašnog suda.",
+              "optionFeedback": [
+                "Ričard Lavlje Srce je vladao mnogo kasnije i proslavio se u krstaškim ratovima.",
+                "",
+                "Jovan bez Zemlje je prihvatio Veliku povelju sloboda 1215. godine.",
+                "Fridrih I Barbarosa je bio vladar Svetog rimskog carstva."
+              ]
+            },
+            {
+              "question": "Bio sam poznati engleski vitez i vojskovođa. Proslavio sam se u krstaškim ratovima. Ko sam ja?",
+              "options": [
+                "Edvard III",
+                "Vilijem Osvajač",
+                "Ričard Lavlje Srce",
+                "Jovan bez Zemlje"
+              ],
+              "correct": 2,
+              "hint": "Njegov nadimak govori o hrabrosti.",
+              "explanation": "Ričard Lavlje Srce bio je engleski kralj iz dinastije Plantageneta. Jovan bez Zemlje bio mu je brat.",
+              "optionFeedback": [
+                "Edvard III je pokrenuo Stogodišnji rat.",
+                "Vilijem Osvajač je osvojio Englesku 1066. godine.",
+                "",
+                "Jovan bez Zemlje, Ričardov brat, poznat je po Velikoj povelji sloboda."
+              ]
+            },
+            {
+              "question": "Izgubio sam veliki deo poseda u Francuskoj. Plemstvo me je primoralo da prihvatim Veliku povelju sloboda. Ko sam ja?",
+              "options": [
+                "Jovan bez Zemlje",
+                "Filip IV Lepi",
+                "Edvard III",
+                "Hajnrih IV"
+              ],
+              "correct": 0,
+              "hint": "Njegov nadimak govori o tome šta je izgubio.",
+              "explanation": "Jovan bez Zemlje bio je nepopularan zbog vojnih poraza, gubitka teritorija, visokih poreza i samovoljnog vladanja. Velika povelja sloboda (1215) ograničila je kraljevsku vlast.",
+              "optionFeedback": [
+                "",
+                "Filip IV Lepi je bio francuski kralj.",
+                "Edvard III je pokrenuo Stogodišnji rat.",
+                "Hajnrih IV je car koji je otišao u Kanosu."
+              ]
+            },
+            {
+              "question": "Polagao sam pravo na francusku krunu i pokrenuo Stogodišnji rat. Ko sam ja?",
+              "options": [
+                "Filip II Avgust",
+                "Edvard III",
+                "Vilijem Osvajač",
+                "Ričard Lavlje Srce"
+              ],
+              "correct": 1,
+              "hint": "Engleski kralj iz XIV veka.",
+              "explanation": "Edvard III je zbog borbe za francusku krunu i teritorije 1337. pokrenuo Stogodišnji rat između Engleske i Francuske.",
+              "optionFeedback": [
+                "Filip II Avgust je francuski kralj iz XII i XIII veka.",
+                "",
+                "Vilijem Osvajač je osvojio Englesku 1066. godine.",
+                "Ričard Lavlje Srce se proslavio u krstaškim ratovima."
+              ]
+            },
+            {
+              "question": "Bila sam devojka siromašnog porekla. Pomogla sam oslobađanju Orleana i postala simbol francuskog otpora. Ko sam ja?",
+              "options": [
+                "Jovanka Orleanka",
+                "Kraljica Izabela",
+                "Ana Kijevska",
+                "Eleonora Akvitanska"
+              ],
+              "correct": 0,
+              "hint": "Njeno ime povezano je sa gradom koji je pomogla da se oslobodi.",
+              "explanation": "Jovanka Orleanka podigla je moral francuske vojske u Stogodišnjem ratu. Spaljena je u Ruanu 1431. godine.",
+              "optionFeedback": [
+                "",
+                "Ova osoba se ne uči u ovoj lekciji. Seti se ko je oslobodio Orlean.",
+                "Ova osoba se ne uči u ovoj lekciji. Seti se ko je oslobodio Orlean.",
+                "Ova osoba se ne uči u ovoj lekciji. Seti se ko je oslobodio Orlean."
+              ]
+            },
+            {
+              "question": "Papa me je 962. godine krunisao za cara. Ta godina smatra se godinom nastanka Svetog rimskog carstva. Ko sam ja?",
+              "options": [
+                "Karlo Veliki",
+                "Oton I",
+                "Hajnrih IV",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 1,
+              "hint": "Nemački kralj iz X veka.",
+              "explanation": "Oton I bio je nemački kralj kojeg je papa 962. krunisao za cara.",
+              "optionFeedback": [
+                "Karlo Veliki je vladao Franačkom državom, pre njene podele.",
+                "",
+                "Hajnrih IV je otišao u Kanosu 1077. godine.",
+                "Fridrih I Barbarosa je vladao u XII veku."
+              ]
+            },
+            {
+              "question": "Moj nadimak znači Riđobradi. Ratovao sam protiv gradova u Italiji, sukobljavao se sa papom i krenuo u Treći krstaški rat. Nisam stigao do Svete zemlje. Ko sam ja?",
+              "options": [
+                "Fridrih I Barbarosa",
+                "Ričard Lavlje Srce",
+                "Oton I",
+                "Hajnrih IV"
+              ],
+              "correct": 0,
+              "hint": "Vladar Svetog rimskog carstva iz dinastije Hoenštaufena.",
+              "explanation": "Fridrih I Barbarosa jačao je carsku vlast. Udavio se 1190. godine prelazeći reku, pre dolaska u Svetu zemlju.",
+              "optionFeedback": [
+                "",
+                "Ričard Lavlje Srce je takođe bio u krstaškim ratovima, ali je bio engleski kralj i nije imao nadimak Riđobradi.",
+                "Oton I je krunisan za cara 962. godine.",
+                "Hajnrih IV je otišao u Kanosu 1077. godine."
+              ]
+            },
+            {
+              "question": "Papa me je izopštio iz crkve. Godine 1077. otišao sam u Kanosu da molim za oproštaj. Ko sam ja?",
+              "options": [
+                "Oton I",
+                "Filip IV Lepi",
+                "Hajnrih IV",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 2,
+              "hint": "Car koji se sukobio sa papom Grigorijem VII.",
+              "explanation": "Car Hajnrih IV sukobio se sa papom Grigorijem VII. „Put u Kanosu“ danas znači političko poniženje.",
+              "optionFeedback": [
+                "Oton I je krunisan za cara 962. godine.",
+                "Filip IV Lepi je bio francuski kralj.",
+                "",
+                "Fridrih I Barbarosa se sukobljavao sa papom, ali nije išao u Kanosu."
+              ]
+            },
+            {
+              "question": "Smatram se začetnikom prve ruske dinastije. Ko sam ja?",
+              "options": [
+                "Aleksandar Nevski",
+                "Rjurik",
+                "Knez Vladimir",
+                "Džingis-kan"
+              ],
+              "correct": 1,
+              "hint": "Po njemu je dinastija dobila ime.",
+              "explanation": "Po Rjuriku je prva ruska dinastija nazvana Rjurikoviči. Kijevska Rusija nastala je u drugoj polovini IX veka.",
+              "optionFeedback": [
+                "Aleksandar Nevski je knez iz XIII veka.",
+                "",
+                "Knez Vladimir je primio hrišćanstvo 988. godine.",
+                "Ova osoba se ne uči u ovoj lekciji. Seti se po kome je dinastija dobila ime."
+              ]
+            },
+            {
+              "question": "Primio sam hrišćanstvo iz Vizantije 988. godine. Ko sam ja?",
+              "options": [
+                "Rjurik",
+                "Oton I",
+                "Knez Vladimir",
+                "Aleksandar Nevski"
+              ],
+              "correct": 2,
+              "hint": "Vladar Kijevske Rusije krajem X veka.",
+              "explanation": "Primanje hrišćanstva doprinelo je jačanju države, razvoju kulture i pismenosti i povezivanju sa Vizantijom.",
+              "optionFeedback": [
+                "Rjurik je začetnik prve ruske dinastije.",
+                "Oton I je car Svetog rimskog carstva.",
+                "",
+                "Aleksandar Nevski je branio ruske zemlje u XIII veku."
+              ]
+            },
+            {
+              "question": "Pobedio sam Šveđane na reci Nevi i nemačke vitezove na Čudskom jezeru. Sa Mongolima sam sklopio mir. Ko sam ja?",
+              "options": [
+                "Aleksandar Nevski",
+                "Knez Vladimir",
+                "Rjurik",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 0,
+              "hint": "Nadimak je dobio po reci.",
+              "explanation": "Aleksandar Nevski pobedio je na Nevi 1240. i na Čudskom jezeru 1242. Mir sa Mongolima sklopio je da bi sačuvao ruske zemlje.",
+              "optionFeedback": [
+                "",
+                "Knez Vladimir je primio hrišćanstvo 988. godine.",
+                "Rjurik je začetnik prve ruske dinastije.",
+                "Fridrih I Barbarosa je vladar Svetog rimskog carstva."
+              ]
+            },
+            {
+              "question": "Bio sam francuski kralj iz dinastije Kapeta, poznat po pobožnosti i nastojanju da uspostavim pravednu vlast. Ko sam ja?",
+              "options": [
+                "Filip II Avgust",
+                "Filip IV Lepi",
+                "Luj IX Sveti",
+                "Edvard III"
+              ],
+              "correct": 2,
+              "hint": "Njegov nadimak govori o pobožnosti.",
+              "explanation": "Luj IX Sveti je, uz Filipa II Avgusta i Filipa IV Lepog, jedan od najvažnijih vladara iz dinastije Kapeta.",
+              "optionFeedback": [
+                "Filip II Avgust je pobedio protivnike kod Buvina 1214. godine.",
+                "Filip IV Lepi je sazvao Skupštinu državnih staleža.",
+                "",
+                "Edvard III je bio engleski kralj."
+              ]
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Rezultat",
+            "restart": "Počni ispočetka",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "label": "Provera znanja",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Računa se prvi odgovor. Posle odgovora vidiš tačan odgovor i objašnjenje.",
+          "figure": {
+            "image": "images/mystery.svg",
+            "alt": "Nepoznata osoba u senci, sa znakom pitanja",
+            "size": "small"
+          },
+          "questions": [
+            {
+              "question": "Ojačao sam francusku monarhiju, proširio kraljevske posede i pobedio protivnike kod Buvina 1214. godine. Ko sam ja?",
+              "options": [
+                "Filip II Avgust",
+                "Filip IV Lepi",
+                "Jovan bez Zemlje",
+                "Oton I"
+              ],
+              "correct": 0,
+              "hint": "Francuski kralj iz dinastije Kapeta; vladao je od 1180. do 1223. godine.",
+              "explanation": "Filip II Avgust postavio je čvrste temelje francuske monarhije i oduzeo Englezima veliki deo teritorija.",
+              "optionFeedback": [
+                "",
+                "Filip IV Lepi je sazvao Skupštinu državnih staleža 1302. godine.",
+                "Jovan bez Zemlje je bio engleski kralj koji je izgubio veliki deo poseda u Francuskoj.",
+                "Oton I je krunisan za cara Svetog rimskog carstva 962. godine."
+              ]
+            },
+            {
+              "question": "Sazvao sam Skupštinu državnih staleža 1302. godine. Ko sam ja?",
+              "options": [
+                "Luj IX Sveti",
+                "Filip IV Lepi",
+                "Edvard III",
+                "Filip II Avgust"
+              ],
+              "correct": 1,
+              "hint": "Francuski kralj iz dinastije Kapeta; vladao je od 1285. do 1314. godine.",
+              "explanation": "Filip IV Lepi sazvao je predstavnike plemstva, sveštenstva i građanstva da bi dobio podršku za svoje odluke.",
+              "optionFeedback": [
+                "Luj IX Sveti je poznat po pobožnosti i nastojanju da uspostavi pravednu vlast.",
+                "",
+                "Edvard III je engleski kralj koji je pokrenuo Stogodišnji rat.",
+                "Filip II Avgust je pobedio protivnike kod Buvina 1214. godine."
+              ]
+            },
+            {
+              "question": "Bio sam normandijski vojvoda. Prešao sam Lamanš, pobedio kralja Harolda i postao engleski kralj 1066. godine. Ko sam ja?",
+              "options": [
+                "Ričard Lavlje Srce",
+                "Vilijem Osvajač",
+                "Jovan bez Zemlje",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 1,
+              "hint": "Njegov nadimak govori šta je uradio sa Engleskom.",
+              "explanation": "Vilijem Osvajač pobedio je u bici kod Hejstingsa. Po njegovom naređenju popisani su zemljišni posedi – u Knjizi Strašnog suda.",
+              "optionFeedback": [
+                "Ričard Lavlje Srce je vladao mnogo kasnije i proslavio se u krstaškim ratovima.",
+                "",
+                "Jovan bez Zemlje je prihvatio Veliku povelju sloboda 1215. godine.",
+                "Fridrih I Barbarosa je bio vladar Svetog rimskog carstva."
+              ]
+            },
+            {
+              "question": "Bio sam poznati engleski vitez i vojskovođa. Proslavio sam se u krstaškim ratovima. Ko sam ja?",
+              "options": [
+                "Edvard III",
+                "Vilijem Osvajač",
+                "Ričard Lavlje Srce",
+                "Jovan bez Zemlje"
+              ],
+              "correct": 2,
+              "hint": "Njegov nadimak govori o hrabrosti.",
+              "explanation": "Ričard Lavlje Srce bio je engleski kralj iz dinastije Plantageneta. Jovan bez Zemlje bio mu je brat.",
+              "optionFeedback": [
+                "Edvard III je pokrenuo Stogodišnji rat.",
+                "Vilijem Osvajač je osvojio Englesku 1066. godine.",
+                "",
+                "Jovan bez Zemlje, Ričardov brat, poznat je po Velikoj povelji sloboda."
+              ]
+            },
+            {
+              "question": "Izgubio sam veliki deo poseda u Francuskoj. Plemstvo me je primoralo da prihvatim Veliku povelju sloboda. Ko sam ja?",
+              "options": [
+                "Jovan bez Zemlje",
+                "Filip IV Lepi",
+                "Edvard III",
+                "Hajnrih IV"
+              ],
+              "correct": 0,
+              "hint": "Njegov nadimak govori o tome šta je izgubio.",
+              "explanation": "Jovan bez Zemlje bio je nepopularan zbog vojnih poraza, gubitka teritorija, visokih poreza i samovoljnog vladanja. Velika povelja sloboda (1215) ograničila je kraljevsku vlast.",
+              "optionFeedback": [
+                "",
+                "Filip IV Lepi je bio francuski kralj.",
+                "Edvard III je pokrenuo Stogodišnji rat.",
+                "Hajnrih IV je car koji je otišao u Kanosu."
+              ]
+            },
+            {
+              "question": "Polagao sam pravo na francusku krunu i pokrenuo Stogodišnji rat. Ko sam ja?",
+              "options": [
+                "Filip II Avgust",
+                "Edvard III",
+                "Vilijem Osvajač",
+                "Ričard Lavlje Srce"
+              ],
+              "correct": 1,
+              "hint": "Engleski kralj iz XIV veka.",
+              "explanation": "Edvard III je zbog borbe za francusku krunu i teritorije 1337. pokrenuo Stogodišnji rat između Engleske i Francuske.",
+              "optionFeedback": [
+                "Filip II Avgust je francuski kralj iz XII i XIII veka.",
+                "",
+                "Vilijem Osvajač je osvojio Englesku 1066. godine.",
+                "Ričard Lavlje Srce se proslavio u krstaškim ratovima."
+              ]
+            },
+            {
+              "question": "Bila sam devojka siromašnog porekla. Pomogla sam oslobađanju Orleana i postala simbol francuskog otpora. Ko sam ja?",
+              "options": [
+                "Jovanka Orleanka",
+                "Kraljica Izabela",
+                "Ana Kijevska",
+                "Eleonora Akvitanska"
+              ],
+              "correct": 0,
+              "hint": "Njeno ime povezano je sa gradom koji je pomogla da se oslobodi.",
+              "explanation": "Jovanka Orleanka podigla je moral francuske vojske u Stogodišnjem ratu. Spaljena je u Ruanu 1431. godine.",
+              "optionFeedback": [
+                "",
+                "Ova osoba se ne uči u ovoj lekciji. Seti se ko je oslobodio Orlean.",
+                "Ova osoba se ne uči u ovoj lekciji. Seti se ko je oslobodio Orlean.",
+                "Ova osoba se ne uči u ovoj lekciji. Seti se ko je oslobodio Orlean."
+              ]
+            },
+            {
+              "question": "Papa me je 962. godine krunisao za cara. Ta godina smatra se godinom nastanka Svetog rimskog carstva. Ko sam ja?",
+              "options": [
+                "Karlo Veliki",
+                "Oton I",
+                "Hajnrih IV",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 1,
+              "hint": "Nemački kralj iz X veka.",
+              "explanation": "Oton I bio je nemački kralj kojeg je papa 962. krunisao za cara.",
+              "optionFeedback": [
+                "Karlo Veliki je vladao Franačkom državom, pre njene podele.",
+                "",
+                "Hajnrih IV je otišao u Kanosu 1077. godine.",
+                "Fridrih I Barbarosa je vladao u XII veku."
+              ]
+            },
+            {
+              "question": "Moj nadimak znači Riđobradi. Ratovao sam protiv gradova u Italiji, sukobljavao se sa papom i krenuo u Treći krstaški rat. Nisam stigao do Svete zemlje. Ko sam ja?",
+              "options": [
+                "Fridrih I Barbarosa",
+                "Ričard Lavlje Srce",
+                "Oton I",
+                "Hajnrih IV"
+              ],
+              "correct": 0,
+              "hint": "Vladar Svetog rimskog carstva iz dinastije Hoenštaufena.",
+              "explanation": "Fridrih I Barbarosa jačao je carsku vlast. Udavio se 1190. godine prelazeći reku, pre dolaska u Svetu zemlju.",
+              "optionFeedback": [
+                "",
+                "Ričard Lavlje Srce je takođe bio u krstaškim ratovima, ali je bio engleski kralj i nije imao nadimak Riđobradi.",
+                "Oton I je krunisan za cara 962. godine.",
+                "Hajnrih IV je otišao u Kanosu 1077. godine."
+              ]
+            },
+            {
+              "question": "Papa me je izopštio iz crkve. Godine 1077. otišao sam u Kanosu da molim za oproštaj. Ko sam ja?",
+              "options": [
+                "Oton I",
+                "Filip IV Lepi",
+                "Hajnrih IV",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 2,
+              "hint": "Car koji se sukobio sa papom Grigorijem VII.",
+              "explanation": "Car Hajnrih IV sukobio se sa papom Grigorijem VII. „Put u Kanosu“ danas znači političko poniženje.",
+              "optionFeedback": [
+                "Oton I je krunisan za cara 962. godine.",
+                "Filip IV Lepi je bio francuski kralj.",
+                "",
+                "Fridrih I Barbarosa se sukobljavao sa papom, ali nije išao u Kanosu."
+              ]
+            },
+            {
+              "question": "Smatram se začetnikom prve ruske dinastije. Ko sam ja?",
+              "options": [
+                "Aleksandar Nevski",
+                "Rjurik",
+                "Knez Vladimir",
+                "Džingis-kan"
+              ],
+              "correct": 1,
+              "hint": "Po njemu je dinastija dobila ime.",
+              "explanation": "Po Rjuriku je prva ruska dinastija nazvana Rjurikoviči. Kijevska Rusija nastala je u drugoj polovini IX veka.",
+              "optionFeedback": [
+                "Aleksandar Nevski je knez iz XIII veka.",
+                "",
+                "Knez Vladimir je primio hrišćanstvo 988. godine.",
+                "Ova osoba se ne uči u ovoj lekciji. Seti se po kome je dinastija dobila ime."
+              ]
+            },
+            {
+              "question": "Primio sam hrišćanstvo iz Vizantije 988. godine. Ko sam ja?",
+              "options": [
+                "Rjurik",
+                "Oton I",
+                "Knez Vladimir",
+                "Aleksandar Nevski"
+              ],
+              "correct": 2,
+              "hint": "Vladar Kijevske Rusije krajem X veka.",
+              "explanation": "Primanje hrišćanstva doprinelo je jačanju države, razvoju kulture i pismenosti i povezivanju sa Vizantijom.",
+              "optionFeedback": [
+                "Rjurik je začetnik prve ruske dinastije.",
+                "Oton I je car Svetog rimskog carstva.",
+                "",
+                "Aleksandar Nevski je branio ruske zemlje u XIII veku."
+              ]
+            },
+            {
+              "question": "Pobedio sam Šveđane na reci Nevi i nemačke vitezove na Čudskom jezeru. Sa Mongolima sam sklopio mir. Ko sam ja?",
+              "options": [
+                "Aleksandar Nevski",
+                "Knez Vladimir",
+                "Rjurik",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 0,
+              "hint": "Nadimak je dobio po reci.",
+              "explanation": "Aleksandar Nevski pobedio je na Nevi 1240. i na Čudskom jezeru 1242. Mir sa Mongolima sklopio je da bi sačuvao ruske zemlje.",
+              "optionFeedback": [
+                "",
+                "Knez Vladimir je primio hrišćanstvo 988. godine.",
+                "Rjurik je začetnik prve ruske dinastije.",
+                "Fridrih I Barbarosa je vladar Svetog rimskog carstva."
+              ]
+            },
+            {
+              "question": "Bio sam francuski kralj iz dinastije Kapeta, poznat po pobožnosti i nastojanju da uspostavim pravednu vlast. Ko sam ja?",
+              "options": [
+                "Filip II Avgust",
+                "Filip IV Lepi",
+                "Luj IX Sveti",
+                "Edvard III"
+              ],
+              "correct": 2,
+              "hint": "Njegov nadimak govori o pobožnosti.",
+              "explanation": "Luj IX Sveti je, uz Filipa II Avgusta i Filipa IV Lepog, jedan od najvažnijih vladara iz dinastije Kapeta.",
+              "optionFeedback": [
+                "Filip II Avgust je pobedio protivnike kod Buvina 1214. godine.",
+                "Filip IV Lepi je sazvao Skupštinu državnih staleža.",
+                "",
+                "Edvard III je bio engleski kralj."
+              ]
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Rezultat",
+            "restart": "Počni ispočetka",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačnih: {count}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "label": "Bez ponuđenih odgovora",
+      "parts": [
+        {
+          "type": "recall",
+          "shuffle": true,
+          "instructions": "Nema ponuđenih odgovora. Reci ime naglas ili ga upiši, pa proveri. Ne moraš da pišeš č, ć, š, ž i đ.",
+          "questions": [
+            {
+              "question": "Ojačao sam francusku monarhiju, proširio kraljevske posede i pobedio protivnike kod Buvina 1214. godine. Ko sam ja?",
+              "answer": "Filip II Avgust",
+              "accept": [
+                "Filip Avgust",
+                "Filip Drugi Avgust"
+              ],
+              "explanation": "Filip II Avgust postavio je čvrste temelje francuske monarhije i oduzeo Englezima veliki deo teritorija."
+            },
+            {
+              "question": "Sazvao sam Skupštinu državnih staleža 1302. godine. Ko sam ja?",
+              "answer": "Filip IV Lepi",
+              "accept": [
+                "Filip Lepi",
+                "Filip Četvrti Lepi"
+              ],
+              "explanation": "Filip IV Lepi sazvao je predstavnike plemstva, sveštenstva i građanstva da bi dobio podršku za svoje odluke."
+            },
+            {
+              "question": "Bio sam normandijski vojvoda. Prešao sam Lamanš, pobedio kralja Harolda i postao engleski kralj 1066. godine. Ko sam ja?",
+              "answer": "Vilijem Osvajač",
+              "accept": [
+                "Vilijem",
+                "Viljem Osvajač"
+              ],
+              "explanation": "Vilijem Osvajač pobedio je u bici kod Hejstingsa. Po njegovom naređenju popisani su zemljišni posedi – u Knjizi Strašnog suda."
+            },
+            {
+              "question": "Bio sam poznati engleski vitez i vojskovođa. Proslavio sam se u krstaškim ratovima. Ko sam ja?",
+              "answer": "Ričard Lavlje Srce",
+              "accept": [
+                "Ričard",
+                "Ričard I"
+              ],
+              "explanation": "Ričard Lavlje Srce bio je engleski kralj iz dinastije Plantageneta. Jovan bez Zemlje bio mu je brat."
+            },
+            {
+              "question": "Izgubio sam veliki deo poseda u Francuskoj. Plemstvo me je primoralo da prihvatim Veliku povelju sloboda. Ko sam ja?",
+              "answer": "Jovan bez Zemlje",
+              "accept": [
+                "Jovan"
+              ],
+              "explanation": "Jovan bez Zemlje bio je nepopularan zbog vojnih poraza, gubitka teritorija, visokih poreza i samovoljnog vladanja. Velika povelja sloboda (1215) ograničila je kraljevsku vlast."
+            },
+            {
+              "question": "Polagao sam pravo na francusku krunu i pokrenuo Stogodišnji rat. Ko sam ja?",
+              "answer": "Edvard III",
+              "accept": [
+                "Edvard Treći",
+                "Edvard"
+              ],
+              "explanation": "Edvard III je zbog borbe za francusku krunu i teritorije 1337. pokrenuo Stogodišnji rat između Engleske i Francuske."
+            },
+            {
+              "question": "Bila sam devojka siromašnog porekla. Pomogla sam oslobađanju Orleana i postala simbol francuskog otpora. Ko sam ja?",
+              "answer": "Jovanka Orleanka",
+              "accept": [
+                "Jovana Orleanka",
+                "Jovanka"
+              ],
+              "explanation": "Jovanka Orleanka podigla je moral francuske vojske u Stogodišnjem ratu. Spaljena je u Ruanu 1431. godine."
+            },
+            {
+              "question": "Papa me je 962. godine krunisao za cara. Ta godina smatra se godinom nastanka Svetog rimskog carstva. Ko sam ja?",
+              "answer": "Oton I",
+              "accept": [
+                "Oton",
+                "Oton Prvi"
+              ],
+              "explanation": "Oton I bio je nemački kralj kojeg je papa 962. krunisao za cara."
+            },
+            {
+              "question": "Moj nadimak znači Riđobradi. Ratovao sam protiv gradova u Italiji, sukobljavao se sa papom i krenuo u Treći krstaški rat. Nisam stigao do Svete zemlje. Ko sam ja?",
+              "answer": "Fridrih I Barbarosa",
+              "accept": [
+                "Fridrih Barbarosa",
+                "Barbarosa",
+                "Fridrih Prvi Barbarosa"
+              ],
+              "explanation": "Fridrih I Barbarosa jačao je carsku vlast. Udavio se 1190. godine prelazeći reku, pre dolaska u Svetu zemlju."
+            },
+            {
+              "question": "Papa me je izopštio iz crkve. Godine 1077. otišao sam u Kanosu da molim za oproštaj. Ko sam ja?",
+              "answer": "Hajnrih IV",
+              "accept": [
+                "Hajnrih Četvrti",
+                "Hajnrih"
+              ],
+              "explanation": "Car Hajnrih IV sukobio se sa papom Grigorijem VII. „Put u Kanosu“ danas znači političko poniženje."
+            },
+            {
+              "question": "Smatram se začetnikom prve ruske dinastije. Ko sam ja?",
+              "answer": "Rjurik",
+              "accept": [
+                "Rurik"
+              ],
+              "explanation": "Po Rjuriku je prva ruska dinastija nazvana Rjurikoviči. Kijevska Rusija nastala je u drugoj polovini IX veka."
+            },
+            {
+              "question": "Primio sam hrišćanstvo iz Vizantije 988. godine. Ko sam ja?",
+              "answer": "Knez Vladimir",
+              "accept": [
+                "Vladimir"
+              ],
+              "explanation": "Primanje hrišćanstva doprinelo je jačanju države, razvoju kulture i pismenosti i povezivanju sa Vizantijom."
+            },
+            {
+              "question": "Pobedio sam Šveđane na reci Nevi i nemačke vitezove na Čudskom jezeru. Sa Mongolima sam sklopio mir. Ko sam ja?",
+              "answer": "Aleksandar Nevski",
+              "accept": [
+                "Nevski"
+              ],
+              "explanation": "Aleksandar Nevski pobedio je na Nevi 1240. i na Čudskom jezeru 1242. Mir sa Mongolima sklopio je da bi sačuvao ruske zemlje."
+            },
+            {
+              "question": "Bio sam francuski kralj iz dinastije Kapeta, poznat po pobožnosti i nastojanju da uspostavim pravednu vlast. Ko sam ja?",
+              "answer": "Luj IX Sveti",
+              "accept": [
+                "Luj Sveti",
+                "Luj IX",
+                "Luj Deveti"
+              ],
+              "explanation": "Luj IX Sveti je, uz Filipa II Avgusta i Filipa IV Lepog, jedan od najvažnijih vladara iz dinastije Kapeta."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

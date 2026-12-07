@@ -1,0 +1,696 @@
+{
+  "exerciseId": "IST_10_03",
+  "type": "modes",
+  "subtitle": "IST_10 · Procvat evropskih država u srednjem veku",
+  "title": "Vežba 3 – Vremenska lenta",
+  "instructions": "Smesti događaje od IX do XV veka u vreme i poveži ih sa godinama.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "timeline",
+          "task": "explore",
+          "accents": [
+            {
+              "id": "france",
+              "label": "Francuska"
+            },
+            {
+              "id": "england",
+              "label": "Engleska"
+            },
+            {
+              "id": "hre",
+              "label": "Sveto rimsko carstvo"
+            },
+            {
+              "id": "russia",
+              "label": "Rusija"
+            },
+            {
+              "id": "war",
+              "label": "Francuska i Engleska"
+            },
+            {
+              "id": "franks",
+              "label": "Franačka država"
+            }
+          ],
+          "spans": [
+            {
+              "from": 1337,
+              "to": 1453,
+              "label": "Stogodišnji rat (1337–1453)"
+            }
+          ],
+          "sequenceNote": "Događaji su poređani hronološki – razmak između njih ne odgovara broju proteklih godina.",
+          "instructions": "Pogledaj redosled događaja. Boja i natpis pokazuju na koju državu se događaj odnosi.",
+          "events": [
+            {
+              "id": "e843",
+              "year": 843,
+              "label": "Podela Franačkog carstva",
+              "accent": "franks",
+              "note": "Od zapadnog dela kasnije nastaje Francuska, a od istočnog Sveto rimsko carstvo."
+            },
+            {
+              "id": "e962",
+              "year": 962,
+              "label": "Nastanak Svetog rimskog carstva",
+              "accent": "hre",
+              "note": "Papa je krunisao Otona I za cara."
+            },
+            {
+              "id": "e988",
+              "year": 988,
+              "label": "Primanje hrišćanstva u Kijevskoj Rusiji",
+              "accent": "russia",
+              "note": "Knez Vladimir primio je hrišćanstvo iz Vizantije."
+            },
+            {
+              "id": "e1066",
+              "year": 1066,
+              "label": "Bitka kod Hejstingsa",
+              "accent": "england",
+              "note": "Vilijem Osvajač pobedio je kralja Harolda."
+            },
+            {
+              "id": "e1077",
+              "year": 1077,
+              "label": "Put u Kanosu",
+              "accent": "hre",
+              "note": "Car Hajnrih IV moli papu Grigorija VII za oproštaj."
+            },
+            {
+              "id": "e1190",
+              "year": 1190,
+              "label": "Smrt Fridriha I Barbarose",
+              "accent": "hre",
+              "note": "Udavio se na putu u Treći krstaški rat."
+            },
+            {
+              "id": "e1214",
+              "year": 1214,
+              "label": "Bitka kod Buvina",
+              "accent": "france",
+              "note": "Pobeda Filipa II Avgusta."
+            },
+            {
+              "id": "e1215",
+              "year": 1215,
+              "label": "Velika povelja sloboda",
+              "accent": "england",
+              "note": "Jovan bez Zemlje prihvata ograničenje kraljevske vlasti."
+            },
+            {
+              "id": "e1240",
+              "year": 1240,
+              "label": "Pobeda Aleksandra Nevskog na Nevi",
+              "accent": "russia",
+              "note": "Pobeda nad Šveđanima."
+            },
+            {
+              "id": "e1242",
+              "year": 1242,
+              "label": "Pobeda na Čudskom jezeru",
+              "accent": "russia",
+              "note": "Aleksandar Nevski pobeđuje nemačke vitezove."
+            },
+            {
+              "id": "e1265",
+              "year": 1265,
+              "label": "Značajno sazivanje engleskog parlamenta",
+              "accent": "england",
+              "note": "Važna faza u razvoju parlamenta; podela na dva doma razvija se kasnije."
+            },
+            {
+              "id": "e1302",
+              "year": 1302,
+              "label": "Skupština državnih staleža",
+              "accent": "france",
+              "note": "Sazvao ju je Filip IV Lepi."
+            },
+            {
+              "id": "e1337",
+              "year": 1337,
+              "label": "Početak Stogodišnjeg rata",
+              "accent": "war",
+              "note": "Edvard III polaže pravo na francusku krunu."
+            },
+            {
+              "id": "e1431",
+              "year": 1431,
+              "label": "Smrt Jovanke Orleanke",
+              "accent": "france",
+              "note": "Spaljena je u Ruanu."
+            },
+            {
+              "id": "e1453",
+              "year": 1453,
+              "label": "Završetak Stogodišnjeg rata",
+              "accent": "war",
+              "note": "Pobeda Francuske; Engleska gubi gotovo sve posede u Francuskoj."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "years",
+      "label": "Godine i događaji",
+      "parts": [
+        {
+          "type": "timeline",
+          "task": "place",
+          "accents": [
+            {
+              "id": "france",
+              "label": "Francuska"
+            },
+            {
+              "id": "england",
+              "label": "Engleska"
+            },
+            {
+              "id": "hre",
+              "label": "Sveto rimsko carstvo"
+            },
+            {
+              "id": "russia",
+              "label": "Rusija"
+            },
+            {
+              "id": "war",
+              "label": "Francuska i Engleska"
+            },
+            {
+              "id": "franks",
+              "label": "Franačka država"
+            }
+          ],
+          "spans": [
+            {
+              "from": 1337,
+              "to": 1453,
+              "label": "Stogodišnji rat (1337–1453)"
+            }
+          ],
+          "sequenceNote": "Događaji su poređani hronološki – razmak između njih ne odgovara broju proteklih godina.",
+          "instructions": "Na lenti su samo godine. Postavi svaki događaj na njegovu godinu.",
+          "levels": [
+            {
+              "id": "basic",
+              "label": "Osnovne godine",
+              "events": [
+                "e962",
+                "e988",
+                "e1066",
+                "e1214",
+                "e1215",
+                "e1265",
+                "e1337",
+                "e1453"
+              ]
+            },
+            {
+              "id": "all",
+              "label": "Sve godine",
+              "events": [
+                "e843",
+                "e962",
+                "e988",
+                "e1066",
+                "e1077",
+                "e1190",
+                "e1214",
+                "e1215",
+                "e1240",
+                "e1242",
+                "e1265",
+                "e1302",
+                "e1337",
+                "e1431",
+                "e1453"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "id": "e843",
+              "year": 843,
+              "label": "Podela Franačkog carstva",
+              "accent": "franks",
+              "note": "Od zapadnog dela kasnije nastaje Francuska, a od istočnog Sveto rimsko carstvo."
+            },
+            {
+              "id": "e962",
+              "year": 962,
+              "label": "Nastanak Svetog rimskog carstva",
+              "accent": "hre",
+              "note": "Papa je krunisao Otona I za cara."
+            },
+            {
+              "id": "e988",
+              "year": 988,
+              "label": "Primanje hrišćanstva u Kijevskoj Rusiji",
+              "accent": "russia",
+              "note": "Knez Vladimir primio je hrišćanstvo iz Vizantije."
+            },
+            {
+              "id": "e1066",
+              "year": 1066,
+              "label": "Bitka kod Hejstingsa",
+              "accent": "england",
+              "note": "Vilijem Osvajač pobedio je kralja Harolda."
+            },
+            {
+              "id": "e1077",
+              "year": 1077,
+              "label": "Put u Kanosu",
+              "accent": "hre",
+              "note": "Car Hajnrih IV moli papu Grigorija VII za oproštaj."
+            },
+            {
+              "id": "e1190",
+              "year": 1190,
+              "label": "Smrt Fridriha I Barbarose",
+              "accent": "hre",
+              "note": "Udavio se na putu u Treći krstaški rat."
+            },
+            {
+              "id": "e1214",
+              "year": 1214,
+              "label": "Bitka kod Buvina",
+              "accent": "france",
+              "note": "Pobeda Filipa II Avgusta."
+            },
+            {
+              "id": "e1215",
+              "year": 1215,
+              "label": "Velika povelja sloboda",
+              "accent": "england",
+              "note": "Jovan bez Zemlje prihvata ograničenje kraljevske vlasti."
+            },
+            {
+              "id": "e1240",
+              "year": 1240,
+              "label": "Pobeda Aleksandra Nevskog na Nevi",
+              "accent": "russia",
+              "note": "Pobeda nad Šveđanima."
+            },
+            {
+              "id": "e1242",
+              "year": 1242,
+              "label": "Pobeda na Čudskom jezeru",
+              "accent": "russia",
+              "note": "Aleksandar Nevski pobeđuje nemačke vitezove."
+            },
+            {
+              "id": "e1265",
+              "year": 1265,
+              "label": "Značajno sazivanje engleskog parlamenta",
+              "accent": "england",
+              "note": "Važna faza u razvoju parlamenta; podela na dva doma razvija se kasnije."
+            },
+            {
+              "id": "e1302",
+              "year": 1302,
+              "label": "Skupština državnih staleža",
+              "accent": "france",
+              "note": "Sazvao ju je Filip IV Lepi."
+            },
+            {
+              "id": "e1337",
+              "year": 1337,
+              "label": "Početak Stogodišnjeg rata",
+              "accent": "war",
+              "note": "Edvard III polaže pravo na francusku krunu."
+            },
+            {
+              "id": "e1431",
+              "year": 1431,
+              "label": "Smrt Jovanke Orleanke",
+              "accent": "france",
+              "note": "Spaljena je u Ruanu."
+            },
+            {
+              "id": "e1453",
+              "year": 1453,
+              "label": "Završetak Stogodišnjeg rata",
+              "accent": "war",
+              "note": "Pobeda Francuske; Engleska gubi gotovo sve posede u Francuskoj."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Poređaj događaje",
+      "parts": [
+        {
+          "type": "ordering",
+          "firstAttempt": true,
+          "instructions": "Niz 1: poređaj događaje od najranijeg do najkasnijeg.",
+          "items": [
+            {
+              "id": "o0",
+              "label": "Nastanak Svetog rimskog carstva"
+            },
+            {
+              "id": "o1",
+              "label": "Primanje hrišćanstva u Rusiji"
+            },
+            {
+              "id": "o2",
+              "label": "Bitka kod Hejstingsa"
+            },
+            {
+              "id": "o3",
+              "label": "Velika povelja sloboda"
+            },
+            {
+              "id": "o4",
+              "label": "Početak Stogodišnjeg rata"
+            }
+          ],
+          "correctOrder": [
+            "o0",
+            "o1",
+            "o2",
+            "o3",
+            "o4"
+          ],
+          "feedback": "Tačan redosled: Nastanak Svetog rimskog carstva (962.) → Primanje hrišćanstva u Rusiji (988.) → Bitka kod Hejstingsa (1066.) → Velika povelja sloboda (1215.) → Početak Stogodišnjeg rata (1337.).",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Počni ispočetka",
+            "showSolution": "Prikaži odgovor"
+          }
+        },
+        {
+          "type": "ordering",
+          "firstAttempt": true,
+          "instructions": "Niz 2: poređaj događaje od najranijeg do najkasnijeg.",
+          "items": [
+            {
+              "id": "o0",
+              "label": "Bitka kod Buvina"
+            },
+            {
+              "id": "o1",
+              "label": "Velika povelja sloboda"
+            },
+            {
+              "id": "o2",
+              "label": "Pobeda na Nevi"
+            },
+            {
+              "id": "o3",
+              "label": "Pobeda na Čudskom jezeru"
+            },
+            {
+              "id": "o4",
+              "label": "Sazivanje parlamenta 1265."
+            },
+            {
+              "id": "o5",
+              "label": "Skupština državnih staleža"
+            }
+          ],
+          "correctOrder": [
+            "o0",
+            "o1",
+            "o2",
+            "o3",
+            "o4",
+            "o5"
+          ],
+          "feedback": "Tačan redosled: Bitka kod Buvina (1214.) → Velika povelja sloboda (1215.) → Pobeda na Nevi (1240.) → Pobeda na Čudskom jezeru (1242.) → Sazivanje parlamenta 1265. (1265.) → Skupština državnih staleža (1302.).",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Počni ispočetka",
+            "showSolution": "Prikaži odgovor"
+          }
+        },
+        {
+          "type": "ordering",
+          "firstAttempt": true,
+          "instructions": "Niz 3: poređaj događaje od najranijeg do najkasnijeg.",
+          "items": [
+            {
+              "id": "o0",
+              "label": "Početak Stogodišnjeg rata"
+            },
+            {
+              "id": "o1",
+              "label": "Smrt Jovanke Orleanke"
+            },
+            {
+              "id": "o2",
+              "label": "Završetak Stogodišnjeg rata"
+            }
+          ],
+          "correctOrder": [
+            "o0",
+            "o1",
+            "o2"
+          ],
+          "feedback": "Tačan redosled: Početak Stogodišnjeg rata (1337.) → Smrt Jovanke Orleanke (1431.) → Završetak Stogodišnjeg rata (1453.).",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Počni ispočetka",
+            "showSolution": "Prikaži odgovor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "earlier",
+      "label": "Šta je bilo ranije?",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Izaberi događaj koji se dogodio ranije. Posle odgovora videćeš obe godine.",
+          "questions": [
+            {
+              "question": "Koji događaj se dogodio ranije? (1/7)",
+              "options": [
+                "Nastanak Svetog rimskog carstva",
+                "Primanje hrišćanstva u Rusiji"
+              ],
+              "correct": 0,
+              "explanation": "Nastanak Svetog rimskog carstva – 962. godine; Primanje hrišćanstva u Rusiji – 988. godine."
+            },
+            {
+              "question": "Koji događaj se dogodio ranije? (2/7)",
+              "options": [
+                "Velika povelja sloboda",
+                "Bitka kod Hejstingsa"
+              ],
+              "correct": 1,
+              "explanation": "Bitka kod Hejstingsa – 1066. godine; Velika povelja sloboda – 1215. godine."
+            },
+            {
+              "question": "Koji događaj se dogodio ranije? (3/7)",
+              "options": [
+                "Bitka kod Buvina",
+                "Velika povelja sloboda"
+              ],
+              "correct": 0,
+              "explanation": "Bitka kod Buvina – 1214. godine; Velika povelja sloboda – 1215. godine."
+            },
+            {
+              "question": "Koji događaj se dogodio ranije? (4/7)",
+              "options": [
+                "Skupština državnih staleža",
+                "Engleski parlament 1265."
+              ],
+              "correct": 1,
+              "explanation": "Engleski parlament 1265. – 1265. godine; Skupština državnih staleža – 1302. godine."
+            },
+            {
+              "question": "Koji događaj se dogodio ranije? (5/7)",
+              "options": [
+                "Pobeda na Nevi",
+                "Pobeda na Čudskom jezeru"
+              ],
+              "correct": 0,
+              "explanation": "Pobeda na Nevi – 1240. godine; Pobeda na Čudskom jezeru – 1242. godine."
+            },
+            {
+              "question": "Koji događaj se dogodio ranije? (6/7)",
+              "options": [
+                "Smrt Barbarose",
+                "Put u Kanosu"
+              ],
+              "correct": 1,
+              "explanation": "Put u Kanosu – 1077. godine; Smrt Barbarose – 1190. godine."
+            },
+            {
+              "question": "Koji događaj se dogodio ranije? (7/7)",
+              "options": [
+                "Smrt Jovanke Orleanke",
+                "Završetak Stogodišnjeg rata"
+              ],
+              "correct": 0,
+              "explanation": "Smrt Jovanke Orleanke – 1431. godine; Završetak Stogodišnjeg rata – 1453. godine."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Rezultat",
+            "restart": "Počni ispočetka",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačnih: {count}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reigns",
+      "label": "Periodi vladavine (dodatno)",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Dodatno vežbanje: poveži vladara sa periodom u kome je vladao.",
+          "categories": [
+            {
+              "id": "p1",
+              "label": "1180–1223."
+            },
+            {
+              "id": "p2",
+              "label": "1285–1314."
+            },
+            {
+              "id": "p3",
+              "label": "1152–1190."
+            }
+          ],
+          "items": [
+            {
+              "id": "filip2",
+              "label": "Filip II Avgust",
+              "answer": "p1",
+              "explanation": "Vladao je u vreme bitke kod Buvina (1214)."
+            },
+            {
+              "id": "filip4",
+              "label": "Filip IV Lepi",
+              "answer": "p2",
+              "explanation": "Vladao je kad je sazvana Skupština državnih staleža (1302)."
+            },
+            {
+              "id": "fridrih1",
+              "label": "Fridrih I Barbarosa",
+              "answer": "p3",
+              "explanation": "Vladavina se završila njegovom smrću 1190. godine."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Počni ispočetka",
+            "itemsHeading": "Vladari",
+            "categoriesHeading": "Periodi",
+            "placeholder": "Izaberi period",
+            "hint": "Izaberi vladara, a zatim period vladavine."
+          }
+        }
+      ]
+    },
+    {
+      "id": "war",
+      "label": "Stogodišnji rat",
+      "parts": [
+        {
+          "type": "timeline",
+          "task": "explore",
+          "accents": [
+            {
+              "id": "france",
+              "label": "Francuska"
+            },
+            {
+              "id": "war",
+              "label": "Francuska i Engleska"
+            }
+          ],
+          "spans": [
+            {
+              "from": 1337,
+              "to": 1453,
+              "label": "Stogodišnji rat (1337–1453)"
+            }
+          ],
+          "instructions": "Najvažniji trenuci Stogodišnjeg rata. Godina 1429. je dopunsko gradivo – ne moraš da je učiš napamet.",
+          "events": [
+            {
+              "id": "w1337",
+              "year": 1337,
+              "label": "Početak rata",
+              "accent": "war",
+              "note": "Edvard III polaže pravo na francusku krunu."
+            },
+            {
+              "id": "w1429",
+              "year": 1429,
+              "label": "Oslobađanje Orleana",
+              "accent": "france",
+              "extra": true,
+              "note": "Jovanka Orleanka podiže moral francuske vojske."
+            },
+            {
+              "id": "w1431",
+              "year": 1431,
+              "label": "Smrt Jovanke Orleanke",
+              "accent": "france",
+              "note": "Spaljena je u Ruanu."
+            },
+            {
+              "id": "w1453",
+              "year": 1453,
+              "label": "Završetak rata",
+              "accent": "war",
+              "note": "Pobeda Francuske."
+            }
+          ]
+        },
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "questions": [
+            {
+              "question": "Koliko je godina prošlo od početka do završetka Stogodišnjeg rata?",
+              "options": [
+                "116 godina",
+                "100 godina",
+                "126 godina",
+                "106 godina"
+              ],
+              "correct": 0,
+              "explanation": "Stogodišnji rat trajao je od 1337. do 1453. godine, odnosno 116 godina, ali sa prekidima."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Rezultat",
+            "restart": "Počni ispočetka",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačnih: {count}"
+          }
+        }
+      ]
+    }
+  ]
+}

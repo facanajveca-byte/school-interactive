@@ -18,4 +18,6 @@ export const ENGINES = {
   assessment: () => import('./assessment.js'),
   scenario: () => import('./scenario.js'),
   revision: () => import('./revision.js'),
+  timeline: () => import('./timeline.js'),
+  recall: () => import('./recall.js'),
 };

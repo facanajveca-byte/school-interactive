@@ -34,6 +34,8 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   assessment.js                 final check: question bank, session covers all topics, results after submit
   scenario.js                   situation → question → result, with a qualitative indicator
   revision.js                   "Veliko ponavljanje": oral revision of a lesson (any subject)
+  timeline.js                   events by century: explore, or place events on their years
+  recall.js                     answer without options (aloud or typed, checked leniently)
   registry.js                   map of "type" → engine module
 assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
@@ -49,7 +51,7 @@ content/grade-06/biology/BIO_13/ respiratory-organs, air-path, animal-respiratio
                                 breathing-simulation, gas-exchange, venn-diagram, quiz
 content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy,
                                 blood-circulation, animal-circulation, pulse-experiment
-content/grade-06/history/IST_10/ revision
+content/grade-06/history/IST_10/ rulers-states, who-am-i, timeline, revision
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -82,7 +84,18 @@ For a `modes` exercise, `&mode=<id>` opens that tab first (e.g. `&mode=practice`
 
 `correct` is the zero-based index of the right option. Optional: `"shuffle": true` (new question
 order on every start), a picture per question `"image": { "src": "images/x.svg", "alt": "…" }`, and a
-shared drawing `"figure": { "image", "alt", "state" }` with `"highlight": ["svg-id"]` per question.
+shared drawing `"figure": { "image", "alt", "state" }` with `"highlight": ["svg-id"]` per question
+(`"size": "small"` for a small decorative picture).
+
+More options (IST_10 "Ko sam ja?"):
+
+- `"shuffleOptions": true` mixes the options of every question (the right one is followed).
+- `"optionFeedback": ["", "why this option is wrong", …]` per question, aligned with `options`.
+- `"learning": true` – a wrong option is crossed out and explained, the student tries again or
+  presses "Prikaži odgovor"; the result shows the first-attempt score and the number mastered.
+- `"hints": true` shows each question's `"hint"` behind a "Pomoć" button before answering.
+- `"retryWrong": true` (always on in learning mode) adds "Ponovi greške": a round of the
+  questions missed at the first attempt (not reported to the progress page).
 
 ### `image-labeling`
 
@@ -123,6 +136,8 @@ e.g. `"{score}/{total} tačnih odgovora"`. `"showSolution": true` adds a "Prika�
 }
 ```
 
+`"firstAttempt": true` reports only the first check and keeps showing it after corrections.
+
 ### `matching`
 
 ```json
@@ -138,6 +153,11 @@ Several items may share one category (many-to-one). Wide screens: tap an item, t
 or drag the item onto a category; narrow screens: one dropdown per item. A progress bar counts the
 links. Buttons: "Proveri odgovore", "Pokušaj ponovo" (keeps correct links, clears wrong ones),
 "Prikaži rešenje" and "Započni ispočetka".
+
+A category may have `"image"` (shown on its button, e.g. a coat of arms) and `"description"`.
+`"firstAttempt": true` counts only the first check (reported to the progress page); later checks
+show "Tačno iz prvog pokušaja", "Savladano", "Broj grešaka" and the items missed at first
+(`text.toReviewHeading`, e.g. "Vladari koje treba ponoviti").
 
 ### `venn-diagram`
 
@@ -399,6 +419,38 @@ known answer leaves it, repeated misses suggest re-reading the lesson part) and 
 Topic and status filters and random order apply to the first three. Ratings are saved per
 exercise; without storage they last while the page is open. Opening the report records
 "known / total" for the progress page.
+
+### `timeline`
+
+Events from a period, one under the other and grouped by century (no sideways scrolling on a
+phone). Evenly spaced, not to scale – say so in `sequenceNote`.
+
+```json
+{
+  "type": "timeline", "task": "place",
+  "sequenceNote": "Događaji su poređani hronološki – razmak ne odgovara broju godina.",
+  "accents": [{ "id": "france", "label": "Francuska" }],
+  "spans": [{ "from": 1337, "to": 1453, "label": "Stogodišnji rat (1337–1453)" }],
+  "events": [{ "id": "e1214", "year": 1214, "label": "Bitka kod Buvina", "accent": "france", "note": "…", "extra": false }],
+  "levels": [{ "id": "basic", "label": "Osnovne godine", "events": ["e1214", "…"] }]
+}
+```
+
+`task: "explore"` shows every event (learning; `extra: true` marks additional material).
+`task: "place"` shows only the years: tap an event card, then a year (or drag it); "Proveri
+odgovor", "Ponovi greške" (wrong cards go back), "Prikaži odgovor", "Počni ispočetka". Only the
+first check counts. Accents (max 6) are coloured by position and always named in a legend.
+
+### `recall`
+
+"Bez ponuđenih odgovora": a question without options, answered aloud or typed. Typed answers are
+checked leniently (capital letters, missing č ć š ž đ, extra words, one wrong letter in a longer
+name) against `answer` and `accept`; "Prikaži odgovor" reveals it and the student rates herself.
+
+```json
+{ "type": "recall", "shuffle": true,
+  "questions": [{ "question": "…", "answer": "Fridrih I Barbarosa", "accept": ["Fridrih Barbarosa", "Barbarosa"], "explanation": "…" }] }
+```
 
 ### `question-set`
 

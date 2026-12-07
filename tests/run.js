@@ -1186,6 +1186,7 @@ await test('BIO_15_07 recognise the system on a picture; metanephridia vs Malpig
   // Shuffled: over a few restarts the first statement changes.
   let changed = false;
   for (let i = 0; i < 6 && !changed; i += 1) {
+    if (!panel.querySelector('.mc-result')) await answerAll(which, 7);
     byText([...panel.querySelectorAll('.btn')], 'Ponovi vežbu').click();
     changed = panel.querySelector('.mc-question').textContent !== first;
   }
@@ -2267,6 +2268,242 @@ await test('Revision engine works with any lesson data and without storage', asy
   $('.rv-reveal').click();
   expect(root.querySelectorAll('.rv-answer ul li').length === 2, 'list answer');
   root.remove();
+});
+
+// ---------------------------------------------------------------- IST_10 phase 2: rulers, who am I, timeline
+const histCategory = (panel, label) => [...panel.querySelectorAll('.mt-category')].find((b) => b.querySelector('.mt-category-text > span').textContent === label);
+const histMatch = (panel, item, label) => {
+  [...panel.querySelectorAll('.mt-item')].find((b) => b.querySelector('.mt-item-label').textContent === item).click();
+  histCategory(panel, label).click();
+};
+const histButton = (panel, label) => [...panel.querySelectorAll('.btn')].find((b) => b.textContent === label && !b.hidden);
+const optionText = (o) => o.querySelector('.mc-text').textContent;
+// Answers a (possibly shuffled) quiz panel from its JSON; returns the score text.
+const answerShuffled = (panel, bank, wrongAt = []) => {
+  for (let i = 0; i < 40 && !panel.querySelector('.mc-result'); i += 1) {
+    const q = bank.find((x) => x.question === panel.querySelector('.mc-question').textContent);
+    const right = q.options[q.correct];
+    const options = [...panel.querySelectorAll('.mc-option')];
+    (wrongAt.includes(i) ? options.find((o) => optionText(o) !== right) : options.find((o) => optionText(o) === right)).click();
+    panel.querySelector('.mc-nav .btn-primary').click();
+  }
+  return panel.querySelector('.mc-score')?.textContent;
+};
+
+await test('IST_10_01 rulers: kingdoms to explore; rulers, dynasties and deeds matched; first attempt counted once', async () => {
+  const id = `${H10}/rulers-states`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.xp-hotspot').length === 4);
+  byText(p.$$('.xp-hotspot'), 'Sveto rimsko carstvo').click();
+  expect(p.text('.xp-info').includes('period velikog uspona') && p.text('.xp-info').includes('Fridrih I Barbarosa'), 'Hohenstaufen explained');
+  svgClick(p, p.$('.xp-svg [data-source-id="russia"] rect'));
+  expect(p.text('.xp-info h3') === 'Rusija' && p.text('.xp-info').includes('Rjurikoviči'), 'Russia from the drawing');
+
+  p.click(tab(p, 'Vladari i države'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 13);
+  let panel = visiblePanel(p);
+  const m = partOf(json, 'rulers');
+  expect(panel.querySelectorAll('.mt-category-image').length === 4, 'kingdom emblems');
+  for (const item of m.items) {
+    const wrong = { edvard3: 'Francuska', oton1: 'Rusija' }[item.id];
+    histMatch(panel, item.label, wrong ?? m.categories.find((c) => c.id === item.answer).label);
+  }
+  histButton(panel, 'Proveri odgovor').click();
+  let result = panel.querySelector('.result').textContent;
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 11/13', result);
+  expect(result.includes('Broj grešaka: 2') && result.includes('Vladari koje treba ponoviti') && result.includes('Edvard III') && result.includes('Oton I'), result);
+  expect([...panel.querySelectorAll('.mt-feedback')].some((f) => f.textContent.includes('Buvina 1214')), 'fact under Filip II Avgust');
+  expect(rvSaved().exercises[id].results['rulers.0'].last.score === 11, 'first attempt saved');
+  histButton(panel, 'Ponovi greške').click();
+  histMatch(panel, 'Edvard III', 'Engleska');
+  histMatch(panel, 'Oton I', 'Sveto rimsko carstvo');
+  histButton(panel, 'Proveri odgovor').click();
+  result = panel.querySelector('.result').textContent;
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 11/13' && result.includes('Savladano: 13/13'), result);
+  expect(rvSaved().exercises[id].results['rulers.0'].attempts === 1, 'correcting does not raise the score');
+
+  p.click(tab(p, 'Dinastije'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 4);
+  panel = visiblePanel(p);
+  const d = partOf(json, 'dynasties');
+  expect(d.items.find((i) => i.id === 'hoenstaufeni').explanation.includes('velikog srednjovekovnog uspona') && d.items.find((i) => i.id === 'rjurikovici').explanation.includes('Rjurik'), 'dynasty notes');
+  d.items.forEach((i) => histMatch(panel, i.label, d.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 4/4', 'dynasties');
+
+  p.click(tab(p, 'Vladari i događaji'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 12);
+  panel = visiblePanel(p);
+  const deeds = partOf(json, 'deeds');
+  expect(deeds.categories.length === 12, 'twelve deeds');
+  deeds.items.forEach((i) => histMatch(panel, i.label, deeds.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 12/12', 'deeds');
+  expect(deeds.categories.find((c) => c.id === 'hajnrih4').label === 'Put u Kanosu', 'Canossa');
+});
+
+await test('IST_10_02 who am I: learning with hints and retries, practice with shuffled options, answers typed without options', async () => {
+  const id = `${H10}/who-am-i`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  const bank = partOf(json, 'learn').questions;
+  expect(bank.length === 14 && bank.every((q) => q.hint && q.optionFeedback.length === q.options.length && q.explanation), '14 questions with hints and explanations');
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  let panel = visiblePanel(p);
+  expect(panel.querySelector('.mc-figure.is-small'), 'small mystery picture');
+  let q = bank.find((x) => x.question === panel.querySelector('.mc-question').textContent);
+  panel.querySelector('.mc-hint-btn').click();
+  expect(panel.querySelector('.mc-hint-text').textContent === q.hint, 'hint');
+  const wrongIndex = q.options.findIndex((_, i) => i !== q.correct && q.optionFeedback[i]);
+  [...panel.querySelectorAll('.mc-option')].find((o) => optionText(o) === q.options[wrongIndex]).click();
+  expect(panel.querySelector('.mc-feedback').textContent.includes(q.optionFeedback[wrongIndex]) && panel.querySelector('.mc-feedback').textContent.includes('Pokušaj ponovo'), 'wrong answer explained');
+  expect(panel.querySelector('.mc-option.is-wrong').disabled && panel.querySelector('.mc-nav .btn-primary').disabled, 'try again');
+  [...panel.querySelectorAll('.mc-option')].find((o) => optionText(o) === q.options[q.correct]).click();
+  expect(panel.querySelector('.mc-feedback').textContent.startsWith('Tačno!') && panel.querySelector('.mc-feedback').textContent.includes(q.explanation), 'found and explained');
+  panel.querySelector('.mc-nav .btn-primary').click();
+  q = bank.find((x) => x.question === panel.querySelector('.mc-question').textContent);
+  [...panel.querySelectorAll('.mc-option')].find((o) => optionText(o) !== q.options[q.correct]).click();
+  panel.querySelector('.mc-reveal').click();
+  expect(panel.querySelector('.mc-feedback').textContent.includes(`Tačan odgovor: ${q.options[q.correct]}`), 'answer revealed');
+  panel.querySelector('.mc-nav .btn-primary').click();
+  answerShuffled(panel, bank);
+  expect(panel.querySelector('.mc-first').textContent === 'Tačno iz prvog pokušaja: 12/14' && panel.querySelector('.mc-mastered').textContent === 'Savladano: 13/14', panel.querySelector('.mc-result').textContent);
+  panel.querySelector('.mc-retry').click();
+  expect(panel.querySelector('.mc-top').textContent.includes('od 2'), 'retry the two missed');
+
+  p.click(tab(p, 'Provera znanja'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  expect(!panel.querySelector('.mc-hint-btn'), 'no hints in practice');
+  const shown = [];
+  const score = (() => {
+    for (let i = 0; i < 14; i += 1) {
+      const cur = bank.find((x) => x.question === panel.querySelector('.mc-question').textContent);
+      shown.push([...panel.querySelectorAll('.mc-option')].map(optionText).join() !== cur.options.join());
+      const right = cur.options[cur.correct];
+      const options = [...panel.querySelectorAll('.mc-option')];
+      (i === 0 ? options.find((o) => optionText(o) !== right) : options.find((o) => optionText(o) === right)).click();
+      if (i === 0) expect(panel.querySelector('.mc-option-feedback') && panel.querySelector('.mc-feedback').textContent.includes('Netačno'), 'practice explains the wrong choice');
+      panel.querySelector('.mc-nav .btn-primary').click();
+    }
+    return panel.querySelector('.mc-score').textContent;
+  })();
+  expect(score === '13/14' && shown.some(Boolean), `practice ${score}, options shuffled`);
+  panel.querySelector('.mc-retry').click();
+  expect(panel.querySelector('.mc-top').textContent.includes('od 1'), 'retry the missed one');
+
+  const { answerMatches } = await import(new URL('assets/js/engines/recall.js', BASE).href);
+  const rq = partOf(json, 'recall').questions;
+  const of = (name) => rq.find((x) => x.answer === name);
+  const ok = [['fridrih barbarosa', 'Fridrih I Barbarosa'], ['Oton', 'Oton I'], ['vladimir', 'Knez Vladimir'], ['Jovana Orleanka', 'Jovanka Orleanka'],
+    ['FILIP II AVGUST', 'Filip II Avgust'], ['ricard lavlje srce', 'Ričard Lavlje Srce'], ['Aleksandar Nevskij', 'Aleksandar Nevski'], ['to je hajnrih IV', 'Hajnrih IV'], ['Luj Sveti', 'Luj IX Sveti']];
+  for (const [typed, name] of ok) expect(answerMatches(typed, of(name)), `"${typed}" accepted for ${name}`);
+  for (const [typed, name] of [['Filip IV Lepi', 'Filip II Avgust'], ['Jovan', 'Jovanka Orleanka'], ['Oton', 'Hajnrih IV'], ['', 'Rjurik']]) {
+    expect(!answerMatches(typed, of(name)), `"${typed}" not accepted for ${name}`);
+  }
+
+  p.click(tab(p, 'Bez ponuđenih odgovora'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.rc-input'));
+  panel = visiblePanel(p);
+  expect(!panel.querySelector('.mc-option'), 'no options shown');
+  const type = (value) => { const input = panel.querySelector('.rc-input'); input.value = value; panel.querySelector('.rc-check').click(); };
+  type('Karlo Veliki');
+  expect(panel.querySelector('.rc-feedback').textContent.includes('Pokušaj ponovo') && panel.querySelector('.rc-next').disabled, 'wrong name');
+  panel.querySelector('.rc-reveal').click();
+  expect(panel.querySelector('.rc-answer') && panel.querySelectorAll('.rc-rate .btn').length === 2, 'answer and self-rating');
+  byText([...panel.querySelectorAll('.rc-rate .btn')], 'Moram da ponovim').click();
+  panel.querySelector('.rc-next').click();
+  const cur = rq.find((x) => x.question === panel.querySelector('.rc-question').textContent);
+  type(cur.answer.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''));
+  expect(panel.querySelector('.rc-feedback').textContent.startsWith('Tačno!'), 'typed without diacritics');
+  panel.querySelector('.rc-next').click();
+  for (let i = 2; i < 14; i += 1) {
+    panel.querySelector('.rc-reveal').click();
+    byText([...panel.querySelectorAll('.rc-rate .btn')], 'Znam odgovor').click();
+    panel.querySelector('.rc-next').click();
+  }
+  expect(panel.querySelector('.rc-score').textContent === 'Znala si iz prve: 13/14', panel.querySelector('.rc-result').textContent);
+  panel.querySelector('.rc-retry').click();
+  expect(panel.querySelector('.mc-top').textContent === 'Pitanje 1 od 1', 'retry the missed one');
+});
+
+await test('IST_10_03 timeline: centuries and the war bar; years placed, retried and counted once; order, earlier, reigns, war', async () => {
+  const id = `${H10}/timeline`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.tl-row').length === 15);
+  expect(p.$$('.tl-century').map((c) => c.textContent).join() === 'IX. vek,X. vek,XI. vek,XII. vek,XIII. vek,XIV. vek,XV. vek', p.$$('.tl-century').map((c) => c.textContent).join());
+  expect(p.text('.tl-span-label') === 'Stogodišnji rat (1337–1453)' && p.$$('.tl-row.in-span').length === 3, 'Hundred Years War bar');
+  expect(p.text('.tl-note').includes('ne odgovara broju proteklih godina'), 'not to scale');
+  const years = p.$$('.tl-year').map((y) => parseInt(y.textContent, 10));
+  expect(years.every((y, i) => i === 0 || y > years[i - 1]), 'chronological');
+
+  p.click(tab(p, 'Godine i događaji'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.tl-slot').length === 8);
+  let panel = visiblePanel(p);
+  const events = partOf(json, 'years').events;
+  const label = (eid) => events.find((e) => e.id === eid).label;
+  const card = (eid) => [...panel.querySelectorAll('.tl-card')].find((c) => c.textContent === label(eid));
+  const put = (cardId, slotId) => { card(cardId).click(); panel.querySelector(`.tl-slot[data-slot="${slotId}"]`).click(); };
+  expect(panel.querySelectorAll('.tl-card').length === 8 && panel.querySelector('.tl-check').disabled, 'eight cards, check waits');
+  put('e962', 'e988');
+  panel.querySelector('.tl-slot[data-slot="e988"]').click(); // take it back
+  expect(panel.querySelectorAll('.tl-card').length === 8 && card('e962').getAttribute('aria-pressed') === 'true', 'placed card goes back, still chosen');
+  panel.querySelector('.tl-slot[data-slot="e988"]').click(); // still chosen: straight onto the year
+  put('e988', 'e962');
+  for (const eid of ['e1066', 'e1214', 'e1215', 'e1265', 'e1337', 'e1453']) put(eid, eid);
+  panel.querySelector('.tl-check').click();
+  let text = panel.querySelector('.tl-result').textContent;
+  expect(panel.querySelector('.tl-result .score').textContent === 'Tačno iz prvog pokušaja: 6/8' && text.includes('Broj grešaka: 2'), text);
+  expect(panel.querySelectorAll('.tl-slot-wrap.is-wrong').length === 2 && panel.querySelector('.tl-slot-wrap.is-wrong').textContent.includes('Ovde ide:'), 'wrong years marked');
+  expect(rvSaved().exercises[id].results['years.0'].last.score === 6, 'first attempt saved');
+  panel.querySelector('.tl-retry').click();
+  expect(panel.querySelectorAll('.tl-card').length === 2, 'wrong cards back');
+  put('e962', 'e962');
+  put('e988', 'e988');
+  panel.querySelector('.tl-check').click();
+  text = panel.querySelector('.tl-result').textContent;
+  expect(panel.querySelector('.tl-result .score').textContent === 'Tačno iz prvog pokušaja: 6/8' && text.includes('Savladano: 8/8') && text.includes('Svi događaji su na pravom mestu'), text);
+  expect(rvSaved().exercises[id].results['years.0'].attempts === 1, 'counted once');
+  byText([...panel.querySelectorAll('.tl-levels .seg')], 'Sve godine').click();
+  expect(panel.querySelectorAll('.tl-slot').length === 15 && panel.querySelectorAll('.tl-card').length === 15, 'all years');
+  panel.querySelector('.tl-solution').click();
+  expect(panel.querySelectorAll('.tl-slot-wrap.is-correct').length === 15, 'solution');
+
+  p.click(tab(p, 'Poređaj događaje'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.md-part').length === 3 && visiblePanel(p).querySelector('.ord-item'));
+  const parts = json.modes.find((x) => x.id === 'order').parts;
+  const partEls = [...visiblePanel(p).querySelectorAll('.md-part')];
+  partEls[2].querySelector('.actions .btn-primary').click(); // shuffled, so not all right
+  const first = partEls[2].querySelector('.result .score').textContent;
+  expect(first !== 'Tačno postavljeno: 3/3', 'starts shuffled');
+  partEls.forEach((el, k) => expect(orderPanel(el, parts[k]) === `Tačno postavljeno: ${parts[k].items.length}/${parts[k].items.length}`, `order ${k + 1}`));
+  expect(partEls[0].querySelector('.result').textContent.includes('Nastanak Svetog rimskog carstva (962.)'), 'years shown after ordering');
+  expect(partEls[2].querySelector('.ord-first').textContent === `Iz prvog pokušaja: ${first.match(/\d+/)[0]}/3`, 'first attempt kept');
+
+  p.click(tab(p, 'Šta je bilo ranije?'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  const earlier = partOf(json, 'earlier').questions;
+  expect(earlier.every((q) => /\d{3,4}\. godine; .* \d{3,4}\. godine\./.test(q.explanation)), 'both dates in every explanation');
+  expect(answerShuffled(panel, earlier) === '7/7', 'which came first');
+
+  p.click(tab(p, 'Periodi vladavine (dodatno)'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 3);
+  panel = visiblePanel(p);
+  const reigns = partOf(json, 'reigns');
+  reigns.items.forEach((i) => histMatch(panel, i.label, reigns.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 3/3', 'reigns');
+
+  p.click(tab(p, 'Stogodišnji rat'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.tl-row').length === 4);
+  panel = visiblePanel(p);
+  const extra = panel.querySelector('.tl-row.is-extra');
+  expect(extra && extra.textContent.includes('1429') && extra.textContent.includes('Dopunsko gradivo'), '1429 is extra');
+  const war = json.modes.find((x) => x.id === 'war').parts[1].questions;
+  expect(answerShuffled(panel, war) === '1/1' && panel.querySelector('.mc-result') && war[0].explanation.includes('116 godina, ali sa prekidima'), '116 years');
 });
 
 // ---------------------------------------------------------------- progress saved in the browser

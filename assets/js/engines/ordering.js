@@ -1,6 +1,7 @@
 // Ordering exercise: put cards in the correct sequence.
 // Works with drag and drop (mouse anywhere on the card, touch on the handle),
 // up/down buttons, and the keyboard (focus the handle, then ArrowUp / ArrowDown).
+// "firstAttempt": true – only the first check counts and is reported; later checks also show it.
 
 import { h, assert, format, exerciseHeader, liveRegion, shuffleAvoiding, resultMark } from '../lib/dom.js';
 import { reportResult } from '../lib/progress.js';
@@ -19,6 +20,7 @@ const DEFAULT_TEXT = {
   moved: '{label} je sada na mestu {position} od {total}.',
   hint: 'Prevuci karticu mišem ili prstom preko ručice ⠿, ili koristi dugmad ▲ ▼.',
   connector: '↓',
+  firstAttempt: 'Iz prvog pokušaja: {score}/{total}',
 };
 
 function validate(config) {
@@ -46,6 +48,7 @@ export function mount(root, config, { baseUrl } = {}) {
 
   let order = initialOrder();
   let marked = false;
+  let firstScore = null; // firstAttempt mode
 
   // One persistent element per item, so focus and pointer capture survive reordering.
   const cards = new Map();
@@ -196,6 +199,7 @@ export function mount(root, config, { baseUrl } = {}) {
     result.className = `result ${allCorrect ? 'is-success' : 'is-partial'}`;
     result.replaceChildren(
       h('p', { class: 'score' }, solution ? text.solutionShown : scoreText),
+      config.firstAttempt && firstScore !== null && !solution ? h('p', { class: 'ord-first' }, format(text.firstAttempt, { score: firstScore, total })) : null,
       h('p', {}, allCorrect ? (config.feedback ?? text.allCorrect) : text.someWrong),
     );
     result.hidden = false;
@@ -205,8 +209,12 @@ export function mount(root, config, { baseUrl } = {}) {
   function check() {
     clearMarks();
     const score = markAll();
+    if (!config.firstAttempt) reportResult(result, score, total);
+    else if (firstScore === null) {
+      firstScore = score;
+      reportResult(result, score, total);
+    }
     showResult(score, false);
-    reportResult(result, score, total);
   }
 
   function showSolution() {

@@ -1,0 +1,448 @@
+{
+  "exerciseId": "IST_10_01",
+  "type": "modes",
+  "subtitle": "IST_10 · Procvat evropskih država u srednjem veku",
+  "title": "Vežba 1 – Vladari, dinastije i države",
+  "instructions": "Poveži vladare i dinastije sa državama kojima su vladali i sa događajima po kojima ih pamtimo.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "instructions": "Dodirni državu da vidiš njenu dinastiju i vladare.",
+          "text": {
+            "pick": "Dodirni državu na slici ili dugme sa njenim imenom.",
+            "parts": "Države"
+          },
+          "scenes": [
+            {
+              "id": "kingdoms",
+              "image": "images/kingdoms.svg",
+              "alt": "Četiri table sa grbovima: Francuska (dinastija Kapeti), Engleska (Plantageneti), Sveto rimsko carstvo (Hoenštaufeni) i Rusija (Rjurikoviči).",
+              "hotspots": [
+                {
+                  "id": "france",
+                  "target": "france",
+                  "title": "Francuska",
+                  "text": [
+                    "Francuska je nastala u zapadnom delu nekadašnje Franačke države. Karolinge je nasledila dinastija Kapeta.",
+                    "Kapeti su postepeno širili kraljevski domen i jačali kraljevsku vlast."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Dinastija",
+                      "value": "Kapeti"
+                    },
+                    {
+                      "label": "Vladari",
+                      "value": "Filip II Avgust, Luj IX Sveti, Filip IV Lepi"
+                    }
+                  ]
+                },
+                {
+                  "id": "england",
+                  "target": "england",
+                  "title": "Engleska",
+                  "text": [
+                    "Normandijski vojvoda Vilijem Osvajač postao je engleski kralj 1066. godine, posle bitke kod Hejstingsa.",
+                    "Kasnije Engleskom vladaju Plantageneti: braća Ričard Lavlje Srce i Jovan bez Zemlje, a zatim i Edvard III."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Dinastija",
+                      "value": "Plantageneti"
+                    },
+                    {
+                      "label": "Vladari",
+                      "value": "Vilijem Osvajač, Ričard Lavlje Srce, Jovan bez Zemlje, Edvard III"
+                    }
+                  ]
+                },
+                {
+                  "id": "hre",
+                  "target": "hre",
+                  "title": "Sveto rimsko carstvo",
+                  "text": [
+                    "Sveto rimsko carstvo nastalo je u istočnom delu nekadašnje Franačke države. Papa je 962. krunisao Otona I za cara.",
+                    "Hoenštaufeni su vladali u periodu velikog uspona carstva (ne tokom celog njegovog postojanja). Najpoznatiji je Fridrih I Barbarosa."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Dinastija",
+                      "value": "Hoenštaufeni (period velikog uspona)"
+                    },
+                    {
+                      "label": "Vladari",
+                      "value": "Oton I, Hajnrih IV, Fridrih I Barbarosa"
+                    }
+                  ]
+                },
+                {
+                  "id": "russia",
+                  "target": "russia",
+                  "title": "Rusija",
+                  "text": [
+                    "Kijevska Rusija nastala je u drugoj polovini IX veka. Rjurik se smatra začetnikom prve ruske dinastije – Rjurikoviča.",
+                    "Knez Vladimir primio je hrišćanstvo 988. godine, a Aleksandar Nevski branio je ruske zemlje u XIII veku."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Dinastija",
+                      "value": "Rjurikoviči"
+                    },
+                    {
+                      "label": "Vladari",
+                      "value": "Rjurik, knez Vladimir, Aleksandar Nevski"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rulers",
+      "label": "Vladari i države",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Rasporedi vladare po državama kojima su vladali. Posle provere ispod svakog vladara pojaviće se kratka činjenica.",
+          "categories": [
+            {
+              "id": "france",
+              "label": "Francuska",
+              "image": "images/emblem-france.svg"
+            },
+            {
+              "id": "england",
+              "label": "Engleska",
+              "image": "images/emblem-england.svg"
+            },
+            {
+              "id": "hre",
+              "label": "Sveto rimsko carstvo",
+              "image": "images/emblem-hre.svg"
+            },
+            {
+              "id": "russia",
+              "label": "Rusija",
+              "image": "images/emblem-russia.svg"
+            }
+          ],
+          "items": [
+            {
+              "id": "filip2",
+              "label": "Filip II Avgust",
+              "answer": "france",
+              "explanation": "Ojačao je francusku monarhiju i pobedio protivnike kod Buvina 1214. godine."
+            },
+            {
+              "id": "luj9",
+              "label": "Luj IX Sveti",
+              "answer": "france",
+              "explanation": "Francuski kralj iz dinastije Kapeta, poznat po pobožnosti i nastojanju da uspostavi pravednu vlast."
+            },
+            {
+              "id": "filip4",
+              "label": "Filip IV Lepi",
+              "answer": "france",
+              "explanation": "Sazvao je Skupštinu državnih staleža 1302. godine."
+            },
+            {
+              "id": "vilijem",
+              "label": "Vilijem Osvajač",
+              "answer": "england",
+              "explanation": "Normandijski vojvoda koji je kod Hejstingsa 1066. pobedio kralja Harolda i postao engleski kralj."
+            },
+            {
+              "id": "ricard",
+              "label": "Ričard Lavlje Srce",
+              "answer": "england",
+              "explanation": "Poznati vitez i učesnik krstaških ratova, iz dinastije Plantageneta."
+            },
+            {
+              "id": "jovan",
+              "label": "Jovan bez Zemlje",
+              "answer": "england",
+              "explanation": "Prihvatio je Veliku povelju sloboda 1215. godine."
+            },
+            {
+              "id": "edvard3",
+              "label": "Edvard III",
+              "answer": "england",
+              "explanation": "Polagao je pravo na francusku krunu i pokrenuo Stogodišnji rat 1337. godine."
+            },
+            {
+              "id": "oton1",
+              "label": "Oton I",
+              "answer": "hre",
+              "explanation": "Krunisan je za cara 962. godine."
+            },
+            {
+              "id": "fridrih1",
+              "label": "Fridrih I Barbarosa",
+              "answer": "hre",
+              "explanation": "Jačao je carsku vlast, ratovao u Italiji i učestvovao u Trećem krstaškom ratu."
+            },
+            {
+              "id": "hajnrih4",
+              "label": "Hajnrih IV",
+              "answer": "hre",
+              "explanation": "Otišao je 1077. godine u Kanosu da moli papu za oproštaj."
+            },
+            {
+              "id": "rjurik",
+              "label": "Rjurik",
+              "answer": "russia",
+              "explanation": "Smatra se začetnikom prve ruske dinastije."
+            },
+            {
+              "id": "vladimir",
+              "label": "Knez Vladimir",
+              "answer": "russia",
+              "explanation": "Primio je hrišćanstvo iz Vizantije 988. godine."
+            },
+            {
+              "id": "nevski",
+              "label": "Aleksandar Nevski",
+              "answer": "russia",
+              "explanation": "Branio je ruske zemlje od Šveđana i nemačkih vitezova."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Počni ispočetka",
+            "itemsHeading": "Vladari",
+            "categoriesHeading": "Države",
+            "placeholder": "Izaberi državu",
+            "hint": "Izaberi vladara, a zatim državu. Vladara možeš i da prevučeš na državu.",
+            "toReviewHeading": "Vladari koje treba ponoviti"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dynasties",
+      "label": "Dinastije",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Poveži dinastiju sa državom kojom je vladala.",
+          "categories": [
+            {
+              "id": "france",
+              "label": "Francuska",
+              "image": "images/emblem-france.svg"
+            },
+            {
+              "id": "england",
+              "label": "Engleska",
+              "image": "images/emblem-england.svg"
+            },
+            {
+              "id": "hre",
+              "label": "Sveto rimsko carstvo",
+              "image": "images/emblem-hre.svg"
+            },
+            {
+              "id": "russia",
+              "label": "Rusija",
+              "image": "images/emblem-russia.svg"
+            }
+          ],
+          "items": [
+            {
+              "id": "kapeti",
+              "label": "Kapeti",
+              "answer": "france",
+              "explanation": "Kapeti su nasledili Karolinge i vladali Francuskom."
+            },
+            {
+              "id": "plantageneti",
+              "label": "Plantageneti",
+              "answer": "england",
+              "explanation": "Plantageneti su vladali Engleskom; iz te dinastije su Ričard Lavlje Srce i Jovan bez Zemlje."
+            },
+            {
+              "id": "hoenstaufeni",
+              "label": "Hoenštaufeni",
+              "answer": "hre",
+              "explanation": "Hoenštaufeni su vladali Svetim rimskim carstvom u periodu njegovog velikog srednjovekovnog uspona, a ne tokom celog njegovog postojanja."
+            },
+            {
+              "id": "rjurikovici",
+              "label": "Rjurikoviči",
+              "answer": "russia",
+              "explanation": "Rjurik se smatra osnivačem (začetnikom) ove dinastije – po njemu su Rjurikoviči dobili ime."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Počni ispočetka",
+            "itemsHeading": "Dinastije",
+            "categoriesHeading": "Države",
+            "placeholder": "Izaberi državu",
+            "hint": "Izaberi dinastiju, a zatim državu.",
+            "toReviewHeading": "Dinastije koje treba ponoviti"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deeds",
+      "label": "Vladari i događaji",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Izaberi vladara, a zatim događaj ili delo po kome ga pamtimo. Tačni parovi ostaju povezani, a netačne možeš da pokušaš ponovo.",
+          "categories": [
+            {
+              "id": "filip2",
+              "label": "Bitka kod Buvina"
+            },
+            {
+              "id": "filip4",
+              "label": "Skupština državnih staleža"
+            },
+            {
+              "id": "vilijem",
+              "label": "Bitka kod Hejstingsa"
+            },
+            {
+              "id": "ricard",
+              "label": "Učešće u krstaškim ratovima"
+            },
+            {
+              "id": "jovan",
+              "label": "Velika povelja sloboda"
+            },
+            {
+              "id": "edvard3",
+              "label": "Početak Stogodišnjeg rata"
+            },
+            {
+              "id": "oton1",
+              "label": "Nastanak Svetog rimskog carstva"
+            },
+            {
+              "id": "fridrih1",
+              "label": "Treći krstaški rat i jačanje carske vlasti"
+            },
+            {
+              "id": "hajnrih4",
+              "label": "Put u Kanosu"
+            },
+            {
+              "id": "rjurik",
+              "label": "Začetnik prve ruske dinastije"
+            },
+            {
+              "id": "vladimir",
+              "label": "Primanje hrišćanstva u Rusiji"
+            },
+            {
+              "id": "nevski",
+              "label": "Pobeda nad Šveđanima na Nevi"
+            }
+          ],
+          "items": [
+            {
+              "id": "filip2",
+              "label": "Filip II Avgust",
+              "answer": "filip2",
+              "explanation": "Kod Buvina je 1214. godine pobedio svoje protivnike."
+            },
+            {
+              "id": "filip4",
+              "label": "Filip IV Lepi",
+              "answer": "filip4",
+              "explanation": "Skupštinu državnih staleža sazvao je 1302. godine."
+            },
+            {
+              "id": "vilijem",
+              "label": "Vilijem Osvajač",
+              "answer": "vilijem",
+              "explanation": "Bitka kod Hejstingsa 1066. godine učinila ga je engleskim kraljem."
+            },
+            {
+              "id": "ricard",
+              "label": "Ričard Lavlje Srce",
+              "answer": "ricard",
+              "explanation": "Proslavio se kao vitez u krstaškim ratovima."
+            },
+            {
+              "id": "jovan",
+              "label": "Jovan bez Zemlje",
+              "answer": "jovan",
+              "explanation": "Plemstvo ga je 1215. primoralo da prihvati Veliku povelju sloboda."
+            },
+            {
+              "id": "edvard3",
+              "label": "Edvard III",
+              "answer": "edvard3",
+              "explanation": "Njegovo pravo na francusku krunu dovelo je 1337. do Stogodišnjeg rata."
+            },
+            {
+              "id": "oton1",
+              "label": "Oton I",
+              "answer": "oton1",
+              "explanation": "Papa ga je 962. krunisao za cara – to je početak Svetog rimskog carstva."
+            },
+            {
+              "id": "fridrih1",
+              "label": "Fridrih I Barbarosa",
+              "answer": "fridrih1",
+              "explanation": "Krenuo je u Treći krstaški rat, ali je stradao 1190. pre dolaska u Svetu zemlju."
+            },
+            {
+              "id": "hajnrih4",
+              "label": "Hajnrih IV",
+              "answer": "hajnrih4",
+              "explanation": "Izopšten iz crkve, 1077. je otišao u Kanosu kod pape Grigorija VII."
+            },
+            {
+              "id": "rjurik",
+              "label": "Rjurik",
+              "answer": "rjurik",
+              "explanation": "Po njemu je dinastija Rjurikoviča dobila ime."
+            },
+            {
+              "id": "vladimir",
+              "label": "Knez Vladimir",
+              "answer": "vladimir",
+              "explanation": "Hrišćanstvo iz Vizantije primio je 988. godine."
+            },
+            {
+              "id": "nevski",
+              "label": "Aleksandar Nevski",
+              "answer": "nevski",
+              "explanation": "Nadimak je dobio po reci Nevi, gde je 1240. pobedio Šveđane."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži odgovor",
+            "restart": "Počni ispočetka",
+            "itemsHeading": "Vladari",
+            "categoriesHeading": "Događaji i dela",
+            "placeholder": "Izaberi događaj",
+            "hint": "Izaberi vladara, a zatim odgovarajući događaj. Vladara možeš i da prevučeš.",
+            "toReviewHeading": "Vladari koje treba ponoviti"
+          }
+        }
+      ]
+    }
+  ]
+}
