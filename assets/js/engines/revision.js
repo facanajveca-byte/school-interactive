@@ -6,7 +6,9 @@
 //   topics: [{ id, title }],
 //   questions: [{ id, topicId, question, answer, table?: { columns: [], rows: [[]] },
 //                 keyPoints: ["…"], keywords?: ["…"], hint? }],
-//   text?: { … any label below … }
+//   text?: { … any label below … },
+//   views?: ["self", "quick", …],          // which views to offer, first one opens (default: all)
+//   points?: { known: 2, uncertain: 1, needs_review: 0 }  // report adds a self-assessed score
 // }
 //
 // "answer" is plain text: a blank line starts a new paragraph, lines starting with "- " form a list.
@@ -90,6 +92,9 @@ const DEFAULT_TEXT = {
   resetYes: 'Da, obriši',
   resetNo: 'Odustani',
   resetDone: 'Napredak je obrisan.',
+  points: 'Samoprocena',
+  pointsValue: '{score}/{max} bodova',
+  pointsNote: 'Ove bodove si dala sama sebi posle odgovora naglas – to nije automatska provera.',
   noStorage: 'Ovaj pregledač ne dozvoljava čuvanje napretka – oznake važe dok je stranica otvorena.',
 };
 
@@ -113,6 +118,7 @@ function validate(config) {
     assert(Array.isArray(q.keyPoints), `question "${q.id}" needs keyPoints`);
     ids.add(q.id);
   }
+  for (const v of config.views ?? []) assert(VIEWS.includes(v), `unknown view "${v}"`);
 }
 
 function storageWorks() {
@@ -221,13 +227,14 @@ export function mount(root, config, { store } = {}) {
     answeredBar.el, masteredBar.el,
     canStore ? null : h('p', { class: 'rv-nostorage' }, text.noStorage));
 
-  const tabs = VIEWS.map((id) => h('button', { type: 'button', class: 'seg', 'aria-pressed': 'false', 'data-view': id, onclick: () => switchView(id) }, text.views[id]));
+  const views = config.views?.length ? config.views : VIEWS;
+  const tabs = views.map((id) => h('button', { type: 'button', class: 'seg', 'aria-pressed': 'false', 'data-view': id, onclick: () => switchView(id) }, text.views[id]));
   const body = h('div', { class: 'rv-body' });
   const live = liveRegion();
   root.replaceChildren(h('div', { class: 'card rv' },
     exerciseHeader(config),
     dashboard,
-    h('div', { class: 'segmented rv-views', role: 'group', 'aria-label': text.viewsLabel }, tabs),
+    h('div', { class: 'segmented rv-views', role: 'group', 'aria-label': text.viewsLabel, hidden: views.length < 2 }, tabs),
     body, live));
 
   function counts(list = questions) {
@@ -321,7 +328,7 @@ export function mount(root, config, { store } = {}) {
     const last = deck.index >= deck.ids.length - 1;
     return h('div', { class: 'rv-nav' },
       h('button', { type: 'button', class: 'btn btn-secondary', disabled: deck.index === 0, 'data-focus': 'prev', onclick: () => move(-1) }, text.prev),
-      last
+      last && views.includes('report')
         ? h('button', { type: 'button', class: 'btn btn-primary', 'data-focus': 'finish', onclick: () => switchView('report') }, text.finish)
         : h('button', { type: 'button', class: 'btn btn-primary', 'data-focus': 'next', onclick: () => move(1) }, text.next));
   }
@@ -478,6 +485,10 @@ export function mount(root, config, { store } = {}) {
       ['total', total], ['known', c.known], ['uncertain', c.uncertain],
       ['needs_review', c.needs_review], ['unanswered', c.unanswered], ['percent', `${percentOf(c.known, total)}%`],
     ];
+    const points = config.points
+      ? questions.reduce((sum, q) => sum + (config.points[statusOf(q.id)] ?? 0), 0)
+      : null;
+    const maxPoints = config.points ? Math.max(...STATUSES.map((st) => config.points[st] ?? 0)) * total : 0;
     const topicRows = config.topics.map((t) => {
       const list = questions.filter((q) => q.topicId === t.id);
       const tc = counts(list);
@@ -500,6 +511,9 @@ export function mount(root, config, { store } = {}) {
     return [
       h('h2', { class: 'rv-report-title', tabindex: '-1', 'data-focus': 'question' }, text.reportHeading),
       h('dl', { class: 'as-stats rv-report-stats' }, statList.map(([key, value]) => h('div', { 'data-stat': key }, h('dt', {}, text.reportStats[key]), h('dd', {}, String(value))))),
+      config.points ? h('div', { class: 'result rv-points-result' },
+        h('p', { class: 'score' }, `${text.points}: ${format(text.pointsValue, { score: points, max: maxPoints })}`),
+        h('p', { class: 'muted' }, text.pointsNote)) : null,
       h('div', { class: 'rv-table-wrap' }, h('table', { class: 'rv-table rv-topics' },
         h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, text.topicColumn), h('th', { scope: 'col' }, text.knownColumn))),
         h('tbody', {}, topicRows))),
@@ -579,7 +593,7 @@ export function mount(root, config, { store } = {}) {
 
   updateDashboard();
   const requested = new URLSearchParams(location.search).get('mode');
-  view = VIEWS.includes(requested) ? requested : 'self';
+  view = views.includes(requested) ? requested : views[0];
   if (view === 'review') startReview();
   render();
 }

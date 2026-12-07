@@ -2726,6 +2726,160 @@ await test('IST_10_05 France or England: split screen, sorting, institutions ass
   expect(order.join(',') === 'rulers-states,who-am-i,timeline,cause-effect,france-england,revision', order.join(','));
 });
 
+// ---------------------------------------------------------------- IST_11 phase 1: final challenge (whole lesson)
+const H11 = 'grade-06/history/IST_11';
+const modePart = (json, modeId) => json.modes.find((m) => m.id === modeId).parts[0];
+// Answers the current question of an assessment inside a tab panel, right or wrong; options may be shuffled.
+const asAnswer = (panel, bank, right) => {
+  const shown = panel.querySelector('.mc-question').textContent;
+  const q = bank.find((x) => x.question === shown);
+  expect(q, `unknown question "${shown}"`);
+  const win = panel.ownerDocument.defaultView;
+  if (q.kind === 'choice') {
+    const want = right ? q.options[q.correct] : q.options.find((_, i) => i !== q.correct);
+    [...panel.querySelectorAll('.mc-option')].find((o) => o.querySelector('.mc-text').textContent === want).click();
+  } else if (q.kind === 'multi') {
+    const wanted = right ? q.correct.map((i) => q.options[i]) : [q.options.find((_, i) => !q.correct.includes(i))];
+    for (const label of wanted) [...panel.querySelectorAll('.msel-label')].find((l) => l.textContent === label).querySelector('input').click();
+  } else if (q.kind === 'text') {
+    const input = panel.querySelector('.as-text');
+    input.value = right ? (q.typed ?? q.answer) : 'ne znam';
+    input.dispatchEvent(new win.Event('input', { bubbles: true }));
+  } else if (q.kind === 'match') {
+    q.pairs.forEach((pair, i) => {
+      const row = [...panel.querySelectorAll('.as-match-row')].find((r) => r.querySelector('.as-match-left').textContent === pair.left);
+      const select = row.querySelector('select');
+      const wrong = q.pairs.map((x) => x.right).find((r) => r !== pair.right);
+      select.value = right || i ? pair.right : wrong;
+      select.dispatchEvent(new win.Event('change', { bubbles: true }));
+    });
+  }
+  return q;
+};
+const asNext = (panel) => panel.querySelector('[data-focus="next"]').click();
+
+await test('IST_11_06 final challenge: 30 questions as cards, every tab keeps its own progress, oral answers scored by the student', async () => {
+  const id = `${H11}/final-challenge`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  const cards = modePart(json, 'cards');
+  expect(cards.questions.length === 30 && new Set(cards.questions.map((q) => q.topicId)).size === 6, '30 questions in 6 topics');
+  expect(cards.questions.find((q) => q.id === 'Q15').answer === '863. godine.' && cards.questions.find((q) => q.id === 'Q29').answer.startsWith('988.'), '863 and 988');
+  expect(cards.questions.find((q) => q.id === 'Q21').answer.includes('nisu pouzdano utvrdili'), 'Cyrillic author is uncertain');
+  expect(!JSON.stringify(json).includes('Elena'), 'no names of real children');
+
+  await waitFor(() => visiblePanel(p)?.querySelector('.rv-reveal'));
+  let panel = visiblePanel(p);
+  expect([...panel.querySelectorAll('.rv-views .seg')].map((b) => b.textContent).join('|') === 'Pitanje po pitanje|Okreni karticu|Ponovi ono što ne znam|Rezultat', 'card views');
+  panel.querySelector('.rv-reveal').click();
+  expect(panel.querySelector('.rv-answer').textContent.includes('Proces širenja i primanja hrišćanstva'), 'answer shown after reveal');
+  expect([...panel.querySelectorAll('.rv-rate-btn')].map((b) => b.textContent).join('|') === 'Znam|Nisam sigurna|Ne znam', 'three self-ratings');
+  panel.querySelector('.rv-rate-btn[data-status="needs_review"]').click();
+  expect(panel.querySelector('.rv-stat.is-needs_review dd').textContent === '1' && panel.querySelector('.rv-stat.is-needs_review dt').textContent === 'Još nije savladano', 'not yet mastered');
+  byText([...panel.querySelectorAll('.rv-views .seg')], 'Ponovi ono što ne znam').click();
+  expect(panel.querySelector('.rv-queue').textContent === 'U redu za ponavljanje: 1', 'only the unknown question to repeat');
+  expect(rvSaved().exercises[id].state['cards.0/revision'].statuses.Q01 === 'needs_review', 'saved under the tab part');
+
+  p.click(tab(p, 'Usmeno odgovaranje'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.rv-rate-btn'));
+  panel = visiblePanel(p);
+  expect(panel.querySelector('.rv-stat.is-unanswered dd').textContent === '30', 'oral answers start empty (own progress)');
+  const rateOral = (status) => {
+    panel.querySelector(`.rv-rate-btn[data-status="${status}"]`).click();
+    byText([...panel.querySelectorAll('.rv-nav .btn')], 'Sledeće →').click();
+  };
+  expect(panel.querySelector('.rv-rate-btn[data-status="known"]').textContent === 'Odgovorila sam potpuno tačno', 'student wording');
+  rateOral('known');
+  rateOral('uncertain');
+  rateOral('needs_review');
+  byText([...panel.querySelectorAll('.rv-views .seg')], 'Rezultat').click();
+  const report = panel.querySelector('.rv-points-result').textContent;
+  expect(report.includes('Samoprocena: 3/60 bodova') && report.includes('nije automatska provera'), report);
+  expect(panel.querySelector('.rv-repeat').textContent.includes('Ko su pagani?') && panel.querySelector('.rv-repeat').textContent.includes('Ko su misionari?'), 'questions to practise');
+  expect(rvSaved().exercises[id].state['cards.0/revision'].statuses.Q01 === 'needs_review', 'cards untouched by the oral part');
+
+  p.click(tab(p, 'Pitanja iz udžbenika'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.rc-reveal'));
+  panel = visiblePanel(p);
+  expect(!panel.querySelector('.rc-input') && panel.querySelector('.rc-aloud'), 'answered aloud, no typing');
+  panel.querySelector('.rc-reveal').click();
+  expect(panel.querySelector('.rc-answer').textContent.length > 40, 'model answer');
+  const cyr = modePart(json, 'textbook').questions[2].answer;
+  expect(['Srbi', 'Rusi', 'Bugari', 'Makedonci', 'Belorusi', 'Ukrajinci'].every((n) => cyr.includes(n)), 'peoples using Cyrillic');
+
+  p.click(tab(p, 'Priprema za malu maturu'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  expect(answerShuffled(panel, modePart(json, 'matura').questions) === '2/2', 'two questions from test 2');
+});
+
+await test('IST_11_06 final challenge: quick revision of 15 with the key facts, full check of all 30 objectives, mastery by topic, repeat what I did not know', async () => {
+  const id = `${H11}/final-challenge`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  const quick = modePart(json, 'quick-check');
+  const bank = quick.questions;
+  expect(bank.length === 30 && new Set(bank.map((q) => q.objective)).size === 30, 'one question per objective');
+  expect(['choice', 'multi', 'text', 'match'].every((k) => bank.some((q) => q.kind === k)) && bank.some((q) => q.options?.[0] === 'Tačno'), 'mixed question types');
+  bank.find((q) => q.id === 'A14').typed = 'konstantin';
+  bank.find((q) => q.id === 'A26').typed = 'PAGANIJA';
+
+  p.click(tab(p, 'Brzo ponavljanje'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.as-intro'));
+  let panel = visiblePanel(p);
+  byText([...panel.querySelectorAll('.btn')], 'Započni ponavljanje').click();
+  expect(panel.querySelectorAll('.as-dot').length === 15, '15 questions');
+  const asked = [];
+  let reordered = false;
+  for (let i = 0; i < 15; i += 1) {
+    const q = asAnswer(panel, bank, true);
+    asked.push(q.id);
+    if (q.kind === 'choice' && q.options[0] !== 'Tačno') reordered ||= panel.querySelector('.mc-option .mc-text').textContent !== q.options[0];
+    if (q.options?.[0] === 'Tačno') expect(panel.querySelector('.mc-option .mc-text').textContent === 'Tačno', 'true/false keeps its order');
+    asNext(panel);
+  }
+  expect(quick.required.every((r) => asked.includes(r)), `key questions always in: ${asked.join(',')}`);
+  expect(new Set(asked.map((a) => bank.find((q) => q.id === a).topic)).size === 6, 'every topic');
+  expect(reordered, 'answer order mixed');
+  let result = panel.querySelector('.result').textContent;
+  expect(result.includes('Ukupan rezultat: 15/15') && result.includes('Odlično! Spremna si za odgovaranje.'), result);
+  expect(panel.querySelectorAll('.as-topic-table tbody tr').length === 6, 'performance by topic');
+
+  p.click(tab(p, 'Kompletna provera'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.as-intro'));
+  panel = visiblePanel(p);
+  expect(!panel.querySelector('.result'), 'the full check has its own session');
+  byText([...panel.querySelectorAll('.btn')], 'Započni proveru').click();
+  expect(panel.querySelectorAll('.as-dot').length === 30, 'all 30 objectives');
+  const seen = [];
+  for (let i = 0; i < 30; i += 1) {
+    const shown = panel.querySelector('.mc-question').textContent;
+    const q = bank.find((x) => x.question === shown);
+    seen.push(q.id);
+    if (i === 29) break; // the last one stays unanswered
+    asAnswer(panel, bank, i >= 5);
+    asNext(panel);
+  }
+  expect(new Set(seen).size === 30, 'no repeats');
+  expect(!panel.querySelector('[data-focus="next"]').disabled, 'can hand in with an empty answer');
+  asNext(panel);
+  result = panel.querySelector('.result').textContent;
+  expect(result.includes('Ukupan rezultat: 24/30') && result.includes('Bez odgovora1') && result.includes('Netačnih odgovora5') && result.includes('80%'), result);
+  expect(result.includes('Vrlo dobro! Ponovi još nekoliko pitanja.'), 'mastery message for 80%');
+  expect(panel.querySelector('.as-repeat').querySelectorAll('li').length === 6, 'six questions to repeat');
+  const saved = rvSaved().exercises[id];
+  expect(saved.results['full-check.0'].last.score === 24 && saved.results['quick-check.0'].last.score === 15, 'both checks reported');
+  byText([...panel.querySelectorAll('.btn')], 'Ponovi samo ono što nisam znala').click();
+  expect(panel.querySelectorAll('.as-dot').length === 6, 'only the six missed questions');
+  for (let i = 0; i < 6; i += 1) { asAnswer(panel, bank, true); asNext(panel); }
+  expect(panel.querySelector('.result').textContent.includes('Ukupan rezultat: 6/6'), 'retry result');
+  expect(rvSaved().exercises[id].results['full-check.0'].attempts === 1, 'the retry is not a new result');
+
+  // Typed answers are checked leniently.
+  const typed = bank.filter((q) => q.kind === 'text');
+  expect(typed.length === 3 && typed.every((q) => q.explanation), 'three typed answers');
+});
+
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 

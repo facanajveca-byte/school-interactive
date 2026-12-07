@@ -219,6 +219,18 @@
           "title": "Vežba 6 – Veliko ponavljanje"
         }
       ]
+    },
+    {
+      "grade": "6. razred",
+      "subject": "Istorija",
+      "code": "IST_11",
+      "title": "Pokrštavanje Slovena",
+      "exercises": [
+        {
+          "id": "grade-06/history/IST_11/final-challenge",
+          "title": "Vežba 6 – Završni izazov: cela lekcija"
+        }
+      ]
     }
   ]
 }

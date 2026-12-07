@@ -16,6 +16,12 @@ function validate(config) {
 
 export async function mount(root, config, context = {}) {
   validate(config);
+  // Each part keeps its own saved state (two final checks in one exercise must not share a session).
+  const { store } = context;
+  const partStore = (key) => (store ? {
+    get: (name) => store.get(`${key}/${name}`),
+    set: (name, value) => store.set(`${key}/${name}`, value),
+  } : undefined);
   const panels = new Map();
   const tabs = config.modes.map((mode) => h('button', {
     type: 'button',
@@ -46,7 +52,7 @@ export async function mount(root, config, context = {}) {
       const slot = h('div', { class: 'md-part', 'data-part': `${mode.id}.${i}` });
       panel.append(slot);
       const engine = await ENGINES[part.type]();
-      await engine.mount(slot, { ...part, headingLevel: 2 }, context);
+      await engine.mount(slot, { ...part, headingLevel: 2 }, { ...context, store: partStore(`${mode.id}.${i}`) });
     }
   }
 

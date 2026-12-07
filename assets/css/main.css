@@ -1253,3 +1253,17 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 }
 .bd-explanation { margin-top: 8px; }
 @media (min-width: 600px) { .bd-tree .bd-group:only-child .bd-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Assessment: typed answers, pairs, result by topic; recall aloud ---------- */
+.as-match { display: grid; gap: 10px; }
+.as-match-row { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); }
+.as-match-left { font-weight: 700; }
+@media (min-width: 700px) { .as-match-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
+.as-message { margin: 10px 0 0; font-weight: 700; font-size: 1.1rem; }
+.as-topic-table { margin-top: 14px; }
+.as-topic-table caption { text-align: left; font-weight: 700; padding: 0 0 6px; }
+.as-topic-table tr.is-weak th { color: var(--wrong); }
+.as-repeat h3 { margin-bottom: 4px; }
+.as-repeat ul { margin-top: 0; }
+.rc-aloud { margin: 4px 0 12px; color: var(--muted); font-weight: 600; }
+.rv-points-result { margin: 12px 0; }

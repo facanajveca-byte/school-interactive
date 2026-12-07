@@ -54,6 +54,7 @@ content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy
                                 blood-circulation, animal-circulation, pulse-experiment
 content/grade-06/history/IST_10/ rulers-states, who-am-i, timeline, cause-effect,
                                 france-england, revision
+content/grade-06/history/IST_11/ final-challenge
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -365,6 +366,18 @@ score, correct/wrong counts, percent, "Oblasti koje si savladala" / "Oblasti koj
 ponoviti" (by topic) and a review with explanations. "Ponovi pogrešne odgovore" starts a
 session of only the wrong questions; `lessonLink` gets the current `theme` added.
 
+More (IST_11 "Završni izazov"):
+
+- `"kind": "text"` – a typed answer, checked leniently like `recall` (`answer`, `accept`).
+- `"kind": "match"` – `"pairs": [{ "left", "right" }]`, a dropdown of the right-hand values per
+  left item (a value may repeat, e.g. "Glagoljica" for two features).
+- `"shuffleOptions": true` mixes choice/multi options per session (`"keepOrder": true` on a
+  question keeps it, e.g. Tačno / Netačno).
+- `"allowUnanswered": true` – the check can be handed in with empty answers; the result counts
+  them ("Bez odgovora") and they come back in the repeat session.
+- `"results": [{ "min": 90, "message": "…" }]` – message by percentage (highest `min` reached);
+  with it the result also shows a table per topic and the list of questions to repeat.
+
 ### `scenario`
 
 A situation changes a drawing and a qualitative indicator, then a question asks what happens
@@ -421,8 +434,13 @@ Netačno), `quick` (shuffled flashcards), `review` (queue of uncertain and wrong
 known answer leaves it, repeated misses suggest re-reading the lesson part) and `report`
 (counts per topic, list to repeat, "Kopiraj pitanja za ponavljanje", reset with confirmation).
 Topic and status filters and random order apply to the first three. Ratings are saved per
-exercise; without storage they last while the page is open. Opening the report records
-"known / total" for the progress page.
+exercise (per tab part inside `modes`); without storage they last while the page is open.
+Opening the report records "known / total" for the progress page.
+
+`"views": ["parent", "review", "report"]` offers only those views (the first opens; one view
+hides the switcher). `"points": { "known": 2, "uncertain": 1, "needs_review": 0 }` adds a
+self-assessed score to the report, clearly marked as not checked automatically – used for the
+oral examination ("Odgovorila sam potpuno tačno / delimično tačno / Nisam znala odgovor").
 
 ### `timeline`
 
@@ -455,6 +473,9 @@ name) against `answer` and `accept`; "Prikaži odgovor" reveals it and the stude
 { "type": "recall", "shuffle": true,
   "questions": [{ "question": "…", "answer": "Fridrih I Barbarosa", "accept": ["Fridrih Barbarosa", "Barbarosa"], "explanation": "…" }] }
 ```
+
+`"input": false` – no typing: the student answers aloud, opens the answer and rates herself
+(for questions that need an explanation, not a name).
 
 ### `builder`
 
@@ -511,6 +532,8 @@ Without `center` the boxes stand side by side – e.g. the two houses of a parli
 
 Each part is a complete config of another type (without `subtitle`); its `title` becomes a
 sub-heading. A tab is built the first time it is opened and keeps its state when switching.
+Every part saves its own state (`<mode id>.<part index>/<key>`), so e.g. two `assessment` parts
+in one exercise keep separate sessions.
 
 Every engine accepts a `text` object to override its default Serbian UI strings.
 

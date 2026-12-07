@@ -13,14 +13,20 @@
 //     { id, topic, kind: "multi",  question, options: [], correct: [0, 2], explanation },
 //     { id, topic, kind: "order",  question, items: ["in the right order", …], explanation },
 //     { id, topic, kind: "label",  question, image: { src, alt, width, height },
-//       labels: [{ answer, marker: { x, y }, anchor: { x, y } }], pick: 6, mustInclude: ["answer", …], explanation }
+//       labels: [{ answer, marker: { x, y }, anchor: { x, y } }], pick: 6, mustInclude: ["answer", …], explanation },
+//     { id, topic, kind: "text",   question, answer: "863", accept?: ["…"], explanation },   // typed, checked leniently
+//     { id, topic, kind: "match",  question, pairs: [{ left, right }, …], explanation }      // a select per left item
 //   ],
+//   shuffleOptions?: true,                   // mix the options of choice / multi questions (not those with keepOrder: true)
+//   allowUnanswered?: true,                  // the check can be handed in with empty answers
+//   results?: [{ min: 90, message: "…" }, …],  // message by percentage (highest "min" reached)
 //   lessonLink?: { href: "index.html#BIO_15", label: "Vrati se na lekciju" },
 //   text?: { … }
 // }
 
 import { h, svg, assert, format, exerciseHeader, liveRegion, shuffle, uniqueId } from '../lib/dom.js';
 import { reportResult } from '../lib/progress.js';
+import { answerMatches } from './recall.js';
 
 const DEFAULT_TEXT = {
   intro: 'Provera ima {count} pitanja iz svih oblasti lekcije. Odgovori na sva pitanja, pa predaj proveru. Tačni odgovori i objašnjenja prikazuju se tek posle predaje.',
@@ -54,6 +60,13 @@ const DEFAULT_TEXT = {
   retryWrong: 'Ponovi pogrešne odgovore',
   restart: 'Ponovi celu proveru',
   back: 'Vrati se na lekciju',
+  unansweredCount: 'Bez odgovora',
+  typeHint: 'Upiši odgovor. Ne moraš da pišeš č, ć, š, ž i đ.',
+  typeLabel: 'Tvoj odgovor',
+  topicTable: 'Uspeh po oblastima',
+  topicColumn: 'Oblast',
+  scoreColumn: 'Tačno',
+  toRepeat: 'Pitanja za ponavljanje',
 };
 
 function validate(config) {
@@ -69,6 +82,8 @@ function validate(config) {
     else if (q.kind === 'multi') assert(Array.isArray(q.correct) && q.correct.every((i) => q.options?.[i] !== undefined), `question "${q.id}": bad correct`);
     else if (q.kind === 'order') assert(Array.isArray(q.items) && q.items.length > 1, `question "${q.id}": items`);
     else if (q.kind === 'label') assert(q.image?.src && Array.isArray(q.labels) && q.labels.length > 1, `question "${q.id}": image and labels`);
+    else if (q.kind === 'text') assert(q.answer, `question "${q.id}": answer`);
+    else if (q.kind === 'match') assert(Array.isArray(q.pairs) && q.pairs.length > 1 && q.pairs.every((pr) => pr.left && pr.right), `question "${q.id}": pairs`);
     else assert(false, `question "${q.id}" has unknown kind "${q.kind}"`);
   }
   for (const id of config.required ?? []) assert(ids.has(id), `unknown required question "${id}"`);
@@ -105,6 +120,8 @@ export function mount(root, config, { baseUrl, store } = {}) {
   }
 
   function prepare(q) {
+    if ((q.kind === 'choice' || q.kind === 'multi') && config.shuffleOptions && !q.keepOrder) return { perm: shuffle(q.options.map((_, i) => i)) };
+    if (q.kind === 'match') return { options: shuffle([...new Set(q.pairs.map((pr) => pr.right))]) };
     if (q.kind === 'order') {
       let order = shuffle(q.items.map((_, i) => i));
       while (order.every((v, i) => v === i)) order = shuffle(order);
@@ -124,6 +141,8 @@ export function mount(root, config, { baseUrl, store } = {}) {
     if (item.q.kind === 'choice') return null;
     if (item.q.kind === 'multi') return new Set();
     if (item.q.kind === 'order') return [...item.prepared.order];
+    if (item.q.kind === 'text') return '';
+    if (item.q.kind === 'match') return item.q.pairs.map(() => '');
     return item.prepared.labels.map(() => '');
   }
 
@@ -155,6 +174,7 @@ export function mount(root, config, { baseUrl, store } = {}) {
         order: item.prepared.order,
         labels: item.prepared.labels?.map((l) => l.answer),
         options: item.prepared.options,
+        perm: item.prepared.perm,
       })),
     });
   }
@@ -168,14 +188,29 @@ export function mount(root, config, { baseUrl, store } = {}) {
         const q = bank.get(s.id);
         assert(q, 'question removed');
         const item = { q, touched: Boolean(s.touched) };
+        const perm = () => {
+          if (!config.shuffleOptions || q.keepOrder) return {};
+          assert(Array.isArray(s.perm) && s.perm.length === q.options.length && [...s.perm].sort((a, b) => a - b).every((v, i) => v === i), 'perm');
+          return { perm: s.perm };
+        };
         if (q.kind === 'choice') {
           assert(s.answer === null || q.options[s.answer] !== undefined, 'choice');
-          item.prepared = {};
+          item.prepared = perm();
           item.answer = s.answer;
         } else if (q.kind === 'multi') {
           assert(Array.isArray(s.answer) && s.answer.every((i) => q.options[i] !== undefined), 'multi');
-          item.prepared = {};
+          item.prepared = perm();
           item.answer = new Set(s.answer);
+        } else if (q.kind === 'text') {
+          assert(typeof s.answer === 'string', 'text');
+          item.prepared = {};
+          item.answer = s.answer;
+        } else if (q.kind === 'match') {
+          const rights = q.pairs.map((pr) => pr.right);
+          assert(Array.isArray(s.options) && s.options.length === new Set(rights).size && s.options.every((o) => rights.includes(o)), 'match options');
+          assert(Array.isArray(s.answer) && s.answer.length === q.pairs.length && s.answer.every((a) => a === '' || rights.includes(a)), 'match');
+          item.prepared = { options: s.options };
+          item.answer = s.answer;
         } else if (q.kind === 'order') {
           const ok = (list) => Array.isArray(list) && list.length === q.items.length && [...list].sort((a, b) => a - b).every((v, i) => v === i);
           assert(ok(s.order) && ok(s.answer), 'order');
@@ -204,6 +239,7 @@ export function mount(root, config, { baseUrl, store } = {}) {
     if (item.q.kind === 'choice') return a !== null;
     if (item.q.kind === 'multi') return a.size > 0;
     if (item.q.kind === 'order') return item.touched;
+    if (item.q.kind === 'text') return a.trim() !== '';
     return a.every((v) => v !== '');
   };
 
@@ -212,6 +248,8 @@ export function mount(root, config, { baseUrl, store } = {}) {
     if (q.kind === 'choice') return a === q.correct;
     if (q.kind === 'multi') return a.size === q.correct.length && q.correct.every((i) => a.has(i));
     if (q.kind === 'order') return a.every((v, i) => v === i);
+    if (q.kind === 'text') return answerMatches(a, q);
+    if (q.kind === 'match') return q.pairs.every((pr, i) => a[i] === pr.right);
     return item.prepared.labels.every((l, i) => a[i] === l.answer);
   };
 
@@ -223,6 +261,8 @@ export function mount(root, config, { baseUrl, store } = {}) {
       return list.length ? list.map((i) => q.options[i]).join('; ') : text.none;
     }
     if (q.kind === 'order') return (mine ? item.answer : q.items.map((_, i) => i)).map((i) => q.items[i]).join(' → ');
+    if (q.kind === 'text') return mine ? (item.answer.trim() || text.none) : q.answer;
+    if (q.kind === 'match') return q.pairs.map((pr, i) => `${pr.left} – ${mine ? (item.answer[i] || text.none) : pr.right}`).join('; ');
     return item.prepared.labels.map((l, i) => `${i + 1}: ${mine ? (item.answer[i] || text.none) : l.answer}`).join(', ');
   }
 
@@ -242,7 +282,7 @@ export function mount(root, config, { baseUrl, store } = {}) {
     const total = items.length;
     const answeredCount = items.filter(isAnswered).length;
     const isLast = index === total - 1;
-    const allAnswered = answeredCount === total;
+    const allAnswered = answeredCount === total || Boolean(config.allowUnanswered);
 
     const dots = h('div', { class: 'as-dots', role: 'group', 'aria-label': text.jump }, items.map((it, i) => h('button', {
       type: 'button',
@@ -273,6 +313,23 @@ export function mount(root, config, { baseUrl, store } = {}) {
     persist();
   }
 
+  function refreshCounts() {
+    const { items, index } = session;
+    const total = items.length;
+    const answeredCount = items.filter(isAnswered).length;
+    body.querySelector('.progress')?.setAttribute('aria-valuenow', answeredCount);
+    const fill = body.querySelector('.progress-fill');
+    if (fill) fill.style.width = `${(answeredCount / total) * 100}%`;
+    body.querySelectorAll('.as-dot')[index]?.classList.toggle('is-answered', isAnswered(items[index]));
+    const counter = body.querySelector('.as-answered');
+    const allAnswered = answeredCount === total || Boolean(config.allowUnanswered);
+    if (counter) counter.textContent = format(text.answered, { count: answeredCount, total }) + (index === total - 1 && !allAnswered ? ` ${text.submitHint}` : '');
+    if (index === total - 1) {
+      const submitButton = body.querySelector('[data-focus="next"]');
+      if (submitButton) submitButton.disabled = !allAnswered;
+    }
+  }
+
   function changed(focusSelector) {
     renderQuestion(focusSelector);
   }
@@ -280,19 +337,21 @@ export function mount(root, config, { baseUrl, store } = {}) {
   function renderInput(item) {
     const { q } = item;
     if (q.kind === 'choice') {
-      return h('div', { class: 'mc-options', role: 'radiogroup', 'aria-label': q.question }, q.options.map((option, i) => h('button', {
+      const shown = item.prepared.perm ?? q.options.map((_, i) => i);
+      return h('div', { class: 'mc-options', role: 'radiogroup', 'aria-label': q.question }, shown.map((i, pos) => h('button', {
         type: 'button',
         role: 'radio',
         'aria-checked': String(item.answer === i),
         class: `mc-option ${item.answer === i ? 'is-selected' : ''}`,
         'data-focus': `opt-${i}`,
         onclick: () => { item.answer = i; changed(`[data-focus="opt-${i}"]`); },
-      }, h('span', { class: 'mc-letter', 'aria-hidden': 'true' }, 'ABCDEF'[i]), h('span', { class: 'mc-text' }, option))));
+      }, h('span', { class: 'mc-letter', 'aria-hidden': 'true' }, 'ABCDEF'[pos]), h('span', { class: 'mc-text' }, q.options[i]))));
     }
     if (q.kind === 'multi') {
       return h('div', {},
         h('p', { class: 'muted' }, text.multiHint),
-        h('ul', { class: 'msel-list' }, q.options.map((option, i) => {
+        h('ul', { class: 'msel-list' }, (item.prepared.perm ?? q.options.map((_, i) => i)).map((i) => {
+          const option = q.options[i];
           const id = uniqueId('as');
           return h('li', { class: 'msel-row' }, h('label', { class: 'msel-label', for: id },
             h('input', {
@@ -318,6 +377,27 @@ export function mount(root, config, { baseUrl, store } = {}) {
             h('button', { type: 'button', class: 'btn btn-secondary as-move', disabled: pos === 0, 'aria-label': format(text.up, { item: label }), 'data-focus': `up-${pos}`, onclick: () => move(pos, -1) }, '▲'),
             h('button', { type: 'button', class: 'btn btn-secondary as-move', disabled: pos === item.answer.length - 1, 'aria-label': format(text.down, { item: label }), 'data-focus': `down-${pos}`, onclick: () => move(pos, 1) }, '▼'));
         })));
+    }
+    if (q.kind === 'text') {
+      const id = uniqueId('as');
+      const input = h('input', {
+        id, type: 'text', class: 'rc-input as-text', autocomplete: 'off', spellcheck: 'false', 'data-focus': 'text',
+        oninput: (e) => { item.answer = e.target.value; refreshCounts(); persist(); },
+        onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); body.querySelector('[data-focus="next"]')?.click(); } },
+      });
+      input.value = item.answer;
+      return h('div', {}, h('p', { class: 'muted' }, text.typeHint), h('label', { class: 'rc-label', for: id }, text.typeLabel), input);
+    }
+    if (q.kind === 'match') {
+      return h('div', { class: 'as-match' }, q.pairs.map((pr, i) => {
+        const id = uniqueId('as');
+        return h('div', { class: 'as-match-row' },
+          h('label', { class: 'as-match-left', for: id }, pr.left),
+          h('select', {
+            id, class: 'as-select', 'data-focus': `sel-${i}`,
+            onchange: (e) => { item.answer[i] = e.target.value; changed(`[data-focus="sel-${i}"]`); },
+          }, h('option', { value: '' }, text.choose), item.prepared.options.map((o) => h('option', { value: o, selected: item.answer[i] === o }, o))));
+      }));
     }
     // label
     const { width, height, src, alt } = q.image;
@@ -357,6 +437,8 @@ export function mount(root, config, { baseUrl, store } = {}) {
     const total = items.length;
     const right = items.filter(isCorrect).length;
     const percent = Math.round((right / total) * 100);
+    const unanswered = items.filter((it) => !isAnswered(it)).length;
+    const message = [...(config.results ?? [])].sort((a, b) => b.min - a.min).find((r) => percent >= r.min)?.message;
     const topicsSeen = config.topics.filter((t) => items.some((it) => it.q.topic === t.id));
     const weak = topicsSeen.filter((t) => items.some((it) => it.q.topic === t.id && !isCorrect(it)));
     const strong = topicsSeen.filter((t) => !weak.includes(t));
@@ -376,8 +458,20 @@ export function mount(root, config, { baseUrl, store } = {}) {
         h('p', { class: 'score' }, `${text.total}: ${right}/${total}`),
         h('dl', { class: 'as-stats' },
           h('div', {}, h('dt', {}, text.correctCount), h('dd', {}, String(right))),
-          h('div', {}, h('dt', {}, text.wrongCount), h('dd', {}, String(total - right))),
-          h('div', {}, h('dt', {}, text.percent), h('dd', {}, `${percent}%`)))),
+          h('div', {}, h('dt', {}, text.wrongCount), h('dd', {}, String(total - right - unanswered))),
+          config.allowUnanswered ? h('div', {}, h('dt', {}, text.unansweredCount), h('dd', {}, String(unanswered))) : null,
+          h('div', {}, h('dt', {}, text.percent), h('dd', {}, `${percent}%`))),
+        message ? h('p', { class: 'as-message' }, message) : null),
+      config.results ? h('div', { class: 'rv-table-wrap' }, h('table', { class: 'rv-table as-topic-table' },
+        h('caption', {}, text.topicTable),
+        h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, text.topicColumn), h('th', { scope: 'col' }, text.scoreColumn))),
+        h('tbody', {}, topicsSeen.map((t) => {
+          const inTopic = items.filter((it) => it.q.topic === t.id);
+          const ok = inTopic.filter(isCorrect).length;
+          return h('tr', { class: ok < inTopic.length ? 'is-weak' : '' }, h('th', { scope: 'row' }, t.label), h('td', {}, `${ok}/${inTopic.length}`));
+        })))) : null,
+      config.results && wrongIds.length ? h('div', { class: 'as-repeat' }, h('h3', {}, text.toRepeat),
+        h('ul', {}, items.filter((it) => !isCorrect(it)).map((it) => h('li', {}, it.q.question)))) : null,
       h('div', { class: 'as-areas' },
         h('div', { class: 'as-area is-strong' }, h('h3', {}, text.mastered), list(strong)),
         h('div', { class: 'as-area is-weak' }, h('h3', {}, text.toReview), list(weak))),

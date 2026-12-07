@@ -5,7 +5,7 @@
 // "Prikaži odgovor" reveals it; the student then rates herself (Znam odgovor / Moram da
 // ponovim). Only the first try counts. The result offers a round of the missed questions.
 //
-// { type: "recall", shuffle?: true,
+// { type: "recall", shuffle?: true, input?: false,   // input: false – answered aloud only
 //   questions: [{ question, answer, accept?: ["…"], explanation? }] }
 
 import { h, assert, format, exerciseHeader, liveRegion, shuffle } from '../lib/dom.js';
@@ -14,6 +14,7 @@ import { reportResult } from '../lib/progress.js';
 const DEFAULT_TEXT = {
   progress: 'Pitanje {current} od {total}',
   inputLabel: 'Upiši odgovor (ili ga reci naglas)',
+  aloud: 'Odgovori naglas, svojim rečima, a zatim otvori odgovor.',
   check: 'Proveri odgovor',
   reveal: 'Prikaži odgovor',
   correct: 'Tačno!',
@@ -153,10 +154,10 @@ export function mount(root, config) {
       h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': questions.length, 'aria-valuenow': answered },
         h('div', { class: 'progress-fill', style: `width: ${(answered / questions.length) * 100}%` })),
       h('h2', { class: 'rc-question mc-question', tabindex: '-1' }, q.question),
-      h('label', { class: 'rc-label' }, text.inputLabel, input),
+      config.input === false ? h('p', { class: 'rc-aloud' }, text.aloud) : h('label', { class: 'rc-label' }, text.inputLabel, input),
       !done && !s.revealed ? h('div', { class: 'actions' },
-        h('button', { type: 'button', class: 'btn btn-primary rc-check', onclick: () => checkTyped(input) }, text.check),
-        h('button', { type: 'button', class: 'btn btn-secondary rc-reveal', onclick: reveal }, text.reveal)) : null,
+        config.input === false ? null : h('button', { type: 'button', class: 'btn btn-primary rc-check', onclick: () => checkTyped(input) }, text.check),
+        h('button', { type: 'button', class: `btn ${config.input === false ? 'btn-primary' : 'btn-secondary'} rc-reveal`, onclick: reveal }, text.reveal)) : null,
       s.wrongTries && !done && !s.revealed ? h('div', { class: 'mc-feedback is-wrong rc-feedback' }, h('strong', {}, text.tryAgain)) : null,
       s.matched || s.revealed
         ? h('div', { class: `mc-feedback rc-feedback ${s.matched ? 'is-correct' : 'is-info'}` },

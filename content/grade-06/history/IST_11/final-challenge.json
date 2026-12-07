@@ -1,0 +1,2000 @@
+{
+  "exerciseId": "IST_11_06",
+  "type": "modes",
+  "subtitle": "IST_11 · Pokrštavanje Slovena",
+  "title": "Vežba 6 – Završni izazov: cela lekcija",
+  "instructions": "Svih 30 pitanja iz „Ponavljanja“ na jednom mestu: uči uz kartice, proveri se, pa vežbaj usmeno odgovaranje.",
+  "modes": [
+    {
+      "id": "cards",
+      "label": "Kartice za učenje",
+      "parts": [
+        {
+          "type": "revision",
+          "views": [
+            "self",
+            "quick",
+            "review",
+            "report"
+          ],
+          "instructions": "Pročitaj pitanje, odgovori u sebi ili naglas, pa otvori odgovor i označi koliko znaš.",
+          "topics": [
+            {
+              "id": "t1",
+              "title": "Osnovni pojmovi i počeci pokrštavanja"
+            },
+            {
+              "id": "t2",
+              "title": "Velikomoravska kneževina i Moravska misija"
+            },
+            {
+              "id": "t3",
+              "title": "Učenici i slovenska pisma"
+            },
+            {
+              "id": "t4",
+              "title": "Pokrštavanje Srba"
+            },
+            {
+              "id": "t5",
+              "title": "Pokrštavanje Rusa"
+            },
+            {
+              "id": "t6",
+              "title": "Spomenici pismenosti"
+            }
+          ],
+          "questions": [
+            {
+              "id": "Q01",
+              "topicId": "t1",
+              "question": "Šta je hristijanizacija?",
+              "answer": "Proces širenja i primanja hrišćanstva među paganima.",
+              "keyPoints": [
+                "širenje i primanje hrišćanstva",
+                "među paganima"
+              ]
+            },
+            {
+              "id": "Q02",
+              "topicId": "t1",
+              "question": "Ko su pagani?",
+              "answer": "Pripadnici starih mnogobožačkih religija.",
+              "keyPoints": [
+                "stare religije",
+                "verovali su u više bogova (mnogoboštvo)"
+              ]
+            },
+            {
+              "id": "Q03",
+              "topicId": "t1",
+              "question": "Ko su misionari?",
+              "answer": "Ljudi poslati da šire hrišćanstvo među paganima.",
+              "keyPoints": [
+                "poslati su",
+                "šire hrišćanstvo među paganima"
+              ]
+            },
+            {
+              "id": "Q04",
+              "topicId": "t1",
+              "question": "Koja su dva velika misionarska središta?",
+              "answer": "Rim i Carigrad.",
+              "keyPoints": [
+                "Rim",
+                "Carigrad"
+              ]
+            },
+            {
+              "id": "Q05",
+              "topicId": "t1",
+              "question": "Na kojim jezicima se prvobitno širilo hrišćanstvo među Slovenima?",
+              "answer": "Na grčkom i latinskom jeziku.",
+              "keyPoints": [
+                "grčki",
+                "latinski"
+              ]
+            },
+            {
+              "id": "Q06",
+              "topicId": "t1",
+              "question": "Zašto su Sloveni sporo prihvatali hrišćanstvo?",
+              "answer": "Nisu razumeli jezike na kojima je propovedano i čuvali su svoja stara verovanja.",
+              "keyPoints": [
+                "nisu razumeli grčki i latinski",
+                "čuvali su stara verovanja"
+              ]
+            },
+            {
+              "id": "Q07",
+              "topicId": "t1",
+              "question": "Kakav je bio značaj Vizantije za širenje hrišćanstva?",
+              "answer": "Vizantija je bila kulturni i duhovni centar iz kojeg se hrišćanstvo širilo na istočni Balkan.",
+              "keyPoints": [
+                "kulturni i duhovni centar",
+                "hrišćanstvo se širilo na istočni Balkan"
+              ]
+            },
+            {
+              "id": "Q08",
+              "topicId": "t1",
+              "question": "Kako se hrišćanstvo širilo među Slovenima?",
+              "answer": "Delovanjem misionara, osvajanjem teritorija i postepenim pokrštavanjem stanovništva, najčešće počevši od vladara i viših slojeva društva.",
+              "keyPoints": [
+                "misionari",
+                "osvajanja",
+                "postepeno – prvo vladari i viši slojevi"
+              ]
+            },
+            {
+              "id": "Q09",
+              "topicId": "t1",
+              "question": "Zašto je pokrštavanje imalo politički značaj?",
+              "answer": "Zato što su hrišćanske države širenjem vere širile i svoj politički i kulturni uticaj.",
+              "keyPoints": [
+                "širenjem vere",
+                "širio se i politički i kulturni uticaj"
+              ]
+            },
+            {
+              "id": "Q10",
+              "topicId": "t2",
+              "question": "Šta je Velikomoravska kneževina?",
+              "answer": "Država Zapadnih Slovena koja je nastala u prvoj polovini IX veka na području Češke, Moravske i Panonske nizije.",
+              "keyPoints": [
+                "država Zapadnih Slovena",
+                "prva polovina IX veka",
+                "Češka, Moravska, Panonska nizija"
+              ]
+            },
+            {
+              "id": "Q11",
+              "topicId": "t2",
+              "question": "Ko je bio knez Rastislav?",
+              "answer": "Vladar Velikomoravske kneževine koji je pozvao vizantijske misionare da šire hrišćanstvo na slovenskom jeziku.",
+              "keyPoints": [
+                "vladar Velikomoravske kneževine",
+                "pozvao vizantijske misionare",
+                "hrišćanstvo na slovenskom jeziku"
+              ]
+            },
+            {
+              "id": "Q12",
+              "topicId": "t2",
+              "question": "Zašto je Rastislav tražio misionare iz Vizantije?",
+              "answer": "Želeo je da smanji uticaj franačke crkve i da se hrišćanstvo širi na slovenskom jeziku.",
+              "keyPoints": [
+                "smanjiti uticaj franačke crkve",
+                "hrišćanstvo na slovenskom jeziku"
+              ]
+            },
+            {
+              "id": "Q13",
+              "topicId": "t2",
+              "question": "Ko su bili Ćirilo i Metodije i odakle su bili?",
+              "answer": "Braća iz Soluna, vizantijski misionari koji su poznavali slovenski jezik.",
+              "keyPoints": [
+                "braća",
+                "iz Soluna",
+                "znali su slovenski jezik"
+              ]
+            },
+            {
+              "id": "Q14",
+              "topicId": "t2",
+              "question": "Koje je Ćirilovo svetovno ime?",
+              "answer": "Konstantin.",
+              "keyPoints": [
+                "Konstantin"
+              ]
+            },
+            {
+              "id": "Q15",
+              "topicId": "t2",
+              "question": "Kada je počela Moravska misija?",
+              "answer": "863. godine.",
+              "keyPoints": [
+                "863. godine"
+              ]
+            },
+            {
+              "id": "Q16",
+              "topicId": "t2",
+              "question": "Šta je bio cilj Moravske misije?",
+              "answer": "Širenje hrišćanstva na slovenskom jeziku, prevođenje bogoslužbenih knjiga i razvoj slovenske pismenosti.",
+              "keyPoints": [
+                "hrišćanstvo na slovenskom jeziku",
+                "prevođenje bogoslužbenih knjiga",
+                "slovenska pismenost"
+              ]
+            },
+            {
+              "id": "Q17",
+              "topicId": "t2",
+              "question": "Kako se zove prvo slovensko pismo i ko ga je stvorio?",
+              "answer": "Glagoljica. Stvorio ju je Konstantin, odnosno Ćirilo.",
+              "keyPoints": [
+                "glagoljica",
+                "Konstantin – Ćirilo"
+              ]
+            },
+            {
+              "id": "Q18",
+              "topicId": "t2",
+              "question": "Zašto je nastala glagoljica?",
+              "answer": "Da bi bogoslužbene knjige mogle da budu zapisane na slovenskom jeziku.",
+              "keyPoints": [
+                "bogoslužbene knjige",
+                "na slovenskom jeziku"
+              ]
+            },
+            {
+              "id": "Q19",
+              "topicId": "t3",
+              "question": "Ko su bili najznačajniji učenici Ćirila i Metodija?",
+              "answer": "Kliment Ohridski i Naum.",
+              "keyPoints": [
+                "Kliment Ohridski",
+                "Naum"
+              ]
+            },
+            {
+              "id": "Q20",
+              "topicId": "t3",
+              "question": "Gde su Kliment i Naum nastavili svoju misiju?",
+              "answer": "Na Balkanskom poluostrvu, na području Bugarske i Makedonije.",
+              "keyPoints": [
+                "Balkansko poluostrvo",
+                "Bugarska i Makedonija"
+              ]
+            },
+            {
+              "id": "Q21",
+              "topicId": "t3",
+              "question": "Kako se zove drugo slovensko pismo i po kome je dobilo ime?",
+              "answer": "Ćirilica. Dobila je ime po Ćirilu, a nastala je u krugu njegovih učenika.\n\nU svesci se Kliment Ohridski navodi kao tvorac ćirilice. Istoričari nisu pouzdano utvrdili njenog pojedinačnog autora, ali je poznato da je nastala u krugu učenika Ćirila i Metodija.",
+              "keyPoints": [
+                "ćirilica",
+                "ime po Ćirilu",
+                "nastala među njegovim učenicima"
+              ]
+            },
+            {
+              "id": "Q22",
+              "topicId": "t3",
+              "question": "Koja je razlika između glagoljice i ćirilice?",
+              "answer": "Glagoljica je prvo slovensko pismo, koje je stvorio Ćirilo. Ćirilica je nastala kasnije, na osnovu grčkog pisma, i bila je jednostavnija za upotrebu.",
+              "keyPoints": [
+                "glagoljica – prva, stvorio je Ćirilo",
+                "ćirilica – kasnije, na osnovu grčkog pisma",
+                "ćirilica je jednostavnija"
+              ]
+            },
+            {
+              "id": "Q23",
+              "topicId": "t3",
+              "question": "Kakav je značaj nastanka slovenskih pisama?",
+              "answer": "Omogućila su razvoj pismenosti, književnosti, obrazovanja i kulture na slovenskom jeziku.",
+              "keyPoints": [
+                "pismenost",
+                "književnost i obrazovanje",
+                "kultura na slovenskom jeziku"
+              ]
+            },
+            {
+              "id": "Q24",
+              "topicId": "t4",
+              "question": "Kada je bio prvi talas pokrštavanja Srba i za vreme kog cara?",
+              "answer": "U VII veku, za vreme vizantijskog cara Iraklija.",
+              "keyPoints": [
+                "VII vek",
+                "car Iraklije"
+              ]
+            },
+            {
+              "id": "Q25",
+              "topicId": "t4",
+              "question": "Kada je bio najjači talas pokrštavanja Srba i za vreme kog kneza?",
+              "answer": "U drugoj polovini IX veka, za vreme kneza Mutimira.",
+              "keyPoints": [
+                "druga polovina IX veka",
+                "knez Mutimir"
+              ]
+            },
+            {
+              "id": "Q26",
+              "topicId": "t4",
+              "question": "Šta je Paganija?",
+              "answer": "Neretljanska oblast između Neretve i Cetine, čiji su stanovnici dugo čuvali paganska verovanja.",
+              "keyPoints": [
+                "oblast između Neretve i Cetine",
+                "dugo su čuvali paganska verovanja"
+              ]
+            },
+            {
+              "id": "Q27",
+              "topicId": "t4",
+              "question": "Kako znamo da su Srbi prihvatili hrišćanstvo?",
+              "answer": "Na osnovu pojave hrišćanskih imena, izgradnje crkava i sačuvanih istorijskih izvora.",
+              "keyPoints": [
+                "hrišćanska imena",
+                "crkve",
+                "istorijski izvori"
+              ]
+            },
+            {
+              "id": "Q28",
+              "topicId": "t4",
+              "question": "Da li je u vreme pokrštavanja Srba postojala podela na pravoslavnu i katoličku crkvu?",
+              "answer": "Ne. Do velikog crkvenog raskola došlo je 1054. godine.",
+              "keyPoints": [
+                "ne",
+                "raskol 1054. godine"
+              ]
+            },
+            {
+              "id": "Q29",
+              "topicId": "t5",
+              "question": "Kada su Rusi primili hrišćanstvo i za vreme kog vladara?",
+              "answer": "988. godine, za vreme kneza Vladimira.",
+              "keyPoints": [
+                "988. godine",
+                "knez Vladimir"
+              ]
+            },
+            {
+              "id": "Q30",
+              "topicId": "t6",
+              "question": "Koji su najstariji spomenici srpske pismenosti?",
+              "answer": "Marijino jevanđelje, Miroslavljevo jevanđelje i Temnićki natpis.",
+              "keyPoints": [
+                "Marijino jevanđelje",
+                "Miroslavljevo jevanđelje",
+                "Temnićki natpis"
+              ]
+            }
+          ],
+          "text": {
+            "views": {
+              "self": "Pitanje po pitanje",
+              "quick": "Okreni karticu",
+              "review": "Ponovi ono što ne znam",
+              "report": "Rezultat"
+            },
+            "status": {
+              "known": "Savladano",
+              "uncertain": "Potrebno ponavljanje",
+              "needs_review": "Još nije savladano",
+              "unanswered": "Još nisam odgovorila"
+            },
+            "rate": {
+              "known": "Znam",
+              "uncertain": "Nisam sigurna",
+              "needs_review": "Ne znam"
+            },
+            "quickRate": {
+              "known": "Znam",
+              "needs_review": "Ne znam"
+            },
+            "filters": {
+              "all": "Sva pitanja",
+              "unanswered": "Neodgovorena pitanja",
+              "needs_review": "Samo pitanja koja ne znam",
+              "uncertain": "Samo pitanja za koja nisam sigurna"
+            },
+            "prev": "← Prethodno",
+            "next": "Sledeće →",
+            "finish": "Prikaži rezultat",
+            "reviewIntro": "Ovde su pitanja označena sa „Nisam sigurna“ ili „Ne znam“. Kad odgovor znaš, pitanje izlazi iz reda.",
+            "reviewSuggest": "Ovo pitanje je već {count} puta označeno sa „Ne znam“. Ponovo pročitaj deo lekcije „{topic}“, pa se vrati na ponavljanje.",
+            "reportStats": {
+              "known": "Savladano",
+              "uncertain": "Potrebno ponavljanje",
+              "needs_review": "Još nije savladano"
+            },
+            "knownColumn": "Savladano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quick-check",
+      "label": "Brzo ponavljanje",
+      "parts": [
+        {
+          "type": "assessment",
+          "perSession": 15,
+          "required": [
+            "A15",
+            "A11",
+            "A14",
+            "A17",
+            "A19",
+            "A21",
+            "A24",
+            "A25"
+          ],
+          "shuffleOptions": true,
+          "instructions": "15 pitanja iz cele lekcije, svaki put drugačijim redom. Najvažnije godine i ličnosti su uvek tu.",
+          "topics": [
+            {
+              "id": "t1",
+              "label": "Osnovni pojmovi i počeci pokrštavanja"
+            },
+            {
+              "id": "t2",
+              "label": "Velikomoravska kneževina i Moravska misija"
+            },
+            {
+              "id": "t3",
+              "label": "Učenici i slovenska pisma"
+            },
+            {
+              "id": "t4",
+              "label": "Pokrštavanje Srba"
+            },
+            {
+              "id": "t5",
+              "label": "Pokrštavanje Rusa"
+            },
+            {
+              "id": "t6",
+              "label": "Spomenici pismenosti"
+            }
+          ],
+          "questions": [
+            {
+              "id": "A01",
+              "objective": "Q01",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Šta je hristijanizacija?",
+              "options": [
+                "Proces širenja i primanja hrišćanstva među paganima",
+                "Podela crkve na pravoslavnu i katoličku",
+                "Prevođenje knjiga sa slovenskog na grčki jezik",
+                "Izgradnja crkava u Rimu"
+              ],
+              "correct": 0,
+              "explanation": "Proces širenja i primanja hrišćanstva među paganima."
+            },
+            {
+              "id": "A02",
+              "objective": "Q02",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Ko su pagani?",
+              "options": [
+                "Pripadnici starih mnogobožačkih religija",
+                "Vizantijski misionari",
+                "Učenici Ćirila i Metodija",
+                "Sveštenici franačke crkve"
+              ],
+              "correct": 0,
+              "explanation": "Pripadnici starih mnogobožačkih religija."
+            },
+            {
+              "id": "A03",
+              "objective": "Q03",
+              "topic": "t1",
+              "kind": "text",
+              "question": "Kako se nazivaju ljudi koji su poslati da šire hrišćanstvo među paganima?",
+              "answer": "misionari",
+              "accept": [
+                "misionar",
+                "misionare"
+              ],
+              "explanation": "Ljudi poslati da šire hrišćanstvo među paganima."
+            },
+            {
+              "id": "A04",
+              "objective": "Q04",
+              "topic": "t1",
+              "kind": "multi",
+              "question": "Koja su bila dva velika misionarska središta? Označi sve tačne odgovore.",
+              "options": [
+                "Rim",
+                "Carigrad",
+                "Kijev",
+                "Venecija"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Rim i Carigrad."
+            },
+            {
+              "id": "A05",
+              "objective": "Q05",
+              "topic": "t1",
+              "kind": "multi",
+              "question": "Na kojim jezicima se hrišćanstvo prvobitno širilo među Slovenima? Označi sve tačne odgovore.",
+              "options": [
+                "Na grčkom",
+                "Na latinskom",
+                "Na slovenskom",
+                "Na nemačkom"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Na grčkom i latinskom jeziku."
+            },
+            {
+              "id": "A06",
+              "objective": "Q06",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Zašto su Sloveni sporo prihvatali hrišćanstvo?",
+              "options": [
+                "Nisu razumeli jezike na kojima se propovedalo i čuvali su stara verovanja.",
+                "Nisu imali svoje vladare.",
+                "Vizantija je zabranjivala hrišćanstvo.",
+                "Misionari su propovedali samo u Rimu."
+              ],
+              "correct": 0,
+              "explanation": "Nisu razumeli jezike na kojima je propovedano i čuvali su svoja stara verovanja."
+            },
+            {
+              "id": "A07",
+              "objective": "Q07",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Kakav je bio značaj Vizantije za širenje hrišćanstva?",
+              "options": [
+                "Bila je kulturni i duhovni centar iz kojeg se hrišćanstvo širilo na istočni Balkan.",
+                "Zabranjivala je širenje hrišćanstva na Balkanu.",
+                "Bila je središte franačke crkve.",
+                "Bila je paganska država."
+              ],
+              "correct": 0,
+              "explanation": "Vizantija je bila kulturni i duhovni centar iz kojeg se hrišćanstvo širilo na istočni Balkan."
+            },
+            {
+              "id": "A08",
+              "objective": "Q08",
+              "topic": "t1",
+              "kind": "multi",
+              "question": "Kako se hrišćanstvo širilo među Slovenima? Označi sve tačne odgovore.",
+              "options": [
+                "Delovanjem misionara",
+                "Osvajanjem teritorija",
+                "Postepeno, najčešće počevši od vladara i viših slojeva društva",
+                "Svi Sloveni primili su ga istog dana",
+                "Isključivo preko knjiga na latinskom jeziku"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Delovanjem misionara, osvajanjem teritorija i postepenim pokrštavanjem stanovništva, najčešće počevši od vladara i viših slojeva društva."
+            },
+            {
+              "id": "A09",
+              "objective": "Q09",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Hrišćanske države su širenjem vere širile i svoj politički i kulturni uticaj.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Zato je pokrštavanje imalo i politički značaj.",
+              "keepOrder": true
+            },
+            {
+              "id": "A10",
+              "objective": "Q10",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Šta je Velikomoravska kneževina?",
+              "options": [
+                "Država Zapadnih Slovena nastala u prvoj polovini IX veka",
+                "Država Južnih Slovena nastala u VII veku",
+                "Vizantijska oblast na Balkanu",
+                "Ruska država sa središtem u Kijevu"
+              ],
+              "correct": 0,
+              "explanation": "Država Zapadnih Slovena koja je nastala u prvoj polovini IX veka na području Češke, Moravske i Panonske nizije."
+            },
+            {
+              "id": "A11",
+              "objective": "Q11",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Ko je pozvao vizantijske misionare u Velikomoravsku kneževinu?",
+              "options": [
+                "Knez Rastislav",
+                "Knez Mutimir",
+                "Knez Vladimir",
+                "Knez Boris"
+              ],
+              "correct": 0,
+              "explanation": "Vladar Velikomoravske kneževine koji je pozvao vizantijske misionare da šire hrišćanstvo na slovenskom jeziku."
+            },
+            {
+              "id": "A12",
+              "objective": "Q12",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Zašto je Rastislav tražio misionare iz Vizantije, a ne iz Franačke?",
+              "options": [
+                "Želeo je da smanji uticaj franačke crkve i da se hrišćanstvo širi na slovenskom jeziku.",
+                "Franačka nije bila hrišćanska država.",
+                "Vizantija mu je pretila ratom.",
+                "Želeo je da Sloveni nauče grčki jezik."
+              ],
+              "correct": 0,
+              "explanation": "Želeo je da smanji uticaj franačke crkve i da se hrišćanstvo širi na slovenskom jeziku."
+            },
+            {
+              "id": "A13",
+              "objective": "Q13",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Odakle su bili braća Ćirilo i Metodije?",
+              "options": [
+                "Iz Soluna",
+                "Iz Rima",
+                "Iz Ohrida",
+                "Iz Kijeva"
+              ],
+              "correct": 0,
+              "explanation": "Braća iz Soluna, vizantijski misionari koji su poznavali slovenski jezik."
+            },
+            {
+              "id": "A14",
+              "objective": "Q14",
+              "topic": "t2",
+              "kind": "text",
+              "question": "Koje je bilo Ćirilovo svetovno ime (ime pre zamonašenja)?",
+              "answer": "Konstantin",
+              "accept": [],
+              "explanation": "Konstantin je bilo Ćirilovo svetovno ime. Ime Ćirilo dobio je kada se zamonašio."
+            },
+            {
+              "id": "A15",
+              "objective": "Q15",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Kada je počela Moravska misija?",
+              "options": [
+                "863. godine",
+                "869. godine",
+                "988. godine",
+                "1054. godine"
+              ],
+              "correct": 0,
+              "explanation": "Ćirilo i Metodije krenuli su 863. godine u Velikomoravsku kneževinu na poziv kneza Rastislava."
+            },
+            {
+              "id": "A16",
+              "objective": "Q16",
+              "topic": "t2",
+              "kind": "multi",
+              "question": "Šta je bio cilj Moravske misije? Označi sve tačne odgovore.",
+              "options": [
+                "Širenje hrišćanstva na slovenskom jeziku",
+                "Prevođenje bogoslužbenih knjiga",
+                "Razvoj slovenske pismenosti",
+                "Osvajanje Velikomoravske kneževine",
+                "Širenje latinskog jezika"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Širenje hrišćanstva na slovenskom jeziku, prevođenje bogoslužbenih knjiga i razvoj slovenske pismenosti."
+            },
+            {
+              "id": "A17",
+              "objective": "Q17",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Kako se zove prvo slovensko pismo i ko ga je stvorio?",
+              "options": [
+                "Glagoljica – stvorio ju je Konstantin (Ćirilo)",
+                "Ćirilica – stvorio ju je Metodije",
+                "Glagoljica – stvorio ju je knez Rastislav",
+                "Ćirilica – stvorio ju je knez Mutimir"
+              ],
+              "correct": 0,
+              "explanation": "Glagoljica. Stvorio ju je Konstantin, odnosno Ćirilo."
+            },
+            {
+              "id": "A18",
+              "objective": "Q18",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Zašto je nastala glagoljica?",
+              "options": [
+                "Da bi bogoslužbene knjige mogle da budu zapisane na slovenskom jeziku.",
+                "Da bi Sloveni naučili grčki jezik.",
+                "Da bi se zapisivali franački zakoni.",
+                "Da bi zamenila latinicu u Rimu."
+              ],
+              "correct": 0,
+              "explanation": "Da bi bogoslužbene knjige mogle da budu zapisane na slovenskom jeziku."
+            },
+            {
+              "id": "A19",
+              "objective": "Q19",
+              "topic": "t3",
+              "kind": "multi",
+              "question": "Ko su bili najznačajniji učenici Ćirila i Metodija? Označi sve tačne odgovore.",
+              "options": [
+                "Kliment Ohridski",
+                "Naum",
+                "Knez Rastislav",
+                "Knez Mutimir",
+                "Knez Vladimir"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Kliment Ohridski i Naum."
+            },
+            {
+              "id": "A20",
+              "objective": "Q20",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Gde su Kliment i Naum nastavili svoju misiju?",
+              "options": [
+                "Na Balkanskom poluostrvu – na području Bugarske i Makedonije",
+                "U Rimu",
+                "U Kijevu",
+                "U Franačkoj"
+              ],
+              "correct": 0,
+              "explanation": "Na Balkanskom poluostrvu, na području Bugarske i Makedonije."
+            },
+            {
+              "id": "A21",
+              "objective": "Q21",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Kako se zove drugo slovensko pismo i po kome je dobilo ime?",
+              "options": [
+                "Ćirilica – dobila je ime po Ćirilu",
+                "Ćirilica – dobila je ime po Metodiju",
+                "Glagoljica – dobila je ime po Ćirilu",
+                "Ćirilica – dobila je ime po Carigradu"
+              ],
+              "correct": 0,
+              "explanation": "Ćirilica je dobila ime po Ćirilu, a nastala je u krugu njegovih učenika. U svesci se Kliment Ohridski navodi kao tvorac ćirilice. Istoričari nisu pouzdano utvrdili njenog pojedinačnog autora, ali je poznato da je nastala u krugu učenika Ćirila i Metodija."
+            },
+            {
+              "id": "A22",
+              "objective": "Q22",
+              "topic": "t3",
+              "kind": "match",
+              "question": "Poveži osobinu sa pismom.",
+              "pairs": [
+                {
+                  "left": "Prvo slovensko pismo",
+                  "right": "Glagoljica"
+                },
+                {
+                  "left": "Nastala na osnovu grčkog pisma",
+                  "right": "Ćirilica"
+                },
+                {
+                  "left": "Složenija za upotrebu",
+                  "right": "Glagoljica"
+                },
+                {
+                  "left": "Jednostavnija za upotrebu",
+                  "right": "Ćirilica"
+                }
+              ],
+              "explanation": "Glagoljica je prvo slovensko pismo, koje je stvorio Ćirilo. Ćirilica je nastala kasnije, na osnovu grčkog pisma, i bila je jednostavnija za upotrebu."
+            },
+            {
+              "id": "A23",
+              "objective": "Q23",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Kakav je značaj nastanka slovenskih pisama?",
+              "options": [
+                "Omogućila su razvoj pismenosti, književnosti, obrazovanja i kulture na slovenskom jeziku.",
+                "Dovela su do podele crkve 1054. godine.",
+                "Zamenila su grčki jezik u Vizantiji.",
+                "Služila su samo za trgovinu."
+              ],
+              "correct": 0,
+              "explanation": "Omogućila su razvoj pismenosti, književnosti, obrazovanja i kulture na slovenskom jeziku."
+            },
+            {
+              "id": "A24",
+              "objective": "Q24",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Kada je bio prvi talas pokrštavanja Srba i za vreme kog cara?",
+              "options": [
+                "U VII veku, za vreme cara Iraklija",
+                "U IX veku, za vreme cara Iraklija",
+                "U VII veku, za vreme kneza Mutimira",
+                "988. godine, za vreme kneza Vladimira"
+              ],
+              "correct": 0,
+              "explanation": "U VII veku, za vreme vizantijskog cara Iraklija."
+            },
+            {
+              "id": "A25",
+              "objective": "Q25",
+              "topic": "t4",
+              "kind": "match",
+              "question": "Poveži talas pokrštavanja Srba sa vremenom i vladarom.",
+              "pairs": [
+                {
+                  "left": "Prvi talas – vreme",
+                  "right": "VII vek"
+                },
+                {
+                  "left": "Prvi talas – vladar",
+                  "right": "Car Iraklije"
+                },
+                {
+                  "left": "Najjači talas – vreme",
+                  "right": "Druga polovina IX veka"
+                },
+                {
+                  "left": "Najjači talas – vladar",
+                  "right": "Knez Mutimir"
+                }
+              ],
+              "explanation": "Prvi talas: VII vek, car Iraklije. Najjači talas: druga polovina IX veka, knez Mutimir."
+            },
+            {
+              "id": "A26",
+              "objective": "Q26",
+              "topic": "t4",
+              "kind": "text",
+              "question": "Kako se zvala neretljanska oblast između Neretve i Cetine, čiji su stanovnici dugo čuvali paganska verovanja?",
+              "answer": "Paganija",
+              "accept": [],
+              "explanation": "Neretljanska oblast između Neretve i Cetine, čiji su stanovnici dugo čuvali paganska verovanja."
+            },
+            {
+              "id": "A27",
+              "objective": "Q27",
+              "topic": "t4",
+              "kind": "multi",
+              "question": "Kako znamo da su Srbi prihvatili hrišćanstvo? Označi sve tačne odgovore.",
+              "options": [
+                "Po pojavi hrišćanskih imena",
+                "Po izgradnji crkava",
+                "Po sačuvanim istorijskim izvorima",
+                "Po tome što su odmah nestali svi stari običaji",
+                "Po nastanku Paganije"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Na osnovu pojave hrišćanskih imena, izgradnje crkava i sačuvanih istorijskih izvora."
+            },
+            {
+              "id": "A28",
+              "objective": "Q28",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Tačno ili netačno: U vreme pokrštavanja Srba već je postojala podela na pravoslavnu i katoličku crkvu.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Netačno. Do velikog crkvenog raskola došlo je tek 1054. godine.",
+              "keepOrder": true
+            },
+            {
+              "id": "A29",
+              "objective": "Q29",
+              "topic": "t5",
+              "kind": "choice",
+              "question": "Kada su Rusi primili hrišćanstvo i za vreme kog vladara?",
+              "options": [
+                "988. godine, za vreme kneza Vladimira",
+                "863. godine, za vreme kneza Rastislava",
+                "988. godine, za vreme kneza Mutimira",
+                "1054. godine, za vreme kneza Vladimira"
+              ],
+              "correct": 0,
+              "explanation": "988. godine, za vreme kneza Vladimira."
+            },
+            {
+              "id": "A30",
+              "objective": "Q30",
+              "topic": "t6",
+              "kind": "multi",
+              "question": "Koji su najstariji spomenici srpske pismenosti? Označi sve tačne odgovore.",
+              "options": [
+                "Marijino jevanđelje",
+                "Miroslavljevo jevanđelje",
+                "Temnićki natpis",
+                "Velika povelja sloboda",
+                "Dušanov zakonik"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Marijino jevanđelje (glagoljica), Miroslavljevo jevanđelje (ćirilica) i Temnićki natpis (ćirilica)."
+            }
+          ],
+          "results": [
+            {
+              "min": 90,
+              "message": "Odlično! Spremna si za odgovaranje."
+            },
+            {
+              "min": 75,
+              "message": "Vrlo dobro! Ponovi još nekoliko pitanja."
+            },
+            {
+              "min": 50,
+              "message": "Dobro napreduješ. Potrebno je još ponavljanja."
+            },
+            {
+              "min": 0,
+              "message": "Vrati se na režim učenja i pokušaj ponovo."
+            }
+          ],
+          "text": {
+            "previous": "Prethodno",
+            "next": "Sledeće",
+            "submit": "Prikaži rezultat",
+            "retryWrong": "Ponovi samo ono što nisam znala",
+            "restart": "Ponovi vežbu",
+            "submitHint": "Rezultat možeš da vidiš kada odgovoriš na sva pitanja.",
+            "intro": "Brzo ponavljanje ima {count} pitanja iz svih oblasti. Tačni odgovori i objašnjenja prikazuju se na kraju.",
+            "start": "Započni ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "full-check",
+      "label": "Kompletna provera",
+      "parts": [
+        {
+          "type": "assessment",
+          "shuffleOptions": true,
+          "allowUnanswered": true,
+          "instructions": "Po jedno pitanje za svaki od 30 ciljeva lekcije, različitih tipova: izbor, više tačnih odgovora, tačno/netačno, povezivanje, upisivanje i godine.",
+          "topics": [
+            {
+              "id": "t1",
+              "label": "Osnovni pojmovi i počeci pokrštavanja"
+            },
+            {
+              "id": "t2",
+              "label": "Velikomoravska kneževina i Moravska misija"
+            },
+            {
+              "id": "t3",
+              "label": "Učenici i slovenska pisma"
+            },
+            {
+              "id": "t4",
+              "label": "Pokrštavanje Srba"
+            },
+            {
+              "id": "t5",
+              "label": "Pokrštavanje Rusa"
+            },
+            {
+              "id": "t6",
+              "label": "Spomenici pismenosti"
+            }
+          ],
+          "questions": [
+            {
+              "id": "A01",
+              "objective": "Q01",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Šta je hristijanizacija?",
+              "options": [
+                "Proces širenja i primanja hrišćanstva među paganima",
+                "Podela crkve na pravoslavnu i katoličku",
+                "Prevođenje knjiga sa slovenskog na grčki jezik",
+                "Izgradnja crkava u Rimu"
+              ],
+              "correct": 0,
+              "explanation": "Proces širenja i primanja hrišćanstva među paganima."
+            },
+            {
+              "id": "A02",
+              "objective": "Q02",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Ko su pagani?",
+              "options": [
+                "Pripadnici starih mnogobožačkih religija",
+                "Vizantijski misionari",
+                "Učenici Ćirila i Metodija",
+                "Sveštenici franačke crkve"
+              ],
+              "correct": 0,
+              "explanation": "Pripadnici starih mnogobožačkih religija."
+            },
+            {
+              "id": "A03",
+              "objective": "Q03",
+              "topic": "t1",
+              "kind": "text",
+              "question": "Kako se nazivaju ljudi koji su poslati da šire hrišćanstvo među paganima?",
+              "answer": "misionari",
+              "accept": [
+                "misionar",
+                "misionare"
+              ],
+              "explanation": "Ljudi poslati da šire hrišćanstvo među paganima."
+            },
+            {
+              "id": "A04",
+              "objective": "Q04",
+              "topic": "t1",
+              "kind": "multi",
+              "question": "Koja su bila dva velika misionarska središta? Označi sve tačne odgovore.",
+              "options": [
+                "Rim",
+                "Carigrad",
+                "Kijev",
+                "Venecija"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Rim i Carigrad."
+            },
+            {
+              "id": "A05",
+              "objective": "Q05",
+              "topic": "t1",
+              "kind": "multi",
+              "question": "Na kojim jezicima se hrišćanstvo prvobitno širilo među Slovenima? Označi sve tačne odgovore.",
+              "options": [
+                "Na grčkom",
+                "Na latinskom",
+                "Na slovenskom",
+                "Na nemačkom"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Na grčkom i latinskom jeziku."
+            },
+            {
+              "id": "A06",
+              "objective": "Q06",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Zašto su Sloveni sporo prihvatali hrišćanstvo?",
+              "options": [
+                "Nisu razumeli jezike na kojima se propovedalo i čuvali su stara verovanja.",
+                "Nisu imali svoje vladare.",
+                "Vizantija je zabranjivala hrišćanstvo.",
+                "Misionari su propovedali samo u Rimu."
+              ],
+              "correct": 0,
+              "explanation": "Nisu razumeli jezike na kojima je propovedano i čuvali su svoja stara verovanja."
+            },
+            {
+              "id": "A07",
+              "objective": "Q07",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Kakav je bio značaj Vizantije za širenje hrišćanstva?",
+              "options": [
+                "Bila je kulturni i duhovni centar iz kojeg se hrišćanstvo širilo na istočni Balkan.",
+                "Zabranjivala je širenje hrišćanstva na Balkanu.",
+                "Bila je središte franačke crkve.",
+                "Bila je paganska država."
+              ],
+              "correct": 0,
+              "explanation": "Vizantija je bila kulturni i duhovni centar iz kojeg se hrišćanstvo širilo na istočni Balkan."
+            },
+            {
+              "id": "A08",
+              "objective": "Q08",
+              "topic": "t1",
+              "kind": "multi",
+              "question": "Kako se hrišćanstvo širilo među Slovenima? Označi sve tačne odgovore.",
+              "options": [
+                "Delovanjem misionara",
+                "Osvajanjem teritorija",
+                "Postepeno, najčešće počevši od vladara i viših slojeva društva",
+                "Svi Sloveni primili su ga istog dana",
+                "Isključivo preko knjiga na latinskom jeziku"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Delovanjem misionara, osvajanjem teritorija i postepenim pokrštavanjem stanovništva, najčešće počevši od vladara i viših slojeva društva."
+            },
+            {
+              "id": "A09",
+              "objective": "Q09",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Hrišćanske države su širenjem vere širile i svoj politički i kulturni uticaj.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Zato je pokrštavanje imalo i politički značaj.",
+              "keepOrder": true
+            },
+            {
+              "id": "A10",
+              "objective": "Q10",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Šta je Velikomoravska kneževina?",
+              "options": [
+                "Država Zapadnih Slovena nastala u prvoj polovini IX veka",
+                "Država Južnih Slovena nastala u VII veku",
+                "Vizantijska oblast na Balkanu",
+                "Ruska država sa središtem u Kijevu"
+              ],
+              "correct": 0,
+              "explanation": "Država Zapadnih Slovena koja je nastala u prvoj polovini IX veka na području Češke, Moravske i Panonske nizije."
+            },
+            {
+              "id": "A11",
+              "objective": "Q11",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Ko je pozvao vizantijske misionare u Velikomoravsku kneževinu?",
+              "options": [
+                "Knez Rastislav",
+                "Knez Mutimir",
+                "Knez Vladimir",
+                "Knez Boris"
+              ],
+              "correct": 0,
+              "explanation": "Vladar Velikomoravske kneževine koji je pozvao vizantijske misionare da šire hrišćanstvo na slovenskom jeziku."
+            },
+            {
+              "id": "A12",
+              "objective": "Q12",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Zašto je Rastislav tražio misionare iz Vizantije, a ne iz Franačke?",
+              "options": [
+                "Želeo je da smanji uticaj franačke crkve i da se hrišćanstvo širi na slovenskom jeziku.",
+                "Franačka nije bila hrišćanska država.",
+                "Vizantija mu je pretila ratom.",
+                "Želeo je da Sloveni nauče grčki jezik."
+              ],
+              "correct": 0,
+              "explanation": "Želeo je da smanji uticaj franačke crkve i da se hrišćanstvo širi na slovenskom jeziku."
+            },
+            {
+              "id": "A13",
+              "objective": "Q13",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Odakle su bili braća Ćirilo i Metodije?",
+              "options": [
+                "Iz Soluna",
+                "Iz Rima",
+                "Iz Ohrida",
+                "Iz Kijeva"
+              ],
+              "correct": 0,
+              "explanation": "Braća iz Soluna, vizantijski misionari koji su poznavali slovenski jezik."
+            },
+            {
+              "id": "A14",
+              "objective": "Q14",
+              "topic": "t2",
+              "kind": "text",
+              "question": "Koje je bilo Ćirilovo svetovno ime (ime pre zamonašenja)?",
+              "answer": "Konstantin",
+              "accept": [],
+              "explanation": "Konstantin je bilo Ćirilovo svetovno ime. Ime Ćirilo dobio je kada se zamonašio."
+            },
+            {
+              "id": "A15",
+              "objective": "Q15",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Kada je počela Moravska misija?",
+              "options": [
+                "863. godine",
+                "869. godine",
+                "988. godine",
+                "1054. godine"
+              ],
+              "correct": 0,
+              "explanation": "Ćirilo i Metodije krenuli su 863. godine u Velikomoravsku kneževinu na poziv kneza Rastislava."
+            },
+            {
+              "id": "A16",
+              "objective": "Q16",
+              "topic": "t2",
+              "kind": "multi",
+              "question": "Šta je bio cilj Moravske misije? Označi sve tačne odgovore.",
+              "options": [
+                "Širenje hrišćanstva na slovenskom jeziku",
+                "Prevođenje bogoslužbenih knjiga",
+                "Razvoj slovenske pismenosti",
+                "Osvajanje Velikomoravske kneževine",
+                "Širenje latinskog jezika"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Širenje hrišćanstva na slovenskom jeziku, prevođenje bogoslužbenih knjiga i razvoj slovenske pismenosti."
+            },
+            {
+              "id": "A17",
+              "objective": "Q17",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Kako se zove prvo slovensko pismo i ko ga je stvorio?",
+              "options": [
+                "Glagoljica – stvorio ju je Konstantin (Ćirilo)",
+                "Ćirilica – stvorio ju je Metodije",
+                "Glagoljica – stvorio ju je knez Rastislav",
+                "Ćirilica – stvorio ju je knez Mutimir"
+              ],
+              "correct": 0,
+              "explanation": "Glagoljica. Stvorio ju je Konstantin, odnosno Ćirilo."
+            },
+            {
+              "id": "A18",
+              "objective": "Q18",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Zašto je nastala glagoljica?",
+              "options": [
+                "Da bi bogoslužbene knjige mogle da budu zapisane na slovenskom jeziku.",
+                "Da bi Sloveni naučili grčki jezik.",
+                "Da bi se zapisivali franački zakoni.",
+                "Da bi zamenila latinicu u Rimu."
+              ],
+              "correct": 0,
+              "explanation": "Da bi bogoslužbene knjige mogle da budu zapisane na slovenskom jeziku."
+            },
+            {
+              "id": "A19",
+              "objective": "Q19",
+              "topic": "t3",
+              "kind": "multi",
+              "question": "Ko su bili najznačajniji učenici Ćirila i Metodija? Označi sve tačne odgovore.",
+              "options": [
+                "Kliment Ohridski",
+                "Naum",
+                "Knez Rastislav",
+                "Knez Mutimir",
+                "Knez Vladimir"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Kliment Ohridski i Naum."
+            },
+            {
+              "id": "A20",
+              "objective": "Q20",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Gde su Kliment i Naum nastavili svoju misiju?",
+              "options": [
+                "Na Balkanskom poluostrvu – na području Bugarske i Makedonije",
+                "U Rimu",
+                "U Kijevu",
+                "U Franačkoj"
+              ],
+              "correct": 0,
+              "explanation": "Na Balkanskom poluostrvu, na području Bugarske i Makedonije."
+            },
+            {
+              "id": "A21",
+              "objective": "Q21",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Kako se zove drugo slovensko pismo i po kome je dobilo ime?",
+              "options": [
+                "Ćirilica – dobila je ime po Ćirilu",
+                "Ćirilica – dobila je ime po Metodiju",
+                "Glagoljica – dobila je ime po Ćirilu",
+                "Ćirilica – dobila je ime po Carigradu"
+              ],
+              "correct": 0,
+              "explanation": "Ćirilica je dobila ime po Ćirilu, a nastala je u krugu njegovih učenika. U svesci se Kliment Ohridski navodi kao tvorac ćirilice. Istoričari nisu pouzdano utvrdili njenog pojedinačnog autora, ali je poznato da je nastala u krugu učenika Ćirila i Metodija."
+            },
+            {
+              "id": "A22",
+              "objective": "Q22",
+              "topic": "t3",
+              "kind": "match",
+              "question": "Poveži osobinu sa pismom.",
+              "pairs": [
+                {
+                  "left": "Prvo slovensko pismo",
+                  "right": "Glagoljica"
+                },
+                {
+                  "left": "Nastala na osnovu grčkog pisma",
+                  "right": "Ćirilica"
+                },
+                {
+                  "left": "Složenija za upotrebu",
+                  "right": "Glagoljica"
+                },
+                {
+                  "left": "Jednostavnija za upotrebu",
+                  "right": "Ćirilica"
+                }
+              ],
+              "explanation": "Glagoljica je prvo slovensko pismo, koje je stvorio Ćirilo. Ćirilica je nastala kasnije, na osnovu grčkog pisma, i bila je jednostavnija za upotrebu."
+            },
+            {
+              "id": "A23",
+              "objective": "Q23",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Kakav je značaj nastanka slovenskih pisama?",
+              "options": [
+                "Omogućila su razvoj pismenosti, književnosti, obrazovanja i kulture na slovenskom jeziku.",
+                "Dovela su do podele crkve 1054. godine.",
+                "Zamenila su grčki jezik u Vizantiji.",
+                "Služila su samo za trgovinu."
+              ],
+              "correct": 0,
+              "explanation": "Omogućila su razvoj pismenosti, književnosti, obrazovanja i kulture na slovenskom jeziku."
+            },
+            {
+              "id": "A24",
+              "objective": "Q24",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Kada je bio prvi talas pokrštavanja Srba i za vreme kog cara?",
+              "options": [
+                "U VII veku, za vreme cara Iraklija",
+                "U IX veku, za vreme cara Iraklija",
+                "U VII veku, za vreme kneza Mutimira",
+                "988. godine, za vreme kneza Vladimira"
+              ],
+              "correct": 0,
+              "explanation": "U VII veku, za vreme vizantijskog cara Iraklija."
+            },
+            {
+              "id": "A25",
+              "objective": "Q25",
+              "topic": "t4",
+              "kind": "match",
+              "question": "Poveži talas pokrštavanja Srba sa vremenom i vladarom.",
+              "pairs": [
+                {
+                  "left": "Prvi talas – vreme",
+                  "right": "VII vek"
+                },
+                {
+                  "left": "Prvi talas – vladar",
+                  "right": "Car Iraklije"
+                },
+                {
+                  "left": "Najjači talas – vreme",
+                  "right": "Druga polovina IX veka"
+                },
+                {
+                  "left": "Najjači talas – vladar",
+                  "right": "Knez Mutimir"
+                }
+              ],
+              "explanation": "Prvi talas: VII vek, car Iraklije. Najjači talas: druga polovina IX veka, knez Mutimir."
+            },
+            {
+              "id": "A26",
+              "objective": "Q26",
+              "topic": "t4",
+              "kind": "text",
+              "question": "Kako se zvala neretljanska oblast između Neretve i Cetine, čiji su stanovnici dugo čuvali paganska verovanja?",
+              "answer": "Paganija",
+              "accept": [],
+              "explanation": "Neretljanska oblast između Neretve i Cetine, čiji su stanovnici dugo čuvali paganska verovanja."
+            },
+            {
+              "id": "A27",
+              "objective": "Q27",
+              "topic": "t4",
+              "kind": "multi",
+              "question": "Kako znamo da su Srbi prihvatili hrišćanstvo? Označi sve tačne odgovore.",
+              "options": [
+                "Po pojavi hrišćanskih imena",
+                "Po izgradnji crkava",
+                "Po sačuvanim istorijskim izvorima",
+                "Po tome što su odmah nestali svi stari običaji",
+                "Po nastanku Paganije"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Na osnovu pojave hrišćanskih imena, izgradnje crkava i sačuvanih istorijskih izvora."
+            },
+            {
+              "id": "A28",
+              "objective": "Q28",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Tačno ili netačno: U vreme pokrštavanja Srba već je postojala podela na pravoslavnu i katoličku crkvu.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Netačno. Do velikog crkvenog raskola došlo je tek 1054. godine.",
+              "keepOrder": true
+            },
+            {
+              "id": "A29",
+              "objective": "Q29",
+              "topic": "t5",
+              "kind": "choice",
+              "question": "Kada su Rusi primili hrišćanstvo i za vreme kog vladara?",
+              "options": [
+                "988. godine, za vreme kneza Vladimira",
+                "863. godine, za vreme kneza Rastislava",
+                "988. godine, za vreme kneza Mutimira",
+                "1054. godine, za vreme kneza Vladimira"
+              ],
+              "correct": 0,
+              "explanation": "988. godine, za vreme kneza Vladimira."
+            },
+            {
+              "id": "A30",
+              "objective": "Q30",
+              "topic": "t6",
+              "kind": "multi",
+              "question": "Koji su najstariji spomenici srpske pismenosti? Označi sve tačne odgovore.",
+              "options": [
+                "Marijino jevanđelje",
+                "Miroslavljevo jevanđelje",
+                "Temnićki natpis",
+                "Velika povelja sloboda",
+                "Dušanov zakonik"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Marijino jevanđelje (glagoljica), Miroslavljevo jevanđelje (ćirilica) i Temnićki natpis (ćirilica)."
+            }
+          ],
+          "results": [
+            {
+              "min": 90,
+              "message": "Odlično! Spremna si za odgovaranje."
+            },
+            {
+              "min": 75,
+              "message": "Vrlo dobro! Ponovi još nekoliko pitanja."
+            },
+            {
+              "min": 50,
+              "message": "Dobro napreduješ. Potrebno je još ponavljanja."
+            },
+            {
+              "min": 0,
+              "message": "Vrati se na režim učenja i pokušaj ponovo."
+            }
+          ],
+          "text": {
+            "previous": "Prethodno",
+            "next": "Sledeće",
+            "submit": "Prikaži rezultat",
+            "retryWrong": "Ponovi samo ono što nisam znala",
+            "restart": "Ponovi vežbu",
+            "submitHint": "Pitanja bez odgovora računaju se kao netačna.",
+            "intro": "Provera ima {count} pitanja – po jedno za svaki cilj lekcije. Možeš da preskočiš pitanje i vratiš se na njega. Tačni odgovori i objašnjenja prikazuju se na kraju.",
+            "start": "Započni proveru"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oral",
+      "label": "Usmeno odgovaranje",
+      "parts": [
+        {
+          "type": "revision",
+          "views": [
+            "parent",
+            "review",
+            "report"
+          ],
+          "points": {
+            "known": 2,
+            "uncertain": 1,
+            "needs_review": 0
+          },
+          "instructions": "Simulacija usmenog odgovaranja: nema ponuđenih odgovora. Odgovori naglas, otvori odgovor i sama proceni kako je išlo.",
+          "topics": [
+            {
+              "id": "t1",
+              "title": "Osnovni pojmovi i počeci pokrštavanja"
+            },
+            {
+              "id": "t2",
+              "title": "Velikomoravska kneževina i Moravska misija"
+            },
+            {
+              "id": "t3",
+              "title": "Učenici i slovenska pisma"
+            },
+            {
+              "id": "t4",
+              "title": "Pokrštavanje Srba"
+            },
+            {
+              "id": "t5",
+              "title": "Pokrštavanje Rusa"
+            },
+            {
+              "id": "t6",
+              "title": "Spomenici pismenosti"
+            }
+          ],
+          "questions": [
+            {
+              "id": "Q01",
+              "topicId": "t1",
+              "question": "Šta je hristijanizacija?",
+              "answer": "Proces širenja i primanja hrišćanstva među paganima.",
+              "keyPoints": [
+                "širenje i primanje hrišćanstva",
+                "među paganima"
+              ]
+            },
+            {
+              "id": "Q02",
+              "topicId": "t1",
+              "question": "Ko su pagani?",
+              "answer": "Pripadnici starih mnogobožačkih religija.",
+              "keyPoints": [
+                "stare religije",
+                "verovali su u više bogova (mnogoboštvo)"
+              ]
+            },
+            {
+              "id": "Q03",
+              "topicId": "t1",
+              "question": "Ko su misionari?",
+              "answer": "Ljudi poslati da šire hrišćanstvo među paganima.",
+              "keyPoints": [
+                "poslati su",
+                "šire hrišćanstvo među paganima"
+              ]
+            },
+            {
+              "id": "Q04",
+              "topicId": "t1",
+              "question": "Koja su dva velika misionarska središta?",
+              "answer": "Rim i Carigrad.",
+              "keyPoints": [
+                "Rim",
+                "Carigrad"
+              ]
+            },
+            {
+              "id": "Q05",
+              "topicId": "t1",
+              "question": "Na kojim jezicima se prvobitno širilo hrišćanstvo među Slovenima?",
+              "answer": "Na grčkom i latinskom jeziku.",
+              "keyPoints": [
+                "grčki",
+                "latinski"
+              ]
+            },
+            {
+              "id": "Q06",
+              "topicId": "t1",
+              "question": "Zašto su Sloveni sporo prihvatali hrišćanstvo?",
+              "answer": "Nisu razumeli jezike na kojima je propovedano i čuvali su svoja stara verovanja.",
+              "keyPoints": [
+                "nisu razumeli grčki i latinski",
+                "čuvali su stara verovanja"
+              ]
+            },
+            {
+              "id": "Q07",
+              "topicId": "t1",
+              "question": "Kakav je bio značaj Vizantije za širenje hrišćanstva?",
+              "answer": "Vizantija je bila kulturni i duhovni centar iz kojeg se hrišćanstvo širilo na istočni Balkan.",
+              "keyPoints": [
+                "kulturni i duhovni centar",
+                "hrišćanstvo se širilo na istočni Balkan"
+              ]
+            },
+            {
+              "id": "Q08",
+              "topicId": "t1",
+              "question": "Kako se hrišćanstvo širilo među Slovenima?",
+              "answer": "Delovanjem misionara, osvajanjem teritorija i postepenim pokrštavanjem stanovništva, najčešće počevši od vladara i viših slojeva društva.",
+              "keyPoints": [
+                "misionari",
+                "osvajanja",
+                "postepeno – prvo vladari i viši slojevi"
+              ]
+            },
+            {
+              "id": "Q09",
+              "topicId": "t1",
+              "question": "Zašto je pokrštavanje imalo politički značaj?",
+              "answer": "Zato što su hrišćanske države širenjem vere širile i svoj politički i kulturni uticaj.",
+              "keyPoints": [
+                "širenjem vere",
+                "širio se i politički i kulturni uticaj"
+              ]
+            },
+            {
+              "id": "Q10",
+              "topicId": "t2",
+              "question": "Šta je Velikomoravska kneževina?",
+              "answer": "Država Zapadnih Slovena koja je nastala u prvoj polovini IX veka na području Češke, Moravske i Panonske nizije.",
+              "keyPoints": [
+                "država Zapadnih Slovena",
+                "prva polovina IX veka",
+                "Češka, Moravska, Panonska nizija"
+              ]
+            },
+            {
+              "id": "Q11",
+              "topicId": "t2",
+              "question": "Ko je bio knez Rastislav?",
+              "answer": "Vladar Velikomoravske kneževine koji je pozvao vizantijske misionare da šire hrišćanstvo na slovenskom jeziku.",
+              "keyPoints": [
+                "vladar Velikomoravske kneževine",
+                "pozvao vizantijske misionare",
+                "hrišćanstvo na slovenskom jeziku"
+              ]
+            },
+            {
+              "id": "Q12",
+              "topicId": "t2",
+              "question": "Zašto je Rastislav tražio misionare iz Vizantije?",
+              "answer": "Želeo je da smanji uticaj franačke crkve i da se hrišćanstvo širi na slovenskom jeziku.",
+              "keyPoints": [
+                "smanjiti uticaj franačke crkve",
+                "hrišćanstvo na slovenskom jeziku"
+              ]
+            },
+            {
+              "id": "Q13",
+              "topicId": "t2",
+              "question": "Ko su bili Ćirilo i Metodije i odakle su bili?",
+              "answer": "Braća iz Soluna, vizantijski misionari koji su poznavali slovenski jezik.",
+              "keyPoints": [
+                "braća",
+                "iz Soluna",
+                "znali su slovenski jezik"
+              ]
+            },
+            {
+              "id": "Q14",
+              "topicId": "t2",
+              "question": "Koje je Ćirilovo svetovno ime?",
+              "answer": "Konstantin.",
+              "keyPoints": [
+                "Konstantin"
+              ]
+            },
+            {
+              "id": "Q15",
+              "topicId": "t2",
+              "question": "Kada je počela Moravska misija?",
+              "answer": "863. godine.",
+              "keyPoints": [
+                "863. godine"
+              ]
+            },
+            {
+              "id": "Q16",
+              "topicId": "t2",
+              "question": "Šta je bio cilj Moravske misije?",
+              "answer": "Širenje hrišćanstva na slovenskom jeziku, prevođenje bogoslužbenih knjiga i razvoj slovenske pismenosti.",
+              "keyPoints": [
+                "hrišćanstvo na slovenskom jeziku",
+                "prevođenje bogoslužbenih knjiga",
+                "slovenska pismenost"
+              ]
+            },
+            {
+              "id": "Q17",
+              "topicId": "t2",
+              "question": "Kako se zove prvo slovensko pismo i ko ga je stvorio?",
+              "answer": "Glagoljica. Stvorio ju je Konstantin, odnosno Ćirilo.",
+              "keyPoints": [
+                "glagoljica",
+                "Konstantin – Ćirilo"
+              ]
+            },
+            {
+              "id": "Q18",
+              "topicId": "t2",
+              "question": "Zašto je nastala glagoljica?",
+              "answer": "Da bi bogoslužbene knjige mogle da budu zapisane na slovenskom jeziku.",
+              "keyPoints": [
+                "bogoslužbene knjige",
+                "na slovenskom jeziku"
+              ]
+            },
+            {
+              "id": "Q19",
+              "topicId": "t3",
+              "question": "Ko su bili najznačajniji učenici Ćirila i Metodija?",
+              "answer": "Kliment Ohridski i Naum.",
+              "keyPoints": [
+                "Kliment Ohridski",
+                "Naum"
+              ]
+            },
+            {
+              "id": "Q20",
+              "topicId": "t3",
+              "question": "Gde su Kliment i Naum nastavili svoju misiju?",
+              "answer": "Na Balkanskom poluostrvu, na području Bugarske i Makedonije.",
+              "keyPoints": [
+                "Balkansko poluostrvo",
+                "Bugarska i Makedonija"
+              ]
+            },
+            {
+              "id": "Q21",
+              "topicId": "t3",
+              "question": "Kako se zove drugo slovensko pismo i po kome je dobilo ime?",
+              "answer": "Ćirilica. Dobila je ime po Ćirilu, a nastala je u krugu njegovih učenika.\n\nU svesci se Kliment Ohridski navodi kao tvorac ćirilice. Istoričari nisu pouzdano utvrdili njenog pojedinačnog autora, ali je poznato da je nastala u krugu učenika Ćirila i Metodija.",
+              "keyPoints": [
+                "ćirilica",
+                "ime po Ćirilu",
+                "nastala među njegovim učenicima"
+              ]
+            },
+            {
+              "id": "Q22",
+              "topicId": "t3",
+              "question": "Koja je razlika između glagoljice i ćirilice?",
+              "answer": "Glagoljica je prvo slovensko pismo, koje je stvorio Ćirilo. Ćirilica je nastala kasnije, na osnovu grčkog pisma, i bila je jednostavnija za upotrebu.",
+              "keyPoints": [
+                "glagoljica – prva, stvorio je Ćirilo",
+                "ćirilica – kasnije, na osnovu grčkog pisma",
+                "ćirilica je jednostavnija"
+              ]
+            },
+            {
+              "id": "Q23",
+              "topicId": "t3",
+              "question": "Kakav je značaj nastanka slovenskih pisama?",
+              "answer": "Omogućila su razvoj pismenosti, književnosti, obrazovanja i kulture na slovenskom jeziku.",
+              "keyPoints": [
+                "pismenost",
+                "književnost i obrazovanje",
+                "kultura na slovenskom jeziku"
+              ]
+            },
+            {
+              "id": "Q24",
+              "topicId": "t4",
+              "question": "Kada je bio prvi talas pokrštavanja Srba i za vreme kog cara?",
+              "answer": "U VII veku, za vreme vizantijskog cara Iraklija.",
+              "keyPoints": [
+                "VII vek",
+                "car Iraklije"
+              ]
+            },
+            {
+              "id": "Q25",
+              "topicId": "t4",
+              "question": "Kada je bio najjači talas pokrštavanja Srba i za vreme kog kneza?",
+              "answer": "U drugoj polovini IX veka, za vreme kneza Mutimira.",
+              "keyPoints": [
+                "druga polovina IX veka",
+                "knez Mutimir"
+              ]
+            },
+            {
+              "id": "Q26",
+              "topicId": "t4",
+              "question": "Šta je Paganija?",
+              "answer": "Neretljanska oblast između Neretve i Cetine, čiji su stanovnici dugo čuvali paganska verovanja.",
+              "keyPoints": [
+                "oblast između Neretve i Cetine",
+                "dugo su čuvali paganska verovanja"
+              ]
+            },
+            {
+              "id": "Q27",
+              "topicId": "t4",
+              "question": "Kako znamo da su Srbi prihvatili hrišćanstvo?",
+              "answer": "Na osnovu pojave hrišćanskih imena, izgradnje crkava i sačuvanih istorijskih izvora.",
+              "keyPoints": [
+                "hrišćanska imena",
+                "crkve",
+                "istorijski izvori"
+              ]
+            },
+            {
+              "id": "Q28",
+              "topicId": "t4",
+              "question": "Da li je u vreme pokrštavanja Srba postojala podela na pravoslavnu i katoličku crkvu?",
+              "answer": "Ne. Do velikog crkvenog raskola došlo je 1054. godine.",
+              "keyPoints": [
+                "ne",
+                "raskol 1054. godine"
+              ]
+            },
+            {
+              "id": "Q29",
+              "topicId": "t5",
+              "question": "Kada su Rusi primili hrišćanstvo i za vreme kog vladara?",
+              "answer": "988. godine, za vreme kneza Vladimira.",
+              "keyPoints": [
+                "988. godine",
+                "knez Vladimir"
+              ]
+            },
+            {
+              "id": "Q30",
+              "topicId": "t6",
+              "question": "Koji su najstariji spomenici srpske pismenosti?",
+              "answer": "Marijino jevanđelje, Miroslavljevo jevanđelje i Temnićki natpis.",
+              "keyPoints": [
+                "Marijino jevanđelje",
+                "Miroslavljevo jevanđelje",
+                "Temnićki natpis"
+              ]
+            }
+          ],
+          "text": {
+            "views": {
+              "parent": "Usmeno odgovaranje",
+              "review": "Ponovi samo ono što nisam znala",
+              "report": "Rezultat"
+            },
+            "status": {
+              "known": "Potpuno tačno",
+              "uncertain": "Delimično tačno",
+              "needs_review": "Nisam znala",
+              "unanswered": "Još nisam odgovorila"
+            },
+            "parentInstruction": "Odgovori naglas, svojim rečima, kao da te nastavnica pita. Tek onda otvori odgovor i uporedi.",
+            "parentReveal": {
+              "answer": "Prikaži odgovor",
+              "keyPoints": "Šta je trebalo da pomenem"
+            },
+            "parentRate": {
+              "known": "Odgovorila sam potpuno tačno",
+              "uncertain": "Odgovorila sam delimično tačno",
+              "needs_review": "Nisam znala odgovor"
+            },
+            "rate": {
+              "known": "Sada znam",
+              "uncertain": "Delimično",
+              "needs_review": "I dalje ne znam"
+            },
+            "rateHeading": "Kako si odgovorila?",
+            "prev": "← Prethodno",
+            "next": "Sledeće →",
+            "finish": "Prikaži rezultat",
+            "reviewIntro": "Ovde su pitanja na koja si odgovorila delimično ili ih nisi znala.",
+            "reportHeading": "Rezultat usmenog odgovaranja",
+            "reportStats": {
+              "known": "Potpuno tačno (2 boda)",
+              "uncertain": "Delimično tačno (1 bod)",
+              "needs_review": "Nisam znala (0 bodova)",
+              "percent": "Potpuno tačno"
+            },
+            "knownColumn": "Potpuno tačno",
+            "repeatHeading": "Pitanja koja treba još vežbati",
+            "reset": "Obriši rezultate usmenog odgovaranja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "textbook",
+      "label": "Pitanja iz udžbenika",
+      "parts": [
+        {
+          "type": "recall",
+          "input": false,
+          "instructions": "Tri pitanja iz udžbenika za koja treba objasniti, a ne samo nabrojati. Odgovori naglas, pa uporedi.",
+          "questions": [
+            {
+              "question": "Zašto je bilo važno na kom jeziku se hrišćanstvo širilo među Slovenima?",
+              "answer": "Zato što su Sloveni mogli da razumeju i lakše prihvate novu veru tek kada se propovedalo na slovenskom jeziku. Grčki i latinski nisu razumeli, pa su sporo prihvatali hrišćanstvo i čuvali stara verovanja."
+            },
+            {
+              "question": "Zbog čega je knez Rastislav tražio pomoć i misionare kod vizantijskog cara, a ne u Franačkoj državi?",
+              "answer": "Želeo je da smanji uticaj franačke crkve i da se hrišćanstvo širi na slovenskom jeziku."
+            },
+            {
+              "question": "U čemu je najveći značaj nastanka prvih slovenskih pisama? Koji sve narodi danas koriste ćirilicu?",
+              "answer": "Slovenska pisma omogućila su razvoj pismenosti, književnosti, obrazovanja i kulture na slovenskom jeziku. Ćirilicu danas koriste, na primer, Srbi, Rusi, Bugari, Makedonci, Belorusi i Ukrajinci."
+            }
+          ],
+          "text": {
+            "rate": "Da li si znala da objasniš?",
+            "known": "Znala sam",
+            "unknown": "Moram da ponovim",
+            "previous": "← Prethodno",
+            "next": "Sledeće →",
+            "finish": "Prikaži rezultat",
+            "restart": "Ponovi vežbu",
+            "score": "Znala si: {score}/{total}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matura",
+      "label": "Priprema za malu maturu",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "retryWrong": true,
+          "instructions": "Dva pitanja iz testa u udžbeniku koja pripadaju ovoj lekciji.",
+          "questions": [
+            {
+              "question": "Svetovno ime hrišćanskog misionara Ćirila, koji je propovedao među Slovenima i koji je zaslužan za nastanak prvog slovenskog pisma glagoljice, jeste:",
+              "options": [
+                "Metodije",
+                "Kliment",
+                "Naum",
+                "Konstantin"
+              ],
+              "correct": 3,
+              "explanation": "Konstantin je bilo Ćirilovo svetovno ime. Ime Ćirilo dobio je kada se zamonašio."
+            },
+            {
+              "question": "Proces hristijanizacije označava:",
+              "options": [
+                "Hrišćanske verske obrede.",
+                "Uvođenje novih naroda u hrišćanstvo.",
+                "Period u kojem je hrišćanska vera bila dominantna.",
+                "Život Isusa Hrista."
+              ],
+              "correct": 1,
+              "explanation": "Hristijanizacija (pokrštavanje) je uvođenje novih naroda u hrišćanstvo – širenje i primanje hrišćanstva među paganima."
+            }
+          ],
+          "text": {
+            "next": "Sledeće",
+            "previous": "Prethodno",
+            "finish": "Prikaži rezultat",
+            "restart": "Ponovi vežbu",
+            "resultTitle": "Rezultat",
+            "correctCount": "Tačno iz prvog pokušaja: {count}"
+          }
+        }
+      ]
+    }
+  ]
+}
