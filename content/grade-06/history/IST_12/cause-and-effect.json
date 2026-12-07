@@ -1,0 +1,509 @@
+{
+  "exerciseId": "IST_12_06",
+  "type": "modes",
+  "subtitle": "IST_12 · Krstaški ratovi",
+  "title": "Vežba 6 – Uzroci i posledice krstaških ratova",
+  "instructions": "Zašto su počeli krstaški ratovi, zašto su ljudi u njih odlazili i kako su promenili srednjovekovnu Evropu?",
+  "modes": [
+    {
+      "id": "chains",
+      "label": "Uzrok, događaj, posledica",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Lanac 1: postavi uzrok, događaj i posledicu. Jedna kartica ne pripada ovom lancu.",
+          "nodes": [
+            {
+              "id": "c1a",
+              "kind": "cause",
+              "label": "Turci Seldžuci osvajaju Jerusalim",
+              "blank": true
+            },
+            {
+              "id": "c1b",
+              "kind": "event",
+              "label": "Papa Urban II poziva u krstaški rat",
+              "blank": true
+            },
+            {
+              "id": "c1c",
+              "kind": "consequence",
+              "label": "Pokrenut je Prvi krstaški rat",
+              "blank": true
+            }
+          ],
+          "distractors": [
+            "Saladin osvaja Jerusalim 1187."
+          ],
+          "wrongNotes": {
+            "Saladin osvaja Jerusalim 1187.": "Saladin je osvojio Jerusalim 1187. – to je povod za Treći, a ne za Prvi krstaški rat."
+          },
+          "explanation": "Osvajanja Turaka Seldžuka bila su povod: papa Urban II je 1095. u Klermonu pozvao u rat, a 1096. počinje Prvi krstaški rat.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}"
+          }
+        },
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Lanac 2: postavi uzrok, događaj i posledicu. Jedna kartica ne pripada ovom lancu.",
+          "nodes": [
+            {
+              "id": "c2a",
+              "kind": "cause",
+              "label": "Prvi krstaški rat",
+              "blank": true
+            },
+            {
+              "id": "c2b",
+              "kind": "event",
+              "label": "Krstaši osvajaju Jerusalim 1099.",
+              "blank": true
+            },
+            {
+              "id": "c2c",
+              "kind": "consequence",
+              "label": "Nastaju krstaške države",
+              "blank": true
+            }
+          ],
+          "distractors": [
+            "Nastaje Latinsko carstvo"
+          ],
+          "wrongNotes": {
+            "Nastaje Latinsko carstvo": "Latinsko carstvo nastalo je 1204, posle osvajanja Carigrada – nije posledica Prvog krstaškog rata."
+          },
+          "explanation": "Posle osvajanja Jerusalima nastaju krstaške države; najznačajnija je Jerusalimska kraljevina.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}"
+          }
+        },
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Lanac 3: postavi uzrok, događaj i posledicu. Jedna kartica ne pripada ovom lancu.",
+          "nodes": [
+            {
+              "id": "c3a",
+              "kind": "cause",
+              "label": "Saladin osvaja Jerusalim 1187.",
+              "blank": true
+            },
+            {
+              "id": "c3b",
+              "kind": "event",
+              "label": "Pokrenut je Treći krstaški rat",
+              "blank": true
+            },
+            {
+              "id": "c3c",
+              "kind": "consequence",
+              "label": "Ričard i Saladin sklapaju primirje",
+              "blank": true
+            }
+          ],
+          "distractors": [
+            "Krstaši ponovo osvajaju Jerusalim"
+          ],
+          "wrongNotes": {
+            "Krstaši ponovo osvajaju Jerusalim": "U Trećem krstaškom ratu krstaši nisu ponovo osvojili Jerusalim."
+          },
+          "explanation": "Treći krstaški rat završio se primirjem: Jerusalim ostaje pod muslimanskom vlašću, ali hodočasnici mogu da posećuju svetinje.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}"
+          }
+        },
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Lanac 4: postavi uzrok, događaj i posledicu. Jedna kartica ne pripada ovom lancu.",
+          "nodes": [
+            {
+              "id": "c4a",
+              "kind": "cause",
+              "label": "Venecija želi da ojača svoj uticaj u istočnom Sredozemlju",
+              "blank": true
+            },
+            {
+              "id": "c4b",
+              "kind": "event",
+              "label": "Krstaški pohod preusmeren je ka Carigradu",
+              "blank": true
+            },
+            {
+              "id": "c4c",
+              "kind": "consequence",
+              "label": "Nastaje Latinsko carstvo",
+              "blank": true
+            }
+          ],
+          "distractors": [
+            "Nastaje Jerusalimska kraljevina"
+          ],
+          "wrongNotes": {
+            "Nastaje Jerusalimska kraljevina": "Jerusalimska kraljevina nastala je posle Prvog krstaškog rata; posle osvajanja Carigrada nastaje Latinsko carstvo."
+          },
+          "explanation": "Vizantija je Veneciji bila prepreka u trgovini, pa je pohod skrenuo ka Carigradu. Posle njegovog osvajanja 1204. nastaje Latinsko carstvo.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}"
+          }
+        },
+        {
+          "type": "builder",
+          "layout": "chain",
+          "instructions": "Lanac 5: postavi uzrok, događaj i posledicu. Jedna kartica ne pripada ovom lancu.",
+          "nodes": [
+            {
+              "id": "c5a",
+              "kind": "cause",
+              "label": "Uspostavljanje veza između Istoka i Zapada",
+              "blank": true
+            },
+            {
+              "id": "c5b",
+              "kind": "event",
+              "label": "Razvoj trgovine",
+              "blank": true
+            },
+            {
+              "id": "c5c",
+              "kind": "consequence",
+              "label": "Razvoj evropskih gradova i gradske privrede",
+              "blank": true
+            }
+          ],
+          "distractors": [
+            "Slabljenje trgovine sa Istokom"
+          ],
+          "wrongNotes": {
+            "Slabljenje trgovine sa Istokom": "Naprotiv – posle krstaških ratova trgovina sa Istokom se razvila."
+          },
+          "explanation": "Veze sa Istokom razvile su trgovinu, a trgovina je ubrzala razvoj gradova i gradske privrede.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "motives",
+      "label": "Zašto su odlazili?",
+      "intro": "Jedan učesnik mogao je da ima više razloga u isto vreme – na primer i verski i ekonomski.",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Razvrstaj razloge zbog kojih su ljudi odlazili u krstaške ratove.",
+          "categories": [
+            {
+              "id": "faith",
+              "label": "Verski razlozi"
+            },
+            {
+              "id": "economy",
+              "label": "Ekonomski razlozi"
+            },
+            {
+              "id": "society",
+              "label": "Društveni razlozi"
+            },
+            {
+              "id": "personal",
+              "label": "Lični razlozi"
+            }
+          ],
+          "items": [
+            {
+              "id": "m1",
+              "label": "Oslobađanje Hristovog groba",
+              "answer": "faith",
+              "explanation": "Verski razlog: Hristov grob nalazi se u Jerusalimu."
+            },
+            {
+              "id": "m2",
+              "label": "Verovanje u oproštaj grehova",
+              "answer": "faith",
+              "explanation": "Verski razlog: crkva je učesnicima obećavala oproštaj grehova."
+            },
+            {
+              "id": "m3",
+              "label": "Sticanje bogatstva",
+              "answer": "economy",
+              "explanation": "Ekonomski razlog: neki su se nadali bogatstvu na Istoku."
+            },
+            {
+              "id": "m4",
+              "label": "Osvajanje novih poseda",
+              "answer": "economy",
+              "explanation": "Ekonomski razlog: plemići su želeli nove posede (zemlju)."
+            },
+            {
+              "id": "m5",
+              "label": "Želja da postanu slobodni ljudi",
+              "answer": "society",
+              "explanation": "Društveni razlog: zavisni seljaci mogli su odlaskom da postanu slobodni."
+            },
+            {
+              "id": "m6",
+              "label": "Želja za avanturom",
+              "answer": "personal",
+              "explanation": "Lični razlog: neke je privlačila avantura i nepoznati svet."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}",
+            "itemsHeading": "Razlozi",
+            "categoriesHeading": "Vrsta razloga",
+            "placeholder": "Izaberi vrstu",
+            "hint": "Izaberi razlog, a zatim vrstu razloga. Razlog možeš i da prevučeš.",
+            "toReviewHeading": "Za ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "consequences",
+      "label": "Razvrstaj posledice",
+      "intro": "Krstaški ratovi doprineli su slabljenju feudalnog sistema, ali nisu bili jedini uzrok.",
+      "parts": [
+        {
+          "type": "matching",
+          "firstAttempt": true,
+          "instructions": "Razvrstaj posledice krstaških ratova u četiri oblasti.",
+          "categories": [
+            {
+              "id": "economy",
+              "label": "Ekonomija"
+            },
+            {
+              "id": "society",
+              "label": "Društvo"
+            },
+            {
+              "id": "culture",
+              "label": "Kultura"
+            },
+            {
+              "id": "religion",
+              "label": "Religija i politički odnosi"
+            }
+          ],
+          "items": [
+            {
+              "id": "pec1",
+              "label": "Jačanje trgovine između Istoka i Zapada",
+              "answer": "economy",
+              "explanation": "Ekonomija: jačanje trgovine između Istoka i Zapada."
+            },
+            {
+              "id": "pec2",
+              "label": "Jačanje Venecije i Đenove",
+              "answer": "economy",
+              "explanation": "Ekonomija: jačanje Venecije i Đenove."
+            },
+            {
+              "id": "pec3",
+              "label": "Razvoj gradova i gradske privrede",
+              "answer": "economy",
+              "explanation": "Ekonomija: razvoj gradova i gradske privrede."
+            },
+            {
+              "id": "pso1",
+              "label": "Postepeno slabljenje feudalnog sistema",
+              "answer": "society",
+              "explanation": "Društvo: postepeno slabljenje feudalnog sistema."
+            },
+            {
+              "id": "pso2",
+              "label": "Jačanje značaja trgovaca i gradskog stanovništva",
+              "answer": "society",
+              "explanation": "Društvo: jačanje značaja trgovaca i gradskog stanovništva."
+            },
+            {
+              "id": "pcu1",
+              "label": "Razmena kulturnih dostignuća",
+              "answer": "culture",
+              "explanation": "Kultura: razmena kulturnih dostignuća."
+            },
+            {
+              "id": "pcu2",
+              "label": "Upoznavanje drugih naroda i običaja",
+              "answer": "culture",
+              "explanation": "Kultura: upoznavanje drugih naroda i običaja."
+            },
+            {
+              "id": "pcu3",
+              "label": "Širenje geografskih znanja",
+              "answer": "culture",
+              "explanation": "Kultura: širenje geografskih znanja."
+            },
+            {
+              "id": "pre1",
+              "label": "Produbljivanje verskih podela",
+              "answer": "religion",
+              "explanation": "Religija i politički odnosi: produbljivanje verskih podela."
+            },
+            {
+              "id": "pre2",
+              "label": "Pogoršavanje odnosa katolika i pravoslavaca nakon osvajanja Carigrada",
+              "answer": "religion",
+              "explanation": "Religija i politički odnosi: pogoršavanje odnosa katolika i pravoslavaca nakon osvajanja Carigrada."
+            },
+            {
+              "id": "pre3",
+              "label": "Promene u pobožnosti srednjovekovnog Zapada",
+              "answer": "religion",
+              "explanation": "Religija i politički odnosi: promene u pobožnosti srednjovekovnog Zapada."
+            },
+            {
+              "id": "pre4",
+              "label": "Jačanje poštovanja Bogorodice",
+              "answer": "religion",
+              "explanation": "Religija i politički odnosi: jačanje poštovanja Bogorodice."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi pogrešne odgovore",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Počni ponovo",
+            "progress": "Napredak: {done}/{total}",
+            "itemsHeading": "Posledice",
+            "categoriesHeading": "Oblasti",
+            "placeholder": "Izaberi oblast",
+            "hint": "Izaberi posledicu, a zatim oblast. Posledicu možeš i da prevučeš.",
+            "toReviewHeading": "Za ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "label": "Objasni zašto",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "learning": true,
+          "shuffle": true,
+          "shuffleOptions": true,
+          "instructions": "Pitanja koja traže razumevanje. Kod pogrešnog odgovora pročitaj zašto nije tačan i pokušaj ponovo.",
+          "questions": [
+            {
+              "question": "Zašto je Jerusalim bio važan hrišćanima?",
+              "options": [
+                "Zato što su se u njemu nalazile važne hrišćanske svetinje, uključujući Hristov grob.",
+                "Zato što je bio prestonica Vizantije.",
+                "Zato što je u njemu održan sabor na kome je papa pozvao u rat."
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Prestonica Vizantije bio je Carigrad.",
+                "Sabor je održan 1095. u Klermonu, u Francuskoj."
+              ],
+              "explanation": "Hristov grob u Jerusalimu bio je najvažnija hrišćanska svetinja – zato je oslobađanje Jerusalima bio glavni cilj krstaša."
+            },
+            {
+              "question": "Zašto je Venecija želela da krstaši napadnu Carigrad?",
+              "options": [
+                "Zato što joj je Vizantija predstavljala prepreku u ostvarivanju trgovačke prevlasti u istočnom Sredozemlju.",
+                "Zato što je u Carigradu bio Hristov grob.",
+                "Zato što je Carigrad pripadao Saladinu."
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Hristov grob je u Jerusalimu.",
+                "Carigrad je bio prestonica hrišćanske Vizantije."
+              ],
+              "explanation": "Venecija je bila trgovački grad i želela je prevlast u trgovini na istočnom Sredozemlju."
+            },
+            {
+              "question": "Zašto je Četvrti krstaški rat bio drugačiji od prethodnih?",
+              "options": [
+                "Zato što se pretvorio u sukob između hrišćana i završio osvajanjem Carigrada.",
+                "Zato što su krstaši osvojili Jerusalim.",
+                "Zato što se završio primirjem sa Saladinom."
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Jerusalim su krstaši osvojili 1099, u Prvom krstaškom ratu.",
+                "Primirjem sa Saladinom završio se Treći krstaški rat."
+              ],
+              "explanation": "Krstaši su napali hrišćanski Carigrad, a prvobitni cilj – Sveta zemlja – nije ostvaren."
+            },
+            {
+              "question": "Da li su krstaši u Trećem krstaškom ratu ostvarili svoj glavni cilj?",
+              "options": [
+                "Nisu ponovo osvojili Jerusalim, ali su primirjem omogućili hrišćanskim hodočasnicima da posećuju svetinje.",
+                "Jesu – ponovo su osvojili Jerusalim.",
+                "Nisu, jer se rat završio osvajanjem Carigrada."
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Jerusalim je posle Trećeg krstaškog rata ostao pod muslimanskom vlašću.",
+                "Carigrad je osvojen 1204, u Četvrtom krstaškom ratu."
+              ],
+              "explanation": "Glavni cilj (Jerusalim) nije ostvaren, ali je primirje omogućilo hodočašća."
+            },
+            {
+              "question": "Kako su krstaški ratovi uticali na evropske gradove?",
+              "options": [
+                "Razvoj trgovine sa Istokom ubrzao je razvoj gradova i gradske privrede.",
+                "Gradovi su nestali jer je trgovina prestala.",
+                "Nisu imali nikakav uticaj na gradove."
+              ],
+              "correct": 0,
+              "optionFeedback": [
+                "",
+                "Trgovina se razvila, a gradovi su jačali.",
+                "Trgovina sa Istokom podstakla je razvoj gradova, naročito Venecije i Đenove."
+              ],
+              "explanation": "Trgovci i gradsko stanovništvo postajali su sve važniji."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno",
+            "finish": "Završi vežbu",
+            "restart": "Počni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi pogrešne odgovore",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    }
+  ]
+}

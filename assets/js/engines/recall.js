@@ -1,7 +1,7 @@
 // Recall ("Bez ponuđenih odgovora"): a question without options. The student says the answer
 // aloud or types it. A typed answer is checked leniently – capital letters, missing Serbian
 // diacritics (č ć š ž đ), extra words around the name and one wrong letter in a longer name
-// do not matter, and "accept" lists other correct forms (e.g. "Oton" for "Oton I").
+// do not matter (numbers – years – must be exact), and "accept" lists other correct forms (e.g. "Oton" for "Oton I").
 // "Prikaži odgovor" reveals it; the student then rates herself (Znam odgovor / Moram da
 // ponovim). Only the first try counts. The result offers a round of the missed questions.
 //
@@ -63,7 +63,7 @@ export function answerMatches(typed, q) {
   if (!input) return false;
   return [q.answer, ...(q.accept ?? [])].map(normalizeAnswer).some((form) => input === form
     || ` ${input} `.includes(` ${form} `)
-    || (form.length >= 6 && distance(input, form) <= 1));
+    || (form.length >= 6 && !/\d/.test(form) && distance(input, form) <= 1)); // years must be exact
 }
 
 function validate(config) {

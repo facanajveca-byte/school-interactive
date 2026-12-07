@@ -1,0 +1,1786 @@
+{
+  "exerciseId": "IST_12_07",
+  "type": "modes",
+  "subtitle": "IST_12 · Krstaški ratovi",
+  "title": "Vežba 7 – Završni izazov: Krstaški ratovi",
+  "instructions": "Proveri znanje cele lekcije: godine, ličnosti, države, uzroke i posledice.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "revision",
+          "views": [
+            "self",
+            "quick",
+            "review",
+            "report"
+          ],
+          "instructions": "Sva 22 pitanja lekcije. Odgovori u sebi ili naglas, otvori odgovor i označi koliko znaš. „Pomoć“ pokazuje nivo pitanja (A, B).",
+          "topics": [
+            {
+              "id": "t1",
+              "title": "Pojam, uzroci i početak krstaških ratova"
+            },
+            {
+              "id": "t2",
+              "title": "Prvi krstaški rat, krstaške države i viteški redovi"
+            },
+            {
+              "id": "t3",
+              "title": "Treći krstaški rat"
+            },
+            {
+              "id": "t4",
+              "title": "Četvrti krstaški rat"
+            },
+            {
+              "id": "t5",
+              "title": "Posledice krstaških ratova"
+            }
+          ],
+          "questions": [
+            {
+              "id": "Q01",
+              "topicId": "t1",
+              "question": "Šta su krstaški ratovi?",
+              "answer": "Niz verskih i vojnih sukoba u srednjem veku, prvenstveno između hrišćana i muslimana.",
+              "keyPoints": [
+                "verski i vojni sukobi",
+                "srednji vek",
+                "hrišćani i muslimani"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q02",
+              "topicId": "t1",
+              "question": "Koji je bio osnovni cilj krstaša?",
+              "answer": "Oslobađanje Jerusalima i Hristovog groba od muslimanske vlasti.",
+              "keyPoints": [
+                "Jerusalim",
+                "Hristov grob",
+                "od muslimanske vlasti"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q03",
+              "topicId": "t1",
+              "question": "Koji narod je svojim osvajanjima neposredno podstakao početak krstaških ratova?",
+              "answer": "Turci Seldžuci.",
+              "keyPoints": [
+                "Turci Seldžuci"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q04",
+              "topicId": "t1",
+              "question": "Ko je pokrenuo krstaške ratove?",
+              "answer": "Papa Urban II.",
+              "keyPoints": [
+                "papa Urban II"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q05",
+              "topicId": "t1",
+              "question": "Kada i gde je papa pozvao u krstaški rat?",
+              "answer": "1095. godine u Klermonu.",
+              "keyPoints": [
+                "1095.",
+                "Klermon (sabor u Klermonu)"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q06",
+              "topicId": "t1",
+              "question": "Zašto se ratovi nazivaju krstaškim?",
+              "answer": "Zato što su učesnici nosili krst kao simbol svoje vere.",
+              "keyPoints": [
+                "krst",
+                "simbol vere"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q07",
+              "topicId": "t2",
+              "question": "Kada je trajao Prvi krstaški rat?",
+              "answer": "1096–1099. (U svesci: 1095–1099, računajući od papinog poziva.)",
+              "keyPoints": [
+                "1096–1099.",
+                "1095. – poziv u Klermonu"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q08",
+              "topicId": "t2",
+              "question": "Kada su krstaši osvojili Jerusalim?",
+              "answer": "1099.",
+              "keyPoints": [
+                "1099."
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q09",
+              "topicId": "t2",
+              "question": "Koja je bila najznačajnija krstaška država?",
+              "answer": "Jerusalimska kraljevina.",
+              "keyPoints": [
+                "Jerusalimska kraljevina"
+              ],
+              "hint": "Nivo B – treba da zna"
+            },
+            {
+              "id": "Q10",
+              "topicId": "t2",
+              "question": "Koja su tri najvažnija monaško-viteška reda?",
+              "answer": "Templari, jovanovci i tevtonci.",
+              "keyPoints": [
+                "templari",
+                "jovanovci (hospitalci)",
+                "tevtonci"
+              ],
+              "hint": "Nivo B – treba da zna"
+            },
+            {
+              "id": "Q11",
+              "topicId": "t3",
+              "question": "Ko je ponovo osvojio Jerusalim 1187. godine?",
+              "answer": "Saladin.",
+              "keyPoints": [
+                "Saladin"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q12",
+              "topicId": "t3",
+              "question": "Kada je trajao Treći krstaški rat?",
+              "answer": "1189–1192.",
+              "keyPoints": [
+                "1189–1192."
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q13",
+              "topicId": "t3",
+              "question": "Koja tri evropska vladara su predvodila Treći krstaški rat?",
+              "answer": "Ričard Lavlje Srce, Filip II Avgust i Fridrih I Barbarosa.",
+              "keyPoints": [
+                "Ričard Lavlje Srce (Engleska)",
+                "Filip II Avgust (Francuska)",
+                "Fridrih I Barbarosa (Sveto rimsko carstvo)"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q14",
+              "topicId": "t3",
+              "question": "Kako se završio Treći krstaški rat?",
+              "answer": "Primirjem između Ričarda i Saladina.",
+              "keyPoints": [
+                "primirje",
+                "Ričard i Saladin"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q15",
+              "topicId": "t3",
+              "question": "Pod čijom vlašću je Jerusalim ostao nakon Trećeg krstaškog rata?",
+              "answer": "Pod muslimanskom vlašću.",
+              "keyPoints": [
+                "muslimanska vlast",
+                "hodočasnici su mogli da posećuju svetinje"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q16",
+              "topicId": "t3",
+              "question": "Sa kojim evropskim carem se Stefan Nemanja susreo u Nišu?",
+              "answer": "Sa Fridrihom I Barbarosom.",
+              "keyPoints": [
+                "Fridrih I Barbarosa",
+                "Niš"
+              ],
+              "hint": "Nivo B – treba da zna"
+            },
+            {
+              "id": "Q17",
+              "topicId": "t4",
+              "question": "Kada je trajao Četvrti krstaški rat?",
+              "answer": "1202–1204.",
+              "keyPoints": [
+                "1202–1204."
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q18",
+              "topicId": "t4",
+              "question": "Koja je država uticala na preusmeravanje Četvrtog krstaškog rata?",
+              "answer": "Venecija.",
+              "keyPoints": [
+                "Venecija"
+              ],
+              "hint": "Nivo B – treba da zna"
+            },
+            {
+              "id": "Q19",
+              "topicId": "t4",
+              "question": "Koji grad su krstaši osvojili 1204. godine?",
+              "answer": "Carigrad.",
+              "keyPoints": [
+                "Carigrad (ne Jerusalim)"
+              ],
+              "hint": "Nivo A – mora da zna"
+            },
+            {
+              "id": "Q20",
+              "topicId": "t4",
+              "question": "Koja je država nastala nakon osvajanja Carigrada?",
+              "answer": "Latinsko carstvo.",
+              "keyPoints": [
+                "Latinsko carstvo"
+              ],
+              "hint": "Nivo B – treba da zna"
+            },
+            {
+              "id": "Q21",
+              "topicId": "t5",
+              "question": "Koje su glavne ekonomske posledice krstaških ratova?",
+              "answer": "Jačanje trgovine između Istoka i Zapada i razvoj gradova.",
+              "keyPoints": [
+                "jačanje trgovine Istok–Zapad",
+                "razvoj gradova"
+              ],
+              "hint": "Nivo B – treba da zna"
+            },
+            {
+              "id": "Q22",
+              "topicId": "t5",
+              "question": "Koje su kulturne i verske posledice krstaških ratova?",
+              "answer": "Kulturna razmena, upoznavanje drugih naroda i produbljivanje verskih podela.",
+              "keyPoints": [
+                "kulturna razmena",
+                "upoznavanje drugih naroda",
+                "produbljivanje verskih podela"
+              ],
+              "hint": "Nivo B – treba da zna"
+            }
+          ],
+          "text": {
+            "views": {
+              "self": "Pitanje po pitanje",
+              "quick": "Okreni karticu",
+              "review": "Ponovi ono što ne znam",
+              "report": "Rezultat"
+            },
+            "status": {
+              "known": "Savladano",
+              "uncertain": "Potrebno ponavljanje",
+              "needs_review": "Još nije savladano",
+              "unanswered": "Još nisam odgovorila"
+            },
+            "rate": {
+              "known": "Znam",
+              "uncertain": "Nisam sigurna",
+              "needs_review": "Ne znam"
+            },
+            "quickRate": {
+              "known": "Znam",
+              "needs_review": "Ne znam"
+            },
+            "filters": {
+              "all": "Sva pitanja",
+              "unanswered": "Neodgovorena pitanja",
+              "needs_review": "Samo pitanja koja ne znam",
+              "uncertain": "Samo pitanja za koja nisam sigurna"
+            },
+            "prev": "← Prethodno",
+            "next": "Sledeće →",
+            "finish": "Prikaži rezultat",
+            "reviewIntro": "Ovde su pitanja označena sa „Nisam sigurna“ ili „Ne znam“. Kad odgovor znaš, pitanje izlazi iz reda.",
+            "reviewSuggest": "Ovo pitanje je već {count} puta označeno sa „Ne znam“. Ponovo pročitaj deo lekcije „{topic}“, pa se vrati na ponavljanje.",
+            "reportStats": {
+              "known": "Savladano",
+              "uncertain": "Potrebno ponavljanje",
+              "needs_review": "Još nije savladano"
+            },
+            "knownColumn": "Savladano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quick",
+      "label": "Brza provera",
+      "parts": [
+        {
+          "type": "assessment",
+          "perSession": 10,
+          "shuffleOptions": true,
+          "topics": [
+            {
+              "id": "t1",
+              "label": "Pojam, uzroci i početak krstaških ratova"
+            },
+            {
+              "id": "t2",
+              "label": "Prvi krstaški rat, krstaške države i viteški redovi"
+            },
+            {
+              "id": "t3",
+              "label": "Treći krstaški rat"
+            },
+            {
+              "id": "t4",
+              "label": "Četvrti krstaški rat"
+            },
+            {
+              "id": "t5",
+              "label": "Posledice krstaških ratova"
+            }
+          ],
+          "questions": [
+            {
+              "id": "F01",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Šta su krstaški ratovi?",
+              "options": [
+                "Niz verskih i vojnih sukoba u srednjem veku, prvenstveno između hrišćana i muslimana",
+                "Ratovi evropskih vladara za presto u novom veku",
+                "Pohodi Vizantije protiv Slovena",
+                "Sukobi trgovačkih gradova oko luka"
+              ],
+              "correct": 0,
+              "explanation": "Niz verskih i vojnih sukoba u srednjem veku, prvenstveno između hrišćana i muslimana."
+            },
+            {
+              "id": "F02",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Koji je bio osnovni cilj krstaša?",
+              "options": [
+                "Oslobađanje Jerusalima i Hristovog groba od muslimanske vlasti",
+                "Osvajanje Carigrada",
+                "Osnivanje Latinskog carstva",
+                "Odbrana Venecije"
+              ],
+              "correct": 0,
+              "explanation": "Oslobađanje Jerusalima i Hristovog groba od muslimanske vlasti."
+            },
+            {
+              "id": "F03",
+              "topic": "t1",
+              "kind": "text",
+              "question": "Koji narod je svojim osvajanjima neposredno podstakao početak krstaških ratova?",
+              "answer": "Turci Seldžuci",
+              "accept": [
+                "Seldžuci",
+                "Seldzucki Turci"
+              ],
+              "explanation": "Turci Seldžuci."
+            },
+            {
+              "id": "F04",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Ko je pokrenuo krstaške ratove?",
+              "options": [
+                "Papa Urban II",
+                "Saladin",
+                "Ričard Lavlje Srce",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 0,
+              "explanation": "Papa Urban II."
+            },
+            {
+              "id": "F05",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Kada i gde je papa pozvao u krstaški rat?",
+              "options": [
+                "1095. godine u Klermonu",
+                "1096. godine u Klermonu",
+                "1095. godine u Carigradu",
+                "1099. godine u Jerusalimu"
+              ],
+              "correct": 0,
+              "explanation": "Na saboru u Klermonu 1095. papa je pozvao u rat; pohod je počeo 1096."
+            },
+            {
+              "id": "F06",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Zašto se ratovi nazivaju krstaškim?",
+              "options": [
+                "Zato što su učesnici nosili krst kao simbol svoje vere",
+                "Zato što su počeli u gradu Krstu",
+                "Zato što su vođeni samo protiv hrišćana",
+                "Zato što ih je pokrenuo vizantijski car"
+              ],
+              "correct": 0,
+              "explanation": "Zato što su učesnici nosili krst kao simbol svoje vere."
+            },
+            {
+              "id": "F07",
+              "topic": "t2",
+              "kind": "text",
+              "question": "Kada je trajao Prvi krstaški rat? (od – do)",
+              "answer": "1096–1099",
+              "accept": [
+                "1096 1099",
+                "1096-1099",
+                "1095-1099",
+                "1095 1099",
+                "1096. do 1099"
+              ],
+              "explanation": "Po udžbeniku 1096–1099. U svesci piše 1095–1099 jer se računa od papinog poziva – i taj odgovor se priznaje."
+            },
+            {
+              "id": "F08",
+              "topic": "t2",
+              "kind": "text",
+              "question": "Kada su krstaši osvojili Jerusalim? (godina)",
+              "answer": "1099",
+              "accept": [
+                "1099."
+              ],
+              "explanation": "Krstaši su osvojili Jerusalim 1099, na kraju Prvog krstaškog rata."
+            },
+            {
+              "id": "F09",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Koja je bila najznačajnija krstaška država?",
+              "options": [
+                "Jerusalimska kraljevina",
+                "Latinsko carstvo",
+                "Grofovija Edesa",
+                "Kneževina Antiohija"
+              ],
+              "correct": 0,
+              "explanation": "Jerusalimska kraljevina nastala je posle 1099. Latinsko carstvo (1204) nije krstaška država u Svetoj zemlji."
+            },
+            {
+              "id": "F10",
+              "topic": "t2",
+              "kind": "multi",
+              "question": "Koja su tri najvažnija monaško-viteška reda? Označi sva tri.",
+              "options": [
+                "Templari",
+                "Jovanovci",
+                "Tevtonci",
+                "Seldžuci",
+                "Venecijanci"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Templari, jovanovci i tevtonci."
+            },
+            {
+              "id": "F11",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Ko je ponovo osvojio Jerusalim 1187. godine?",
+              "options": [
+                "Saladin",
+                "Papa Urban II",
+                "Ričard Lavlje Srce",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 0,
+              "explanation": "Saladin."
+            },
+            {
+              "id": "F12",
+              "topic": "t3",
+              "kind": "text",
+              "question": "Kada je trajao Treći krstaški rat? (od – do)",
+              "answer": "1189–1192",
+              "accept": [
+                "1189 1192",
+                "1189-1192",
+                "1189. do 1192"
+              ],
+              "explanation": "1189–1192."
+            },
+            {
+              "id": "F13",
+              "topic": "t3",
+              "kind": "match",
+              "question": "Tri vladara Trećeg krstaškog rata: poveži vladara sa njegovom državom.",
+              "pairs": [
+                {
+                  "left": "Ričard Lavlje Srce",
+                  "right": "Engleska"
+                },
+                {
+                  "left": "Filip II Avgust",
+                  "right": "Francuska"
+                },
+                {
+                  "left": "Fridrih I Barbarosa",
+                  "right": "Sveto rimsko carstvo"
+                }
+              ],
+              "explanation": "Ričard Lavlje Srce, Filip II Avgust i Fridrih I Barbarosa."
+            },
+            {
+              "id": "F14",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Kako se završio Treći krstaški rat?",
+              "options": [
+                "Primirjem između Ričarda i Saladina",
+                "Ponovnim krstaškim osvajanjem Jerusalima",
+                "Osvajanjem Carigrada",
+                "Nastankom Latinskog carstva"
+              ],
+              "correct": 0,
+              "explanation": "Primirjem između Ričarda i Saladina."
+            },
+            {
+              "id": "F15",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Pod čijom vlašću je Jerusalim ostao nakon Trećeg krstaškog rata?",
+              "options": [
+                "Pod muslimanskom vlašću",
+                "Pod vlašću krstaša",
+                "Pod vlašću Vizantije",
+                "Pod vlašću Venecije"
+              ],
+              "correct": 0,
+              "explanation": "Jerusalim je ostao pod muslimanskom vlašću, ali su hrišćanski hodočasnici mogli da posećuju svetinje."
+            },
+            {
+              "id": "F16",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Sa kojim evropskim carem se Stefan Nemanja susreo u Nišu?",
+              "options": [
+                "Sa Fridrihom I Barbarosom",
+                "Sa Ričardom Lavljim Srcem",
+                "Sa Filipom II Avgustom",
+                "Sa papom Urbanom II"
+              ],
+              "correct": 0,
+              "explanation": "Fridrih I Barbarosa prolazio je kroz Niš na putu ka Svetoj zemlji, u Trećem krstaškom ratu."
+            },
+            {
+              "id": "F17",
+              "topic": "t4",
+              "kind": "text",
+              "question": "Kada je trajao Četvrti krstaški rat? (od – do)",
+              "answer": "1202–1204",
+              "accept": [
+                "1202 1204",
+                "1202-1204",
+                "1202. do 1204"
+              ],
+              "explanation": "1202–1204."
+            },
+            {
+              "id": "F18",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Koja je država uticala na preusmeravanje Četvrtog krstaškog rata?",
+              "options": [
+                "Venecija",
+                "Engleska",
+                "Francuska",
+                "Vizantija"
+              ],
+              "correct": 0,
+              "explanation": "Venecija je obezbedila brodove i uticala da pohod skrene ka Carigradu."
+            },
+            {
+              "id": "F19",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Koji grad su krstaši osvojili 1204. godine?",
+              "options": [
+                "Carigrad",
+                "Jerusalim",
+                "Antiohiju",
+                "Veneciju"
+              ],
+              "correct": 0,
+              "explanation": "Carigrad je osvojen 1204. Jerusalim su krstaši osvojili 1099."
+            },
+            {
+              "id": "F20",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Koja je država nastala nakon osvajanja Carigrada?",
+              "options": [
+                "Latinsko carstvo",
+                "Jerusalimska kraljevina",
+                "Grofovija Tripoli",
+                "Sveto rimsko carstvo"
+              ],
+              "correct": 0,
+              "explanation": "Latinsko carstvo nastalo je 1204; Jerusalimska kraljevina je druga država, nastala posle 1099."
+            },
+            {
+              "id": "F21",
+              "topic": "t5",
+              "kind": "multi",
+              "question": "Koje su glavne ekonomske posledice krstaških ratova? Označi sve tačne odgovore.",
+              "options": [
+                "Jačanje trgovine između Istoka i Zapada",
+                "Razvoj gradova i gradske privrede",
+                "Prestanak trgovine sa Istokom",
+                "Nestanak Venecije i Đenove"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Jačanje trgovine između Istoka i Zapada i razvoj gradova."
+            },
+            {
+              "id": "F22",
+              "topic": "t5",
+              "kind": "multi",
+              "question": "Koje su kulturne i verske posledice krstaških ratova? Označi sve tačne odgovore.",
+              "options": [
+                "Kulturna razmena",
+                "Upoznavanje drugih naroda",
+                "Produbljivanje verskih podela",
+                "Ujedinjenje katoličke i pravoslavne crkve",
+                "Zaboravljanje Istoka u Evropi"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Kulturna razmena, upoznavanje drugih naroda i produbljivanje verskih podela."
+            },
+            {
+              "id": "T01",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Papa Urban II pozvao je u krstaški rat 1095. godine.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "keepOrder": true,
+              "explanation": "Na saboru u Klermonu."
+            },
+            {
+              "id": "T02",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Saladin je osvojio Jerusalim 1099. godine.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "keepOrder": true,
+              "explanation": "Ispravno: Saladin je osvojio Jerusalim 1187. godine. Krstaši su ga osvojili 1099."
+            },
+            {
+              "id": "T03",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Prvi krstaški rat završio se osvajanjem Jerusalima.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "keepOrder": true,
+              "explanation": "Jerusalim je osvojen 1099."
+            },
+            {
+              "id": "T04",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Ričard Lavlje Srce bio je francuski kralj.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "keepOrder": true,
+              "explanation": "Ispravno: Ričard Lavlje Srce bio je engleski kralj. Francuski kralj bio je Filip II Avgust."
+            },
+            {
+              "id": "T05",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Filip II Avgust učestvovao je u Trećem krstaškom ratu.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "keepOrder": true,
+              "explanation": "Bio je jedan od tri vladara Trećeg krstaškog rata."
+            },
+            {
+              "id": "T06",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Fridrih Barbarosa susreo se sa Stefanom Nemanjom u Nišu.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "keepOrder": true,
+              "explanation": "Bilo je to tokom Trećeg krstaškog rata."
+            },
+            {
+              "id": "T07",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Treći krstaški rat završio se ponovnim krstaškim osvajanjem Jerusalima.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "keepOrder": true,
+              "explanation": "Ispravno: Treći krstaški rat završio se primirjem između Ričarda i Saladina. Jerusalim je ostao pod muslimanskom vlašću."
+            },
+            {
+              "id": "T08",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Četvrti krstaški rat završio se osvajanjem Carigrada.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "keepOrder": true,
+              "explanation": "Carigrad je osvojen 1204."
+            },
+            {
+              "id": "T09",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Latinsko carstvo nastalo je 1204. godine.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "keepOrder": true,
+              "explanation": "Nastalo je posle osvajanja Carigrada."
+            },
+            {
+              "id": "T10",
+              "topic": "t5",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Krstaški ratovi doprineli su razvoju trgovine između Istoka i Zapada.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "keepOrder": true,
+              "explanation": "Trgovina je ojačala, naročito Venecija i Đenova."
+            },
+            {
+              "id": "M01",
+              "topic": "t2",
+              "kind": "label",
+              "question": "Na karti su brojevima označena četiri grada. Izaberi ime za svaki broj.",
+              "image": {
+                "src": "images/crusades-map-blank.svg",
+                "alt": "Karta Evrope i Sredozemlja sa četiri označena grada",
+                "width": 800,
+                "height": 614
+              },
+              "labels": [
+                {
+                  "answer": "Klermon",
+                  "anchor": {
+                    "x": 151,
+                    "y": 217
+                  },
+                  "marker": {
+                    "x": 91,
+                    "y": 217
+                  }
+                },
+                {
+                  "answer": "Venecija",
+                  "anchor": {
+                    "x": 306,
+                    "y": 225
+                  },
+                  "marker": {
+                    "x": 306,
+                    "y": 173
+                  }
+                },
+                {
+                  "answer": "Niš",
+                  "anchor": {
+                    "x": 465,
+                    "y": 272
+                  },
+                  "marker": {
+                    "x": 465,
+                    "y": 220
+                  }
+                },
+                {
+                  "answer": "Carigrad",
+                  "anchor": {
+                    "x": 583,
+                    "y": 324
+                  },
+                  "marker": {
+                    "x": 583,
+                    "y": 268
+                  }
+                },
+                {
+                  "answer": "Antiohija",
+                  "anchor": {
+                    "x": 703,
+                    "y": 431
+                  },
+                  "marker": {
+                    "x": 647,
+                    "y": 417
+                  }
+                },
+                {
+                  "answer": "Jerusalim",
+                  "anchor": {
+                    "x": 687,
+                    "y": 530
+                  },
+                  "marker": {
+                    "x": 625,
+                    "y": 548
+                  }
+                }
+              ],
+              "pick": 4,
+              "mustInclude": [
+                "Carigrad",
+                "Jerusalim"
+              ],
+              "explanation": "Klermon je u Francuskoj, Venecija na Jadranskom moru, Niš na Balkanu, Carigrad na moreuzu između Evrope i Male Azije, Antiohija i Jerusalim na istočnoj obali Sredozemnog mora."
+            },
+            {
+              "id": "D01",
+              "topic": "t2",
+              "kind": "match",
+              "question": "Popuni godine: poveži događaj sa godinom.",
+              "pairs": [
+                {
+                  "left": "Sabor u Klermonu",
+                  "right": "1095."
+                },
+                {
+                  "left": "Krstaši osvajaju Jerusalim",
+                  "right": "1099."
+                },
+                {
+                  "left": "Saladin osvaja Jerusalim",
+                  "right": "1187."
+                },
+                {
+                  "left": "Osvajanje Carigrada",
+                  "right": "1204."
+                }
+              ],
+              "explanation": "1095. Klermon · 1099. Jerusalim (krstaši) · 1187. Jerusalim (Saladin) · 1204. Carigrad."
+            }
+          ],
+          "results": [
+            {
+              "min": 90,
+              "message": "Odlično poznaješ lekciju!"
+            },
+            {
+              "min": 75,
+              "message": "Veoma dobro! Ponovi nekoliko detalja."
+            },
+            {
+              "min": 60,
+              "message": "Dobro napreduješ, ali potrebno je još vežbanja."
+            },
+            {
+              "min": 0,
+              "message": "Vrati se na učenje i pokušaj ponovo."
+            }
+          ],
+          "lessonLink": {
+            "href": "exercise.html?id=grade-06/history/IST_12/final-challenge&mode=learn",
+            "label": "Vrati se na učenje"
+          },
+          "text": {
+            "previous": "Prethodno",
+            "next": "Sledeće pitanje",
+            "submit": "Završi vežbu",
+            "retryWrong": "Ponovi pogrešna pitanja",
+            "restart": "Pokušaj ponovo",
+            "correctCount": "Tačnih odgovora",
+            "wrongCount": "Netačnih odgovora",
+            "percent": "Procenat uspešnosti",
+            "topicTable": "Uspeh po oblastima",
+            "toRepeat": "Pitanja za dodatno vežbanje",
+            "resultTitle": "Rezultat",
+            "submitHint": "Vežbu možeš da završiš kada odgovoriš na sva pitanja.",
+            "intro": "Brza provera ima {count} pitanja iz svih oblasti, svaki put drugih. Tačni odgovori i objašnjenja prikazuju se na kraju.",
+            "start": "Započni brzu proveru"
+          },
+          "required": [
+            "F08",
+            "F11",
+            "F19",
+            "M01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full",
+      "label": "Cela lekcija",
+      "parts": [
+        {
+          "type": "assessment",
+          "perSession": 22,
+          "shuffleOptions": true,
+          "topics": [
+            {
+              "id": "t1",
+              "label": "Pojam, uzroci i početak krstaških ratova"
+            },
+            {
+              "id": "t2",
+              "label": "Prvi krstaški rat, krstaške države i viteški redovi"
+            },
+            {
+              "id": "t3",
+              "label": "Treći krstaški rat"
+            },
+            {
+              "id": "t4",
+              "label": "Četvrti krstaški rat"
+            },
+            {
+              "id": "t5",
+              "label": "Posledice krstaških ratova"
+            }
+          ],
+          "questions": [
+            {
+              "id": "F01",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Šta su krstaški ratovi?",
+              "options": [
+                "Niz verskih i vojnih sukoba u srednjem veku, prvenstveno između hrišćana i muslimana",
+                "Ratovi evropskih vladara za presto u novom veku",
+                "Pohodi Vizantije protiv Slovena",
+                "Sukobi trgovačkih gradova oko luka"
+              ],
+              "correct": 0,
+              "explanation": "Niz verskih i vojnih sukoba u srednjem veku, prvenstveno između hrišćana i muslimana."
+            },
+            {
+              "id": "F02",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Koji je bio osnovni cilj krstaša?",
+              "options": [
+                "Oslobađanje Jerusalima i Hristovog groba od muslimanske vlasti",
+                "Osvajanje Carigrada",
+                "Osnivanje Latinskog carstva",
+                "Odbrana Venecije"
+              ],
+              "correct": 0,
+              "explanation": "Oslobađanje Jerusalima i Hristovog groba od muslimanske vlasti."
+            },
+            {
+              "id": "F03",
+              "topic": "t1",
+              "kind": "text",
+              "question": "Koji narod je svojim osvajanjima neposredno podstakao početak krstaških ratova?",
+              "answer": "Turci Seldžuci",
+              "accept": [
+                "Seldžuci",
+                "Seldzucki Turci"
+              ],
+              "explanation": "Turci Seldžuci."
+            },
+            {
+              "id": "F04",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Ko je pokrenuo krstaške ratove?",
+              "options": [
+                "Papa Urban II",
+                "Saladin",
+                "Ričard Lavlje Srce",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 0,
+              "explanation": "Papa Urban II."
+            },
+            {
+              "id": "F05",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Kada i gde je papa pozvao u krstaški rat?",
+              "options": [
+                "1095. godine u Klermonu",
+                "1096. godine u Klermonu",
+                "1095. godine u Carigradu",
+                "1099. godine u Jerusalimu"
+              ],
+              "correct": 0,
+              "explanation": "Na saboru u Klermonu 1095. papa je pozvao u rat; pohod je počeo 1096."
+            },
+            {
+              "id": "F06",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Zašto se ratovi nazivaju krstaškim?",
+              "options": [
+                "Zato što su učesnici nosili krst kao simbol svoje vere",
+                "Zato što su počeli u gradu Krstu",
+                "Zato što su vođeni samo protiv hrišćana",
+                "Zato što ih je pokrenuo vizantijski car"
+              ],
+              "correct": 0,
+              "explanation": "Zato što su učesnici nosili krst kao simbol svoje vere."
+            },
+            {
+              "id": "F07",
+              "topic": "t2",
+              "kind": "text",
+              "question": "Kada je trajao Prvi krstaški rat? (od – do)",
+              "answer": "1096–1099",
+              "accept": [
+                "1096 1099",
+                "1096-1099",
+                "1095-1099",
+                "1095 1099",
+                "1096. do 1099"
+              ],
+              "explanation": "Po udžbeniku 1096–1099. U svesci piše 1095–1099 jer se računa od papinog poziva – i taj odgovor se priznaje."
+            },
+            {
+              "id": "F08",
+              "topic": "t2",
+              "kind": "text",
+              "question": "Kada su krstaši osvojili Jerusalim? (godina)",
+              "answer": "1099",
+              "accept": [
+                "1099."
+              ],
+              "explanation": "Krstaši su osvojili Jerusalim 1099, na kraju Prvog krstaškog rata."
+            },
+            {
+              "id": "F09",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Koja je bila najznačajnija krstaška država?",
+              "options": [
+                "Jerusalimska kraljevina",
+                "Latinsko carstvo",
+                "Grofovija Edesa",
+                "Kneževina Antiohija"
+              ],
+              "correct": 0,
+              "explanation": "Jerusalimska kraljevina nastala je posle 1099. Latinsko carstvo (1204) nije krstaška država u Svetoj zemlji."
+            },
+            {
+              "id": "F10",
+              "topic": "t2",
+              "kind": "multi",
+              "question": "Koja su tri najvažnija monaško-viteška reda? Označi sva tri.",
+              "options": [
+                "Templari",
+                "Jovanovci",
+                "Tevtonci",
+                "Seldžuci",
+                "Venecijanci"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Templari, jovanovci i tevtonci."
+            },
+            {
+              "id": "F11",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Ko je ponovo osvojio Jerusalim 1187. godine?",
+              "options": [
+                "Saladin",
+                "Papa Urban II",
+                "Ričard Lavlje Srce",
+                "Fridrih I Barbarosa"
+              ],
+              "correct": 0,
+              "explanation": "Saladin."
+            },
+            {
+              "id": "F12",
+              "topic": "t3",
+              "kind": "text",
+              "question": "Kada je trajao Treći krstaški rat? (od – do)",
+              "answer": "1189–1192",
+              "accept": [
+                "1189 1192",
+                "1189-1192",
+                "1189. do 1192"
+              ],
+              "explanation": "1189–1192."
+            },
+            {
+              "id": "F13",
+              "topic": "t3",
+              "kind": "match",
+              "question": "Tri vladara Trećeg krstaškog rata: poveži vladara sa njegovom državom.",
+              "pairs": [
+                {
+                  "left": "Ričard Lavlje Srce",
+                  "right": "Engleska"
+                },
+                {
+                  "left": "Filip II Avgust",
+                  "right": "Francuska"
+                },
+                {
+                  "left": "Fridrih I Barbarosa",
+                  "right": "Sveto rimsko carstvo"
+                }
+              ],
+              "explanation": "Ričard Lavlje Srce, Filip II Avgust i Fridrih I Barbarosa."
+            },
+            {
+              "id": "F14",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Kako se završio Treći krstaški rat?",
+              "options": [
+                "Primirjem između Ričarda i Saladina",
+                "Ponovnim krstaškim osvajanjem Jerusalima",
+                "Osvajanjem Carigrada",
+                "Nastankom Latinskog carstva"
+              ],
+              "correct": 0,
+              "explanation": "Primirjem između Ričarda i Saladina."
+            },
+            {
+              "id": "F15",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Pod čijom vlašću je Jerusalim ostao nakon Trećeg krstaškog rata?",
+              "options": [
+                "Pod muslimanskom vlašću",
+                "Pod vlašću krstaša",
+                "Pod vlašću Vizantije",
+                "Pod vlašću Venecije"
+              ],
+              "correct": 0,
+              "explanation": "Jerusalim je ostao pod muslimanskom vlašću, ali su hrišćanski hodočasnici mogli da posećuju svetinje."
+            },
+            {
+              "id": "F16",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Sa kojim evropskim carem se Stefan Nemanja susreo u Nišu?",
+              "options": [
+                "Sa Fridrihom I Barbarosom",
+                "Sa Ričardom Lavljim Srcem",
+                "Sa Filipom II Avgustom",
+                "Sa papom Urbanom II"
+              ],
+              "correct": 0,
+              "explanation": "Fridrih I Barbarosa prolazio je kroz Niš na putu ka Svetoj zemlji, u Trećem krstaškom ratu."
+            },
+            {
+              "id": "F17",
+              "topic": "t4",
+              "kind": "text",
+              "question": "Kada je trajao Četvrti krstaški rat? (od – do)",
+              "answer": "1202–1204",
+              "accept": [
+                "1202 1204",
+                "1202-1204",
+                "1202. do 1204"
+              ],
+              "explanation": "1202–1204."
+            },
+            {
+              "id": "F18",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Koja je država uticala na preusmeravanje Četvrtog krstaškog rata?",
+              "options": [
+                "Venecija",
+                "Engleska",
+                "Francuska",
+                "Vizantija"
+              ],
+              "correct": 0,
+              "explanation": "Venecija je obezbedila brodove i uticala da pohod skrene ka Carigradu."
+            },
+            {
+              "id": "F19",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Koji grad su krstaši osvojili 1204. godine?",
+              "options": [
+                "Carigrad",
+                "Jerusalim",
+                "Antiohiju",
+                "Veneciju"
+              ],
+              "correct": 0,
+              "explanation": "Carigrad je osvojen 1204. Jerusalim su krstaši osvojili 1099."
+            },
+            {
+              "id": "F20",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Koja je država nastala nakon osvajanja Carigrada?",
+              "options": [
+                "Latinsko carstvo",
+                "Jerusalimska kraljevina",
+                "Grofovija Tripoli",
+                "Sveto rimsko carstvo"
+              ],
+              "correct": 0,
+              "explanation": "Latinsko carstvo nastalo je 1204; Jerusalimska kraljevina je druga država, nastala posle 1099."
+            },
+            {
+              "id": "F21",
+              "topic": "t5",
+              "kind": "multi",
+              "question": "Koje su glavne ekonomske posledice krstaških ratova? Označi sve tačne odgovore.",
+              "options": [
+                "Jačanje trgovine između Istoka i Zapada",
+                "Razvoj gradova i gradske privrede",
+                "Prestanak trgovine sa Istokom",
+                "Nestanak Venecije i Đenove"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Jačanje trgovine između Istoka i Zapada i razvoj gradova."
+            },
+            {
+              "id": "F22",
+              "topic": "t5",
+              "kind": "multi",
+              "question": "Koje su kulturne i verske posledice krstaških ratova? Označi sve tačne odgovore.",
+              "options": [
+                "Kulturna razmena",
+                "Upoznavanje drugih naroda",
+                "Produbljivanje verskih podela",
+                "Ujedinjenje katoličke i pravoslavne crkve",
+                "Zaboravljanje Istoka u Evropi"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Kulturna razmena, upoznavanje drugih naroda i produbljivanje verskih podela."
+            }
+          ],
+          "results": [
+            {
+              "min": 90,
+              "message": "Odlično poznaješ lekciju!"
+            },
+            {
+              "min": 75,
+              "message": "Veoma dobro! Ponovi nekoliko detalja."
+            },
+            {
+              "min": 60,
+              "message": "Dobro napreduješ, ali potrebno je još vežbanja."
+            },
+            {
+              "min": 0,
+              "message": "Vrati se na učenje i pokušaj ponovo."
+            }
+          ],
+          "lessonLink": {
+            "href": "exercise.html?id=grade-06/history/IST_12/final-challenge&mode=learn",
+            "label": "Vrati se na učenje"
+          },
+          "text": {
+            "previous": "Prethodno",
+            "next": "Sledeće pitanje",
+            "submit": "Završi vežbu",
+            "retryWrong": "Ponovi pogrešna pitanja",
+            "restart": "Pokušaj ponovo",
+            "correctCount": "Tačnih odgovora",
+            "wrongCount": "Netačnih odgovora",
+            "percent": "Procenat uspešnosti",
+            "topicTable": "Uspeh po oblastima",
+            "toRepeat": "Pitanja za dodatno vežbanje",
+            "resultTitle": "Rezultat",
+            "submitHint": "Vežbu možeš da završiš kada odgovoriš na sva pitanja.",
+            "intro": "Sva {count} pitanja lekcije, različitih tipova. Možeš da preskočiš pitanje i da se vratiš na njega; pitanja bez odgovora računaju se kao netačna.",
+            "start": "Započni proveru"
+          },
+          "allowUnanswered": true
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "label": "Izazov za peticu",
+      "parts": [
+        {
+          "type": "assessment",
+          "perSession": 15,
+          "shuffleOptions": true,
+          "topics": [
+            {
+              "id": "t1",
+              "label": "Pojam, uzroci i početak krstaških ratova"
+            },
+            {
+              "id": "t2",
+              "label": "Prvi krstaški rat, krstaške države i viteški redovi"
+            },
+            {
+              "id": "t3",
+              "label": "Treći krstaški rat"
+            },
+            {
+              "id": "t4",
+              "label": "Četvrti krstaški rat"
+            },
+            {
+              "id": "t5",
+              "label": "Posledice krstaških ratova"
+            }
+          ],
+          "questions": [
+            {
+              "id": "P01",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Šta je bio prvobitni cilj Četvrtog krstaškog rata, a kako se završio?",
+              "options": [
+                "Cilj je bila Sveta zemlja, a završio se osvajanjem Carigrada",
+                "Cilj je bio Carigrad i završio se osvajanjem Carigrada",
+                "Cilj je bila Sveta zemlja i završio se osvajanjem Jerusalima",
+                "Cilj je bila Venecija, a završio se primirjem"
+              ],
+              "correct": 0,
+              "explanation": "Pod uticajem Venecije pohod je preusmeren: umesto Svete zemlje osvojen je hrišćanski Carigrad (1204)."
+            },
+            {
+              "id": "P02",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Zašto je Venecija želela da krstaši napadnu Carigrad?",
+              "options": [
+                "Zato što joj je Vizantija predstavljala prepreku u ostvarivanju trgovačke prevlasti u istočnom Sredozemlju.",
+                "Zato što je u Carigradu bio Hristov grob.",
+                "Zato što je Carigrad pripadao Saladinu."
+              ],
+              "correct": 0,
+              "explanation": "Venecija je bila trgovački grad i želela je prevlast u trgovini na istočnom Sredozemlju."
+            },
+            {
+              "id": "P03",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Zašto je Četvrti krstaški rat bio drugačiji od prethodnih?",
+              "options": [
+                "Zato što se pretvorio u sukob između hrišćana i završio osvajanjem Carigrada.",
+                "Zato što su krstaši osvojili Jerusalim.",
+                "Zato što se završio primirjem sa Saladinom."
+              ],
+              "correct": 0,
+              "explanation": "Krstaši su napali hrišćanski Carigrad, a prvobitni cilj – Sveta zemlja – nije ostvaren."
+            },
+            {
+              "id": "P04",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Da li su krstaši u Trećem krstaškom ratu ostvarili svoj glavni cilj?",
+              "options": [
+                "Nisu ponovo osvojili Jerusalim, ali su primirjem omogućili hrišćanskim hodočasnicima da posećuju svetinje.",
+                "Jesu – ponovo su osvojili Jerusalim.",
+                "Nisu, jer se rat završio osvajanjem Carigrada."
+              ],
+              "correct": 0,
+              "explanation": "Glavni cilj (Jerusalim) nije ostvaren, ali je primirje omogućilo hodočašća."
+            },
+            {
+              "id": "P05",
+              "topic": "t5",
+              "kind": "choice",
+              "question": "Kako su krstaški ratovi uticali na evropske gradove?",
+              "options": [
+                "Razvoj trgovine sa Istokom ubrzao je razvoj gradova i gradske privrede.",
+                "Gradovi su nestali jer je trgovina prestala.",
+                "Nisu imali nikakav uticaj na gradove."
+              ],
+              "correct": 0,
+              "explanation": "Trgovci i gradsko stanovništvo postajali su sve važniji."
+            },
+            {
+              "id": "P06",
+              "topic": "t1",
+              "kind": "choice",
+              "question": "Zašto je Jerusalim bio važan hrišćanima?",
+              "options": [
+                "Zato što su se u njemu nalazile važne hrišćanske svetinje, uključujući Hristov grob.",
+                "Zato što je bio prestonica Vizantije.",
+                "Zato što je u njemu održan sabor na kome je papa pozvao u rat."
+              ],
+              "correct": 0,
+              "explanation": "Hristov grob u Jerusalimu bio je najvažnija hrišćanska svetinja – zato je oslobađanje Jerusalima bio glavni cilj krstaša."
+            },
+            {
+              "id": "P07",
+              "topic": "t1",
+              "kind": "order",
+              "question": "Poređaj događaje od najranijeg do najkasnijeg.",
+              "items": [
+                "Sabor u Klermonu",
+                "Krstaši osvajaju Jerusalim",
+                "Saladin osvaja Jerusalim",
+                "Primirje između Ričarda i Saladina",
+                "Osvajanje Carigrada"
+              ],
+              "explanation": "1095. Klermon → 1099. Jerusalim (krstaši) → 1187. Jerusalim (Saladin) → 1192. primirje → 1204. Carigrad."
+            },
+            {
+              "id": "P08",
+              "topic": "t5",
+              "kind": "match",
+              "question": "Poveži uzrok sa njegovom posledicom.",
+              "pairs": [
+                {
+                  "left": "Saladin osvaja Jerusalim 1187.",
+                  "right": "Pokrenut je Treći krstaški rat"
+                },
+                {
+                  "left": "Krstaši osvajaju Jerusalim 1099.",
+                  "right": "Nastaju krstaške države"
+                },
+                {
+                  "left": "Pohod je preusmeren ka Carigradu",
+                  "right": "Nastaje Latinsko carstvo"
+                },
+                {
+                  "left": "Razvoj trgovine sa Istokom",
+                  "right": "Razvoj gradova i gradske privrede"
+                }
+              ],
+              "explanation": "Svaki događaj ima posledicu: 1187 → Treći krstaški rat; 1099 → krstaške države; Carigrad → Latinsko carstvo; trgovina → gradovi."
+            },
+            {
+              "id": "P09",
+              "topic": "t4",
+              "kind": "multi",
+              "question": "Koje su posledice osvajanja Carigrada 1204? Označi sve tačne odgovore.",
+              "options": [
+                "Nastanak Latinskog carstva",
+                "Privremeni pad Vizantije",
+                "Pogoršavanje odnosa katolika i pravoslavaca",
+                "Nastanak Jerusalimske kraljevine",
+                "Primirje sa Saladinom"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Posle 1204. nastaje Latinsko carstvo, Vizantija privremeno pada, a odnosi katolika i pravoslavaca se pogoršavaju."
+            },
+            {
+              "id": "P10",
+              "topic": "t3",
+              "kind": "choice",
+              "question": "Šta je tačno kada uporediš Prvi i Treći krstaški rat?",
+              "options": [
+                "U Prvom su krstaši osvojili Jerusalim, a u Trećem ga nisu ponovo osvojili",
+                "U Prvom krstaši nisu osvojili Jerusalim, a u Trećem jesu",
+                "U oba rata krstaši su osvojili Jerusalim",
+                "Oba rata završila su se osvajanjem Carigrada"
+              ],
+              "correct": 0,
+              "explanation": "Prvi: Jerusalim osvojen 1099. Treći: Jerusalim (koji je Saladin osvojio 1187) nije ponovo osvojen – primirje."
+            },
+            {
+              "id": "P11",
+              "topic": "t5",
+              "kind": "choice",
+              "question": "Kako su krstaški ratovi uticali na feudalni sistem?",
+              "options": [
+                "Doprineli su njegovom postepenom slabljenju, ali nisu bili jedini uzrok",
+                "Bili su jedini uzrok propasti feudalnog sistema",
+                "Ojačali su feudalni sistem",
+                "Nisu imali nikakav uticaj"
+              ],
+              "correct": 0,
+              "explanation": "Krstaški ratovi doprineli su slabljenju feudalnog sistema, ali nisu bili jedini uzrok."
+            },
+            {
+              "id": "P12",
+              "topic": "t1",
+              "kind": "multi",
+              "question": "Zbog čega su ljudi odlazili u krstaške ratove? Označi sve tačne odgovore.",
+              "options": [
+                "Verovanje u oproštaj grehova",
+                "Sticanje bogatstva",
+                "Želja da postanu slobodni ljudi",
+                "Želja za avanturom",
+                "Da bi pomogli Saladinu",
+                "Da bi odbranili Veneciju od Vizantije"
+              ],
+              "correct": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explanation": "Jedan učesnik mogao je da ima više razloga u isto vreme – na primer i verski i ekonomski."
+            },
+            {
+              "id": "P13",
+              "topic": "t4",
+              "kind": "choice",
+              "question": "Zašto se kaže da je Četvrti krstaški rat produbio podelu među hrišćanima?",
+              "options": [
+                "Krstaši sa Zapada osvojili su pravoslavni Carigrad, pa su se odnosi katolika i pravoslavaca pogoršali",
+                "Krstaši su osvojili Jerusalim i podelili ga",
+                "Papa je zabranio krstaške ratove",
+                "Vizantija je osvojila Veneciju"
+              ],
+              "correct": 0,
+              "explanation": "Napad na hrišćanski Carigrad pretvorio je krstaški rat u sukob među hrišćanima."
+            },
+            {
+              "id": "P14",
+              "topic": "t2",
+              "kind": "choice",
+              "question": "Koja tvrdnja tačno razlikuje dve države?",
+              "options": [
+                "Jerusalimska kraljevina nastala je posle Prvog krstaškog rata, a Latinsko carstvo posle osvajanja Carigrada",
+                "Jerusalimska kraljevina i Latinsko carstvo su dva imena za istu državu",
+                "Latinsko carstvo nastalo je posle Prvog krstaškog rata, a Jerusalimska kraljevina posle osvajanja Carigrada",
+                "Obe države nastale su posle Trećeg krstaškog rata"
+              ],
+              "correct": 0,
+              "explanation": "Jerusalimska kraljevina – posle 1099; Latinsko carstvo – 1204. To su različite države."
+            },
+            {
+              "id": "P15",
+              "topic": "t5",
+              "kind": "choice",
+              "question": "Koja je dugoročna kulturna posledica krstaških ratova?",
+              "options": [
+                "Razmena kulturnih dostignuća i širenje geografskih znanja",
+                "Prestanak trgovine sa Istokom",
+                "Ujedinjenje katoličke i pravoslavne crkve",
+                "Prestanak hodočašća"
+              ],
+              "correct": 0,
+              "explanation": "Evropljani su upoznali druge narode i običaje, razmenjivali kulturna dostignuća i proširili geografska znanja."
+            }
+          ],
+          "results": [
+            {
+              "min": 90,
+              "message": "Odlično poznaješ lekciju!"
+            },
+            {
+              "min": 75,
+              "message": "Veoma dobro! Ponovi nekoliko detalja."
+            },
+            {
+              "min": 60,
+              "message": "Dobro napreduješ, ali potrebno je još vežbanja."
+            },
+            {
+              "min": 0,
+              "message": "Vrati se na učenje i pokušaj ponovo."
+            }
+          ],
+          "lessonLink": {
+            "href": "exercise.html?id=grade-06/history/IST_12/final-challenge&mode=learn",
+            "label": "Vrati se na učenje"
+          },
+          "text": {
+            "previous": "Prethodno",
+            "next": "Sledeće pitanje",
+            "submit": "Završi vežbu",
+            "retryWrong": "Ponovi pogrešna pitanja",
+            "restart": "Pokušaj ponovo",
+            "correctCount": "Tačnih odgovora",
+            "wrongCount": "Netačnih odgovora",
+            "percent": "Procenat uspešnosti",
+            "topicTable": "Uspeh po oblastima",
+            "toRepeat": "Pitanja za dodatno vežbanje",
+            "resultTitle": "Rezultat",
+            "submitHint": "Vežbu možeš da završiš kada odgovoriš na sva pitanja.",
+            "intro": "Izazov za peticu ima {count} pitanja koja traže razumevanje: poređenje ciljeva i ishoda, Četvrti krstaški rat, dugoročne posledice i uzroke.",
+            "start": "Započni izazov"
+          },
+          "required": [
+            "P07",
+            "P08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "truefalse",
+      "label": "Tačno ili netačno",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "retryWrong": true,
+          "instructions": "Odluči da li je tvrdnja tačna. Kod netačne tvrdnje pročitaj ispravljenu rečenicu.",
+          "questions": [
+            {
+              "question": "Papa Urban II pozvao je u krstaški rat 1095. godine.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Na saboru u Klermonu."
+            },
+            {
+              "question": "Saladin je osvojio Jerusalim 1099. godine.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Ispravno: Saladin je osvojio Jerusalim 1187. godine. Krstaši su ga osvojili 1099."
+            },
+            {
+              "question": "Prvi krstaški rat završio se osvajanjem Jerusalima.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Jerusalim je osvojen 1099."
+            },
+            {
+              "question": "Ričard Lavlje Srce bio je francuski kralj.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Ispravno: Ričard Lavlje Srce bio je engleski kralj. Francuski kralj bio je Filip II Avgust."
+            },
+            {
+              "question": "Filip II Avgust učestvovao je u Trećem krstaškom ratu.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Bio je jedan od tri vladara Trećeg krstaškog rata."
+            },
+            {
+              "question": "Fridrih Barbarosa susreo se sa Stefanom Nemanjom u Nišu.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Bilo je to tokom Trećeg krstaškog rata."
+            },
+            {
+              "question": "Treći krstaški rat završio se ponovnim krstaškim osvajanjem Jerusalima.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "explanation": "Ispravno: Treći krstaški rat završio se primirjem između Ričarda i Saladina. Jerusalim je ostao pod muslimanskom vlašću."
+            },
+            {
+              "question": "Četvrti krstaški rat završio se osvajanjem Carigrada.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Carigrad je osvojen 1204."
+            },
+            {
+              "question": "Latinsko carstvo nastalo je 1204. godine.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Nastalo je posle osvajanja Carigrada."
+            },
+            {
+              "question": "Krstaški ratovi doprineli su razvoju trgovine između Istoka i Zapada.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "explanation": "Trgovina je ojačala, naročito Venecija i Đenova."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno",
+            "finish": "Završi vežbu",
+            "restart": "Počni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi pogrešne odgovore",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    }
+  ]
+}

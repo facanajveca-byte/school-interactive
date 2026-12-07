@@ -3279,9 +3279,10 @@ await test('IST_12_04 compare: three crusade cards, 16 cards sorted, table with 
 });
 
 await test('IST_12 exercises: same facts everywhere, no Second Crusade, no child names', async () => {
-  const slugs = ['timeline', 'crusades-map', 'historical-figures', 'compare-crusades', 'knightly-orders'];
+  const slugs = ['timeline', 'crusades-map', 'historical-figures', 'compare-crusades', 'knightly-orders', 'cause-and-effect', 'final-challenge'];
   const all = await Promise.all(slugs.map((s) => loadJson(`${H12}/${s}`)));
-  const text = JSON.stringify(all);
+  // False statements of "Tačno ili netačno" are wrong on purpose; their corrections stay in.
+  const text = JSON.stringify(all, (key, value) => (value && value.options?.join() === 'Tačno,Netačno' && value.correct === 1 ? { explanation: value.explanation } : value));
   expect(!/Elena/.test(text), 'no child names');
   expect(!/Drugi krstaški|Peti krstaški/.test(text), 'only the First, Third and Fourth Crusade');
   for (const wrong of [/Saladin[^".]{0,40}1099/, /1187[^".]{0,30}krstaši osvaj/, /Carigrad[^".]{0,30}1099/, /Jerusalim[^".·]{0,20}1204\./, /Ričard[^".]{0,30}francusk/i]) {
@@ -3379,6 +3380,148 @@ await test('IST_12_05 orders: three shields, recognised by picture and descripti
   // Orders are never told apart only by a task they share.
   const distinct = parts[2].statements.filter((s) => s.correct).map((s) => s.text);
   expect(distinct.every((t) => !/Zaštita hodočasnika|Odbrana krstaških/.test(t)), 'distinguishing statements are specific');
+});
+
+// ---------------------------------------------------------------- IST_12 phase 3: causes and consequences, final challenge
+// Answers the current assessment question inside a tab panel (any kind; options may be shuffled).
+const i12Answer = (p, panel, bank, right) => {
+  const shown = panel.querySelector('.mc-question').textContent;
+  const q = bank.find((x) => x.question === shown);
+  expect(q, `unknown question "${shown}"`);
+  if (q.kind === 'order') {
+    const labels = () => [...panel.querySelectorAll('.as-order-label')].map((l) => l.textContent);
+    if (right) {
+      for (let i = 0; i < q.items.length; i += 1) {
+        for (let guard = 0; guard < 20 && labels().indexOf(q.items[i]) !== i; guard += 1) {
+          panel.querySelectorAll('.as-order-row')[labels().indexOf(q.items[i])].querySelectorAll('.as-move')[0].click();
+        }
+      }
+    } else {
+      panel.querySelector('.as-move:not([disabled])').click();
+      if (labels().join() === q.items.join()) panel.querySelector('.as-move:not([disabled])').click();
+    }
+  } else if (q.kind === 'label') {
+    const markers = [...panel.querySelectorAll('.as-marker circle:not(.as-anchor)')];
+    const answers = markers.map((c) => q.labels.find((l) => l.marker.x === Number(c.getAttribute('cx')) && l.marker.y === Number(c.getAttribute('cy'))).answer);
+    [...panel.querySelectorAll('.as-select')].forEach((s, i) => p.choose(s, right ? answers[i] : answers[(i + 1) % answers.length]));
+  } else {
+    asAnswer(panel, bank, right);
+  }
+  return q;
+};
+
+await test('IST_12_06 causes: chains with a card that does not belong, motives, consequences in four areas, why', async () => {
+  const id = `${H12}/cause-and-effect`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.md-part[data-part^="chains."]').length === 5 && bdPart(p, 'chains.0')?.querySelector('.bd-slot'));
+  const chains = partsOf(json, 'chains');
+  expect(chains.length === 5 && chains.every((c) => c.nodes.map((n) => n.kind).join() === 'cause,event,consequence' && c.distractors.length === 1), 'five chains of three');
+  let part = bdPart(p, 'chains.0');
+  expect(part.querySelectorAll('.bd-card').length === 4, 'three cards and one that does not belong');
+  bdPut(part, 'Saladin osvaja Jerusalim 1187.', 'c1a');
+  bdPut(part, 'Papa Urban II poziva u krstaški rat', 'c1b');
+  bdPut(part, 'Pokrenut je Prvi krstaški rat', 'c1c');
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 2/3' && part.querySelector('.bd-slot-wrap.is-wrong .bd-feedback').textContent.includes('povod za Treći'), 'wrong card explained');
+  bdButton(part, 'retry').click();
+  bdPut(part, 'Turci Seldžuci osvajaju Jerusalim', 'c1a');
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 2/3' && part.querySelector('.bd-explanation').textContent.includes('Klermonu'), 'counted once, explanation');
+  part = bdPart(p, 'chains.3');
+  chains[3].nodes.forEach((n) => bdPut(part, n.label, n.id));
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 3/3' && chains[3].nodes[2].label === 'Nastaje Latinsko carstvo', 'Venice chain');
+
+  p.click(tab(p, 'Zašto su odlazili?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 6);
+  let panel = visiblePanel(p);
+  expect(p.text('.md-panel:not([hidden]) .md-intro').includes('više razloga u isto vreme'), 'several motives at once');
+  const mot = partOf(json, 'motives');
+  mot.items.forEach((i) => histMatch(panel, i.label, mot.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 6/6', 'motives');
+
+  p.click(tab(p, 'Razvrstaj posledice'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 12);
+  panel = visiblePanel(p);
+  const cons = partOf(json, 'consequences');
+  expect(['economy', 'society', 'culture', 'religion'].map((c) => cons.items.filter((i) => i.answer === c).length).join() === '3,2,3,4', '3 + 2 + 3 + 4');
+  cons.items.forEach((i) => histMatch(panel, i.label, i.label === 'Jačanje Venecije i Đenove' ? 'Kultura' : cons.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 11/12', 'consequences');
+  expect(p.text('.md-panel:not([hidden]) .md-intro').includes('nisu bili jedini uzrok'), 'feudalism: not the only cause');
+
+  p.click(tab(p, 'Objasni zašto'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const why = partOf(json, 'why').questions;
+  expect(why.length === 5 && why.every((q) => q.optionFeedback.slice(1).every((f) => f.length > 10)), 'every wrong answer explained');
+  expect(answerShuffled(visiblePanel(p), why).includes('5/5'), 'why');
+});
+
+await test('IST_12_07 final: 22 lesson questions in every mode type, quick check with a map, challenge for a five, results with topics', async () => {
+  const id = `${H12}/final-challenge`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$('.md-panel:not([hidden]) .rv-card, .md-panel:not([hidden]) .rv-question') || p.$$('.md-tabs .seg').length === 5);
+  const learn = partOf(json, 'learn');
+  expect(learn.questions.length === 22 && learn.questions.every((q) => /Nivo [AB]/.test(q.hint)), '22 cards with levels');
+  const answers = learn.questions.map((q) => q.answer).join(' | ');
+  for (const fact of ['Turci Seldžuci', 'Papa Urban II', '1095. godine u Klermonu', '1096–1099', '1099.', 'Jerusalimska kraljevina', 'Templari, jovanovci i tevtonci',
+    'Saladin', '1189–1192', 'Primirjem između Ričarda i Saladina', 'Pod muslimanskom vlašću', 'Sa Fridrihom I Barbarosom', '1202–1204', 'Venecija', 'Carigrad', 'Latinsko carstvo']) {
+    expect(answers.includes(fact), `answer "${fact}"`);
+  }
+
+  const full = partOf(json, 'full');
+  expect(full.questions.length === 22 && full.perSession === 22, 'all 22 questions');
+  expect(['choice', 'multi', 'text', 'match'].every((k) => full.questions.some((q) => q.kind === k)), 'mixed kinds');
+  const quick = partOf(json, 'quick');
+  expect(quick.perSession === 10 && quick.questions.some((q) => q.kind === 'label') && quick.questions.filter((q) => q.id.startsWith('T')).length === 10, 'quick: pool with map and true/false');
+  const top = partOf(json, 'top');
+  expect(top.questions.length === 15 && top.questions.some((q) => q.kind === 'order') && top.questions.some((q) => q.kind === 'match'), 'challenge: 15 with ordering and cause-effect');
+  const falseOnes = quick.questions.filter((q) => q.id.startsWith('T') && q.correct === 1);
+  expect(falseOnes.length === 3 && falseOnes.every((q) => q.explanation.startsWith('Ispravno:')), 'false statements corrected');
+  expect(full.questions.find((q) => q.id === 'F07').accept.includes('1095-1099'), 'notebook dates accepted for the First Crusade');
+
+  // Brza provera: answer everything (one wrong), see the result.
+  p.click(tab(p, 'Brza provera'));
+  await waitFor(() => histButton(visiblePanel(p), 'Započni brzu proveru'));
+  let panel = visiblePanel(p);
+  histButton(panel, 'Započni brzu proveru').click();
+  const seen = [];
+  for (let i = 0; i < 10; i += 1) {
+    seen.push(i12Answer(p, panel, quick.questions, i !== 0).id);
+    if (i < 9) panel.querySelector('[data-focus="next"]').click();
+  }
+  expect(seen.includes('M01') && seen.includes('F08') && seen.includes('F11'), `required questions: ${seen}`);
+  histButton(panel, 'Završi vežbu').click();
+  const result = panel.querySelector('.result').textContent;
+  expect(result.includes('Tačnih odgovora') && result.includes('9') && result.includes('Netačnih odgovora') && result.includes('90%') && result.includes('Odlično poznaješ lekciju!'), result.slice(0, 300));
+  expect(panel.querySelector('.as-topic-table') && histButton(panel, 'Ponovi pogrešna pitanja') && histButton(panel, 'Pokušaj ponovo'), 'topics and buttons');
+  const back = [...panel.querySelectorAll('a.btn')].find((a) => a.textContent === 'Vrati se na učenje');
+  expect(back && back.href.includes('mode=learn') && decodeURIComponent(back.href).includes('IST_12/final-challenge'), `back to learning: ${back?.href}`);
+
+  // Izazov za peticu: everything wrong → the lowest message.
+  p.click(tab(p, 'Izazov za peticu'));
+  await waitFor(() => histButton(visiblePanel(p), 'Započni izazov'));
+  panel = visiblePanel(p);
+  histButton(panel, 'Započni izazov').click();
+  for (let i = 0; i < 15; i += 1) {
+    i12Answer(p, panel, top.questions, false);
+    if (i < 14) panel.querySelector('[data-focus="next"]').click();
+  }
+  histButton(panel, 'Završi vežbu').click();
+  expect(panel.querySelector('.result').textContent.includes('Vrati se na učenje i pokušaj ponovo.'), 'below 60%');
+
+  // Typed years must be exact.
+  const { answerMatches } = await import('../assets/js/engines/recall.js');
+  const third = full.questions.find((q) => q.id === 'F12');
+  expect(answerMatches('1189-1192', third) && answerMatches('1189. – 1192.', third) && !answerMatches('1189-1193', third), 'years exact');
+  expect(answerMatches('Seldzuci', full.questions.find((q) => q.id === 'F03')), 'name without diacritics');
+
+  p.click(tab(p, 'Tačno ili netačno'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  expect(answerShuffled(visiblePanel(p), partOf(json, 'truefalse').questions).includes('10/10'), 'true or false');
 });
 
 // ---------------------------------------------------------------- progress saved in the browser

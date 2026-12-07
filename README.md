@@ -58,7 +58,7 @@ content/grade-06/history/IST_10/ rulers-states, who-am-i, timeline, cause-effect
 content/grade-06/history/IST_11/ timeline, historical-figures, cause-and-effect, slavic-scripts,
                                 christianization-of-serbs, final-challenge
 content/grade-06/history/IST_12/ timeline, crusades-map, historical-figures, compare-crusades,
-                                knightly-orders
+                                knightly-orders, cause-and-effect, final-challenge
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
