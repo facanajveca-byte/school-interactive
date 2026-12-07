@@ -1,0 +1,533 @@
+{
+  "exerciseId": "IST_14_06",
+  "type": "modes",
+  "subtitle": "IST_14 · Društvo, kultura i svakodnevni život u Evropi od XII do XV veka",
+  "title": "Vežba 6 – Romanika i gotika",
+  "instructions": "Nauči da vizuelno prepoznaš i uporediš dva glavna stila srednjovekovne arhitekture zapadne Evrope.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "scenes": [
+            {
+              "id": "two",
+              "image": "images/cathedrals.svg",
+              "wide": true,
+              "alt": "Romanička crkva i gotička katedrala jedna pored druge",
+              "intro": "Levo je romanička crkva, desno gotička katedrala. Dodirni deo građevine ili dugme.",
+              "hotspots": [
+                {
+                  "id": "round",
+                  "target": "r-arch",
+                  "title": "Zaobljeni luk (Romanika)",
+                  "text": [
+                    "Luk u obliku polukruga. Nalazi se iznad vrata i prozora romaničkih crkava.",
+                    "Zaobljeni luk je jedno od glavnih obeležja romanike."
+                  ]
+                },
+                {
+                  "id": "wall",
+                  "target": "r-wall",
+                  "title": "Masivni zid (Romanika)",
+                  "text": [
+                    "Debeli, teški zidovi nose ceo krov, pa u njima ne sme da bude mnogo velikih otvora.",
+                    "Zato romaničke crkve deluju teško i masivno."
+                  ]
+                },
+                {
+                  "id": "small",
+                  "target": "r-window",
+                  "title": "Manji prozori (Romanika)",
+                  "text": [
+                    "Kroz male prozore ulazi malo svetlosti, pa je unutrašnjost romaničke crkve tamnija."
+                  ]
+                },
+                {
+                  "id": "pointed",
+                  "target": "g-arch",
+                  "title": "Zašiljeni luk (Gotika)",
+                  "text": [
+                    "Prelomljeni, zašiljeni luk podiže se u visinu i vodi pogled naviše.",
+                    "Zašiljeni luk je glavno obeležje gotike."
+                  ]
+                },
+                {
+                  "id": "glass",
+                  "target": "g-glass",
+                  "title": "Vitraž (Gotika)",
+                  "text": [
+                    "Vitraž je prozor sastavljen od komadića obojenog stakla, često sa slikama iz Biblije.",
+                    "Kroz vitraže u katedralu ulazi obojena svetlost."
+                  ]
+                },
+                {
+                  "id": "big",
+                  "target": "g-window",
+                  "title": "Veliki prozor (Gotika)",
+                  "text": [
+                    "Gotičke katedrale imaju velike i visoke prozore. Kroz njih ulazi mnogo svetlosti, pa je unutrašnjost svetla."
+                  ]
+                },
+                {
+                  "id": "buttress",
+                  "target": "g-buttress",
+                  "title": "Potporni stubovi i lukovi (Gotika)",
+                  "text": [
+                    "Spolja pridržavaju visoke zidove. Zbog njih zidovi mogu da budu tanji i da imaju velike prozore."
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Romanika (X–XII vek)",
+              "tone": "info",
+              "list": [
+                "Zaobljeni lukovi",
+                "Masivni zidovi",
+                "Manji prozori",
+                "Teži i masivniji izgled",
+                "Manje svetlosti u unutrašnjosti"
+              ]
+            },
+            {
+              "title": "Gotika (od XII veka)",
+              "tone": "info",
+              "list": [
+                "Prelomljeni, zašiljeni lukovi",
+                "Velika visina",
+                "Veliki prozori",
+                "Vitraži",
+                "Svetlija unutrašnjost",
+                "Naglašena vertikalnost"
+              ]
+            },
+            {
+              "title": "Zapamti",
+              "text": "Gotika se pojavila tokom XII veka i u narednim vekovima proširila se po celoj zapadnoj Evropi. Visoke gotičke katedrale omogućio je napredak nauke (matematike i statike) i građevinskih tehnika."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "label": "Razvrstaj osobine",
+      "parts": [
+        {
+          "type": "matching",
+          "shuffle": true,
+          "firstAttempt": true,
+          "instructions": "Razvrstaj osobine: romanika ili gotika?",
+          "categories": [
+            {
+              "id": "romanesque",
+              "label": "ROMANIKA",
+              "description": "X–XII vek"
+            },
+            {
+              "id": "gothic",
+              "label": "GOTIKA",
+              "description": "od XII veka"
+            }
+          ],
+          "items": [
+            {
+              "id": "r0",
+              "label": "Zaobljeni lukovi",
+              "answer": "romanesque",
+              "explanation": "Zaobljeni lukovi – romanika."
+            },
+            {
+              "id": "r1",
+              "label": "Masivni zidovi",
+              "answer": "romanesque",
+              "explanation": "Masivni zidovi – romanika."
+            },
+            {
+              "id": "r2",
+              "label": "Manji prozori",
+              "answer": "romanesque",
+              "explanation": "Manji prozori – romanika."
+            },
+            {
+              "id": "r3",
+              "label": "Razvijala se između X i XII veka",
+              "answer": "romanesque",
+              "explanation": "Romanika se razvijala između X i XII veka."
+            },
+            {
+              "id": "g0",
+              "label": "Zašiljeni lukovi",
+              "answer": "gothic",
+              "explanation": "Zašiljeni lukovi – gotika."
+            },
+            {
+              "id": "g1",
+              "label": "Visoke građevine",
+              "answer": "gothic",
+              "explanation": "Visoke građevine – gotika."
+            },
+            {
+              "id": "g2",
+              "label": "Veliki prozori",
+              "answer": "gothic",
+              "explanation": "Veliki prozori – gotika."
+            },
+            {
+              "id": "g3",
+              "label": "Vitraži",
+              "answer": "gothic",
+              "explanation": "Vitraži – gotika."
+            },
+            {
+              "id": "g4",
+              "label": "Svetla unutrašnjost",
+              "answer": "gothic",
+              "explanation": "Svetla unutrašnjost – gotika."
+            },
+            {
+              "id": "g5",
+              "label": "Pojavljuje se tokom XII veka",
+              "answer": "gothic",
+              "explanation": "Gotika se pojavila tokom XII veka i u narednim vekovima proširila se po celoj zapadnoj Evropi."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "progress": "Povezano: {done}/{total}",
+            "toReviewHeading": "Osobine za ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recognize",
+      "label": "Prepoznaj građevinu",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "retryWrong": true,
+          "instructions": "Pogledaj crtež i odredi stil. Crteži su pojednostavljeni, nisu fotografije.",
+          "questions": [
+            {
+              "question": "Bogorodičina crkva u Parizu – Notr Dam. Kom stilu pripada?",
+              "options": [
+                "Romanika",
+                "Gotika"
+              ],
+              "correct": 1,
+              "explanation": "Notr Dam je gotička katedrala: zašiljeni lukovi iznad vrata, visoke kule, veliki prozori i rozeta sa vitražom.",
+              "image": {
+                "src": "images/notre-dame.svg",
+                "alt": "Pročelje katedrale Notr Dam u Parizu"
+              }
+            },
+            {
+              "question": "Crkva u Poatjeu. Kom stilu pripada?",
+              "options": [
+                "Romanika",
+                "Gotika"
+              ],
+              "correct": 0,
+              "explanation": "Crkva u Poatjeu je romanička: zaobljeni lukovi, debeli zidovi, mali prozori i niža, masivna građevina.",
+              "image": {
+                "src": "images/poitiers.svg",
+                "alt": "Pročelje crkve u Poatjeu"
+              }
+            },
+            {
+              "question": "Pogledaj luk iznad vrata. Kom stilu pripada?",
+              "options": [
+                "Romanika",
+                "Gotika"
+              ],
+              "correct": 0,
+              "explanation": "Luk u obliku polukruga – zaobljeni luk – odlika je romanike.",
+              "image": {
+                "src": "images/detail-round-arch.svg",
+                "alt": "Zaobljeni luk"
+              }
+            },
+            {
+              "question": "Pogledaj oblik ovog luka. Kom stilu pripada?",
+              "options": [
+                "Romanika",
+                "Gotika"
+              ],
+              "correct": 1,
+              "explanation": "Prelomljeni, zašiljeni luk odlika je gotike.",
+              "image": {
+                "src": "images/detail-pointed-arch.svg",
+                "alt": "Zašiljeni luk"
+              }
+            },
+            {
+              "question": "Kom stilu pripada ovaj prozor od obojenog stakla?",
+              "options": [
+                "Romanika",
+                "Gotika"
+              ],
+              "correct": 1,
+              "explanation": "Vitraž – prozor od obojenog stakla – odlika je gotike.",
+              "image": {
+                "src": "images/detail-stained-glass.svg",
+                "alt": "Rozeta sa vitražom"
+              }
+            },
+            {
+              "question": "Kom stilu pripada debeo zid sa malim prozorom?",
+              "options": [
+                "Romanika",
+                "Gotika"
+              ],
+              "correct": 0,
+              "explanation": "Masivni zidovi i manji prozori odlike su romanike. Zato je unutrašnjost tamnija.",
+              "image": {
+                "src": "images/detail-thick-wall.svg",
+                "alt": "Masivan zid sa malim prozorom"
+              }
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "label": "Izgradi katedralu",
+      "parts": [
+        {
+          "type": "configurator",
+          "image": "images/cathedral-builder.svg",
+          "alt": "Crkva koju gradiš – menja se sa svakim izborom",
+          "instructions": "Izaberi zadatak, pa za svaki deo izaberi jednu mogućnost. Kada završiš, pritisni „Proveri odgovor“.",
+          "goals": [
+            {
+              "id": "romanesque",
+              "label": "Izgradi romaničku crkvu",
+              "style": "romanesque",
+              "success": "Tvoja crkva je romanička: zaobljeni lukovi, masivni zidovi, manji prozori, niža građevina – unutra je tamnije."
+            },
+            {
+              "id": "gothic",
+              "label": "Izgradi gotičku katedralu",
+              "style": "gothic",
+              "success": "Tvoja katedrala je gotička: zašiljeni lukovi, tanji zidovi sa potpornim lukovima, visina, veliki prozori i vitraži – unutra je svetlo."
+            }
+          ],
+          "features": [
+            {
+              "id": "arch",
+              "label": "Oblik lukova",
+              "need": {
+                "romanesque": "Za romaničku crkvu izaberi zaobljene lukove.",
+                "gothic": "Za gotičku katedralu izaberi zašiljene lukove."
+              },
+              "options": [
+                {
+                  "id": "round",
+                  "label": "Zaobljeni lukovi",
+                  "style": "romanesque",
+                  "why": "Zaobljeni lukovi su odlika romanike."
+                },
+                {
+                  "id": "pointed",
+                  "label": "Zašiljeni lukovi",
+                  "style": "gothic",
+                  "why": "Zašiljeni lukovi su odlika gotike."
+                }
+              ]
+            },
+            {
+              "id": "windows",
+              "label": "Veličina prozora",
+              "need": {
+                "romanesque": "Romanička crkva ima manje prozore.",
+                "gothic": "Gotička katedrala ima velike prozore."
+              },
+              "options": [
+                {
+                  "id": "small",
+                  "label": "Manji prozori",
+                  "style": "romanesque",
+                  "why": "Manji prozori pripadaju romanici – unutra je tamnije."
+                },
+                {
+                  "id": "large",
+                  "label": "Veliki prozori",
+                  "style": "gothic",
+                  "why": "Veliki prozori pripadaju gotici – unutra je svetlo."
+                }
+              ]
+            },
+            {
+              "id": "walls",
+              "label": "Izgled zidova",
+              "need": {
+                "romanesque": "Romanička crkva ima debele, masivne zidove.",
+                "gothic": "Gotička katedrala ima tanje zidove koje spolja pridržavaju potporni stubovi i lukovi."
+              },
+              "options": [
+                {
+                  "id": "thick",
+                  "label": "Masivni, debeli zidovi",
+                  "style": "romanesque",
+                  "why": "Masivni zidovi su odlika romanike."
+                },
+                {
+                  "id": "thin",
+                  "label": "Tanji zidovi sa potpornim lukovima",
+                  "style": "gothic",
+                  "why": "Tanji zidovi sa potpornim lukovima su odlika gotike."
+                }
+              ]
+            },
+            {
+              "id": "height",
+              "label": "Visina građevine",
+              "need": {
+                "romanesque": "Romanička crkva je niža i masivnija.",
+                "gothic": "Gotička katedrala je visoka i naglašava vertikalnost."
+              },
+              "options": [
+                {
+                  "id": "low",
+                  "label": "Niža građevina",
+                  "style": "romanesque",
+                  "why": "Niža, masivna građevina odlika je romanike."
+                },
+                {
+                  "id": "high",
+                  "label": "Visoka građevina",
+                  "style": "gothic",
+                  "why": "Velika visina odlika je gotike."
+                }
+              ]
+            },
+            {
+              "id": "deco",
+              "label": "Ukras prozora",
+              "need": {
+                "romanesque": "Za romaničku crkvu izaberi jednostavne prozore.",
+                "gothic": "Za gotičku katedralu izaberi vitraže."
+              },
+              "options": [
+                {
+                  "id": "plain",
+                  "label": "Jednostavni prozori",
+                  "style": "romanesque",
+                  "why": "Jednostavni mali prozori pripadaju romanici."
+                },
+                {
+                  "id": "stained",
+                  "label": "Vitraži u boji",
+                  "style": "gothic",
+                  "why": "Vitraži su odlika gotike."
+                }
+              ]
+            }
+          ],
+          "initial": {
+            "arch": "round",
+            "windows": "large",
+            "walls": "thin",
+            "height": "low",
+            "deco": "stained"
+          }
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "label": "Zašto se promenila?",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Izaberi tačan odgovor i pročitaj objašnjenje.",
+          "questions": [
+            {
+              "question": "Šta je omogućilo izgradnju visokih gotičkih katedrala sa velikim prozorima?",
+              "options": [
+                "Napredak nauke, posebno matematike i statike, kao i razvoj građevinskih tehnika.",
+                "Pronalazak betona i čelika.",
+                "Prestanak svih ratova u Evropi.",
+                "Zabrana gradnje romaničkih crkava."
+              ],
+              "correct": 0,
+              "explanation": "Napredak nauke – posebno matematike i statike – i razvoj građevinskih tehnika omogućili su da zidovi budu viši i tanji, sa velikim prozorima.",
+              "optionFeedback": [
+                "",
+                "Beton i čelik se tako koriste tek u savremenom graditeljstvu, ne u srednjem veku.",
+                "Ratovi nisu prestali; visoke katedrale je omogućilo znanje graditelja.",
+                "Romaničke crkve nisu zabranjivane – nov stil je omogućio napredak nauke i tehnike."
+              ]
+            },
+            {
+              "question": "Zašto je unutrašnjost gotičke katedrale svetla?",
+              "options": [
+                "Zato što ima velike prozore sa vitražima.",
+                "Zato što ima debele zidove.",
+                "Zato što nema krov.",
+                "Zato što ima male prozore."
+              ],
+              "correct": 0,
+              "explanation": "Kroz velike prozore sa vitražima ulazi mnogo svetlosti. Romaničke crkve, sa malim prozorima i debelim zidovima, unutra su tamnije."
+            },
+            {
+              "question": "Šta je vitraž?",
+              "options": [
+                "Prozor sastavljen od komadića obojenog stakla.",
+                "Debeli kameni zid crkve.",
+                "Polukružni luk iznad vrata.",
+                "Visoka kula sa zvonom."
+              ],
+              "correct": 0,
+              "explanation": "Vitraž je prozor od komadića obojenog stakla, često sa slikama. Odlika je gotike."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    }
+  ]
+}

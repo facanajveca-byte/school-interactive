@@ -3524,6 +3524,215 @@ await test('IST_12_07 final: 22 lesson questions in every mode type, quick check
   expect(answerShuffled(visiblePanel(p), partOf(json, 'truefalse').questions).includes('10/10'), 'true or false');
 });
 
+// ---------------------------------------------------------------- IST_14 phase 1: rise of towns, crafts and trade, Romanesque and Gothic
+const H14 = 'grade-06/history/IST_14';
+// Puts an ordering panel in the given order with the ▲ buttons.
+const i14Order = (panel, labels) => {
+  labels.forEach((label, t) => {
+    for (let guard = 0; guard < 20; guard += 1) {
+      const items = [...panel.querySelectorAll('.ord-item')];
+      const idx = items.findIndex((el) => el.querySelector('.ord-label').textContent === label);
+      if (idx <= t) break;
+      items[idx].querySelectorAll('.ord-move')[0].click();
+    }
+  });
+};
+const psButton = (root, label) => byText([...root.querySelectorAll('.ps-button')], label);
+
+await test('IST_14_01 rise of towns: story, chain ordered, every right place found on the landscape, gaps filled', async () => {
+  const id = `${H14}/rise-of-towns`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  expect(p.text('.md-intro').includes('pojednostavljen') && p.text('.md-intro').includes('međusobno povezani'), 'the chain is a simplification');
+  await waitFor(() => bdPart(p, 'learn.0')?.querySelector('.bd-next'));
+  const story = bdPart(p, 'learn.0');
+  expect(story.querySelectorAll('.bd-node').length === 1, 'first step only');
+  story.querySelector('.bd-all').click();
+  expect(story.querySelectorAll('.bd-node').length === 6 && story.querySelector('.bd-explanation').textContent.includes('U gradovima se razvio novi društveni sloj – građanstvo.'), 'whole story with the final explanation');
+  await waitFor(() => p.$$('.xp-hotspot').length === 6);
+  byText(p.$$('.xp-hotspot'), 'Izolovano planinsko područje – nije pogodno').click();
+  expect(p.text('.xp-info').includes('daleko od puteva'), 'the mountain is explained');
+
+  p.click(tab(p, 'Složi lanac'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.ord-item').length === 6);
+  let panel = visiblePanel(p);
+  const chain = partOf(json, 'chain');
+  i14Order(panel, chain.correctOrder.map((cid) => chain.items.find((i) => i.id === cid).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent.includes('6/6') && panel.querySelector('.result').textContent.includes('Prestanak velikih varvarskih upada omogućio je bezbednije putovanje'), panel.querySelector('.result').textContent);
+  expect(chain.items[0].label === 'Prestanak velikih varvarskih upada.' && chain.items[5].label === 'Nastanak novog društvenog sloja – građanstva.', 'six cards of the spec');
+
+  p.click(tab(p, 'Gde nastaje grad?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.ps-button').length === 6);
+  panel = visiblePanel(p);
+  expect(panel.querySelector('.pq-question').textContent === 'Izaberi mesta koja su bila pogodna za razvoj srednjovekovnih gradova.', 'question of the spec');
+  svgClick(p, panel.querySelector('.ps-svg [data-ps="mountain"]'));
+  expect(panel.querySelector('.pq-feedback.is-wrong').textContent.includes('Pokušaj ponovo') && panel.querySelector('.pq-feedback').textContent.includes('daleko od puteva'), 'wrong place explained');
+  expect(panel.querySelector('[data-place="mountain"]').classList.contains('is-wrong'), 'the wrong pick stays marked');
+  svgClick(p, panel.querySelector('.ps-svg [data-ps="river"]'));
+  expect(panel.querySelector('.pq-feedback.is-correct').textContent.includes('Tačno!') && panel.querySelector('.ps-found').textContent === 'Pronađeno: 1/5', 'right place found');
+  ['Raskrsnica puteva', 'Morska obala', 'Episkopsko središte', 'Put prema centru hodočašća'].forEach((l) => psButton(panel, l).click());
+  expect(panel.querySelector('.result .score').textContent === 'Rezultat: 4/5' && panel.querySelector('.result').textContent.includes('Završeno!'), panel.querySelector('.result')?.textContent);
+  expect(rvSaved().exercises[id].results['places.0'].best.score === 4, 'result saved');
+  byText([...panel.querySelectorAll('.btn')], 'Započni ponovo').click();
+  expect(panel.querySelector('.ps-found').textContent === 'Pronađeno: 0/5' && !panel.querySelector('.ps-svg .is-wrong'), 'start again');
+  byText([...panel.querySelectorAll('.btn')], 'Prikaži rešenje').click();
+  expect(panel.querySelectorAll('.ps-svg .pq-target.is-correct').length > 0 && panel.querySelector('[data-place="pilgrim"]').classList.contains('is-correct') && !panel.querySelector('[data-place="mountain"]').classList.contains('is-correct'), 'solution marks only right places');
+
+  p.click(tab(p, 'Dopuni rečenice'));
+  await waitFor(() => bdPart(p, 'gaps.0')?.querySelector('.bd-slot'));
+  const part = bdPart(p, 'gaps.0');
+  bdPut(part, 'XIV', 'century.0');
+  bdPut(part, 'trgovina', 'jobs.0');
+  bdPut(part, 'zanatstvo', 'jobs.1');
+  bdPut(part, 'građanstvo', 'class.0');
+  bdButton(part, 'check').click();
+  expect(bdScore(part) === 'Tačno iz prvog pokušaja: 3/4', bdScore(part));
+  expect(part.textContent.includes('posebno od XII veka'), 'the wrong century is explained');
+  bdButton(part, 'retry').click();
+  bdPut(part, 'XII', 'century.0');
+  bdButton(part, 'check').click();
+  expect(part.querySelector('.bd-explanation')?.textContent.includes('trgovinom i zanatstvom'), 'all right');
+});
+
+await test('IST_14_03 crafts and trade: workshop explained, people found without names, stages ordered, guilds, exchange, banking', async () => {
+  const id = `${H14}/crafts-and-trade`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.xp-hotspot').length === 3);
+  byText(p.$$('.xp-hotspot'), 'Kalfa').click();
+  expect(p.text('.xp-info').includes('Obučeni zanatlija koji radi kod majstora i prima platu.'), 'journeyman explained');
+  svgClick(p, p.$('.xp-svg [data-source-id="apprentice"] rect'));
+  expect(p.text('.xp-info').includes('Učenik koji uči zanat kod majstora i uglavnom ne prima platu.'), 'apprentice by a click on the drawing');
+  expect(p.text('.md-panel:not([hidden])').includes('ŠEGRT → KALFA → MAJSTOR'), 'progression card');
+  await waitFor(() => p.$$('.cd-card').length === 3);
+  p.$('[data-card="terms"] .cd-head').click();
+  expect(p.$('[data-card="terms"]').textContent.includes('Gilde su se češće odnosile na udruženja trgovaca'), 'guilds vs crafts explained');
+  await waitFor(() => p.$$('.sim-state').length === 2);
+  p.click(p.$$('.sim-state')[1]);
+  await waitFor(() => p.$('.ss-svg, .sim-figure svg')?.dataset.state === 'money');
+  expect(p.text('.sim-description').includes('Robnonovčana privreda – privreda u kojoj se proizvodi i usluge kupuju i prodaju pomoću novca.'), 'money economy defined');
+
+  p.click(tab(p, 'Ko je ko?'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.pq-question'));
+  let panel = visiblePanel(p);
+  expect(panel.querySelector('.pq-svg').dataset.state === 'quiz', 'names hidden');
+  const who = partOf(json, 'who');
+  for (let i = 0; i < who.questions.length; i += 1) {
+    const q = pqAnswer(panel, who.questions);
+    svgClick(p, pqPart(panel, q.answer));
+    panel.querySelector('[data-focus="next"]').click();
+  }
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 6/6', panel.querySelector('.result .score').textContent);
+
+  p.click(tab(p, 'Put do majstora'));
+  await waitFor(() => bdPart(p, 'path.1')?.querySelectorAll('.ord-item').length === 4);
+  const stages = bdPart(p, 'path.0');
+  i14Order(stages, ['ŠEGRT', 'KALFA', 'MAJSTOR']);
+  histButton(stages, 'Proveri odgovor').click();
+  expect(stages.querySelector('.result .score').textContent.includes('3/3'), 'stages');
+  const events = bdPart(p, 'path.1');
+  i14Order(events, ['Uči zanat.', 'Postaje plaćeni pomoćnik.', 'Polaže ispit pred članovima udruženja.', 'Otvara sopstvenu radionicu.']);
+  histButton(events, 'Proveri odgovor').click();
+  expect(events.querySelector('.result .score').textContent.includes('4/4'), 'events');
+
+  p.click(tab(p, 'Esnafi i gilde'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.msel-row').length === 8);
+  panel = visiblePanel(p);
+  expect(panel.textContent.includes('osnovana radi zaštite interesa svojih članova'), 'guilds defined');
+  const row = (t) => [...panel.querySelectorAll('.msel-row')].find((r) => r.querySelector('.msel-label').textContent.startsWith(t));
+  ['Štite interese', 'Imaju utvrđena pravila', 'Regulišu prava', 'Organizuju rad', 'Organizuju viteške'].forEach((t) => row(t).querySelector('input').click());
+  byText([...panel.querySelectorAll('.btn')], 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno označeno: 6/8', panel.querySelector('.result .score').textContent);
+  expect(row('Organizuju viteške').textContent.includes('plemića i vitezova') && row('Mogu imati').classList.contains('is-missed'), 'tournaments explained, coat of arms missed');
+
+  p.click(tab(p, 'Trampa ili novac?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 4);
+  panel = visiblePanel(p);
+  const ex = partOf(json, 'exchange');
+  ex.items.forEach((i) => histMatch(panel, i.label, ex.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 4/4', panel.querySelector('.result .score').textContent);
+  expect(ex.items.find((i) => i.label.startsWith('Seljak daje žito')).answer === 'barter' && ex.items.find((i) => i.label.startsWith('Trgovac plaća')).answer === 'money', 'scenarios A and B');
+
+  p.click(tab(p, 'Bankarstvo'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const bank = partOf(json, 'bank').questions;
+  expect(bank[0].options[0] === 'Bankarstvo' && bank[2].options[0].includes('templari'), 'banking, Italian republics and Templars');
+  expect(answerShuffled(visiblePanel(p), bank).includes('3/3'), 'banking');
+});
+
+await test('IST_14_06 Romanesque and Gothic: details explained, features sorted, buildings recognised, a church built without a reset', async () => {
+  const id = `${H14}/romanesque-and-gothic`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.xp-hotspot').length === 7);
+  ['Zaobljeni luk (Romanika)', 'Zašiljeni luk (Gotika)', 'Masivni zid (Romanika)', 'Vitraž (Gotika)', 'Veliki prozor (Gotika)'].forEach((t) => byText(p.$$('.xp-hotspot'), t));
+  svgClick(p, p.$('.xp-svg [data-source-id="g-glass"] circle'));
+  expect(p.text('.xp-info').includes('obojenog stakla'), 'stained glass by a click');
+  expect(p.text('.md-panel:not([hidden])').includes('Gotika se pojavila tokom XII veka'), 'Gothic from the XII century');
+
+  p.click(tab(p, 'Razvrstaj osobine'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 10);
+  let panel = visiblePanel(p);
+  const sort = partOf(json, 'sort');
+  expect(sort.items.filter((i) => i.answer === 'romanesque').length === 4 && sort.items.filter((i) => i.answer === 'gothic').length === 6, 'four and six');
+  sort.items.forEach((i) => histMatch(panel, i.label, i.label === 'Vitraži' ? 'ROMANIKA' : sort.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 9/10', panel.querySelector('.result .score').textContent);
+  expect(panel.querySelector('.mt-row.is-wrong .mt-feedback')?.textContent.includes('Vitraži – gotika.'), 'the mistake is explained');
+
+  p.click(tab(p, 'Prepoznaj građevinu'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-qimage'));
+  panel = visiblePanel(p);
+  const rec = partOf(json, 'recognize').questions;
+  expect(rec[0].question.includes('Notr Dam') && rec[0].options[rec[0].correct] === 'Gotika' && rec[1].question.includes('Poatjeu') && rec[1].options[rec[1].correct] === 'Romanika', 'Notre-Dame Gothic, Poitiers Romanesque');
+  expect(panel.querySelector('.mc-qimage').src.includes('/IST_14/images/notre-dame.svg'), 'own drawing, not an external image');
+  expect(answerShuffled(panel, rec).includes('6/6'), 'recognised');
+
+  p.click(tab(p, 'Izgradi katedralu'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.cf-svg'));
+  panel = visiblePanel(p);
+  const svgEl = panel.querySelector('.cf-svg');
+  const pick = (feature, option) => panel.querySelector(`.cf-feature[data-feature="${feature}"] [data-option="${option}"]`).click();
+  const check = () => byText([...panel.querySelectorAll('.btn')], 'Proveri odgovor').click();
+  expect(svgEl.dataset.arch === 'round' && svgEl.dataset.windows === 'large', 'starts as a mix of styles');
+  check();
+  expect(panel.querySelector('.cf-feedback').textContent.includes('Tačno: 2/5'), panel.querySelector('.cf-feedback').textContent);
+  expect(panel.querySelector('.cf-feature[data-feature="windows"]').classList.contains('is-wrong') && panel.querySelector('.cf-feature[data-feature="windows"]').textContent.includes('Romanička crkva ima manje prozore.'), 'wrong choice explained');
+  pick('windows', 'small');
+  expect(svgEl.dataset.windows === 'small' && svgEl.dataset.arch === 'round' && !panel.querySelector('.cf-feature[data-feature="windows"]').classList.contains('is-wrong')
+    && panel.querySelector('.cf-feature[data-feature="arch"]').classList.contains('is-correct'), 'only the changed part changes, nothing is reset');
+  pick('walls', 'thick');
+  pick('deco', 'plain');
+  check();
+  expect(panel.querySelector('.cf-feedback').textContent.includes('Tačno!') && panel.querySelector('.cf-feedback').textContent.includes('Iz prvog pokušaja: 2/5'), panel.querySelector('.cf-feedback').textContent);
+  byText([...panel.querySelectorAll('.cf-goals .seg')], 'Izgradi gotičku katedralu').click();
+  ['arch:pointed', 'windows:large', 'walls:thin', 'height:high', 'deco:stained'].forEach((x) => pick(...x.split(':')));
+  check();
+  expect(panel.querySelector('.cf-feedback').textContent.includes('Tačno!') && svgEl.dataset.height === 'high', 'Gothic cathedral built');
+  expect(rvSaved().exercises[id].results['build.0'].best.score === 7 && rvSaved().exercises[id].results['build.0'].best.total === 10, 'both goals reported once');
+  byText([...panel.querySelectorAll('.btn')], 'Započni ponovo').click();
+  expect(svgEl.dataset.arch === 'round' && svgEl.dataset.height === 'low', 'start again');
+
+  p.click(tab(p, 'Zašto se promenila?'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const why = partOf(json, 'why').questions;
+  expect(why[0].options[0] === 'Napredak nauke, posebno matematike i statike, kao i razvoj građevinskih tehnika.', 'answer of the spec');
+  expect(answerShuffled(visiblePanel(p), why).includes('3/3'), 'why');
+});
+
+await test('IST_14 phase 1: catalog, no personal names, labels of the lesson', async () => {
+  const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
+  const lesson = catalog.lessons.find((l) => l.code === 'IST_14');
+  expect(lesson && lesson.exercises.length >= 3 && lesson.exercises[0].id === `${H14}/rise-of-towns`, 'lesson in the catalog');
+  for (const slug of ['rise-of-towns', 'crafts-and-trade', 'romanesque-and-gothic']) {
+    const raw = JSON.stringify(await loadJson(`${H14}/${slug}`));
+    expect(!/Elena|Elenin/.test(raw), `${slug}: no personal names`);
+    expect(raw.includes('IST_14 · Društvo, kultura i svakodnevni život u Evropi od XII do XV veka'), `${slug}: subtitle`);
+  }
+});
+
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 

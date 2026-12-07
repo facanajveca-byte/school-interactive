@@ -38,6 +38,8 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   recall.js                     answer without options (aloud or typed, checked leniently)
   builder.js                    fill a diagram from cards: cause-effect chains, branching, institutions
   cards.js                      cards that open on a tap: figures, artifacts, evidence
+  picture-select.js             "Izaberi sva tačna mesta na slici": every right place, each pick explained
+  configurator.js               build a drawing from options (e.g. a Romanesque church), checked per part
   registry.js                   map of "type" → engine module
 assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
@@ -59,6 +61,7 @@ content/grade-06/history/IST_11/ timeline, historical-figures, cause-and-effect,
                                 christianization-of-serbs, final-challenge
 content/grade-06/history/IST_12/ timeline, crusades-map, historical-figures, compare-crusades,
                                 knightly-orders, cause-and-effect, final-challenge
+content/grade-06/history/IST_14/ rise-of-towns, crafts-and-trade, romanesque-and-gothic (more in progress)
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -541,6 +544,35 @@ celu priču", each node's `note` – and is not scored.
 `"layout": "table"` is a comparison table: `"corner"`, `"columns"`, `"rows": [{ "label", "cells"
 }]` and `"hide": 6`. Every start ("Počni ponovo") empties other random cells (at least one per
 row); their texts become the cards. Cell texts must be unique. On a phone the rows stack.
+
+### `picture-select`
+
+Several places on a drawing, some right and some not ("Izaberi mesta pogodna za grad"). Every pick
+is explained at once and stays marked (✓ / ✗ on the button, colour on the drawing); the task ends
+when every right place is found. Score = right places − wrong picks (at least 0), reported once.
+Every place also has a button. "Prikaži rešenje" (not counted) and "Započni ponovo".
+
+```json
+{ "type": "picture-select", "image": "images/landscape.svg", "question": "…",
+  "places": [{ "id": "river", "target": "p-river", "label": "Obala plovne reke", "correct": true, "explanation": "…" }],
+  "doneState": "optional data-state once all are found", "summary": "shown at the end" }
+```
+
+### `configurator`
+
+Build a drawing by choosing one option per feature for a goal ("Izgradi romaničku crkvu"). The
+drawing gets `data-<feature>="<option>"` and its own CSS shows the parts. "Proveri odgovor" marks
+every feature; a wrong one shows its `why` and the feature's `need` for the goal, and only that
+feature has to change – nothing is reset. Each goal's first check counts; the result (sum over all
+goals) is reported once every goal has been checked. On a phone the drawing stays on top.
+
+```json
+{ "type": "configurator", "image": "images/cathedral-builder.svg",
+  "goals": [{ "id": "romanesque", "label": "Izgradi romaničku crkvu", "style": "romanesque", "success": "…" }],
+  "features": [{ "id": "arch", "label": "Oblik lukova", "need": { "romanesque": "…" },
+                 "options": [{ "id": "round", "label": "Zaobljeni lukovi", "style": "romanesque", "why": "…" }]}],
+  "initial": { "arch": "round" } }
+```
 
 ### `cards`
 

@@ -22,4 +22,6 @@ export const ENGINES = {
   recall: () => import('./recall.js'),
   builder: () => import('./builder.js'),
   cards: () => import('./cards.js'),
+  'picture-select': () => import('./picture-select.js'),
+  configurator: () => import('./configurator.js'),
 };

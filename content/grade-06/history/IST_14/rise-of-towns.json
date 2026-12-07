@@ -1,0 +1,315 @@
+{
+  "exerciseId": "IST_14_01",
+  "type": "modes",
+  "subtitle": "IST_14 · Društvo, kultura i svakodnevni život u Evropi od XII do XV veka",
+  "title": "Vežba 1 – Uspon srednjovekovnih gradova",
+  "instructions": "Otkrij zašto su u zapadnoj Evropi nastajali gradovi, gde su nastajali i kako su promenili srednjovekovno društvo.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "intro": "Lanac je pojednostavljen: ovi procesi su bili međusobno povezani i odvijali su se uporedo, a ne kao strogo odvojeni događaji jedan za drugim.",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "chain",
+          "story": true,
+          "title": "Kako su nastali srednjovekovni gradovi",
+          "instructions": "Pritiskaj „Sledeći korak“ i prati kako jedan proces vodi ka drugom.",
+          "nodes": [
+            {
+              "id": "s0",
+              "kind": "cause",
+              "label": "Prestanak velikih varvarskih upada.",
+              "note": "Posle velikih seoba i upada Normana, Mađara i Arabljana u Evropi postaje mirnije."
+            },
+            {
+              "id": "s1",
+              "kind": "event",
+              "label": "Bezbedniji putevi i putovanja.",
+              "note": "Kada je mirnije, ljudi i roba mogu bezbednije da putuju."
+            },
+            {
+              "id": "s2",
+              "kind": "event",
+              "label": "Oživljavanje sela i napredak seoske proizvodnje.",
+              "note": "Sela se oporavljaju, obrađuje se više zemlje i proizvodi se više hrane nego što je seljacima potrebno."
+            },
+            {
+              "id": "s3",
+              "kind": "event",
+              "label": "Razvoj trgovine i zanatstva.",
+              "note": "Višak proizvoda prodaje se na trgu. Zanatlije prave alat, odeću i obuću za prodaju."
+            },
+            {
+              "id": "s4",
+              "kind": "consequence",
+              "label": "Nastanak novih i obnova starih gradova.",
+              "note": "Oko trgova i radionica okuplja se sve više ljudi: nastaju novi gradovi, a stari se obnavljaju."
+            },
+            {
+              "id": "s5",
+              "kind": "consequence",
+              "label": "Nastanak novog društvenog sloja – građanstva.",
+              "note": "Trgovci i zanatlije postaju novi društveni sloj – građanstvo (buržoazija)."
+            }
+          ],
+          "explanation": "Prestanak velikih varvarskih upada omogućio je bezbednije putovanje. Napredak seoske proizvodnje i razvoj trgovine doprineli su nastanku novih i obnovi starih gradova. U gradovima se razvio novi društveni sloj – građanstvo.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "storyRestart": "Započni ponovo"
+          }
+        },
+        {
+          "type": "explorer",
+          "title": "Gde su nastajali gradovi?",
+          "instructions": "Dodirni mesto na slici ili dugme i pročitaj zašto je (ili nije) pogodno za grad.",
+          "scenes": [
+            {
+              "id": "land",
+              "image": "images/landscape.svg",
+              "wide": true,
+              "alt": "Predeo sa rekom, morem, putevima, svetilištem i planinama",
+              "intro": "Gradovi su nastajali tamo gde su se susretali ljudi i roba.",
+              "hotspots": [
+                {
+                  "id": "cross",
+                  "target": "p-cross",
+                  "title": "Raskrsnica puteva – pogodno za grad",
+                  "text": [
+                    "Na raskrsnici se susreću putnici i trgovci iz raznih krajeva. Tu se lako trguje, pa nastaje trg, a oko njega grad."
+                  ]
+                },
+                {
+                  "id": "river",
+                  "target": "p-river",
+                  "title": "Obala plovne reke – pogodno za grad",
+                  "text": [
+                    "Plovnom rekom brodovi prevoze robu. Na mestu gde se reka prelazi ukrštaju se putevi, pa se uz reke razvijaju trgovina i gradovi."
+                  ]
+                },
+                {
+                  "id": "coast",
+                  "target": "p-coast",
+                  "title": "Morska obala – pogodno za grad",
+                  "text": [
+                    "Na morskoj obali nastaju luke. Brodovi donose i odnose robu iz dalekih krajeva, pa se razvija trgovina."
+                  ]
+                },
+                {
+                  "id": "bishop",
+                  "target": "p-bishop",
+                  "title": "Episkopsko središte – pogodno za grad",
+                  "text": [
+                    "U episkopskom središtu je sedište episkopa (biskupa) i velika crkva. Tu dolazi mnogo ljudi, a za njima trgovci i zanatlije."
+                  ]
+                },
+                {
+                  "id": "pilgrim",
+                  "target": "p-pilgrim",
+                  "title": "Put prema centru hodočašća – pogodno za grad",
+                  "text": [
+                    "Hodočasnicima su usput potrebni hrana, prenoćište i razne usluge. Zato uz puteve prema svetilištima rastu naselja i gradovi."
+                  ]
+                },
+                {
+                  "id": "mountain",
+                  "target": "p-mountain",
+                  "title": "Izolovano planinsko područje – nije pogodno",
+                  "text": [
+                    "Ovo mesto je daleko od puteva, reka i mora. Teško se do njega dolazi i teško se prevozi roba, pa nije pogodno za razvoj grada."
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Zapamti",
+              "tone": "info",
+              "list": [
+                "Posebno od XII veka nastaju novi gradovi i obnavljaju se stari.",
+                "Gradovi nastaju na raskrsnicama puteva, na obalama plovnih reka i mora, u episkopskim središtima i uz puteve prema centrima hodočašća.",
+                "Glavne gradske delatnosti: trgovina i zanatstvo.",
+                "Novi društveni sloj u gradovima: građanstvo (buržoazija)."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "label": "Složi lanac",
+      "parts": [
+        {
+          "type": "ordering",
+          "firstAttempt": true,
+          "instructions": "Poređaj kartice tako da svaka vodi ka sledećoj – od prvog uzroka do posledice. Lanac je pojednostavljen: ovi procesi su bili međusobno povezani i odvijali su se uporedo, a ne kao strogo odvojeni događaji jedan za drugim.",
+          "items": [
+            {
+              "id": "c0",
+              "label": "Prestanak velikih varvarskih upada."
+            },
+            {
+              "id": "c1",
+              "label": "Bezbedniji putevi i putovanja."
+            },
+            {
+              "id": "c2",
+              "label": "Oživljavanje sela i napredak seoske proizvodnje."
+            },
+            {
+              "id": "c3",
+              "label": "Razvoj trgovine i zanatstva."
+            },
+            {
+              "id": "c4",
+              "label": "Nastanak novih i obnova starih gradova."
+            },
+            {
+              "id": "c5",
+              "label": "Nastanak novog društvenog sloja – građanstva."
+            }
+          ],
+          "correctOrder": [
+            "c0",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5"
+          ],
+          "feedback": "Prestanak velikih varvarskih upada omogućio je bezbednije putovanje. Napredak seoske proizvodnje i razvoj trgovine doprineli su nastanku novih i obnovi starih gradova. U gradovima se razvio novi društveni sloj – građanstvo.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Pokušaj ponovo",
+            "showSolution": "Prikaži rešenje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "label": "Gde nastaje grad?",
+      "parts": [
+        {
+          "type": "picture-select",
+          "image": "images/landscape.svg",
+          "alt": "Predeo sa rekom, morem, putevima, svetilištem i planinama",
+          "question": "Izaberi mesta koja su bila pogodna za razvoj srednjovekovnih gradova.",
+          "places": [
+            {
+              "id": "cross",
+              "target": "p-cross",
+              "label": "Raskrsnica puteva",
+              "correct": true,
+              "explanation": "Na raskrsnici se susreću putnici i trgovci iz raznih krajeva. Tu se lako trguje, pa nastaje trg, a oko njega grad."
+            },
+            {
+              "id": "river",
+              "target": "p-river",
+              "label": "Obala plovne reke",
+              "correct": true,
+              "explanation": "Plovnom rekom brodovi prevoze robu. Na mestu gde se reka prelazi ukrštaju se putevi, pa se uz reke razvijaju trgovina i gradovi."
+            },
+            {
+              "id": "coast",
+              "target": "p-coast",
+              "label": "Morska obala",
+              "correct": true,
+              "explanation": "Na morskoj obali nastaju luke. Brodovi donose i odnose robu iz dalekih krajeva, pa se razvija trgovina."
+            },
+            {
+              "id": "bishop",
+              "target": "p-bishop",
+              "label": "Episkopsko središte",
+              "correct": true,
+              "explanation": "U episkopskom središtu je sedište episkopa (biskupa) i velika crkva. Tu dolazi mnogo ljudi, a za njima trgovci i zanatlije."
+            },
+            {
+              "id": "pilgrim",
+              "target": "p-pilgrim",
+              "label": "Put prema centru hodočašća",
+              "correct": true,
+              "explanation": "Hodočasnicima su usput potrebni hrana, prenoćište i razne usluge. Zato uz puteve prema svetilištima rastu naselja i gradovi."
+            },
+            {
+              "id": "mountain",
+              "target": "p-mountain",
+              "label": "Izolovano planinsko područje",
+              "correct": false,
+              "explanation": "Ovo mesto je daleko od puteva, reka i mora. Teško se do njega dolazi i teško se prevozi roba, pa nije pogodno za razvoj grada."
+            }
+          ],
+          "summary": "Gradovi su nastajali tamo gde su se susretali ljudi i roba: na raskrsnicama, uz plovne reke i more, u episkopskim središtima i uz puteve prema centrima hodočašća."
+        }
+      ]
+    },
+    {
+      "id": "gaps",
+      "label": "Dopuni rečenice",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "groups",
+          "instructions": "Postavi odgovarajuću reč na prazno mesto u svakoj rečenici. Neke kartice su višak.",
+          "groups": [
+            {
+              "id": "century",
+              "title": "Posebno od ___ veka dolazi do nastanka novih gradova i obnove starih gradskih naselja.",
+              "size": 1,
+              "accepts": [
+                "XII"
+              ]
+            },
+            {
+              "id": "jobs",
+              "title": "Glavne delatnosti gradskog stanovništva bile su ___ i ___.",
+              "size": 2,
+              "accepts": [
+                "trgovina",
+                "zanatstvo"
+              ]
+            },
+            {
+              "id": "class",
+              "title": "Novi društveni sloj koji se razvio u gradovima naziva se ___.",
+              "size": 1,
+              "accepts": [
+                "građanstvo"
+              ]
+            }
+          ],
+          "distractors": [
+            "X",
+            "XIV",
+            "zemljoradnja",
+            "stočarstvo",
+            "plemstvo",
+            "sveštenstvo"
+          ],
+          "wrongNotes": {
+            "X": "Gradovi se intenzivnije razvijaju posebno od XII veka, a ne od X veka.",
+            "XIV": "U XIV veku gradovi već postoje i rastu; njihov uspon počinje ranije, posebno od XII veka.",
+            "zemljoradnja": "Zemljoradnjom su se bavili seljaci na selu. U gradu su glavne delatnosti trgovina i zanatstvo.",
+            "stočarstvo": "Stočarstvo je delatnost sela. Gradsko stanovništvo se bavilo trgovinom i zanatstvom.",
+            "plemstvo": "Plemstvo je stariji sloj, vezan za posede i ratovanje. Novi sloj u gradovima je građanstvo.",
+            "sveštenstvo": "Sveštenstvo nije novi sloj. U gradovima se razvio novi sloj – građanstvo."
+          },
+          "explanation": "Posebno od XII veka nastaju novi gradovi i obnavljaju se stari. Gradsko stanovništvo se bavilo trgovinom i zanatstvom, a u gradovima se razvio novi društveni sloj – građanstvo.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "storyRestart": "Započni ponovo"
+          }
+        }
+      ]
+    }
+  ]
+}

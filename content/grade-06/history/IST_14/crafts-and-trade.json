@@ -1,0 +1,529 @@
+{
+  "exerciseId": "IST_14_03",
+  "type": "modes",
+  "subtitle": "IST_14 · Društvo, kultura i svakodnevni život u Evropi od XII do XV veka",
+  "title": "Vežba 3 – Od šegrta do majstora",
+  "instructions": "Upoznaj zanatsku radionicu, put od šegrta do majstora, udruženja zanatlija i trgovaca i razvoj novčane privrede.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "title": "Zanatska radionica",
+          "scenes": [
+            {
+              "id": "workshop",
+              "image": "images/workshop.svg",
+              "wide": true,
+              "alt": "Zanatska radionica: majstor, kalfa i šegrt",
+              "intro": "U radionici rade majstor, kalfa i šegrt. Dodirni osobu ili dugme da saznaš ko je ko.",
+              "hotspots": [
+                {
+                  "id": "apprentice",
+                  "target": [
+                    "apprentice",
+                    "apprentice-label"
+                  ],
+                  "title": "Šegrt",
+                  "text": [
+                    "Šegrt je dečak koji dolazi kod majstora da nauči zanat. Živi i radi u radionici, pomaže i uči posmatrajući.",
+                    "Uglavnom ne prima platu – plata mu je znanje koje stiče."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Ukratko",
+                      "value": "Učenik koji uči zanat kod majstora i uglavnom ne prima platu."
+                    }
+                  ]
+                },
+                {
+                  "id": "journeyman",
+                  "target": [
+                    "journeyman",
+                    "journeyman-label"
+                  ],
+                  "title": "Kalfa",
+                  "text": [
+                    "Kada nauči zanat, šegrt postaje kalfa – obučeni pomoćnik majstora.",
+                    "Kalfa radi kod majstora i prima platu za svoj rad."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Ukratko",
+                      "value": "Obučeni zanatlija koji radi kod majstora i prima platu."
+                    }
+                  ]
+                },
+                {
+                  "id": "master",
+                  "target": [
+                    "master",
+                    "master-label"
+                  ],
+                  "title": "Majstor",
+                  "text": [
+                    "Kalfa koji položi ispit pred članovima udruženja (esnafa) postaje majstor.",
+                    "Majstor ima sopstvenu radionicu i može da prima šegrte i kalfe."
+                  ],
+                  "facts": [
+                    {
+                      "label": "Ukratko",
+                      "value": "Zanatlija koji je položio odgovarajući ispit i ima sopstvenu radionicu."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Put do majstora",
+              "tone": "info",
+              "text": "ŠEGRT → KALFA → MAJSTOR",
+              "list": [
+                "Šegrt uči zanat.",
+                "Kalfa postaje plaćeni pomoćnik.",
+                "Kalfa polaže ispit pred članovima udruženja.",
+                "Majstor otvara sopstvenu radionicu."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Udruženja i bankarstvo",
+          "instructions": "Dodirni karticu da je otvoriš.",
+          "cards": [
+            {
+              "id": "guilds",
+              "title": "Esnafi, cehovi i gilde",
+              "subtitle": "Strukovna udruženja",
+              "facts": [
+                "Esnafi, cehovi i gilde bila su strukovna udruženja zanatlija i trgovaca, osnovana radi zaštite interesa svojih članova.",
+                "Imala su svoja pravila – statute – koji su određivali prava i obaveze članova.",
+                "Organizovala su rad zanatlija i trgovaca.",
+                "Mogla su imati sopstveni grb, zastavu i pečat."
+              ],
+              "memo": "Statut = utvrđena pravila udruženja."
+            },
+            {
+              "id": "terms",
+              "title": "Gilde ili cehovi?",
+              "subtitle": "Razlika u nazivima",
+              "facts": [
+                "Gilde su se češće odnosile na udruženja trgovaca, a cehovi i esnafi na udruženja zanatlija. U udžbeniku se sva tri naziva koriste šire – za strukovna udruženja."
+              ],
+              "memo": "Esnaf, ceh, gilda – strukovna udruženja."
+            },
+            {
+              "id": "bank",
+              "title": "Bankarstvo",
+              "subtitle": "Čuvanje i prenos novca",
+              "facts": [
+                "Pored trgovine i zanatstva, u gradovima se razvijalo i bankarstvo.",
+                "Trgovci, hodočasnici i krstaši putovali su daleko, pa im je bilo potrebno sigurno čuvanje i prenos novca.",
+                "Primeri iz udžbenika: italijanske trgovačke republike i templari."
+              ],
+              "memo": "Trgovina + putovanja → bankarstvo."
+            }
+          ],
+          "text": {
+            "memo": "Zapamti:"
+          }
+        },
+        {
+          "type": "simulation",
+          "renderer": "svg-states",
+          "title": "Trampa ili novac?",
+          "instructions": "Uporedi dve vrste razmene: izaberi korak ili pritisni „Sledeći korak“.",
+          "rendererOptions": {
+            "image": "images/exchange.svg",
+            "alt": "Razmena između seljaka i obućara"
+          },
+          "initialState": "barter",
+          "states": [
+            {
+              "id": "barter",
+              "label": "1. Naturalna razmena (trampa)",
+              "description": "Naturalna razmena – neposredna razmena jednog proizvoda za drugi. Seljak menja žito za cipele. Ako obućaru ne treba žito, do razmene ne dolazi.",
+              "values": {
+                "what": "Proizvod za proizvod",
+                "money": "Ne koristi se"
+              }
+            },
+            {
+              "id": "money",
+              "label": "2. Robnonovčana razmena",
+              "description": "Robnonovčana privreda – privreda u kojoj se proizvodi i usluge kupuju i prodaju pomoću novca. Novac prihvata svako, pa je razmena mnogo lakša: seljak proda žito na trgu, a novcem kupi cipele.",
+              "values": {
+                "what": "Proizvod za novac",
+                "money": "Koristi se"
+              }
+            }
+          ],
+          "infoFields": [
+            {
+              "id": "what",
+              "label": "Šta se razmenjuje"
+            },
+            {
+              "id": "money",
+              "label": "Novac"
+            }
+          ],
+          "controls": [
+            "next",
+            "restart"
+          ],
+          "speeds": [
+            {
+              "id": "slow",
+              "label": "Sporo",
+              "duration": 2600
+            }
+          ],
+          "autoControls": false,
+          "text": {
+            "next": "Sledeći korak",
+            "restart": "Započni ponovo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "label": "Ko je ko?",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "image": "images/workshop.svg",
+          "state": "quiz",
+          "shuffle": true,
+          "alt": "Zanatska radionica sa tri osobe bez natpisa",
+          "instructions": "Pročitaj opis i dodirni osobu na slici. Imena su sakrivena.",
+          "hotspots": [
+            {
+              "id": "apprentice",
+              "target": "apprentice",
+              "label": "Šegrt"
+            },
+            {
+              "id": "journeyman",
+              "target": "journeyman",
+              "label": "Kalfa"
+            },
+            {
+              "id": "master",
+              "target": "master",
+              "label": "Majstor"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Ko je učenik koji uči zanat kod majstora i uglavnom ne prima platu?",
+              "answer": "apprentice",
+              "explanation": "Šegrt: Učenik koji uči zanat kod majstora i uglavnom ne prima platu."
+            },
+            {
+              "question": "Ko je obučeni zanatlija koji radi kod majstora i prima platu?",
+              "answer": "journeyman",
+              "explanation": "Kalfa: Obučeni zanatlija koji radi kod majstora i prima platu."
+            },
+            {
+              "question": "Ko je zanatlija koji je položio ispit i ima sopstvenu radionicu?",
+              "answer": "master",
+              "explanation": "Majstor: Zanatlija koji je položio odgovarajući ispit i ima sopstvenu radionicu."
+            },
+            {
+              "question": "Ko tek počinje da uči zanat?",
+              "answer": "apprentice",
+              "explanation": "Šegrt: Učenik koji uči zanat kod majstora i uglavnom ne prima platu."
+            },
+            {
+              "question": "Ko je plaćeni pomoćnik majstora?",
+              "answer": "journeyman",
+              "explanation": "Kalfa: Obučeni zanatlija koji radi kod majstora i prima platu."
+            },
+            {
+              "question": "Ko može da primi šegrte u svoju radionicu?",
+              "answer": "master",
+              "explanation": "Majstor: Zanatlija koji je položio odgovarajući ispit i ima sopstvenu radionicu."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "showSolution": "Prikaži rešenje",
+            "correct": "Tačno!",
+            "tryAgain": "Pokušaj ponovo."
+          }
+        }
+      ]
+    },
+    {
+      "id": "path",
+      "label": "Put do majstora",
+      "parts": [
+        {
+          "type": "ordering",
+          "firstAttempt": true,
+          "title": "Poređaj zvanja",
+          "instructions": "Poređaj zvanja od početnika do najiskusnijeg zanatlije.",
+          "items": [
+            {
+              "id": "apprentice",
+              "label": "ŠEGRT"
+            },
+            {
+              "id": "journeyman",
+              "label": "KALFA"
+            },
+            {
+              "id": "master",
+              "label": "MAJSTOR"
+            }
+          ],
+          "correctOrder": [
+            "apprentice",
+            "journeyman",
+            "master"
+          ],
+          "feedback": "ŠEGRT → KALFA → MAJSTOR. Šegrt uči zanat, kalfa je plaćeni pomoćnik, a majstor ima svoju radionicu.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Pokušaj ponovo",
+            "showSolution": "Prikaži rešenje"
+          }
+        },
+        {
+          "type": "ordering",
+          "firstAttempt": true,
+          "title": "Poređaj događaje",
+          "instructions": "Kako šegrt postaje majstor? Poređaj događaje hronološki.",
+          "items": [
+            {
+              "id": "e1",
+              "label": "Uči zanat."
+            },
+            {
+              "id": "e2",
+              "label": "Postaje plaćeni pomoćnik."
+            },
+            {
+              "id": "e3",
+              "label": "Polaže ispit pred članovima udruženja."
+            },
+            {
+              "id": "e4",
+              "label": "Otvara sopstvenu radionicu."
+            }
+          ],
+          "correctOrder": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "feedback": "Šegrt uči zanat → kao kalfa postaje plaćeni pomoćnik → polaže ispit pred članovima udruženja → kao majstor otvara sopstvenu radionicu.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Pokušaj ponovo",
+            "showSolution": "Prikaži rešenje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guilds",
+      "label": "Esnafi i gilde",
+      "intro": "Esnafi, cehovi i gilde bila su strukovna udruženja zanatlija i trgovaca, osnovana radi zaštite interesa svojih članova. Gilde su se češće odnosile na udruženja trgovaca, a cehovi i esnafi na udruženja zanatlija. U udžbeniku se sva tri naziva koriste šire – za strukovna udruženja.",
+      "parts": [
+        {
+          "type": "multi-select",
+          "shuffle": true,
+          "question": "Označi sve tvrdnje koje opisuju esnafe, cehove i gilde.",
+          "statements": [
+            {
+              "text": "Štite interese svojih članova.",
+              "correct": true,
+              "explanation": "Udruženja su osnovana upravo radi zaštite interesa svojih članova."
+            },
+            {
+              "text": "Imaju utvrđena pravila – statute.",
+              "correct": true,
+              "explanation": "Statut je zapisnik pravila udruženja: ko može da bude član, kako se radi i kakav je kvalitet proizvoda."
+            },
+            {
+              "text": "Regulišu prava i obaveze članova.",
+              "correct": true,
+              "explanation": "Udruženje određuje šta članovi smeju, a šta moraju da rade."
+            },
+            {
+              "text": "Organizuju rad zanatlija i trgovaca.",
+              "correct": true,
+              "explanation": "Udruženja su određivala kako se radi, koliko se radi i po kojoj ceni se prodaje."
+            },
+            {
+              "text": "Mogu imati sopstveni grb, zastavu i pečat.",
+              "correct": true,
+              "explanation": "Mnoga udruženja su imala svoje znake – grb, zastavu i pečat."
+            },
+            {
+              "text": "Organizuju viteške turnire.",
+              "correct": false,
+              "explanation": "Viteški turniri su bili deo života plemića i vitezova, a ne udruženja zanatlija i trgovaca."
+            },
+            {
+              "text": "Predstavljaju seljačka imanja.",
+              "correct": false,
+              "explanation": "Esnafi, cehovi i gilde su gradska udruženja zanatlija i trgovaca, a ne seljačka imanja."
+            },
+            {
+              "text": "Služe isključivo za odbranu gradskih zidina.",
+              "correct": false,
+              "explanation": "Glavni zadatak udruženja bio je zaštita interesa članova i organizacija rada, a ne odbrana zidina."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Pokušaj ponovo",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "rightTick": "Tačno!",
+            "wrongTick": "Ovo nije tačno."
+          }
+        }
+      ]
+    },
+    {
+      "id": "exchange",
+      "label": "Trampa ili novac?",
+      "intro": "Naturalna razmena – neposredna razmena jednog proizvoda za drugi. Robnonovčana privreda – privreda u kojoj se proizvodi i usluge kupuju i prodaju pomoću novca.",
+      "parts": [
+        {
+          "type": "matching",
+          "shuffle": true,
+          "firstAttempt": true,
+          "instructions": "Na kojoj tezgi se odvija koja razmena? Poveži svaki primer sa vrstom razmene.",
+          "categories": [
+            {
+              "id": "barter",
+              "label": "Naturalna razmena – trampa",
+              "description": "proizvod za proizvod"
+            },
+            {
+              "id": "money",
+              "label": "Robnonovčana razmena",
+              "description": "proizvod za novac"
+            }
+          ],
+          "items": [
+            {
+              "id": "a",
+              "label": "Seljak daje žito, a obućar mu za to daje cipele.",
+              "answer": "barter",
+              "explanation": "Proizvod se menja direktno za proizvod, bez novca – to je trampa."
+            },
+            {
+              "id": "b",
+              "label": "Trgovac plaća novčićima komad sukna.",
+              "answer": "money",
+              "explanation": "Roba se kupuje novcem – to je robnonovčana razmena."
+            },
+            {
+              "id": "c",
+              "label": "Ribar daje korpu ribe, a pekar mu daje hleb.",
+              "answer": "barter",
+              "explanation": "Riba za hleb – proizvod za proizvod, bez novca."
+            },
+            {
+              "id": "d",
+              "label": "Kalfa dobija platu u novcu i kupuje nož na trgu.",
+              "answer": "money",
+              "explanation": "Plata i kupovina su u novcu – to je robnonovčana privreda."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "progress": "Povezano: {done}/{total}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "label": "Bankarstvo",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Izaberi tačan odgovor i pročitaj objašnjenje.",
+          "questions": [
+            {
+              "question": "Šta se, osim trgovine i zanatstva, razvijalo u srednjovekovnim gradovima?",
+              "options": [
+                "Bankarstvo",
+                "Zemljoradnja",
+                "Viteški turniri",
+                "Stočarstvo"
+              ],
+              "correct": 0,
+              "explanation": "U gradovima se, pored trgovine i zanatstva, razvijalo i bankarstvo – čuvanje, pozajmljivanje i prenos novca.",
+              "optionFeedback": [
+                "",
+                "Zemljoradnja je delatnost sela, a ne grada.",
+                "Turniri su deo života vitezova, a ne gradske privrede.",
+                "Stočarstvo je delatnost sela."
+              ]
+            },
+            {
+              "question": "Zašto je razvoj bankarstva bio potreban?",
+              "options": [
+                "Trgovci, hodočasnici i krstaši putovali su daleko i trebalo im je sigurno čuvanje i prenos novca.",
+                "Zato što novac tada još nije postojao.",
+                "Zato što su seljaci želeli da plaćaju samo žitom.",
+                "Zato što su gradovi zabranili trgovinu."
+              ],
+              "correct": 0,
+              "explanation": "Na dugim i opasnim putovanjima bilo je rizično nositi mnogo novca. Zato su trgovcima, hodočasnicima i krstašima koristili oni koji su čuvali, pozajmljivali i prenosili novac – tako se razvijalo bankarstvo."
+            },
+            {
+              "question": "Ko se u udžbeniku navodi kao primer razvoja bankarstva?",
+              "options": [
+                "Italijanske trgovačke republike i templari",
+                "Seljačke zadruge i manastiri",
+                "Vizantijski carevi i monasi",
+                "Vikinzi i Normani"
+              ],
+              "correct": 0,
+              "explanation": "Bankarstvo su razvijale italijanske trgovačke republike, ali i templari, monaško-viteški red koji je čuvao novac hodočasnika i krstaša."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    }
+  ]
+}
