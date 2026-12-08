@@ -10,6 +10,19 @@ import { exerciseStore, scoredParts } from './lib/progress.js';
 // Only plain path segments, so the id can never point outside content/.
 const ID_PATTERN = /^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*$/;
 
+// Opened in the browser (not embedded): a link back to the lesson on the index page ("Sadržaj").
+function backLink(id, params) {
+  let framed = true;
+  try { framed = window.self !== window.top; } catch { /* cross-origin parent: embedded */ }
+  if (framed) return;
+  const lesson = id.split('/').find((part) => /^[A-Z]+_\d+$/.test(part));
+  const url = new URL('index.html', document.baseURI);
+  for (const key of ['theme', 'store']) if (params.get(key)) url.searchParams.set(key, params.get(key));
+  if (lesson) url.hash = lesson;
+  document.getElementById('app').before(h('nav', { class: 'page ex-topnav', 'aria-label': 'Navigacija' },
+    h('a', { href: url.href }, '← Sve vežbe')));
+}
+
 async function main() {
   const params = new URLSearchParams(location.search);
   applyTheme(params.get('theme'));
@@ -28,6 +41,7 @@ async function main() {
     if (!loadEngine) throw new Error(`Nepoznat tip vežbe: ${config.type}`);
 
     document.title = config.title;
+    backLink(id, params);
     // Progress in the browser: opened, and every reported check (per tab part).
     const store = exerciseStore(id);
     store.visit(scoredParts(config).length);

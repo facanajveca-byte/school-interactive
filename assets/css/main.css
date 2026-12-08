@@ -1472,3 +1472,25 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .rv-compare { margin: 12px 0 6px; font-weight: 700; }
 .as-figure { margin: 0 0 14px; padding: 6px; border-radius: var(--radius); background: var(--figure-bg); max-width: 420px; }
 .as-figure img { display: block; width: 100%; height: auto; }
+
+/* ---------------------------------------------------------------- index: table of contents (toc-) */
+.toc-continue { margin: -6px 0 16px; padding: 10px 14px; border-radius: var(--radius); background: var(--accent-soft); font-weight: 600; }
+.toc-continue a { color: var(--accent); }
+.toc-subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 0 0 24px; }
+.toc-subject-link { display: grid; gap: 2px; padding: 12px 16px; border: 1px solid var(--border); border-left: 6px solid var(--accent); border-radius: var(--radius); background: var(--bg); color: var(--text); text-decoration: none; }
+.toc-subject-link strong { font-size: 1.15rem; color: var(--accent); }
+.toc-subject-link span { font-size: .9rem; color: var(--muted); }
+.toc-subject-link:hover { border-color: var(--accent); }
+.toc-subject { margin: 0 0 28px; scroll-margin-top: 8px; }
+.toc-subject-title { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 3px solid var(--accent); font-size: 1.4rem; }
+.toc-lessons-index { margin: 0 0 16px; padding-left: 20px; columns: 2 280px; column-gap: 24px; }
+.toc-lessons-index li { margin: 3px 0; break-inside: avoid; }
+.toc-lessons-index a { color: var(--accent); }
+.lesson { scroll-margin-top: 8px; }
+.lesson .lesson-title { margin: 0 0 12px; font-size: 1.15rem; }
+.toc-exercises { list-style: none; margin: 0; padding: 0; }
+.toc-top { margin: 10px 0 0; font-size: .85rem; text-align: right; }
+.toc-top a { color: var(--muted); }
+.ex-topnav { padding-bottom: 0; font-weight: 700; }
+.ex-topnav a { color: var(--accent); text-decoration: none; }
+.ex-topnav a:hover { text-decoration: underline; }

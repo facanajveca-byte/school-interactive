@@ -1,7 +1,8 @@
 # school-interactive
 
 Interactive school exercises (plain HTML, CSS, JavaScript and JSON), published with GitHub Pages
-and embedded into Notion pages via `/embed`. No build step, no dependencies, no backend.
+and opened in the browser (Notion only links to the index page). Exercises can still be embedded
+with `/embed`. No build step, no dependencies, no backend.
 
 The repository and the site are **public**: never commit personal data.
 
@@ -10,7 +11,8 @@ Site: https://facanajveca-byte.github.io/school-interactive/
 ## Structure
 
 ```
-index.html                      list of all exercises (from content/catalog.json)
+index.html                      "Sadržaj": all exercises by subject and lesson (from content/catalog.json),
+                                plain links with progress badges; each exercise links back ("← Sve vežbe")
 exercise.html                   exercise player: exercise.html?id=<content path>
 progress.html                   "Moj napredak": saved state of every exercise (can be embedded in Notion)
 assets/css/main.css             shared styles (light/dark, responsive)

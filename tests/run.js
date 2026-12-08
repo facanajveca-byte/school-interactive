@@ -4122,6 +4122,29 @@ await test('IST_14 phase 4: the review page closes the lesson in the catalog, no
   expect(!/Elena|ELENA|Elenin/.test(raw), 'no personal names');
 });
 
+// ---------------------------------------------------------------- index: table of contents by subject
+await test('Index: table of contents grouped by subject, plain links (no Notion copy button), last opened exercise', async () => {
+  await open(`${H14}/review`); // opened once, so it is the last one
+  document.querySelector('iframe')?.remove();
+  const frame = document.createElement('iframe');
+  frame.src = new URL('index.html?theme=light&store=test', BASE).href;
+  document.body.append(frame);
+  await new Promise((r) => { frame.onload = r; });
+  const doc = frame.contentDocument;
+  await waitFor(() => doc.getElementById('IST_14'));
+  const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
+  const subjects = [...doc.querySelectorAll('.toc-subject-title')].map((x) => x.textContent);
+  expect(subjects.join() === [...new Set(catalog.lessons.map((l) => l.subject))].join(), subjects.join());
+  const total = catalog.lessons.reduce((n, l) => n + l.exercises.length, 0);
+  expect(doc.querySelectorAll('.toc-exercises a').length === total, 'every exercise linked once');
+  expect(doc.querySelector('#predmet-istorija #IST_14') && doc.querySelector('#predmet-biologija #BIO_15'), 'lessons inside their subject');
+  expect(!/Kopiraj|Notion/.test(doc.body.textContent) && !doc.querySelector('.exercise-row button'), 'no copy buttons');
+  expect([...doc.querySelectorAll('.toc-subject-link')].map((a) => a.textContent).join('|').includes('Istorija4 lekcije · 27 vežbi'), 'subject counts');
+  const cont = doc.querySelector('.toc-continue a');
+  expect(cont && cont.textContent === 'IST_14 · Ponavljanje – cela lekcija' && cont.href.includes('store=test') && cont.href.includes('id=grade-06/history/IST_14/review'), `continue: ${cont?.href}`);
+  expect(doc.querySelector('a[href*="IST_14/black-death"]').href.includes('theme=light'), 'links keep the theme');
+  expect(doc.title.startsWith('Elenina škola') && doc.querySelector('h1').textContent === 'Elenina škola', 'title kept');
+});
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 
