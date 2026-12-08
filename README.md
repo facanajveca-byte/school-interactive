@@ -61,7 +61,8 @@ content/grade-06/history/IST_11/ timeline, historical-figures, cause-and-effect,
                                 christianization-of-serbs, final-challenge
 content/grade-06/history/IST_12/ timeline, crusades-map, historical-figures, compare-crusades,
                                 knightly-orders, cause-and-effect, final-challenge
-content/grade-06/history/IST_14/ rise-of-towns, crafts-and-trade, romanesque-and-gothic (more in progress)
+content/grade-06/history/IST_14/ rise-of-towns, medieval-town, crafts-and-trade, society-and-life,
+                                romanesque-and-gothic (more in progress)
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 

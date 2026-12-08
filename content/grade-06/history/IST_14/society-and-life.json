@@ -1,0 +1,617 @@
+{
+  "exerciseId": "IST_14_04",
+  "type": "modes",
+  "subtitle": "IST_14 · Društvo, kultura i svakodnevni život u Evropi od XII do XV veka",
+  "title": "Vežba 4 – Ko sam ja u srednjem veku?",
+  "instructions": "Upoznaj društvene slojeve i uporedi svakodnevni život u gradu, na selu i na vladarskom dvoru.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "cards",
+          "title": "Srednjovekovno društvo",
+          "instructions": "Dodirni karticu da je otvoriš.",
+          "cards": [
+            {
+              "id": "nobility",
+              "title": "Plemstvo",
+              "icon": "images/soc-nobility.svg",
+              "facts": [
+                "Karakteristike: Ratovanje, upravljanje posedima, lov, viteški turniri i dvorske gozbe."
+              ],
+              "memo": "Ratovanje, upravljanje posedima, lov, viteški turniri i dvorske gozbe."
+            },
+            {
+              "id": "clergy",
+              "title": "Sveštenstvo",
+              "icon": "images/soc-clergy.svg",
+              "facts": [
+                "Karakteristike: Verski život, bogosluženje, obrazovanje i očuvanje pismenosti."
+              ],
+              "memo": "Verski život, bogosluženje, obrazovanje i očuvanje pismenosti."
+            },
+            {
+              "id": "peasants",
+              "title": "Seljaštvo",
+              "icon": "images/soc-peasants.svg",
+              "facts": [
+                "Karakteristike: Zemljoradnja, stočarstvo i rad na zemlji.",
+                "Seljaštvo je bilo najbrojniji društveni sloj."
+              ],
+              "memo": "Seljaštvo je bilo najbrojniji društveni sloj."
+            },
+            {
+              "id": "burghers",
+              "title": "Građanstvo (buržoazija)",
+              "icon": "images/soc-burghers.svg",
+              "facts": [
+                "Karakteristike: Trgovina, zanatstvo i život u gradovima.",
+                "Građanstvo je novi društveni sloj, nastao sa usponom gradova."
+              ],
+              "memo": "Građanstvo je novi društveni sloj, nastao sa usponom gradova."
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Grad, selo i vladarski dvor",
+          "cards": [
+            {
+              "id": "town",
+              "title": "Grad",
+              "icon": "images/place-town.svg",
+              "facts": [
+                "Zanatske radionice",
+                "Gradska pijaca",
+                "Trgovci",
+                "Esnafi",
+                "Gradska većnica"
+              ],
+              "memo": "Ovo pripada gradu: trgovini, zanatstvu i gradskoj upravi."
+            },
+            {
+              "id": "village",
+              "title": "Selo",
+              "icon": "images/place-village.svg",
+              "facts": [
+                "Njive",
+                "Pašnjaci",
+                "Zemljoradnja",
+                "Stočarstvo",
+                "Seoske kuće sa ognjištem",
+                "Rad prema godišnjim dobima"
+              ],
+              "memo": "Ovo pripada selu: radu na zemlji i sa stokom."
+            },
+            {
+              "id": "court",
+              "title": "Vladarski dvor",
+              "icon": "images/place-court.svg",
+              "facts": [
+                "Raskošno pokućstvo",
+                "Viteški turniri",
+                "Gozbe",
+                "Lov",
+                "Muzika i ples",
+                "Tapiserije"
+              ],
+              "memo": "Ovo pripada vladarskom dvoru: raskoši i zabavi plemstva."
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Sloboda i vreme",
+          "cards": [
+            {
+              "id": "air",
+              "title": "Gradski vazduh čini ljude slobodnim",
+              "icon": "images/place-town.svg",
+              "facts": [
+                "„Zavisni seljak pobegao je od svog feudalnog gospodara u grad. U gradu je živeo godinu i jedan dan bez ometanja.“",
+                "U pojedinim srednjovekovnim gradovima kmet koji je u gradu neometano živeo godinu i jedan dan mogao je da postane slobodan čovek.",
+                "Primer takvog pravila nalazi se u statutu grada Bremena."
+              ],
+              "memo": "Godina i jedan dan u gradu → lična sloboda (u pojedinim gradovima)."
+            },
+            {
+              "id": "t-monks",
+              "title": "Monasi – Raspored rada i molitava",
+              "icon": "images/time-monks.svg",
+              "facts": [
+                "Monasi su dan delili po rasporedu rada i molitava."
+              ],
+              "memo": "Monasi → raspored rada i molitava"
+            },
+            {
+              "id": "t-peasants",
+              "title": "Seljaci – Godišnja doba i poljski radovi",
+              "icon": "images/time-peasants.svg",
+              "facts": [
+                "Seljaci su vreme merili godišnjim dobima i poljskim radovima."
+              ],
+              "memo": "Seljaci → godišnja doba i poljski radovi"
+            },
+            {
+              "id": "t-merchants",
+              "title": "Trgovci – Gradski časovnik",
+              "icon": "images/time-merchants.svg",
+              "facts": [
+                "Trgovci u gradu organizovali su vreme prema gradskom časovniku."
+              ],
+              "memo": "Trgovci → gradski časovnik"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "groups",
+      "label": "Društveni slojevi",
+      "parts": [
+        {
+          "type": "matching",
+          "shuffle": true,
+          "firstAttempt": true,
+          "title": "Ko se čime bavi?",
+          "instructions": "Poveži društveni sloj sa njegovim karakteristikama.",
+          "categories": [
+            {
+              "id": "c-nobility",
+              "label": "Ratovanje, upravljanje posedima, lov, viteški turniri i dvorske gozbe."
+            },
+            {
+              "id": "c-clergy",
+              "label": "Verski život, bogosluženje, obrazovanje i očuvanje pismenosti."
+            },
+            {
+              "id": "c-peasants",
+              "label": "Zemljoradnja, stočarstvo i rad na zemlji."
+            },
+            {
+              "id": "c-burghers",
+              "label": "Trgovina, zanatstvo i život u gradovima."
+            }
+          ],
+          "items": [
+            {
+              "id": "nobility",
+              "label": "Plemstvo",
+              "answer": "c-nobility",
+              "image": "images/soc-nobility.svg",
+              "explanation": "Plemstvo: Ratovanje, upravljanje posedima, lov, viteški turniri i dvorske gozbe."
+            },
+            {
+              "id": "clergy",
+              "label": "Sveštenstvo",
+              "answer": "c-clergy",
+              "image": "images/soc-clergy.svg",
+              "explanation": "Sveštenstvo: Verski život, bogosluženje, obrazovanje i očuvanje pismenosti."
+            },
+            {
+              "id": "peasants",
+              "label": "Seljaštvo",
+              "answer": "c-peasants",
+              "image": "images/soc-peasants.svg",
+              "explanation": "Seljaštvo: Zemljoradnja, stočarstvo i rad na zemlji."
+            },
+            {
+              "id": "burghers",
+              "label": "Građanstvo (buržoazija)",
+              "answer": "c-burghers",
+              "image": "images/soc-burghers.svg",
+              "explanation": "Građanstvo (buržoazija): Trgovina, zanatstvo i život u gradovima."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "progress": "Povezano: {done}/{total}",
+            "categoriesHeading": "Karakteristike"
+          }
+        },
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "title": "Dva važna pitanja",
+          "questions": [
+            {
+              "question": "Koji je društveni sloj bio najbrojniji?",
+              "options": [
+                "Seljaštvo",
+                "Plemstvo",
+                "Sveštenstvo",
+                "Građanstvo"
+              ],
+              "correct": 0,
+              "explanation": "Najviše ljudi u srednjem veku bili su seljaci, koji su obrađivali zemlju i gajili stoku."
+            },
+            {
+              "question": "Koji se novi društveni sloj razvio sa usponom gradova?",
+              "options": [
+                "Građanstvo",
+                "Plemstvo",
+                "Sveštenstvo",
+                "Seljaštvo"
+              ],
+              "correct": 0,
+              "explanation": "Sa usponom gradova razvio se novi sloj – građanstvo (buržoazija): trgovci i zanatlije."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "label": "Pogodi ko sam",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffle": true,
+          "retryWrong": true,
+          "instructions": "Pročitaj šta lik kaže i pogledaj sliku. Kom društvenom sloju pripada?",
+          "questions": [
+            {
+              "question": "„Radim u radionici i prodajem proizvode na gradskom trgu.“ Ko sam ja?",
+              "options": [
+                "Plemstvo",
+                "Sveštenstvo",
+                "Seljaštvo",
+                "Građanstvo"
+              ],
+              "correct": 3,
+              "explanation": "Zanatlije i trgovci koji žive u gradu pripadaju građanstvu.",
+              "image": {
+                "src": "images/scene-market.svg",
+                "alt": "Tezga sa cipelama na trgu i radionica"
+              }
+            },
+            {
+              "question": "„Obrađujem zemlju i deo svojih proizvoda dajem feudalcu.“ Ko sam ja?",
+              "options": [
+                "Plemstvo",
+                "Sveštenstvo",
+                "Seljaštvo",
+                "Građanstvo"
+              ],
+              "correct": 2,
+              "explanation": "Seljaci obrađuju zemlju i deo proizvoda daju feudalcu. Seljaštvo je bilo najbrojniji sloj.",
+              "image": {
+                "src": "images/scene-field.svg",
+                "alt": "Njiva, snopovi žita i zamak feudalca"
+              }
+            },
+            {
+              "question": "„Prepisujem knjige u manastiru i učestvujem u bogosluženjima.“ Ko sam ja?",
+              "options": [
+                "Plemstvo",
+                "Sveštenstvo",
+                "Seljaštvo",
+                "Građanstvo"
+              ],
+              "correct": 1,
+              "explanation": "Monasi i sveštenici brinu o verskom životu, obrazovanju i čuvanju pismenosti.",
+              "image": {
+                "src": "images/scene-scriptorium.svg",
+                "alt": "Sto sa otvorenom knjigom u manastiru"
+              }
+            },
+            {
+              "question": "„Učestvujem u ratovima, a u vreme mira odlazim u lov i na viteške turnire.“ Ko sam ja?",
+              "options": [
+                "Plemstvo",
+                "Sveštenstvo",
+                "Seljaštvo",
+                "Građanstvo"
+              ],
+              "correct": 0,
+              "explanation": "Ratovanje, lov i viteški turniri deo su života plemstva.",
+              "image": {
+                "src": "images/scene-tournament.svg",
+                "alt": "Viteški turnir"
+              }
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "label": "Grad, selo ili dvor?",
+      "parts": [
+        {
+          "type": "matching",
+          "shuffle": true,
+          "firstAttempt": true,
+          "instructions": "Razvrstaj kartice: grad, selo ili vladarski dvor?",
+          "categories": [
+            {
+              "id": "town",
+              "label": "Grad",
+              "image": "images/place-town.svg"
+            },
+            {
+              "id": "village",
+              "label": "Selo",
+              "image": "images/place-village.svg"
+            },
+            {
+              "id": "court",
+              "label": "Vladarski dvor",
+              "image": "images/place-court.svg"
+            }
+          ],
+          "items": [
+            {
+              "id": "town0",
+              "label": "Zanatske radionice",
+              "answer": "town",
+              "explanation": "Zanatske radionice – ovo pripada gradu: trgovini, zanatstvu i gradskoj upravi."
+            },
+            {
+              "id": "town1",
+              "label": "Gradska pijaca",
+              "answer": "town",
+              "explanation": "Gradska pijaca – ovo pripada gradu: trgovini, zanatstvu i gradskoj upravi."
+            },
+            {
+              "id": "town2",
+              "label": "Trgovci",
+              "answer": "town",
+              "explanation": "Trgovci – ovo pripada gradu: trgovini, zanatstvu i gradskoj upravi."
+            },
+            {
+              "id": "town3",
+              "label": "Esnafi",
+              "answer": "town",
+              "explanation": "Esnafi – ovo pripada gradu: trgovini, zanatstvu i gradskoj upravi."
+            },
+            {
+              "id": "town4",
+              "label": "Gradska većnica",
+              "answer": "town",
+              "explanation": "Gradska većnica – ovo pripada gradu: trgovini, zanatstvu i gradskoj upravi."
+            },
+            {
+              "id": "village0",
+              "label": "Njive",
+              "answer": "village",
+              "explanation": "Njive – ovo pripada selu: radu na zemlji i sa stokom."
+            },
+            {
+              "id": "village1",
+              "label": "Pašnjaci",
+              "answer": "village",
+              "explanation": "Pašnjaci – ovo pripada selu: radu na zemlji i sa stokom."
+            },
+            {
+              "id": "village2",
+              "label": "Zemljoradnja",
+              "answer": "village",
+              "explanation": "Zemljoradnja – ovo pripada selu: radu na zemlji i sa stokom."
+            },
+            {
+              "id": "village3",
+              "label": "Stočarstvo",
+              "answer": "village",
+              "explanation": "Stočarstvo – ovo pripada selu: radu na zemlji i sa stokom."
+            },
+            {
+              "id": "village4",
+              "label": "Seoske kuće sa ognjištem",
+              "answer": "village",
+              "explanation": "Seoske kuće sa ognjištem – ovo pripada selu: radu na zemlji i sa stokom."
+            },
+            {
+              "id": "village5",
+              "label": "Rad prema godišnjim dobima",
+              "answer": "village",
+              "explanation": "Rad prema godišnjim dobima – ovo pripada selu: radu na zemlji i sa stokom."
+            },
+            {
+              "id": "court0",
+              "label": "Raskošno pokućstvo",
+              "answer": "court",
+              "explanation": "Raskošno pokućstvo – ovo pripada vladarskom dvoru: raskoši i zabavi plemstva."
+            },
+            {
+              "id": "court1",
+              "label": "Viteški turniri",
+              "answer": "court",
+              "explanation": "Viteški turniri – ovo pripada vladarskom dvoru: raskoši i zabavi plemstva."
+            },
+            {
+              "id": "court2",
+              "label": "Gozbe",
+              "answer": "court",
+              "explanation": "Gozbe – ovo pripada vladarskom dvoru: raskoši i zabavi plemstva."
+            },
+            {
+              "id": "court3",
+              "label": "Lov",
+              "answer": "court",
+              "explanation": "Lov – ovo pripada vladarskom dvoru: raskoši i zabavi plemstva."
+            },
+            {
+              "id": "court4",
+              "label": "Muzika i ples",
+              "answer": "court",
+              "explanation": "Muzika i ples – ovo pripada vladarskom dvoru: raskoši i zabavi plemstva."
+            },
+            {
+              "id": "court5",
+              "label": "Tapiserije",
+              "answer": "court",
+              "explanation": "Tapiserije – ovo pripada vladarskom dvoru: raskoši i zabavi plemstva."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "progress": "Povezano: {done}/{total}",
+            "toReviewHeading": "Kartice za ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "freedom",
+      "label": "Gradski vazduh",
+      "intro": "„Zavisni seljak pobegao je od svog feudalnog gospodara u grad. U gradu je živeo godinu i jedan dan bez ometanja.“ (primer po uzoru na statut grada Bremena)",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Pročitaj priču iznad i odgovori.",
+          "questions": [
+            {
+              "question": "Šta je prema pravilima pojedinih srednjovekovnih gradova mogao da stekne?",
+              "options": [
+                "Ličnu slobodu",
+                "Plemićku titulu",
+                "Sopstveni zamak",
+                "Zemlju od feudalca"
+              ],
+              "correct": 0,
+              "explanation": "U pojedinim srednjovekovnim gradovima kmet koji je u gradu neometano živeo godinu i jedan dan mogao je da postane slobodan čovek. Zato se govorilo: „Gradski vazduh čini ljude slobodnim.“"
+            },
+            {
+              "question": "Da li je pravilo „godinu i jedan dan“ važilo u svim srednjovekovnim gradovima?",
+              "options": [
+                "Ne, samo u pojedinim gradovima, prema njihovim statutima.",
+                "Da, u svim gradovima Evrope.",
+                "Ne, važilo je samo na selu.",
+                "Da, ali samo za plemiće."
+              ],
+              "correct": 0,
+              "explanation": "Pravilo su određivali statuti pojedinih gradova (primer je grad Bremen), pa nije važilo svuda."
+            },
+            {
+              "question": "Šta znači izreka „Gradski vazduh čini ljude slobodnim“?",
+              "options": [
+                "Kmet koji je u gradu neometano proveo godinu i jedan dan mogao je da postane slobodan.",
+                "U gradu je vazduh bio čistiji nego na selu.",
+                "Svi građani su postajali plemići.",
+                "U gradu nije bilo nikakvih pravila."
+              ],
+              "correct": 0,
+              "explanation": "U pojedinim srednjovekovnim gradovima kmet koji je u gradu neometano živeo godinu i jedan dan mogao je da postane slobodan čovek."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "label": "Merenje vremena",
+      "parts": [
+        {
+          "type": "matching",
+          "shuffle": true,
+          "firstAttempt": true,
+          "instructions": "Kako su različiti ljudi u srednjem veku merili vreme? Poveži.",
+          "categories": [
+            {
+              "id": "m-monks",
+              "label": "Raspored rada i molitava",
+              "image": "images/time-monks.svg"
+            },
+            {
+              "id": "m-peasants",
+              "label": "Godišnja doba i poljski radovi",
+              "image": "images/time-peasants.svg"
+            },
+            {
+              "id": "m-merchants",
+              "label": "Gradski časovnik",
+              "image": "images/time-merchants.svg"
+            }
+          ],
+          "items": [
+            {
+              "id": "monks",
+              "label": "Monasi",
+              "answer": "m-monks",
+              "explanation": "Monasi su dan delili po rasporedu rada i molitava."
+            },
+            {
+              "id": "peasants",
+              "label": "Seljaci",
+              "answer": "m-peasants",
+              "explanation": "Seljaci su vreme merili godišnjim dobima i poljskim radovima."
+            },
+            {
+              "id": "merchants",
+              "label": "Trgovci",
+              "answer": "m-merchants",
+              "explanation": "Trgovci u gradu organizovali su vreme prema gradskom časovniku."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "progress": "Povezano: {done}/{total}"
+          }
+        }
+      ]
+    }
+  ]
+}

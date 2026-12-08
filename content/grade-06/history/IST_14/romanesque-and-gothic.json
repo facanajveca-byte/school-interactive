@@ -11,11 +11,11 @@
       "parts": [
         {
           "type": "explorer",
+          "wide": true,
           "scenes": [
             {
               "id": "two",
               "image": "images/cathedrals.svg",
-              "wide": true,
               "alt": "Romanička crkva i gotička katedrala jedna pored druge",
               "intro": "Levo je romanička crkva, desno gotička katedrala. Dodirni deo građevine ili dugme.",
               "hotspots": [

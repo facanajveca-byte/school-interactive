@@ -11,12 +11,12 @@
       "parts": [
         {
           "type": "explorer",
+          "wide": true,
           "title": "Zanatska radionica",
           "scenes": [
             {
               "id": "workshop",
               "image": "images/workshop.svg",
-              "wide": true,
               "alt": "Zanatska radionica: majstor, kalfa i šegrt",
               "intro": "U radionici rade majstor, kalfa i šegrt. Dodirni osobu ili dugme da saznaš ko je ko.",
               "hotspots": [

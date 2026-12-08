@@ -3733,6 +3733,127 @@ await test('IST_14 phase 1: catalog, no personal names, labels of the lesson', a
   }
 });
 
+// ---------------------------------------------------------------- IST_14 phase 2: the medieval town, society and everyday life
+await test('IST_14_02 medieval town: 14 parts explained, numbered labels, functions, defence raises the bridge, town square', async () => {
+  const id = `${H14}/medieval-town`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.xp-hotspot').length === 14);
+  byText(p.$$('.xp-hotspot'), 'Donžon kula · odbrana').click();
+  expect(p.text('.xp-info').includes('Glavna kula zamka, namenjena stanovanju gospodara, osmatranju i odbrani.'), 'donjon explained');
+  svgClick(p, p.$('.xp-svg [data-source-id="clock"] circle'));
+  expect(p.text('.xp-info').includes('organizuju vreme prema časovima'), 'clock by a click on the drawing');
+  expect(['Gradski trg · privreda', 'Crkva · vera', 'Gradska većnica · uprava'].every((t) => byText(p.$$('.xp-hotspot'), t)), 'kinds of buildings named');
+  byText(p.$$('.xp-views .seg'), 'Trg, kuće, kapija').click();
+  expect(p.$('.xp-svg').getAttribute('viewBox') === '110 290 690 400', 'zoom to the southern part');
+
+  p.click(tab(p, 'Označi grad'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.il-row select').length === 14);
+  let panel = visiblePanel(p);
+  expect(panel.querySelector('.il-figure img').src.includes('town-blank.svg'), 'drawing without names');
+  const labels = partOf(json, 'label').labels;
+  const selects = [...panel.querySelectorAll('.il-row select')];
+  selects.forEach((s, i) => p.choose(s, i === 0 ? labels[1].answer : labels[i].answer));
+  p.click(panel.querySelector('.il-panel .btn-primary'));
+  expect(panel.querySelector('.result .score').textContent === 'Rezultat: 13/14', panel.querySelector('.result').textContent);
+
+  p.click(tab(p, 'Čemu služi?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 10);
+  panel = visiblePanel(p);
+  const fn = partOf(json, 'function');
+  const fnLabel = (item) => fn.categories.find((c) => c.id === item.answer).label;
+  expect(fnLabel(fn.items.find((i) => i.label === 'Pokretni most')) === 'Omogućava kontrolisan prelazak preko rova.'
+    && fnLabel(fn.items.find((i) => i.label === 'Rovovi ili šančevi')) === 'Otežavaju pristup neprijatelja gradskim zidinama.', 'exact functions of the spec');
+  fn.items.forEach((i) => histMatch(panel, i.label, fnLabel(i)));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 10/10', panel.querySelector('.result .score').textContent);
+
+  p.click(tab(p, 'Odbrani grad'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.ps-button').length === 8);
+  panel = visiblePanel(p);
+  const svgEl = panel.querySelector('.ps-svg');
+  expect(svgEl.dataset.state === 'attack', 'the enemy approaches');
+  psButton(panel, 'Crkva').click();
+  expect(panel.querySelector('.pq-feedback.is-wrong').textContent.includes('a ne odbrambeni objekat'), 'church is not defence');
+  ['Gradski bedemi', 'Odbrambene kule', 'Rov sa vodom'].forEach((l) => psButton(panel, l).click());
+  expect(svgEl.dataset.state === 'attack', 'bridge still down');
+  psButton(panel, 'Pokretni most').click();
+  expect(svgEl.dataset.state === 'defended' && panel.querySelector('.result .score').textContent === 'Rezultat: 3/4', 'bridge raised after the last right answer');
+  byText([...panel.querySelectorAll('.btn')], 'Započni ponovo').click();
+  expect(svgEl.dataset.state === 'attack', 'start again lowers the bridge');
+
+  p.click(tab(p, 'Gradski trg'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 8);
+  panel = visiblePanel(p);
+  partOf(json, 'square').items.forEach((i) => histMatch(panel, i.label, i.answer === 'square' ? 'Na gradskom trgu' : 'Na selu'));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 8/8', 'square');
+  expect(partOf(json, 'square').items.filter((i) => i.answer === 'village').map((i) => i.label).join() === 'Oranje njive,Čuvanje stada na pašnjaku', 'rural alternatives');
+});
+
+await test('IST_14_04 society and life: four groups, guess who, town-village-court, city air, measuring time', async () => {
+  const id = `${H14}/society-and-life`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.cd-card').length === 11);
+  p.$('[data-card="peasants"] .cd-head').click();
+  expect(p.$('[data-card="peasants"]').textContent.includes('Zemljoradnja, stočarstvo i rad na zemlji.') && p.$('[data-card="peasants"]').textContent.includes('najbrojniji'), 'peasants');
+  p.$('[data-card="air"] .cd-head').click();
+  expect(p.$('[data-card="air"]').textContent.includes('U pojedinim srednjovekovnim gradovima kmet'), 'city air explained');
+
+  p.click(tab(p, 'Društveni slojevi'));
+  await waitFor(() => bdPart(p, 'groups.1')?.querySelector('.mc-option'));
+  let part = bdPart(p, 'groups.0');
+  const g = partsOf(json, 'groups');
+  g[0].items.forEach((i) => histMatch(part, i.label, g[0].categories.find((c) => c.id === i.answer).label));
+  histButton(part, 'Proveri odgovor').click();
+  expect(part.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 4/4', 'groups');
+  expect(g[1].questions[0].options[0] === 'Seljaštvo' && g[1].questions[1].options[0] === 'Građanstvo', 'most numerous, new layer');
+  expect(answerShuffled(bdPart(p, 'groups.1'), g[1].questions).includes('2/2'), 'two questions');
+
+  p.click(tab(p, 'Pogodi ko sam'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-qimage'));
+  const whoQ = partOf(json, 'who').questions;
+  expect(whoQ.map((q) => q.options[q.correct]).join() === 'Građanstvo,Seljaštvo,Sveštenstvo,Plemstvo', 'four scenarios of the spec');
+  expect(answerShuffled(visiblePanel(p), whoQ, [0]).includes('3/4'), 'guess who');
+
+  p.click(tab(p, 'Grad, selo ili dvor?'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 17);
+  let panel = visiblePanel(p);
+  const pl = partOf(json, 'places');
+  const catLabel = (i) => pl.categories.find((c) => c.id === i.answer).label;
+  pl.items.forEach((i) => histMatch(panel, i.label, i.label === 'Lov' ? 'Selo' : catLabel(i)));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 16/17', panel.querySelector('.result .score').textContent);
+  expect(pl.items.filter((i) => i.answer === 'town').length === 5 && pl.items.filter((i) => i.answer === 'village').length === 6 && pl.items.filter((i) => i.answer === 'court').length === 6, '5 + 6 + 6 cards');
+
+  p.click(tab(p, 'Gradski vazduh'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  panel = visiblePanel(p);
+  expect(panel.textContent.includes('godinu i jedan dan bez ometanja'), 'scenario shown');
+  const fr = partOf(json, 'freedom').questions;
+  expect(fr[0].options[0] === 'Ličnu slobodu' && fr[0].explanation.includes('Gradski vazduh čini ljude slobodnim') && fr[1].options[0].includes('samo u pojedinim gradovima'), 'freedom only in particular towns');
+  expect(answerShuffled(panel, fr).includes('3/3'), 'city air');
+
+  p.click(tab(p, 'Merenje vremena'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 3);
+  panel = visiblePanel(p);
+  histMatch(panel, 'Monasi', 'Raspored rada i molitava');
+  histMatch(panel, 'Seljaci', 'Godišnja doba i poljski radovi');
+  histMatch(panel, 'Trgovci', 'Gradski časovnik');
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 3/3', 'time');
+});
+
+await test('IST_14 phase 2: catalog order, no personal names', async () => {
+  const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
+  const ids = catalog.lessons.find((l) => l.code === 'IST_14').exercises.map((e) => e.id.split('/').pop());
+  expect(ids.slice(0, 4).join() === 'rise-of-towns,medieval-town,crafts-and-trade,society-and-life', ids.join());
+  for (const slug of ['medieval-town', 'society-and-life']) {
+    expect(!/Elena|Elenin/.test(JSON.stringify(await loadJson(`${H14}/${slug}`))), `${slug}: no personal names`);
+  }
+});
+
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 

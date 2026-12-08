@@ -65,13 +65,13 @@
         },
         {
           "type": "explorer",
+          "wide": true,
           "title": "Gde su nastajali gradovi?",
           "instructions": "Dodirni mesto na slici ili dugme i pročitaj zašto je (ili nije) pogodno za grad.",
           "scenes": [
             {
               "id": "land",
               "image": "images/landscape.svg",
-              "wide": true,
               "alt": "Predeo sa rekom, morem, putevima, svetilištem i planinama",
               "intro": "Gradovi su nastajali tamo gde su se susretali ljudi i roba.",
               "hotspots": [

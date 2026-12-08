@@ -1,0 +1,710 @@
+{
+  "exerciseId": "IST_14_02",
+  "type": "modes",
+  "subtitle": "IST_14 · Društvo, kultura i svakodnevni život u Evropi od XII do XV veka",
+  "title": "Vežba 2 – Istraži srednjovekovni grad",
+  "instructions": "Prepoznaj glavne delove srednjovekovnog grada i nauči čemu su služili.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "wide": true,
+          "scenes": [
+            {
+              "id": "town",
+              "image": "images/town.svg",
+              "alt": "Utvrđeni srednjovekovni grad",
+              "views": [
+                {
+                  "id": "all",
+                  "label": "Ceo grad",
+                  "viewBox": "0 0 900 700"
+                },
+                {
+                  "id": "north",
+                  "label": "Zamak, većnica, crkva",
+                  "viewBox": "110 90 690 330"
+                },
+                {
+                  "id": "south",
+                  "label": "Trg, kuće, kapija",
+                  "viewBox": "110 290 690 400"
+                }
+              ],
+              "intro": "Dodirni deo grada ili dugme. Uz svaki naziv piše da li služi za odbranu, privredu, veru, upravu ili svakodnevni život. Na telefonu uvećaj deo grada dugmetom iznad slike.",
+              "hotspots": [
+                {
+                  "id": "walls",
+                  "target": [
+                    "walls",
+                    "walls-label"
+                  ],
+                  "title": "Gradski bedemi · odbrana",
+                  "text": [
+                    "Sprečavaju neprijateljsku vojsku da pristupi gradu."
+                  ]
+                },
+                {
+                  "id": "towers",
+                  "target": [
+                    "towers",
+                    "towers-label"
+                  ],
+                  "title": "Odbrambene kule · odbrana",
+                  "text": [
+                    "Omogućavaju osmatranje okoline i odbranu grada."
+                  ]
+                },
+                {
+                  "id": "moat",
+                  "target": [
+                    "moat",
+                    "moat-label"
+                  ],
+                  "title": "Rov sa vodom · odbrana",
+                  "text": [
+                    "Otežava pristup neprijatelja gradskim zidinama."
+                  ]
+                },
+                {
+                  "id": "bridge",
+                  "target": [
+                    "bridge",
+                    "bridge-label"
+                  ],
+                  "title": "Pokretni most · odbrana",
+                  "text": [
+                    "Omogućava kontrolisan prelazak preko rova."
+                  ]
+                },
+                {
+                  "id": "gate",
+                  "target": [
+                    "gate",
+                    "gate-label"
+                  ],
+                  "title": "Gradska kapija · odbrana",
+                  "text": [
+                    "Ulaz u grad. Stražari kontrolišu ko ulazi, a u opasnosti i noću kapija se zatvara."
+                  ]
+                },
+                {
+                  "id": "castle",
+                  "target": [
+                    "castle",
+                    "castle-label"
+                  ],
+                  "title": "Zamak · odbrana",
+                  "text": [
+                    "Najbolje obezbeđeni deo grada i sedište njegovog gospodara."
+                  ]
+                },
+                {
+                  "id": "donjon",
+                  "target": [
+                    "donjon",
+                    "donjon-label"
+                  ],
+                  "title": "Donžon kula · odbrana",
+                  "text": [
+                    "Glavna kula zamka, namenjena stanovanju gospodara, osmatranju i odbrani."
+                  ]
+                },
+                {
+                  "id": "square",
+                  "target": [
+                    "square",
+                    "square-label"
+                  ],
+                  "title": "Gradski trg · privreda",
+                  "text": [
+                    "Središte trgovine, okupljanja i javnih događaja."
+                  ]
+                },
+                {
+                  "id": "church",
+                  "target": [
+                    "church",
+                    "church-label"
+                  ],
+                  "title": "Crkva · vera",
+                  "text": [
+                    "Mesto verskih obreda i okupljanja stanovništva."
+                  ]
+                },
+                {
+                  "id": "townhall",
+                  "target": [
+                    "townhall",
+                    "townhall-label"
+                  ],
+                  "title": "Gradska većnica · uprava",
+                  "text": [
+                    "Sedište gradske uprave."
+                  ]
+                },
+                {
+                  "id": "clock",
+                  "target": [
+                    "clock",
+                    "clock-label"
+                  ],
+                  "title": "Gradski časovnik · uprava",
+                  "text": [
+                    "Omogućava stanovnicima da organizuju vreme prema časovima."
+                  ]
+                },
+                {
+                  "id": "workshops",
+                  "target": [
+                    "workshops",
+                    "workshops-label"
+                  ],
+                  "title": "Zanatske radionice · privreda",
+                  "text": [
+                    "U radionicama zanatlije izrađuju i prodaju svoje proizvode."
+                  ]
+                },
+                {
+                  "id": "merchants",
+                  "target": [
+                    "merchants",
+                    "merchants-label"
+                  ],
+                  "title": "Trgovačke kuće · privreda",
+                  "text": [
+                    "Kuće trgovaca, u kojima se čuva i prodaje roba."
+                  ]
+                },
+                {
+                  "id": "streets",
+                  "target": [
+                    "streets",
+                    "streets-label"
+                  ],
+                  "title": "Uske gradske ulice · svakodnevni život",
+                  "text": [
+                    "Prostor unutar bedema bio je mali, pa su kuće građene jedna uz drugu, a ulice su bile uske."
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Delovi grada",
+              "tone": "info",
+              "list": [
+                "Odbrana: bedemi, kule, rov sa vodom, pokretni most, kapija, zamak i donžon kula.",
+                "Privreda: gradski trg, zanatske radionice i trgovačke kuće.",
+                "Vera: crkva.",
+                "Uprava: gradska većnica i gradski časovnik.",
+                "Svakodnevni život: uske ulice – unutar bedema bilo je malo prostora."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "label": "Označi grad",
+      "parts": [
+        {
+          "type": "image-labeling",
+          "showSolution": true,
+          "instructions": "Za svaki broj na slici izaberi tačan naziv.",
+          "image": {
+            "src": "images/town-blank.svg",
+            "alt": "Utvrđeni srednjovekovni grad sa brojevima",
+            "width": 900,
+            "height": 700
+          },
+          "labels": [
+            {
+              "number": 1,
+              "answer": "Donžon kula",
+              "marker": {
+                "x": 237,
+                "y": 118
+              },
+              "explanation": "Donžon kula: Glavna kula zamka, namenjena stanovanju gospodara, osmatranju i odbrani.",
+              "anchor": {
+                "x": 237,
+                "y": 180
+              }
+            },
+            {
+              "number": 2,
+              "answer": "Gradski časovnik",
+              "marker": {
+                "x": 450,
+                "y": 134
+              },
+              "explanation": "Gradski časovnik: Omogućava stanovnicima da organizuju vreme prema časovima.",
+              "anchor": {
+                "x": 450,
+                "y": 178
+              }
+            },
+            {
+              "number": 3,
+              "answer": "Zamak",
+              "marker": {
+                "x": 240,
+                "y": 322
+              },
+              "explanation": "Zamak: Najbolje obezbeđeni deo grada i sedište njegovog gospodara.",
+              "anchor": {
+                "x": 240,
+                "y": 300
+              }
+            },
+            {
+              "number": 4,
+              "answer": "Gradska većnica",
+              "marker": {
+                "x": 450,
+                "y": 306
+              },
+              "explanation": "Gradska većnica: Sedište gradske uprave.",
+              "anchor": {
+                "x": 450,
+                "y": 262
+              }
+            },
+            {
+              "number": 5,
+              "answer": "Crkva",
+              "marker": {
+                "x": 668,
+                "y": 314
+              },
+              "explanation": "Crkva: Mesto verskih obreda i okupljanja stanovništva.",
+              "anchor": {
+                "x": 668,
+                "y": 250
+              }
+            },
+            {
+              "number": 6,
+              "answer": "Odbrambene kule",
+              "marker": {
+                "x": 780,
+                "y": 292
+              },
+              "explanation": "Odbrambene kule: Omogućavaju osmatranje okoline i odbranu grada.",
+              "anchor": {
+                "x": 780,
+                "y": 335
+              }
+            },
+            {
+              "number": 7,
+              "answer": "Gradski trg",
+              "marker": {
+                "x": 450,
+                "y": 426
+              },
+              "explanation": "Gradski trg: Središte trgovine, okupljanja i javnih događaja."
+            },
+            {
+              "number": 8,
+              "answer": "Uske gradske ulice",
+              "marker": {
+                "x": 450,
+                "y": 492
+              },
+              "explanation": "Uske gradske ulice: Prostor unutar bedema bio je mali, pa su kuće građene jedna uz drugu, a ulice su bile uske."
+            },
+            {
+              "number": 9,
+              "answer": "Zanatske radionice",
+              "marker": {
+                "x": 240,
+                "y": 530
+              },
+              "explanation": "Zanatske radionice: U radionicama zanatlije izrađuju i prodaju svoje proizvode.",
+              "anchor": {
+                "x": 240,
+                "y": 470
+              }
+            },
+            {
+              "number": 10,
+              "answer": "Trgovačke kuće",
+              "marker": {
+                "x": 670,
+                "y": 530
+              },
+              "explanation": "Trgovačke kuće: Kuće trgovaca, u kojima se čuva i prodaje roba.",
+              "anchor": {
+                "x": 680,
+                "y": 480
+              }
+            },
+            {
+              "number": 11,
+              "answer": "Gradski bedemi",
+              "marker": {
+                "x": 120,
+                "y": 450
+              },
+              "explanation": "Gradski bedemi: Sprečavaju neprijateljsku vojsku da pristupi gradu."
+            },
+            {
+              "number": 12,
+              "answer": "Gradska kapija",
+              "marker": {
+                "x": 572,
+                "y": 568
+              },
+              "explanation": "Gradska kapija: Ulaz u grad. Stražari kontrolišu ko ulazi, a u opasnosti i noću kapija se zatvara.",
+              "anchor": {
+                "x": 490,
+                "y": 560
+              }
+            },
+            {
+              "number": 13,
+              "answer": "Rov sa vodom",
+              "marker": {
+                "x": 700,
+                "y": 610
+              },
+              "explanation": "Rov sa vodom: Otežava pristup neprijatelja gradskim zidinama."
+            },
+            {
+              "number": 14,
+              "answer": "Pokretni most",
+              "marker": {
+                "x": 560,
+                "y": 632
+              },
+              "explanation": "Pokretni most: Omogućava kontrolisan prelazak preko rova.",
+              "anchor": {
+                "x": 452,
+                "y": 615
+              }
+            }
+          ],
+          "text": {
+            "placeholder": "Izaberi naziv",
+            "check": "Proveri odgovor",
+            "retry": "Pokušaj ponovo",
+            "showSolution": "Prikaži rešenje",
+            "allCorrect": "Tačno! Svi delovi grada su tačno označeni.",
+            "someWrong": "Pogledaj netačne nazive i pokušaj ponovo.",
+            "score": "Rezultat: {score}/{total}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "function",
+      "label": "Čemu služi?",
+      "parts": [
+        {
+          "type": "matching",
+          "shuffle": true,
+          "firstAttempt": true,
+          "instructions": "Poveži svaki deo grada sa njegovom funkcijom.",
+          "categories": [
+            {
+              "id": "f-walls",
+              "label": "Sprečavaju neprijateljsku vojsku da pristupi gradu."
+            },
+            {
+              "id": "f-towers",
+              "label": "Omogućavaju osmatranje okoline i odbranu grada."
+            },
+            {
+              "id": "f-moat",
+              "label": "Otežavaju pristup neprijatelja gradskim zidinama."
+            },
+            {
+              "id": "f-bridge",
+              "label": "Omogućava kontrolisan prelazak preko rova."
+            },
+            {
+              "id": "f-castle",
+              "label": "Najbolje obezbeđeni deo grada i sedište njegovog gospodara."
+            },
+            {
+              "id": "f-donjon",
+              "label": "Glavna kula zamka, namenjena stanovanju gospodara, osmatranju i odbrani."
+            },
+            {
+              "id": "f-square",
+              "label": "Središte trgovine, okupljanja i javnih događaja."
+            },
+            {
+              "id": "f-church",
+              "label": "Mesto verskih obreda i okupljanja stanovništva."
+            },
+            {
+              "id": "f-townhall",
+              "label": "Sedište gradske uprave."
+            },
+            {
+              "id": "f-clock",
+              "label": "Omogućava stanovnicima da organizuju vreme prema časovima."
+            }
+          ],
+          "items": [
+            {
+              "id": "walls",
+              "label": "Bedemi",
+              "answer": "f-walls",
+              "explanation": "Bedemi – sprečavaju neprijateljsku vojsku da pristupi gradu."
+            },
+            {
+              "id": "towers",
+              "label": "Odbrambene kule",
+              "answer": "f-towers",
+              "explanation": "Odbrambene kule – omogućavaju osmatranje okoline i odbranu grada."
+            },
+            {
+              "id": "moat",
+              "label": "Rovovi ili šančevi",
+              "answer": "f-moat",
+              "explanation": "Rovovi ili šančevi – otežavaju pristup neprijatelja gradskim zidinama."
+            },
+            {
+              "id": "bridge",
+              "label": "Pokretni most",
+              "answer": "f-bridge",
+              "explanation": "Pokretni most – omogućava kontrolisan prelazak preko rova."
+            },
+            {
+              "id": "castle",
+              "label": "Zamak",
+              "answer": "f-castle",
+              "explanation": "Zamak – najbolje obezbeđeni deo grada i sedište njegovog gospodara."
+            },
+            {
+              "id": "donjon",
+              "label": "Donžon kula",
+              "answer": "f-donjon",
+              "explanation": "Donžon kula – glavna kula zamka, namenjena stanovanju gospodara, osmatranju i odbrani."
+            },
+            {
+              "id": "square",
+              "label": "Gradski trg",
+              "answer": "f-square",
+              "explanation": "Gradski trg – središte trgovine, okupljanja i javnih događaja."
+            },
+            {
+              "id": "church",
+              "label": "Crkva",
+              "answer": "f-church",
+              "explanation": "Crkva – mesto verskih obreda i okupljanja stanovništva."
+            },
+            {
+              "id": "townhall",
+              "label": "Gradska većnica",
+              "answer": "f-townhall",
+              "explanation": "Gradska većnica – sedište gradske uprave."
+            },
+            {
+              "id": "clock",
+              "label": "Gradski časovnik",
+              "answer": "f-clock",
+              "explanation": "Gradski časovnik – omogućava stanovnicima da organizuju vreme prema časovima."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "progress": "Povezano: {done}/{total}",
+            "categoriesHeading": "Funkcije",
+            "toReviewHeading": "Za ponavljanje"
+          }
+        }
+      ]
+    },
+    {
+      "id": "defend",
+      "label": "Odbrani grad",
+      "parts": [
+        {
+          "type": "picture-select",
+          "image": "images/town.svg",
+          "state": "attack",
+          "doneState": "defended",
+          "alt": "Neprijateljska vojska prilazi utvrđenom gradu",
+          "question": "Neprijateljska vojska prilazi gradu! Izaberi sve što štiti grad.",
+          "places": [
+            {
+              "id": "walls",
+              "target": [
+                "walls",
+                "walls-label"
+              ],
+              "label": "Gradski bedemi",
+              "correct": true,
+              "explanation": "Visoki i debeli bedemi sprečavaju neprijateljsku vojsku da pristupi gradu."
+            },
+            {
+              "id": "towers",
+              "target": [
+                "towers",
+                "towers-label"
+              ],
+              "label": "Odbrambene kule",
+              "correct": true,
+              "explanation": "Sa kula stražari osmatraju okolinu, a branioci odatle brane grad."
+            },
+            {
+              "id": "moat",
+              "target": [
+                "moat",
+                "moat-label"
+              ],
+              "label": "Rov sa vodom",
+              "correct": true,
+              "explanation": "Rov sa vodom otežava neprijatelju da priđe zidinama."
+            },
+            {
+              "id": "bridge",
+              "target": [
+                "bridge",
+                "bridge-label"
+              ],
+              "label": "Pokretni most",
+              "correct": true,
+              "explanation": "Kada se most podigne, preko rova više ne može da se pređe – kapija je zatvorena."
+            },
+            {
+              "id": "square",
+              "target": [
+                "square",
+                "square-label"
+              ],
+              "label": "Gradski trg",
+              "correct": false,
+              "explanation": "Trg je središte trgovine i okupljanja – on ne štiti grad od napada."
+            },
+            {
+              "id": "church",
+              "target": [
+                "church",
+                "church-label"
+              ],
+              "label": "Crkva",
+              "correct": false,
+              "explanation": "Crkva je mesto verskih obreda, a ne odbrambeni objekat."
+            },
+            {
+              "id": "townhall",
+              "target": [
+                "townhall",
+                "townhall-label"
+              ],
+              "label": "Gradska većnica",
+              "correct": false,
+              "explanation": "Većnica je sedište gradske uprave, a ne deo odbrane."
+            },
+            {
+              "id": "workshops",
+              "target": [
+                "workshops",
+                "workshops-label"
+              ],
+              "label": "Zanatske radionice",
+              "correct": false,
+              "explanation": "U radionicama rade zanatlije – one ne brane grad."
+            }
+          ],
+          "summary": "Grad su štitili bedemi, odbrambene kule, rov sa vodom i pokretni most. Kada se most podigne, neprijatelj ne može da pređe rov."
+        }
+      ]
+    },
+    {
+      "id": "square",
+      "label": "Gradski trg",
+      "parts": [
+        {
+          "type": "matching",
+          "shuffle": true,
+          "firstAttempt": true,
+          "instructions": "Šta se moglo videti na gradskom trgu, a šta je posao na selu?",
+          "categories": [
+            {
+              "id": "square",
+              "label": "Na gradskom trgu",
+              "image": "images/place-town.svg"
+            },
+            {
+              "id": "village",
+              "label": "Na selu",
+              "image": "images/place-village.svg"
+            }
+          ],
+          "items": [
+            {
+              "id": "s1",
+              "label": "Prodaja robe",
+              "answer": "square",
+              "explanation": "Ovo se dešava na gradskom trgu – središtu trgovine, okupljanja i javnih događaja."
+            },
+            {
+              "id": "s2",
+              "label": "Održavanje sajmova",
+              "answer": "square",
+              "explanation": "Ovo se dešava na gradskom trgu – središtu trgovine, okupljanja i javnih događaja."
+            },
+            {
+              "id": "s3",
+              "label": "Crkvene svečanosti",
+              "answer": "square",
+              "explanation": "Ovo se dešava na gradskom trgu – središtu trgovine, okupljanja i javnih događaja."
+            },
+            {
+              "id": "s4",
+              "label": "Predstave putujućih pozorišta",
+              "answer": "square",
+              "explanation": "Ovo se dešava na gradskom trgu – središtu trgovine, okupljanja i javnih događaja."
+            },
+            {
+              "id": "s5",
+              "label": "Nastupi trubadura",
+              "answer": "square",
+              "explanation": "Ovo se dešava na gradskom trgu – središtu trgovine, okupljanja i javnih događaja."
+            },
+            {
+              "id": "s6",
+              "label": "Okupljanje stanovnika",
+              "answer": "square",
+              "explanation": "Ovo se dešava na gradskom trgu – središtu trgovine, okupljanja i javnih događaja."
+            },
+            {
+              "id": "s7",
+              "label": "Oranje njive",
+              "answer": "village",
+              "explanation": "Ovo je posao na selu: njive i pašnjaci nisu na gradskom trgu."
+            },
+            {
+              "id": "s8",
+              "label": "Čuvanje stada na pašnjaku",
+              "answer": "village",
+              "explanation": "Ovo je posao na selu: njive i pašnjaci nisu na gradskom trgu."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "progress": "Povezano: {done}/{total}"
+          }
+        }
+      ]
+    }
+  ]
+}
