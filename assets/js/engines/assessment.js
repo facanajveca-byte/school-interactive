@@ -9,7 +9,7 @@
 //   perSession: 15,
 //   required?: ["question id", …],          // always in a full session (e.g. a labeling and an ordering task)
 //   questions: [
-//     { id, topic, kind: "choice", question, options: [], correct: 1, explanation },
+//     { id, topic, kind: "choice", question, options: [], correct: 1, explanation, image?: { src, alt } },  // image: shown above the options
 //     { id, topic, kind: "multi",  question, options: [], correct: [0, 2], explanation },
 //     { id, topic, kind: "order",  question, items: ["in the right order", …], explanation },
 //     { id, topic, kind: "label",  question, image: { src, alt, width, height },
@@ -300,6 +300,7 @@ export function mount(root, config, { baseUrl, store } = {}) {
         h('div', { class: 'progress-fill', style: `width: ${(answeredCount / total) * 100}%` })),
       dots,
       h('h2', { class: 'mc-question', tabindex: '-1', 'data-focus': 'question' }, item.q.question),
+      item.q.image && item.q.kind !== 'label' ? h('figure', { class: 'as-figure' }, h('img', { src: new URL(item.q.image.src, baseUrl).href, alt: item.q.image.alt ?? '' })) : null,
       renderInput(item),
       h('div', { class: 'mc-nav' },
         h('button', { type: 'button', class: 'btn btn-secondary', disabled: index === 0, onclick: () => go(-1) }, `← ${text.previous}`),

@@ -1,0 +1,1406 @@
+{
+  "exerciseId": "IST_14_08",
+  "type": "modes",
+  "subtitle": "IST_14 · Društvo, kultura i svakodnevni život u Evropi od XII do XV veka",
+  "title": "Ponavljanje – cela lekcija",
+  "instructions": "Ponovi celu lekciju: lenta vremena, tri pitanja iz udžbenika, lista onoga što obavezno treba da znaš i mešano ponavljanje.",
+  "modes": [
+    {
+      "id": "timeline",
+      "label": "Lenta vremena",
+      "parts": [
+        {
+          "type": "period-timeline",
+          "title": "Lenta vremena",
+          "instructions": "Postavi pet kartica na periode na lenti. Trake pokazuju koliko je period trajao – neki periodi se preklapaju.",
+          "from": 900,
+          "to": 1500,
+          "marker": {
+            "year": 1348,
+            "label": "1348.",
+            "note": "Godina koju udžbenik posebno ističe na vremenskoj lenti – vreme epidemije crne smrti."
+          },
+          "accents": [
+            {
+              "id": "towns",
+              "label": "Gradovi i privreda"
+            },
+            {
+              "id": "society",
+              "label": "Društvo"
+            },
+            {
+              "id": "culture",
+              "label": "Obrazovanje i kultura"
+            },
+            {
+              "id": "arch",
+              "label": "Arhitektura"
+            },
+            {
+              "id": "daily",
+              "label": "Svakodnevni život"
+            },
+            {
+              "id": "plague",
+              "label": "Epidemije"
+            }
+          ],
+          "periods": [
+            {
+              "id": "romanesque",
+              "from": 900,
+              "to": 1200,
+              "label": "X–XII vek",
+              "card": "Razvoj romanike",
+              "accent": "arch",
+              "explanation": "Romanika se razvijala od X do XII veka. Dok je još trajala, nastali su prvi univerziteti i pojavila se gotika."
+            },
+            {
+              "id": "universities",
+              "from": 1050,
+              "to": 1100,
+              "label": "Druga polovina XI veka",
+              "card": "Nastanak prvih univerziteta",
+              "accent": "culture",
+              "explanation": "Prvi univerziteti nastaju od druge polovine XI veka."
+            },
+            {
+              "id": "towns",
+              "from": 1100,
+              "to": 1200,
+              "label": "XII vek",
+              "card": "Uspon gradova i pojava gotike",
+              "accent": "towns",
+              "explanation": "Posebno od XII veka nastaju novi gradovi i obnavljaju se stari, a tokom XII veka pojavljuje se gotika."
+            },
+            {
+              "id": "polo",
+              "from": 1270,
+              "to": 1300,
+              "label": "Kraj XIII veka",
+              "card": "Putopis Marka Pola",
+              "accent": "culture",
+              "explanation": "Marko Polo je krajem XIII veka opisao svoja putovanja na Daleki istok u knjizi Milion."
+            },
+            {
+              "id": "plague",
+              "from": 1340,
+              "to": 1360,
+              "label": "Sredina XIV veka",
+              "card": "Epidemija crne smrti",
+              "accent": "plague",
+              "explanation": "Crna smrt je velika epidemija kuge sredinom XIV veka. Udžbenik posebno ističe 1348. godinu."
+            }
+          ],
+          "summary": "Periodi se preklapaju: romanika (X–XII vek) još traje kada nastaju prvi univerziteti (druga polovina XI veka) i kada se u XII veku pojavljuje gotika. Zato ih ne treba zamišljati kao periode koji idu strogo jedan za drugim."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "label": "Pitanja iz udžbenika",
+      "parts": [
+        {
+          "type": "revision",
+          "views": [
+            "self",
+            "report"
+          ],
+          "write": true,
+          "title": "Pitanja iz udžbenika",
+          "instructions": "Tri pitanja iz udžbenika. Prvo napiši svoj odgovor (ili ga reci naglas), pa tek onda otvori uzorni odgovor i uporedi. Ne moraš da imaš iste reči – važno je da pomeneš glavne činjenice.",
+          "topics": [
+            {
+              "id": "towns",
+              "title": "Gradovi i privreda"
+            },
+            {
+              "id": "culture",
+              "title": "Obrazovanje i kultura"
+            },
+            {
+              "id": "daily",
+              "title": "Svakodnevni život"
+            }
+          ],
+          "questions": [
+            {
+              "id": "T1",
+              "topicId": "towns",
+              "question": "Zašto su dve glavne delatnosti u gradu bile trgovina i zanatstvo?",
+              "answer": "Gradovi su nastajali na mestima pogodnim za trgovinu. Zanatlije su proizvodile robu, a trgovci su je kupovali, prodavali i razmenjivali. Gradske pijace i sajmovi omogućavali su razvoj obe delatnosti.",
+              "keyPoints": [
+                "Gradovi nastaju na mestima pogodnim za trgovinu",
+                "Zanatlije proizvode robu",
+                "Trgovci kupuju, prodaju i razmenjuju robu",
+                "Pijace i sajmovi omogućavaju razvoj obe delatnosti"
+              ]
+            },
+            {
+              "id": "T2",
+              "topicId": "culture",
+              "question": "Koji je glavni razlog zbog kojeg su nauka i obrazovanje doživeli pad u srednjem veku u odnosu na stari vek?",
+              "answer": "Velika seoba naroda, propadanje rimskog sveta, ratovi i nestabilnost doveli su do opadanja gradova, kulture i obrazovanja. Obrazovanje je u ranom srednjem veku uglavnom bilo dostupno povlašćenim staležima, a manastiri su bili glavna središta pismenosti.",
+              "keyPoints": [
+                "Velika seoba naroda i propadanje rimskog sveta",
+                "Ratovi i nestabilnost",
+                "Opadanje gradova, kulture i obrazovanja",
+                "Obrazovanje dostupno uglavnom povlašćenim staležima",
+                "Manastiri – glavna središta pismenosti"
+              ]
+            },
+            {
+              "id": "T3",
+              "topicId": "daily",
+              "question": "Na koji način su se gradovi u srednjem veku branili od neprijatelja?",
+              "answer": "Gradovi su bili zaštićeni visokim bedemima, kulama, rovovima ispunjenim vodom i pokretnim mostovima. Najbolje zaštićeni deo grada bio je zamak.",
+              "keyPoints": [
+                "Visoki bedemi i kule",
+                "Rovovi ispunjeni vodom",
+                "Pokretni mostovi",
+                "Zamak – najbolje zaštićeni deo grada"
+              ]
+            }
+          ],
+          "text": {
+            "views": {
+              "self": "Pitanje po pitanje",
+              "quick": "Okreni karticu",
+              "review": "Ponovi ono što ne znam",
+              "report": "Rezultat"
+            },
+            "status": {
+              "known": "Savladano",
+              "uncertain": "Potrebno ponavljanje",
+              "needs_review": "Još nije savladano",
+              "unanswered": "Još nisam odgovorila"
+            },
+            "rate": {
+              "known": "Znam",
+              "uncertain": "Nisam sigurna",
+              "needs_review": "Ne znam"
+            },
+            "quickRate": {
+              "known": "Znam",
+              "needs_review": "Ne znam"
+            },
+            "filters": {
+              "all": "Sva pitanja",
+              "unanswered": "Neodgovorena pitanja",
+              "needs_review": "Samo pitanja koja ne znam",
+              "uncertain": "Samo pitanja za koja nisam sigurna"
+            },
+            "prev": "← Prethodno",
+            "next": "Sledeće →",
+            "finish": "Prikaži rezultat",
+            "reviewIntro": "Ovde su pitanja označena sa „Nisam sigurna“ ili „Ne znam“. Kad odgovor znaš, pitanje izlazi iz reda.",
+            "reviewSuggest": "Ovo pitanje je već {count} puta označeno sa „Ne znam“. Ponovo pročitaj deo lekcije „{topic}“, pa se vrati na ponavljanje.",
+            "reportStats": {
+              "known": "Savladano",
+              "uncertain": "Potrebno ponavljanje",
+              "needs_review": "Još nije savladano"
+            },
+            "knownColumn": "Savladano"
+          }
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "label": "Šta obavezno treba da znam",
+      "parts": [
+        {
+          "type": "checklist",
+          "title": "ŠTA OBAVEZNO TREBA DA ZNAM",
+          "instructions": "Za svaku stavku pokušaj da je objasniš svojim rečima, pa označi koliko znaš. „Podsetnik“ otvara kratko objašnjenje. Stavka postaje „Savladano“ tek kada je označiš sa „Znam“ u dva različita dana – tako proveravaš da li znanje ostaje.",
+          "confirmations": 2,
+          "categories": [
+            {
+              "id": "towns",
+              "label": "Gradovi i privreda"
+            },
+            {
+              "id": "society",
+              "label": "Društvo"
+            },
+            {
+              "id": "culture",
+              "label": "Obrazovanje i kultura"
+            },
+            {
+              "id": "arch",
+              "label": "Arhitektura"
+            },
+            {
+              "id": "daily",
+              "label": "Svakodnevni život"
+            },
+            {
+              "id": "plague",
+              "label": "Epidemije"
+            }
+          ],
+          "items": [
+            {
+              "id": "K01",
+              "category": "towns",
+              "text": "Zašto dolazi do razvoja srednjovekovnih gradova.",
+              "answer": "Prestanak velikih varvarskih upada omogućio je bezbednije putovanje. Napredak seoske proizvodnje i razvoj trgovine doprineli su nastanku novih i obnovi starih gradova. U gradovima se razvio novi društveni sloj – građanstvo.",
+              "where": "Vežba 1 – Uspon srednjovekovnih gradova"
+            },
+            {
+              "id": "K02",
+              "category": "towns",
+              "text": "Kada dolazi do intenzivnijeg razvoja gradova.",
+              "answer": "Posebno od XII veka nastaju novi gradovi i obnavljaju se stari.",
+              "where": "Vežba 1 – Uspon srednjovekovnih gradova"
+            },
+            {
+              "id": "K03",
+              "category": "towns",
+              "text": "Na kojim mestima nastaju gradovi.",
+              "answer": "Na raskrsnicama puteva, na obalama plovnih reka i mora, u episkopskim središtima i uz puteve prema centrima hodočašća.",
+              "where": "Vežba 1 – Uspon srednjovekovnih gradova"
+            },
+            {
+              "id": "K04",
+              "category": "towns",
+              "text": "Koje su glavne gradske delatnosti.",
+              "answer": "Trgovina i zanatstvo.",
+              "where": "Vežba 3 – Od šegrta do majstora"
+            },
+            {
+              "id": "K05",
+              "category": "towns",
+              "text": "Šta je gradski trg.",
+              "answer": "Središte trgovine, okupljanja i javnih događaja.",
+              "where": "Vežba 2 – Istraži srednjovekovni grad"
+            },
+            {
+              "id": "K06",
+              "category": "towns",
+              "text": "Šta je naturalna razmena.",
+              "answer": "Naturalna razmena – neposredna razmena jednog proizvoda za drugi.",
+              "where": "Vežba 3 – Od šegrta do majstora"
+            },
+            {
+              "id": "K07",
+              "category": "towns",
+              "text": "Šta je robnonovčana privreda.",
+              "answer": "Robnonovčana privreda – privreda u kojoj se proizvodi i usluge kupuju i prodaju pomoću novca.",
+              "where": "Vežba 3 – Od šegrta do majstora"
+            },
+            {
+              "id": "K08",
+              "category": "society",
+              "text": "Šta su esnafi, cehovi i gilde.",
+              "answer": "Esnafi, cehovi i gilde bila su strukovna udruženja zanatlija i trgovaca, osnovana radi zaštite interesa svojih članova.",
+              "where": "Vežba 3 – Od šegrta do majstora"
+            },
+            {
+              "id": "K09",
+              "category": "society",
+              "text": "Šta je statut.",
+              "answer": "Statut je skup utvrđenih pravila – na primer pravila udruženja zanatlija ili pravila grada.",
+              "where": "Vežba 3 – Od šegrta do majstora"
+            },
+            {
+              "id": "K10",
+              "category": "society",
+              "text": "Ko su šegrt, kalfa i majstor.",
+              "answer": "Šegrt: Učenik koji uči zanat kod majstora i uglavnom ne prima platu. Kalfa: Obučeni zanatlija koji radi kod majstora i prima platu. Majstor: Zanatlija koji je položio odgovarajući ispit i ima sopstvenu radionicu.",
+              "where": "Vežba 3 – Od šegrta do majstora"
+            },
+            {
+              "id": "K11",
+              "category": "society",
+              "text": "Kako šegrt postaje majstor.",
+              "answer": "Šegrt uči zanat kod majstora, zatim postaje kalfa koji radi za platu, a majstor postaje kada položi odgovarajući ispit i otvori sopstvenu radionicu.",
+              "where": "Vežba 3 – Od šegrta do majstora"
+            },
+            {
+              "id": "K12",
+              "category": "society",
+              "text": "Šta je građanstvo ili buržoazija.",
+              "answer": "Novi društveni sloj koji se razvio sa usponom gradova: trgovci, zanatlije i drugi stanovnici gradova.",
+              "where": "Vežba 4 – Ko sam ja u srednjem veku?"
+            },
+            {
+              "id": "K13",
+              "category": "society",
+              "text": "Koji je društveni sloj bio najbrojniji.",
+              "answer": "Seljaštvo.",
+              "where": "Vežba 4 – Ko sam ja u srednjem veku?"
+            },
+            {
+              "id": "K14",
+              "category": "society",
+              "text": "Kako su kmetovi mogli da steknu slobodu u pojedinim gradovima.",
+              "answer": "U pojedinim srednjovekovnim gradovima kmet koji je u gradu neometano živeo godinu i jedan dan mogao je da postane slobodan čovek.",
+              "where": "Vežba 4 – Ko sam ja u srednjem veku?"
+            },
+            {
+              "id": "K15",
+              "category": "daily",
+              "text": "Kako su srednjovekovni gradovi bili utvrđeni.",
+              "answer": "Visokim bedemima, kulama, rovovima ispunjenim vodom i pokretnim mostovima. Najbolje zaštićeni deo grada bio je zamak.",
+              "where": "Vežba 2 – Istraži srednjovekovni grad"
+            },
+            {
+              "id": "K16",
+              "category": "daily",
+              "text": "Šta su rovovi i pokretni mostovi.",
+              "answer": "Rov sa vodom otežava pristup neprijatelja gradskim zidinama. Pokretni most omogućava kontrolisan prelazak preko rova – u opasnosti se podiže.",
+              "where": "Vežba 2 – Istraži srednjovekovni grad"
+            },
+            {
+              "id": "K17",
+              "category": "daily",
+              "text": "Šta je donžon kula.",
+              "answer": "Glavna kula zamka, namenjena stanovanju gospodara, osmatranju i odbrani.",
+              "where": "Vežba 2 – Istraži srednjovekovni grad"
+            },
+            {
+              "id": "K18",
+              "category": "daily",
+              "text": "Kako se razlikovao život na selu, u gradu i na dvoru.",
+              "answer": "Selo: zemljoradnja, stočarstvo i rad prema godišnjim dobima. Grad: zanatske radionice, pijaca, trgovci i esnafi. Vladarski dvor: gozbe, lov, viteški turniri, muzika i ples.",
+              "where": "Vežba 4 – Ko sam ja u srednjem veku?"
+            },
+            {
+              "id": "K19",
+              "category": "culture",
+              "text": "Koja su bila središta pismenosti i obrazovanja.",
+              "answer": "Manastiri i vladarski dvorovi, a sa razvojem gradova katedralne škole i univerziteti.",
+              "where": "Vežba 5 – Razvoj obrazovanja, kulture i nauke"
+            },
+            {
+              "id": "K20",
+              "category": "culture",
+              "text": "Šta je univerzitet.",
+              "answer": "Zajednica profesora i studenata čiji je rad bio uređen statutom.",
+              "where": "Vežba 5 – Razvoj obrazovanja, kulture i nauke"
+            },
+            {
+              "id": "K21",
+              "category": "culture",
+              "text": "Kada i gde nastaju prvi univerziteti.",
+              "answer": "Od druge polovine XI veka – među prvima u Bolonji i Parizu.",
+              "where": "Vežba 5 – Razvoj obrazovanja, kulture i nauke"
+            },
+            {
+              "id": "K22",
+              "category": "culture",
+              "text": "Šta je Sorbona.",
+              "answer": "Čuveni univerzitet u Parizu. Deo Pariza oko Sorbone naziva se Latinska četvrt.",
+              "where": "Vežba 5 – Razvoj obrazovanja, kulture i nauke"
+            },
+            {
+              "id": "K23",
+              "category": "culture",
+              "text": "Ko je bio Marko Polo.",
+              "answer": "Venecijanski trgovac, putnik i istraživač koji je putovao na Daleki istok, do Kine.",
+              "where": "Vežba 5 – Razvoj obrazovanja, kulture i nauke"
+            },
+            {
+              "id": "K24",
+              "category": "culture",
+              "text": "Šta je Milion.",
+              "answer": "Knjiga u kojoj su opisana putovanja Marka Pola.",
+              "where": "Vežba 5 – Razvoj obrazovanja, kulture i nauke"
+            },
+            {
+              "id": "K25",
+              "category": "culture",
+              "text": "Šta je Put svile.",
+              "answer": "Mreža trgovačkih puteva između Sredozemlja i Azije, nazvana po svili koja je tim putevima stizala u Evropu.",
+              "where": "Vežba 5 – Razvoj obrazovanja, kulture i nauke"
+            },
+            {
+              "id": "K26",
+              "category": "culture",
+              "text": "Kako se razvijala srednjovekovna nauka.",
+              "answer": "Dodir sa arapskim svetom doneo je nova matematička i astronomska znanja, prevođenjem dela širilo se znanje, upoznata su Aristotelova dela, univerziteti su širili obrazovanje, a napredak matematike i statike omogućio je razvoj arhitekture.",
+              "where": "Vežba 5 – Razvoj obrazovanja, kulture i nauke"
+            },
+            {
+              "id": "K27",
+              "category": "arch",
+              "text": "Šta je romanika.",
+              "answer": "Stil u umetnosti i arhitekturi koji se razvijao između X i XII veka: zaobljeni lukovi, masivni zidovi, manji prozori.",
+              "where": "Vežba 6 – Romanika i gotika"
+            },
+            {
+              "id": "K28",
+              "category": "arch",
+              "text": "Šta je gotika.",
+              "answer": "Stil koji se pojavio tokom XII veka: zašiljeni lukovi, visoke građevine, veliki prozori, vitraži i svetla unutrašnjost.",
+              "where": "Vežba 6 – Romanika i gotika"
+            },
+            {
+              "id": "K29",
+              "category": "arch",
+              "text": "Kako vizuelno razlikovati romaniku i gotiku.",
+              "answer": "Romanika: zaobljen luk, debeli zidovi, mali prozori, tamnija unutrašnjost. Gotika: zašiljen luk, visoke tanje zidove, velike prozore i vitraže.",
+              "where": "Vežba 6 – Romanika i gotika"
+            },
+            {
+              "id": "K30",
+              "category": "arch",
+              "text": "Šta je vitraž.",
+              "answer": "Prozor sastavljen od komadića obojenog stakla, često sa slikama iz Biblije.",
+              "where": "Vežba 6 – Romanika i gotika"
+            },
+            {
+              "id": "K31",
+              "category": "plague",
+              "text": "Šta je crna smrt.",
+              "answer": "Velika epidemija kuge u srednjem veku.",
+              "where": "Vežba 7 – Crna smrt"
+            },
+            {
+              "id": "K32",
+              "category": "plague",
+              "text": "Kada se dogodila epidemija crne smrti.",
+              "answer": "U XIV veku. Udžbenik posebno ističe 1348. godinu.",
+              "where": "Vežba 7 – Crna smrt"
+            },
+            {
+              "id": "K33",
+              "category": "plague",
+              "text": "Kakve su bile posledice epidemije.",
+              "answer": "Prema udžbeniku, stradala je oko trećina stanovništva Evrope. Smrt je postala česta tema u umetnosti – na primer mrtvački ples.",
+              "where": "Vežba 7 – Crna smrt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "label": "Mešano ponavljanje",
+      "parts": [
+        {
+          "type": "assessment",
+          "title": "Mešano ponavljanje",
+          "perSession": 20,
+          "shuffleOptions": true,
+          "topics": [
+            {
+              "id": "towns",
+              "label": "Gradovi i privreda"
+            },
+            {
+              "id": "society",
+              "label": "Društvo"
+            },
+            {
+              "id": "culture",
+              "label": "Obrazovanje i kultura"
+            },
+            {
+              "id": "arch",
+              "label": "Arhitektura"
+            },
+            {
+              "id": "daily",
+              "label": "Svakodnevni život"
+            },
+            {
+              "id": "plague",
+              "label": "Epidemije"
+            }
+          ],
+          "questions": [
+            {
+              "id": "G01",
+              "topic": "towns",
+              "kind": "choice",
+              "question": "Od kog veka posebno nastaju novi gradovi i obnavljaju se stari?",
+              "options": [
+                "Od XII veka",
+                "Od IX veka",
+                "Od V veka",
+                "Od XV veka"
+              ],
+              "correct": 0,
+              "explanation": "Posebno od XII veka nastaju novi gradovi i obnavljaju se stari."
+            },
+            {
+              "id": "G02",
+              "topic": "towns",
+              "kind": "multi",
+              "question": "Koje su bile dve glavne delatnosti u gradu? Označi obe.",
+              "options": [
+                "Trgovina",
+                "Zanatstvo",
+                "Zemljoradnja",
+                "Stočarstvo",
+                "Ratovanje"
+              ],
+              "correct": [
+                0,
+                1
+              ],
+              "explanation": "Zanatlije su proizvodile robu, a trgovci su je kupovali, prodavali i razmenjivali. Zemljoradnja i stočarstvo su delatnosti sela."
+            },
+            {
+              "id": "G03",
+              "topic": "towns",
+              "kind": "order",
+              "question": "Poređaj uzroke i posledice: kako su nastajali srednjovekovni gradovi?",
+              "items": [
+                "Prestanak velikih varvarskih upada.",
+                "Bezbedniji putevi i putovanja.",
+                "Oživljavanje sela i napredak seoske proizvodnje.",
+                "Razvoj trgovine i zanatstva.",
+                "Nastanak novih i obnova starih gradova.",
+                "Nastanak novog društvenog sloja – građanstva."
+              ],
+              "explanation": "Lanac je pojednostavljen: ovi procesi su bili međusobno povezani i odvijali su se uporedo, a ne kao strogo odvojeni događaji jedan za drugim."
+            },
+            {
+              "id": "G04",
+              "topic": "towns",
+              "kind": "match",
+              "question": "Poveži mesto sa razlogom zbog kog je tu nastajao grad.",
+              "pairs": [
+                {
+                  "left": "Raskrsnica puteva",
+                  "right": "Susreću se putnici i trgovci iz raznih krajeva"
+                },
+                {
+                  "left": "Obala plovne reke",
+                  "right": "Brodovi prevoze robu"
+                },
+                {
+                  "left": "Episkopsko središte",
+                  "right": "Sedište episkopa okuplja mnogo ljudi"
+                },
+                {
+                  "left": "Put prema centru hodočašća",
+                  "right": "Hodočasnicima su potrebni hrana i prenoćište"
+                }
+              ],
+              "explanation": "Gradovi nastaju tamo gde se ljudi i roba lako susreću: na raskrsnicama, uz reke i mora, u episkopskim središtima i uz puteve hodočasnika."
+            },
+            {
+              "id": "G05",
+              "topic": "towns",
+              "kind": "text",
+              "question": "Dopuni: Privreda u kojoj se proizvodi i usluge kupuju i prodaju pomoću novca zove se ______ privreda.",
+              "answer": "robnonovčana",
+              "accept": [
+                "robno novčana",
+                "robno-novčana"
+              ],
+              "explanation": "Robnonovčana privreda – privreda u kojoj se proizvodi i usluge kupuju i prodaju pomoću novca."
+            },
+            {
+              "id": "G06",
+              "topic": "towns",
+              "kind": "choice",
+              "question": "Šta je naturalna razmena?",
+              "options": [
+                "Neposredna razmena jednog proizvoda za drugi",
+                "Kupovina robe pomoću novca",
+                "Pozajmljivanje novca uz kamatu",
+                "Prodaja robe samo na sajmovima"
+              ],
+              "correct": 0,
+              "explanation": "Naturalna razmena – neposredna razmena jednog proizvoda za drugi."
+            },
+            {
+              "id": "G07",
+              "topic": "towns",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Gradovi su najčešće nastajali u izolovanim planinskim područjima.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "keepOrder": true,
+              "explanation": "Netačno. Izolovana planinska područja daleko su od puteva, reka i mora, pa nisu pogodna za trgovinu i razvoj grada."
+            },
+            {
+              "id": "G08",
+              "topic": "towns",
+              "kind": "choice",
+              "question": "Šta je gradski trg?",
+              "options": [
+                "Središte trgovine, okupljanja i javnih događaja",
+                "Sedište gradske uprave",
+                "Najbolje zaštićeni deo grada",
+                "Kuća u kojoj se čuva roba"
+              ],
+              "correct": 0,
+              "explanation": "Gradski trg je središte trgovine, okupljanja i javnih događaja. Sedište uprave je gradska većnica."
+            },
+            {
+              "id": "D01",
+              "topic": "society",
+              "kind": "order",
+              "question": "Poređaj put zanatlije od početka do kraja.",
+              "items": [
+                "Šegrt",
+                "Kalfa",
+                "Majstor"
+              ],
+              "explanation": "Šegrt: Učenik koji uči zanat kod majstora i uglavnom ne prima platu. Kalfa: Obučeni zanatlija koji radi kod majstora i prima platu. Majstor: Zanatlija koji je položio odgovarajući ispit i ima sopstvenu radionicu."
+            },
+            {
+              "id": "D02",
+              "topic": "society",
+              "kind": "choice",
+              "question": "Koji je društveni sloj bio najbrojniji?",
+              "options": [
+                "Seljaštvo",
+                "Plemstvo",
+                "Sveštenstvo",
+                "Građanstvo"
+              ],
+              "correct": 0,
+              "explanation": "Seljaci su bili najbrojniji društveni sloj."
+            },
+            {
+              "id": "D03",
+              "topic": "society",
+              "kind": "choice",
+              "question": "Koji se novi društveni sloj razvio sa usponom gradova?",
+              "options": [
+                "Građanstvo (buržoazija)",
+                "Plemstvo",
+                "Sveštenstvo",
+                "Seljaštvo"
+              ],
+              "correct": 0,
+              "explanation": "Trgovci i zanatlije postaju novi društveni sloj – građanstvo (buržoazija)."
+            },
+            {
+              "id": "D04",
+              "topic": "society",
+              "kind": "text",
+              "question": "Dopuni: Strukovna udruženja zanatlija i trgovaca zvala su se esnafi, cehovi i ______.",
+              "answer": "gilde",
+              "accept": [
+                "gilda"
+              ],
+              "explanation": "Esnafi, cehovi i gilde bila su strukovna udruženja zanatlija i trgovaca, osnovana radi zaštite interesa svojih članova."
+            },
+            {
+              "id": "D05",
+              "topic": "society",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Pravilo o slobodi posle godinu i jedan dan važilo je u svim srednjovekovnim gradovima.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "keepOrder": true,
+              "explanation": "Netačno. To pravilo važilo je prema statutima pojedinih gradova, a ne svuda."
+            },
+            {
+              "id": "D06",
+              "topic": "society",
+              "kind": "match",
+              "question": "Poveži društveni sloj sa njegovim glavnim zanimanjem.",
+              "pairs": [
+                {
+                  "left": "Plemstvo",
+                  "right": "Ratovanje i upravljanje posedima"
+                },
+                {
+                  "left": "Sveštenstvo",
+                  "right": "Verski život i čuvanje pismenosti"
+                },
+                {
+                  "left": "Seljaštvo",
+                  "right": "Zemljoradnja i stočarstvo"
+                },
+                {
+                  "left": "Građanstvo",
+                  "right": "Trgovina i zanatstvo"
+                }
+              ],
+              "explanation": "Plemstvo ratuje i upravlja posedima, sveštenstvo brine o verskom životu i pismenosti, seljaci obrađuju zemlju, a građani se bave trgovinom i zanatstvom."
+            },
+            {
+              "id": "D07",
+              "topic": "society",
+              "kind": "choice",
+              "question": "Šta je statut?",
+              "options": [
+                "Skup utvrđenih pravila, na primer pravila udruženja ili grada",
+                "Glavna kula zamka",
+                "Knjiga o putovanjima",
+                "Vrsta novca"
+              ],
+              "correct": 0,
+              "explanation": "Esnafi i gradovi imali su utvrđena pravila – statute."
+            },
+            {
+              "id": "O01",
+              "topic": "culture",
+              "kind": "choice",
+              "question": "Šta je univerzitet?",
+              "options": [
+                "Zajednica profesora i studenata čiji je rad bio uređen statutom",
+                "Zajednica profesora i učitelja",
+                "Škola pri manastiru za monahe",
+                "Biblioteka na vladarskom dvoru"
+              ],
+              "correct": 0,
+              "explanation": "Univerzitet je zajednica profesora i studenata (ne profesora i učitelja) čiji je rad bio uređen statutom."
+            },
+            {
+              "id": "O02",
+              "topic": "culture",
+              "kind": "choice",
+              "question": "Kada nastaju prvi univerziteti?",
+              "options": [
+                "Od druge polovine XI veka",
+                "U V veku",
+                "U IX veku",
+                "Tek u XV veku"
+              ],
+              "correct": 0,
+              "explanation": "Prvi univerziteti nastaju od druge polovine XI veka."
+            },
+            {
+              "id": "O03",
+              "topic": "culture",
+              "kind": "text",
+              "question": "Dopuni: Knjiga u kojoj su opisana putovanja Marka Pola zove se ______.",
+              "answer": "Milion",
+              "accept": [],
+              "explanation": "Knjiga se zove Milion (ne „Milioner“)."
+            },
+            {
+              "id": "O04",
+              "topic": "culture",
+              "kind": "choice",
+              "question": "Šta je Put svile?",
+              "options": [
+                "Mreža trgovačkih puteva između Sredozemlja i Azije",
+                "Mapa sveta koju je nacrtao Marko Polo",
+                "Jedan put kroz Evropu do Venecije",
+                "Radionica u kojoj se tkala svila"
+              ],
+              "correct": 0,
+              "explanation": "Put svile je mreža trgovačkih puteva, nazvana po svili koja je tim putevima stizala u Evropu. Marko Polo ga nije stvorio – putovao je njime."
+            },
+            {
+              "id": "O05",
+              "topic": "culture",
+              "kind": "match",
+              "question": "Poveži uzrok sa posledicom u razvoju nauke.",
+              "pairs": [
+                {
+                  "left": "Dodir sa arapskim svetom",
+                  "right": "Nova matematička i astronomska znanja"
+                },
+                {
+                  "left": "Prevođenje stranih dela",
+                  "right": "Širenje znanja"
+                },
+                {
+                  "left": "Otkrivanje Aristotelovih dela",
+                  "right": "Upoznavanje antičke nauke i filozofije"
+                },
+                {
+                  "left": "Razvoj univerziteta",
+                  "right": "Širenje obrazovanja"
+                }
+              ],
+              "explanation": "Dodir sa arapskim svetom i prevođenje dela doneli su nova znanja, a univerziteti su širili obrazovanje."
+            },
+            {
+              "id": "O06",
+              "topic": "culture",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Profesori i studenti na univerzitetima govorili su i pisali na latinskom jeziku.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "keepOrder": true,
+              "explanation": "Tačno. Zato se deo Pariza oko Sorbone naziva Latinska četvrt."
+            },
+            {
+              "id": "O07",
+              "topic": "culture",
+              "kind": "choice",
+              "question": "U kom gradu se nalazi Sorbona?",
+              "options": [
+                "U Parizu",
+                "U Bolonji",
+                "U Veneciji",
+                "U Rimu"
+              ],
+              "correct": 0,
+              "explanation": "Sorbona je u Parizu; deo grada oko nje naziva se Latinska četvrt."
+            },
+            {
+              "id": "O08",
+              "topic": "culture",
+              "kind": "choice",
+              "question": "Zašto su nauka i obrazovanje u ranom srednjem veku opali u odnosu na stari vek?",
+              "options": [
+                "Zbog velike seobe naroda, propadanja rimskog sveta, ratova i nestabilnosti",
+                "Zato što su svi univerziteti zatvoreni",
+                "Zbog epidemije crne smrti",
+                "Zato što su ljudi prestali da žive u selima"
+              ],
+              "correct": 0,
+              "explanation": "Seoba naroda, propadanje rimskog sveta, ratovi i nestabilnost doveli su do opadanja gradova, kulture i obrazovanja. Crna smrt je mnogo kasnije – u XIV veku."
+            },
+            {
+              "id": "O09",
+              "topic": "culture",
+              "kind": "order",
+              "question": "Poređaj na lenti vremena, od najranijeg do najkasnijeg.",
+              "items": [
+                "Nastanak prvih univerziteta",
+                "Uspon gradova i pojava gotike",
+                "Putopis Marka Pola",
+                "Epidemija crne smrti"
+              ],
+              "explanation": "Druga polovina XI veka – prvi univerziteti → XII vek – uspon gradova i gotika → kraj XIII veka – Marko Polo → sredina XIV veka – crna smrt (1348)."
+            },
+            {
+              "id": "O10",
+              "topic": "culture",
+              "kind": "match",
+              "question": "Poveži događaj sa vremenom.",
+              "pairs": [
+                {
+                  "left": "Razvoj romanike",
+                  "right": "X–XII vek"
+                },
+                {
+                  "left": "Uspon gradova i pojava gotike",
+                  "right": "XII vek"
+                },
+                {
+                  "left": "Putopis Marka Pola",
+                  "right": "Kraj XIII veka"
+                },
+                {
+                  "left": "Epidemija crne smrti",
+                  "right": "Sredina XIV veka"
+                }
+              ],
+              "explanation": "Romanika X–XII vek; gradovi i gotika XII vek; Marko Polo kraj XIII veka; crna smrt sredina XIV veka. Romanika i gotika se delom preklapaju."
+            },
+            {
+              "id": "A01",
+              "topic": "arch",
+              "kind": "choice",
+              "question": "Pogledaj sliku. Kom stilu pripada ova crkva?",
+              "image": {
+                "src": "images/poitiers.svg",
+                "alt": "Crkva sa debelim zidovima i malim prozorima"
+              },
+              "options": [
+                "Romanika",
+                "Gotika"
+              ],
+              "correct": 0,
+              "keepOrder": true,
+              "explanation": "Debeli zidovi, mali prozori i zaobljeni lukovi – odlike romanike."
+            },
+            {
+              "id": "A02",
+              "topic": "arch",
+              "kind": "choice",
+              "question": "Pogledaj sliku. Kom stilu pripada ova katedrala?",
+              "image": {
+                "src": "images/notre-dame.svg",
+                "alt": "Visoka katedrala sa tornjevima i velikom rozetom"
+              },
+              "options": [
+                "Romanika",
+                "Gotika"
+              ],
+              "correct": 1,
+              "keepOrder": true,
+              "explanation": "Visoka građevina, zašiljeni lukovi i velika rozeta sa vitražom – odlike gotike."
+            },
+            {
+              "id": "A03",
+              "topic": "arch",
+              "kind": "choice",
+              "question": "Pogledaj sliku. Kom stilu pripada ovaj zašiljeni luk?",
+              "image": {
+                "src": "images/detail-pointed-arch.svg",
+                "alt": "Zašiljeni luk"
+              },
+              "options": [
+                "Romanika",
+                "Gotika"
+              ],
+              "correct": 1,
+              "keepOrder": true,
+              "explanation": "Prelomljeni, zašiljeni luk odlika je gotike."
+            },
+            {
+              "id": "A04",
+              "topic": "arch",
+              "kind": "choice",
+              "question": "Pogledaj sliku. Kom stilu pripada ovaj zaobljeni luk?",
+              "image": {
+                "src": "images/detail-round-arch.svg",
+                "alt": "Zaobljeni luk"
+              },
+              "options": [
+                "Romanika",
+                "Gotika"
+              ],
+              "correct": 0,
+              "keepOrder": true,
+              "explanation": "Luk u obliku polukruga – zaobljeni luk – odlika je romanike."
+            },
+            {
+              "id": "A05",
+              "topic": "arch",
+              "kind": "choice",
+              "question": "Šta je vitraž?",
+              "options": [
+                "Prozor sastavljen od komadića obojenog stakla",
+                "Zaobljeni luk iznad vrata",
+                "Debeo kameni zid",
+                "Kula na gradskim bedemima"
+              ],
+              "correct": 0,
+              "explanation": "Vitraž je prozor od komadića obojenog stakla, često sa slikama iz Biblije – odlika gotike."
+            },
+            {
+              "id": "A06",
+              "topic": "arch",
+              "kind": "multi",
+              "question": "Koje su odlike gotike? Označi sve tačne odgovore.",
+              "options": [
+                "Zašiljeni lukovi",
+                "Veliki prozori",
+                "Vitraži",
+                "Masivni zidovi",
+                "Manji prozori"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Masivni zidovi i manji prozori odlike su romanike."
+            },
+            {
+              "id": "A07",
+              "topic": "arch",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Gotika se pojavila tokom XII veka.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 0,
+              "keepOrder": true,
+              "explanation": "Gotika se pojavila tokom XII veka i u narednim vekovima proširila se po celoj zapadnoj Evropi."
+            },
+            {
+              "id": "L01",
+              "topic": "daily",
+              "kind": "label",
+              "question": "Na slici grada brojevima su označeni delovi grada. Izaberi naziv za svaki broj.",
+              "image": {
+                "src": "images/town-blank.svg",
+                "alt": "Utvrđeni srednjovekovni grad sa označenim delovima",
+                "width": 900,
+                "height": 700
+              },
+              "labels": [
+                {
+                  "answer": "Donžon kula",
+                  "marker": {
+                    "x": 237,
+                    "y": 118
+                  },
+                  "anchor": {
+                    "x": 237,
+                    "y": 180
+                  }
+                },
+                {
+                  "answer": "Gradski časovnik",
+                  "marker": {
+                    "x": 450,
+                    "y": 134
+                  },
+                  "anchor": {
+                    "x": 450,
+                    "y": 178
+                  }
+                },
+                {
+                  "answer": "Zamak",
+                  "marker": {
+                    "x": 240,
+                    "y": 322
+                  },
+                  "anchor": {
+                    "x": 240,
+                    "y": 300
+                  }
+                },
+                {
+                  "answer": "Gradska većnica",
+                  "marker": {
+                    "x": 450,
+                    "y": 306
+                  },
+                  "anchor": {
+                    "x": 450,
+                    "y": 262
+                  }
+                },
+                {
+                  "answer": "Crkva",
+                  "marker": {
+                    "x": 668,
+                    "y": 314
+                  },
+                  "anchor": {
+                    "x": 668,
+                    "y": 250
+                  }
+                },
+                {
+                  "answer": "Odbrambene kule",
+                  "marker": {
+                    "x": 780,
+                    "y": 292
+                  },
+                  "anchor": {
+                    "x": 780,
+                    "y": 335
+                  }
+                },
+                {
+                  "answer": "Gradski trg",
+                  "marker": {
+                    "x": 450,
+                    "y": 426
+                  },
+                  "anchor": {
+                    "x": 450,
+                    "y": 426
+                  }
+                },
+                {
+                  "answer": "Uske gradske ulice",
+                  "marker": {
+                    "x": 450,
+                    "y": 492
+                  },
+                  "anchor": {
+                    "x": 450,
+                    "y": 492
+                  }
+                },
+                {
+                  "answer": "Zanatske radionice",
+                  "marker": {
+                    "x": 240,
+                    "y": 530
+                  },
+                  "anchor": {
+                    "x": 240,
+                    "y": 470
+                  }
+                },
+                {
+                  "answer": "Trgovačke kuće",
+                  "marker": {
+                    "x": 670,
+                    "y": 530
+                  },
+                  "anchor": {
+                    "x": 680,
+                    "y": 480
+                  }
+                },
+                {
+                  "answer": "Gradski bedemi",
+                  "marker": {
+                    "x": 120,
+                    "y": 450
+                  },
+                  "anchor": {
+                    "x": 120,
+                    "y": 450
+                  }
+                },
+                {
+                  "answer": "Gradska kapija",
+                  "marker": {
+                    "x": 572,
+                    "y": 568
+                  },
+                  "anchor": {
+                    "x": 490,
+                    "y": 560
+                  }
+                },
+                {
+                  "answer": "Rov sa vodom",
+                  "marker": {
+                    "x": 700,
+                    "y": 610
+                  },
+                  "anchor": {
+                    "x": 700,
+                    "y": 610
+                  }
+                },
+                {
+                  "answer": "Pokretni most",
+                  "marker": {
+                    "x": 560,
+                    "y": 632
+                  },
+                  "anchor": {
+                    "x": 452,
+                    "y": 615
+                  }
+                }
+              ],
+              "pick": 5,
+              "mustInclude": [
+                "Donžon kula",
+                "Pokretni most",
+                "Rov sa vodom"
+              ],
+              "explanation": "Odbranu grada čine bedemi, kule, rov sa vodom, pokretni most, kapija i zamak sa donžon kulom. Gradski trg je središte trgovine, a većnica sedište gradske uprave."
+            },
+            {
+              "id": "S01",
+              "topic": "daily",
+              "kind": "choice",
+              "question": "Šta je donžon kula?",
+              "options": [
+                "Glavna kula zamka, za stanovanje gospodara, osmatranje i odbranu",
+                "Kula na crkvi sa zvonom",
+                "Kula sa gradskim časovnikom",
+                "Kapija na ulazu u grad"
+              ],
+              "correct": 0,
+              "explanation": "Donžon kula je glavna kula zamka, namenjena stanovanju gospodara, osmatranju i odbrani."
+            },
+            {
+              "id": "S02",
+              "topic": "daily",
+              "kind": "choice",
+              "question": "Koji je deo grada bio najbolje zaštićen?",
+              "options": [
+                "Zamak",
+                "Gradski trg",
+                "Gradska većnica",
+                "Zanatske radionice"
+              ],
+              "correct": 0,
+              "explanation": "Najbolje zaštićeni deo grada bio je zamak."
+            },
+            {
+              "id": "S03",
+              "topic": "daily",
+              "kind": "match",
+              "question": "Gde je to bilo? Poveži sa gradom, selom ili vladarskim dvorom.",
+              "pairs": [
+                {
+                  "left": "Zanatske radionice",
+                  "right": "Grad"
+                },
+                {
+                  "left": "Njive i pašnjaci",
+                  "right": "Selo"
+                },
+                {
+                  "left": "Gozbe i viteški turniri",
+                  "right": "Vladarski dvor"
+                },
+                {
+                  "left": "Gradska većnica",
+                  "right": "Grad"
+                }
+              ],
+              "explanation": "Radionice i većnica su u gradu, njive i pašnjaci na selu, a gozbe i turniri na vladarskom dvoru."
+            },
+            {
+              "id": "S04",
+              "topic": "daily",
+              "kind": "text",
+              "question": "Dopuni: U pojedinim gradovima kmet koji je neometano živeo u gradu godinu i ______ dan mogao je da postane slobodan.",
+              "answer": "jedan",
+              "accept": [
+                "1"
+              ],
+              "explanation": "Pravilo „godinu i jedan dan“ važilo je prema statutima pojedinih gradova."
+            },
+            {
+              "id": "S05",
+              "topic": "daily",
+              "kind": "multi",
+              "question": "Kako su se gradovi branili od neprijatelja? Označi sve tačne odgovore.",
+              "options": [
+                "Visokim bedemima i kulama",
+                "Rovovima ispunjenim vodom",
+                "Pokretnim mostovima",
+                "Gradskim časovnikom",
+                "Gradskom pijacom"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Gradovi su bili zaštićeni bedemima, kulama, rovovima sa vodom i pokretnim mostovima. Časovnik i pijaca nisu odbrambeni."
+            },
+            {
+              "id": "E01",
+              "topic": "plague",
+              "kind": "choice",
+              "question": "Kako se nazivala velika epidemija kuge u srednjem veku?",
+              "options": [
+                "Crna smrt",
+                "Mrtvački ples",
+                "Velika seoba",
+                "Stogodišnji rat"
+              ],
+              "correct": 0,
+              "explanation": "Velika epidemija kuge u XIV veku zove se crna smrt."
+            },
+            {
+              "id": "E02",
+              "topic": "plague",
+              "kind": "text",
+              "question": "Dopuni: Na vremenskoj lenti u udžbeniku posebno je istaknuta ______. godina, vreme crne smrti.",
+              "answer": "1348",
+              "accept": [],
+              "explanation": "Udžbenik posebno ističe 1348. godinu."
+            },
+            {
+              "id": "E03",
+              "topic": "plague",
+              "kind": "choice",
+              "question": "Koliki deo evropskog stanovništva je, prema udžbeniku, stradao od crne smrti?",
+              "options": [
+                "Oko jedne trećine",
+                "Oko jedne desetine",
+                "Oko polovine",
+                "Skoro svi"
+              ],
+              "correct": 0,
+              "explanation": "Prema proceni iz udžbenika, stradala je oko trećina stanovništva Evrope."
+            },
+            {
+              "id": "E04",
+              "topic": "plague",
+              "kind": "multi",
+              "question": "Koji uslovi života u gradovima pogoduju širenju zaraznih bolesti? Označi sve tačne odgovore.",
+              "options": [
+                "Prenaseljenost",
+                "Loši higijenski uslovi",
+                "Nedostatak kanalizacije",
+                "Gradski trg",
+                "Odbrambene kule"
+              ],
+              "correct": [
+                0,
+                1,
+                2
+              ],
+              "explanation": "Prenaseljenost, loša higijena i nedostatak kanalizacije povećavali su rizik od epidemija. Trg i kule nisu rizični uslovi sami po sebi."
+            },
+            {
+              "id": "E05",
+              "topic": "plague",
+              "kind": "choice",
+              "question": "Šta je poruka mrtvačkog plesa?",
+              "options": [
+                "Smrt ne pravi razliku između bogatih i siromašnih, plemića i seljaka",
+                "Ples je bio omiljena zabava na dvoru",
+                "Samo siromašni su umirali od kuge",
+                "Kuga je pogađala samo sela"
+              ],
+              "correct": 0,
+              "explanation": "Mrtvački ples prikazivao je jednakost ljudi pred smrću, bez obzira na društveni položaj."
+            },
+            {
+              "id": "E06",
+              "topic": "plague",
+              "kind": "choice",
+              "question": "Tačno ili netačno: Uske ulice same po sebi izazvale su kugu.",
+              "options": [
+                "Tačno",
+                "Netačno"
+              ],
+              "correct": 1,
+              "keepOrder": true,
+              "explanation": "Netačno. Uske ulice i gusto raspoređene kuće otežavale su provetravanje i čistoću, ali bolest nisu izazvale same – rizik su povećavali prenaseljenost i loša higijena."
+            }
+          ],
+          "required": [
+            "L01",
+            "G03",
+            "O09",
+            "A01",
+            "G05",
+            "S03",
+            "E06"
+          ],
+          "results": [
+            {
+              "min": 90,
+              "message": "Odlično poznaješ lekciju!"
+            },
+            {
+              "min": 75,
+              "message": "Veoma dobro! Ponovi nekoliko detalja."
+            },
+            {
+              "min": 60,
+              "message": "Dobro napreduješ, ali potrebno je još vežbanja."
+            },
+            {
+              "min": 0,
+              "message": "Vrati se na vežbe i pokušaj ponovo."
+            }
+          ],
+          "lessonLink": {
+            "href": "index.html#IST_14",
+            "label": "Vrati se na lekciju"
+          },
+          "text": {
+            "previous": "Prethodno pitanje",
+            "next": "Sledeće pitanje",
+            "submit": "Završeno – proveri odgovore",
+            "retryWrong": "Ponovi greške",
+            "restart": "Započni ponovo",
+            "correctCount": "Tačnih odgovora",
+            "wrongCount": "Netačnih odgovora",
+            "percent": "Procenat uspešnosti",
+            "topicTable": "Uspeh po oblastima",
+            "toRepeat": "Pitanja za ponavljanje",
+            "resultTitle": "Rezultat",
+            "submitHint": "Odgovore možeš da proveriš kada odgovoriš na sva pitanja.",
+            "intro": "Mešano ponavljanje ima {count} zadataka iz cele lekcije, svaki put drugačije izmešanih: pitanja sa ponuđenim odgovorima, tačno ili netačno, povezivanje, slike, lenta vremena, uzroci i posledice i dopunjavanje. Tačni odgovori i objašnjenja prikazuju se na kraju.",
+            "start": "Započni ponavljanje"
+          }
+        }
+      ]
+    }
+  ]
+}

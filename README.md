@@ -40,6 +40,8 @@ assets/js/engines/              reusable exercise engines (no subject-specific l
   cards.js                      cards that open on a tap: figures, artifacts, evidence
   picture-select.js             "Izaberi sva tačna mesta na slici": every right place, each pick explained
   configurator.js               build a drawing from options (e.g. a Romanesque church), checked per part
+  period-timeline.js            periods to scale on one century scale (overlaps visible), cards placed on them
+  checklist.js                  "Šta obavezno treba da znam": self-assessment, mastered only after two days
   registry.js                   map of "type" → engine module
 assets/js/simulations/          renderers used by simulation.js
   breathing.js                  chest, lungs, ribs and diaphragm (inhale / exhale)
@@ -62,7 +64,7 @@ content/grade-06/history/IST_11/ timeline, historical-figures, cause-and-effect,
 content/grade-06/history/IST_12/ timeline, crusades-map, historical-figures, compare-crusades,
                                 knightly-orders, cause-and-effect, final-challenge
 content/grade-06/history/IST_14/ rise-of-towns, medieval-town, crafts-and-trade, society-and-life,
-                                education-and-culture, romanesque-and-gothic, black-death (review page next)
+                                education-and-culture, romanesque-and-gothic, black-death, review
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -370,6 +372,7 @@ only after submitting.
       "labels": [{ "answer": "Dlaka", "marker": { "x": 24, "y": 30 }, "anchor": { "x": 214, "y": 33 } }],
       "explanation": "…" }
   ]
+  // a "choice" question may also have "image": { "src", "alt" }, shown above the options
 }
 ```
 
@@ -452,6 +455,10 @@ known answer leaves it, repeated misses suggest re-reading the lesson part) and 
 Topic and status filters and random order apply to the first three. Ratings are saved per
 exercise (per tab part inside `modes`); without storage they last while the page is open.
 Opening the report records "known / total" for the progress page.
+
+`"write": true` (self view): the student first writes her own answer (or ticks "Odgovorila sam
+naglas"); only then the model answer opens beside it, with the key points as a checklist to
+compare. Nothing is graded by text.
 
 `"views": ["parent", "review", "report"]` offers only those views (the first opens; one view
 hides the switcher). `"points": { "known": 2, "uncertain": 1, "needs_review": 0 }` adds a
@@ -573,6 +580,36 @@ goals) is reported once every goal has been checked. On a phone the drawing stay
   "features": [{ "id": "arch", "label": "Oblik lukova", "need": { "romanesque": "…" },
                  "options": [{ "id": "round", "label": "Zaobljeni lukovi", "style": "romanesque", "why": "…" }]}],
   "initial": { "arch": "round" } }
+```
+
+### `period-timeline`
+
+Periods drawn to scale as bars on one century scale, each on its own row, so overlapping periods
+(Romanesque X–XII vek and the first universities) are visibly overlapping. One highlighted year
+(`marker`) is a line through every row. Cards are placed on the periods by tapping (card, then
+period) or dragging. "Proveri odgovor" marks and explains every period; "Ponovi greške", "Prikaži
+rešenje", "Započni ponovo". Only the first check is reported.
+
+```json
+{ "type": "period-timeline", "from": 900, "to": 1500,
+  "marker": { "year": 1348, "label": "1348.", "note": "…" },
+  "accents": [{ "id": "arch", "label": "Arhitektura" }],
+  "periods": [{ "id": "romanesque", "from": 900, "to": 1200, "label": "X–XII vek", "card": "Razvoj romanike",
+                "accent": "arch", "explanation": "…" }],
+  "summary": "shown once everything is in place" }
+```
+
+### `checklist`
+
+"Šta obavezno treba da znam": the core concepts by category, for self-assessment. Each item has an
+optional reminder (`answer`) and where it is taught (`where`). Ne znam još / Nisam sigurna / Znam;
+nothing is judged automatically and one "Znam" is not enough: an item is "Savladano" only after
+"Znam" on `confirmations` (default 2) different days. Ratings are saved; it reports no score.
+
+```json
+{ "type": "checklist", "confirmations": 2,
+  "categories": [{ "id": "towns", "label": "Gradovi i privreda" }],
+  "items": [{ "id": "K01", "category": "towns", "text": "Šta je gradski trg.", "answer": "…", "where": "Vežba 2 – …" }] }
 ```
 
 ### `cards`

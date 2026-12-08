@@ -3963,11 +3963,163 @@ await test('IST_14_07 Black Death: risky conditions, facts, one third of 30 peop
 await test('IST_14 phase 3: all seven exercises in the catalog, no personal names', async () => {
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
   const ids = catalog.lessons.find((l) => l.code === 'IST_14').exercises.map((e) => e.id.split('/').pop());
-  expect(ids.join() === 'rise-of-towns,medieval-town,crafts-and-trade,society-and-life,education-and-culture,romanesque-and-gothic,black-death', ids.join());
+  expect(ids.slice(0, 7).join() === 'rise-of-towns,medieval-town,crafts-and-trade,society-and-life,education-and-culture,romanesque-and-gothic,black-death', ids.join());
   for (const slug of ['education-and-culture', 'black-death']) {
     const raw = JSON.stringify(await loadJson(`${H14}/${slug}`));
     expect(!/Elena|Elenin/.test(raw), `${slug}: no personal names`);
   }
+});
+
+// ---------------------------------------------------------------- IST_14 phase 4: the review page
+await test('IST_14 review: overlapping periods on the timeline, 1348 highlighted, cards placed by tapping and dragging', async () => {
+  const id = `${H14}/review`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.pt-lane').length === 5 && p.$$('.pt-pool .tl-card').length === 5);
+  const tl = partOf(json, 'timeline');
+  expect(tl.periods.map((x) => `${x.label}: ${x.card}`).join(' | ') === 'X–XII vek: Razvoj romanike | Druga polovina XI veka: Nastanak prvih univerziteta | XII vek: Uspon gradova i pojava gotike | Kraj XIII veka: Putopis Marka Pola | Sredina XIV veka: Epidemija crne smrti', 'five cards of the spec');
+  const rom = tl.periods.find((x) => x.id === 'romanesque');
+  expect(tl.periods.filter((x) => x.id !== 'romanesque' && x.from < rom.to).length === 2, 'Romanesque overlaps universities and Gothic');
+  expect(p.$$('.pt-marker').length === 5 && p.text('.pt-marker-label').includes('1348.') && p.text('.pt-marker-note').includes('1348.'), '1348 highlighted on every row');
+  const left = (el) => parseFloat(el.style.left);
+  const bar = (pid) => p.$(`[data-period="${pid}"] .pt-bar`);
+  expect(left(bar('universities')) < left(bar('romanesque')) + parseFloat(bar('romanesque').style.width), 'bars overlap on the scale');
+  expect(Math.abs(left(p.$('.pt-marker')) - (448 / 600) * 100) < 0.01, 'marker at 1348');
+
+  const card = (label) => byText(p.$$('.pt-pool .tl-card'), label);
+  const slot = (pid) => p.$(`[data-slot="${pid}"]`);
+  // tap: card, then period (one wrong: universities and towns swapped)
+  p.click(card('Razvoj romanike')); p.click(slot('romanesque'));
+  p.click(card('Nastanak prvih univerziteta')); p.click(slot('towns'));
+  p.click(card('Uspon gradova i pojava gotike')); p.click(slot('universities'));
+  p.click(card('Putopis Marka Pola')); p.click(slot('polo'));
+  // drag the last card onto its period
+  const plague = card('Epidemija crne smrti');
+  const target = slot('plague').getBoundingClientRect();
+  const r = plague.getBoundingClientRect();
+  p.pointer(plague, 'pointerdown', r.left + 5, r.top + 5);
+  p.pointer(plague, 'pointermove', target.left + 20, target.top + 10);
+  p.pointer(plague, 'pointerup', target.left + 20, target.top + 10);
+  await waitFor(() => p.text('.tl-progress') === 'Postavljeno: 5/5');
+  expect(slot('plague').textContent.includes('Epidemija crne smrti'), 'dragged onto the plague period');
+  p.click(p.$('.pt-check'));
+  expect(p.text('.pt-result .score') === 'Tačno iz prvog pokušaja: 3/5', p.text('.pt-result'));
+  expect(p.$$('.pt-lane.is-wrong').length === 2 && p.$('[data-period="towns"] .pt-feedback').textContent.includes('Ovde ide: Uspon gradova i pojava gotike'), 'wrong periods explained');
+  expect(p.$('[data-period="plague"] .pt-feedback').textContent.includes('1348'), 'right period explained');
+  p.click(p.$('.pt-retry'));
+  expect(p.$$('.pt-pool .tl-card').length === 2 && p.text('.tl-progress') === 'Postavljeno: 3/5', 'wrong cards back');
+  p.click(card('Nastanak prvih univerziteta')); p.click(slot('universities'));
+  p.click(card('Uspon gradova i pojava gotike')); p.click(slot('towns'));
+  p.click(p.$('.pt-check'));
+  expect(p.$('.pt-result.is-success') && p.text('.pt-result').includes('se preklapaju') && p.text('.pt-result .score').includes('3/5'), 'all right, first score kept');
+  expect(rvSaved().exercises[id].results['timeline.0'].best.score === 3, 'first check saved');
+  p.click(p.$('.pt-restart'));
+  expect(p.$$('.pt-pool .tl-card').length === 5, 'restart');
+  p.click(p.$('.pt-solution'));
+  expect(p.$$('.pt-lane.is-correct').length === 5 && p.text('.pt-result').includes('Ovo je tačan raspored'), 'solution');
+});
+
+await test('IST_14 review: textbook questions open the model answer only after an attempt, never graded by text', async () => {
+  const id = `${H14}/review`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  p.click(tab(p, 'Pitanja iz udžbenika'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.rv-write'));
+  const panel = visiblePanel(p);
+  const qs = partOf(json, 'questions').questions;
+  expect(qs.map((q) => q.question).join('|') === 'Zašto su dve glavne delatnosti u gradu bile trgovina i zanatstvo?|Koji je glavni razlog zbog kojeg su nauka i obrazovanje doživeli pad u srednjem veku u odnosu na stari vek?|Na koji način su se gradovi u srednjem veku branili od neprijatelja?', 'three textbook questions');
+  expect(qs[2].answer.includes('Najbolje zaštićeni deo grada bio je zamak') && qs[0].answer.includes('pijace i sajmovi'), 'model answers of the spec');
+  const reveal = () => panel.querySelector('.rv-reveal');
+  expect(reveal().disabled && !panel.querySelector('.rv-answer'), 'answer closed before an attempt');
+  const area = panel.querySelector('.rv-write');
+  area.value = 'Zato što su trgovci prodavali robu.';
+  area.dispatchEvent(new p.win.Event('input', { bubbles: true }));
+  expect(!reveal().disabled, 'written attempt opens the button');
+  p.click(reveal());
+  const answer = panel.querySelector('.rv-answer');
+  expect(answer && answer.textContent.includes('Uzorni odgovor') && panel.querySelectorAll('.rv-points.is-checklist input').length === 4, 'model answer with key points to compare');
+  expect(panel.querySelector('.rv-write').value.includes('trgovci') && panel.querySelector('.rv-write').disabled, 'own answer stays beside it');
+  expect(!panel.querySelector('.mc-feedback, .is-correct, .is-wrong'), 'no automatic grading');
+  p.click(panel.querySelector('[data-status="uncertain"]'));
+  expect(panel.querySelector('.rv-badge').textContent === 'Potrebno ponavljanje', panel.querySelector('.rv-badge').textContent);
+  p.click(byText([...panel.querySelectorAll('.btn')], 'Sledeće →'));
+  expect(panel.querySelector('.rv-reveal').disabled, 'next question closed again');
+  p.click(panel.querySelector('.rv-aloud-check'));
+  expect(!panel.querySelector('.rv-reveal').disabled, 'answering aloud also opens it');
+});
+
+await test('IST_14 review: the checklist has 33 items in six categories and needs "Znam" on two different days', async () => {
+  const id = `${H14}/review`;
+  const json = await loadJson(id);
+  const ck = partOf(json, 'checklist');
+  expect(ck.title === 'ŠTA OBAVEZNO TREBA DA ZNAM' && ck.items.length === 33 && ck.categories.length === 6, 'title, 33 items, 6 categories');
+  expect(ck.items[0].text === 'Zašto dolazi do razvoja srednjovekovnih gradova.' && ck.items[32].text === 'Kakve su bile posledice epidemije.', 'items of the spec');
+  // one "Znam" from an earlier day is already saved for K01
+  localStorage.setItem(TEST_STORE, JSON.stringify({ version: 1, exercises: { [id]: { state: { 'checklist.0/checklist': { K01: { rating: 'known', days: ['2020-01-01'] } } } } } }));
+  const p = await open(id, undefined, false);
+  p.click(tab(p, 'Šta obavezno treba da znam'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.ck-item').length === 33);
+  const panel = visiblePanel(p);
+  const item = (k) => panel.querySelector(`[data-item="${k}"]`);
+  expect(item('K01').querySelector('.ck-status').textContent.startsWith('Znam (1/2)') && panel.querySelector('.ck-mastered').textContent === 'Savladano: 0/33', 'one day is not mastered');
+  expect(panel.querySelectorAll('.ck-group').length === 6 && panel.querySelector('.ck-category').textContent === 'Gradovi i privreda', 'six categories');
+  p.click(item('K01').querySelector('[data-rate="known"]'));
+  expect(item('K01').classList.contains('is-mastered') && panel.querySelector('.ck-mastered').textContent === 'Savladano: 1/33', 'second day: mastered');
+  p.click(item('K02').querySelector('[data-rate="known"]'));
+  p.click(item('K02').querySelector('[data-rate="known"]'));
+  expect(!item('K02').classList.contains('is-mastered') && item('K02').querySelector('.ck-status').textContent.includes('danas je već potvrđeno'), 'twice on one day is still not mastered');
+  p.click(item('K03').querySelector('[data-rate="needs_review"]'));
+  expect(panel.querySelector('.ck-counts').textContent.includes('Za ponavljanje: 1'), 'counts');
+  p.click(byText([...panel.querySelectorAll('.seg')], 'Samo ono što treba ponoviti'));
+  expect(panel.querySelectorAll('.ck-item').length === 32 && !item('K01'), 'filter hides mastered');
+  expect(item('K05').querySelector('.ck-more').textContent.includes('Središte trgovine, okupljanja i javnih događaja') && item('K05').textContent.includes('Vežba 2'), 'reminder with the exercise');
+  const saved = rvSaved().exercises[id].state['checklist.0/checklist'];
+  expect(saved.K01.days.length === 2 && saved.K02.days.length === 1 && saved.K03.rating === 'needs_review', 'ratings saved');
+  expect(!rvSaved().exercises[id].results?.['checklist.0'], 'self-assessment is not a scored result');
+  p.click(item('K03').querySelector('[data-rate="known"]'));
+  p.click(item('K03').querySelector('[data-rate="uncertain"]'));
+  expect(rvSaved().exercises[id].state['checklist.0/checklist'].K03.days.length === 0, '"Nisam sigurna" clears the confirmations');
+  p.click(panel.querySelector('.ck-reset'));
+  p.click(panel.querySelector('.ck-reset-yes'));
+  expect(panel.querySelector('.ck-counts').textContent.includes('Neocenjeno: 33'), 'reset');
+});
+
+await test('IST_14 review: mixed review of 20 tasks of seven kinds from all six categories', async () => {
+  const id = `${H14}/review`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  const mixed = partOf(json, 'mixed');
+  const bank = mixed.questions;
+  expect(mixed.perSession === 20 && bank.length >= 40, 'about 20 from a larger bank');
+  const kinds = new Set(bank.map((q) => (q.options?.[0] === 'Tačno' ? 'tf' : q.image && q.kind === 'choice' ? 'picture' : q.kind)));
+  expect(['choice', 'tf', 'match', 'picture', 'label', 'order', 'text'].every((k) => kinds.has(k)), [...kinds].join());
+  expect(bank.find((q) => q.id === 'O09').kind === 'order' && bank.find((q) => q.id === 'G03').items.join() === bank.find((q) => q.id === 'G03').items.join() && bank.find((q) => q.id === 'O03').answer === 'Milion', 'timeline, cause-effect, Milion');
+  p.click(tab(p, 'Mešano ponavljanje'));
+  await waitFor(() => histButton(visiblePanel(p), 'Započni ponavljanje'));
+  const panel = visiblePanel(p);
+  histButton(panel, 'Započni ponavljanje').click();
+  const seen = [];
+  for (let i = 0; i < 20; i += 1) {
+    const q = i12Answer(p, panel, bank, i !== 0);
+    seen.push(q.id);
+    if (q.image && q.kind === 'choice') expect(panel.querySelector('.as-figure img')?.getAttribute('src').includes(q.image.src.split('/').pop()), 'picture shown');
+    if (i < 19) panel.querySelector('[data-focus="next"]').click();
+  }
+  expect(mixed.required.every((r) => seen.includes(r)), `required kinds: ${seen}`);
+  const topics = new Set(seen.map((s) => bank.find((q) => q.id === s).topic));
+  expect(topics.size === 6, 'all six categories');
+  histButton(panel, 'Završeno – proveri odgovore').click();
+  const result = panel.querySelector('.result').textContent;
+  expect(result.includes('95%') && result.includes('Odlično poznaješ lekciju!'), result.slice(0, 200));
+  expect(histButton(panel, 'Ponovi greške') && histButton(panel, 'Započni ponovo'), 'repeat buttons');
+});
+
+await test('IST_14 phase 4: the review page closes the lesson in the catalog, no personal names', async () => {
+  const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
+  const exercises = catalog.lessons.find((l) => l.code === 'IST_14').exercises;
+  expect(exercises.length === 8 && exercises[7].id.endsWith('IST_14/review') && exercises[7].title === 'Ponavljanje – cela lekcija', 'review last');
+  const raw = JSON.stringify(await loadJson(`${H14}/review`));
+  expect(!/Elena|ELENA|Elenin/.test(raw), 'no personal names');
 });
 
 // ---------------------------------------------------------------- progress saved in the browser

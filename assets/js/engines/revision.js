@@ -8,7 +8,9 @@
 //                 keyPoints: ["…"], keywords?: ["…"], hint? }],
 //   text?: { … any label below … },
 //   views?: ["self", "quick", …],          // which views to offer, first one opens (default: all)
-//   points?: { known: 2, uncertain: 1, needs_review: 0 }  // report adds a self-assessed score
+//   points?: { known: 2, uncertain: 1, needs_review: 0 }, // report adds a self-assessed score
+//   write?: true                           // self view: write your own answer first (or tick "answered aloud");
+//                                          // the answer opens only after that, beside your text. Never graded.
 // }
 //
 // "answer" is plain text: a blank line starts a new paragraph, lines starting with "- " form a list.
@@ -96,6 +98,12 @@ const DEFAULT_TEXT = {
   pointsValue: '{score}/{max} bodova',
   pointsNote: 'Ove bodove si dala sama sebi posle odgovora naglas – to nije automatska provera.',
   noStorage: 'Ovaj pregledač ne dozvoljava čuvanje napretka – oznake važe dok je stranica otvorena.',
+  writeLabel: 'Tvoj odgovor (napiši ga svojim rečima)',
+  writeAloud: 'Odgovorila sam naglas',
+  writeNeeded: 'Prvo napiši svoj odgovor ili označi da si odgovorila naglas – tek onda se otvara uzorni odgovor.',
+  yourAnswer: 'Tvoj odgovor',
+  modelAnswer: 'Uzorni odgovor',
+  compare: 'Uporedi: da li tvoj odgovor sadrži ove činjenice? Ne moraš da imaš iste reči.',
 };
 
 function mergeText(custom = {}) {
@@ -182,6 +190,7 @@ export function mount(root, config, { store } = {}) {
   const decks = {}; // view -> { ids, index }
   let view = 'self';
   let card = {}; // what is revealed on the current card
+  const drafts = new Map(); // write: question id -> { text, aloud } (kept while the page is open)
   let review = null; // { queue, current, graded, started }
   let copyState = null; // null | 'copied' | 'fallback'
   let includeAnswers = false;
@@ -350,6 +359,33 @@ export function mount(root, config, { store } = {}) {
     if (!deck.ids.length) return [filtersEl, h('p', { class: 'rv-empty' }, text.emptyFilter)];
     const q = byId.get(deck.ids[deck.index]);
     const position = format(text.position, { index: deck.index + 1, count: deck.ids.length });
+
+    if (view === 'self' && config.write) {
+      const draft = drafts.get(q.id) ?? { text: '', aloud: false };
+      drafts.set(q.id, draft);
+      const ready = () => draft.aloud || draft.text.trim().length >= 3;
+      const revealBtn = h('button', { type: 'button', class: 'btn btn-primary rv-reveal', 'data-focus': 'reveal', disabled: !ready(), onclick: () => { card.answer = true; render('answer'); } }, text.reveal);
+      const area = h('textarea', { class: 'rv-write', rows: 4, 'data-focus': 'write', disabled: Boolean(card.answer) });
+      area.value = draft.text;
+      area.addEventListener('input', () => { draft.text = area.value; revealBtn.disabled = !ready(); });
+      return [filtersEl, h('article', { class: 'rv-card is-write' },
+        meta(q, position),
+        questionHeading(q, false),
+        hintBlock(q),
+        h('label', { class: 'rv-write-label' }, text.writeLabel, area),
+        card.answer
+          ? [h('div', { class: 'rv-answer' },
+            h('h3', {}, text.modelAnswer), answerContent(q),
+            q.keyPoints.length ? [h('p', { class: 'rv-compare' }, text.compare), keyPointList(q, true)] : null),
+          rateButtons(q, text.rate, (s) => { setStatus(q.id, s); render(`rate-${s}`); })]
+          : [h('label', { class: 'rv-aloud' }, h('input', {
+            type: 'checkbox', class: 'rv-aloud-check', checked: draft.aloud,
+            onchange: (e) => { draft.aloud = e.target.checked; revealBtn.disabled = !ready(); },
+          }), h('span', {}, text.writeAloud)),
+          h('p', { class: 'rv-instruction' }, text.writeNeeded),
+          h('div', { class: 'actions' }, revealBtn)]),
+      nav(deck)];
+    }
 
     if (view === 'self') {
       return [filtersEl, h('article', { class: 'rv-card' },

@@ -24,4 +24,6 @@ export const ENGINES = {
   cards: () => import('./cards.js'),
   'picture-select': () => import('./picture-select.js'),
   configurator: () => import('./configurator.js'),
+  'period-timeline': () => import('./period-timeline.js'),
+  checklist: () => import('./checklist.js'),
 };
