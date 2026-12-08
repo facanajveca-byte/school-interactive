@@ -1,0 +1,723 @@
+{
+  "exerciseId": "IST_14_05",
+  "type": "modes",
+  "subtitle": "IST_14 · Društvo, kultura i svakodnevni život u Evropi od XII do XV veka",
+  "title": "Vežba 5 – Razvoj obrazovanja, kulture i nauke",
+  "instructions": "Upoznaj središta pismenosti, prve univerzitete, srednjovekovnu književnost, Marka Pola i razvoj nauke.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "intro": "Manastiri i vladarski dvorovi bili su važna rana središta pismenosti i obrazovanja. Sa razvojem gradova obrazovanje postaje dostupno širem delu društva i razvijaju se nove obrazovne ustanove.",
+      "parts": [
+        {
+          "type": "builder",
+          "layout": "chain",
+          "story": true,
+          "title": "Od manastira do univerziteta",
+          "instructions": "Pritiskaj „Sledeći korak“ i prati kako se razvijalo obrazovanje.",
+          "nodes": [
+            {
+              "id": "p0",
+              "label": "Manastir",
+              "note": "U manastirima monasi uče da čitaju i pišu, prepisuju knjige i čuvaju znanje."
+            },
+            {
+              "id": "p1",
+              "label": "Vladarski dvor",
+              "note": "Na vladarskim dvorovima obrazuju se deca vladara i plemića, a pisari vode poslove države."
+            },
+            {
+              "id": "p2",
+              "label": "Katedralna škola",
+              "note": "Sa razvojem gradova nastaju škole pri velikim gradskim crkvama – katedralama."
+            },
+            {
+              "id": "p3",
+              "label": "Univerzitet",
+              "note": "Univerzitet je zajednica profesora i studenata čiji je rad bio uređen statutom. Nastaju od druge polovine XI veka."
+            }
+          ],
+          "explanation": "Univerzitet je zajednica profesora i studenata čiji je rad bio uređen statutom. Prvi univerzitet nastao je, prema udžbeniku, u Bolonji.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "storyRestart": "Započni ponovo"
+          }
+        },
+        {
+          "type": "explorer",
+          "title": "Prvi univerziteti",
+          "scenes": [
+            {
+              "id": "uni",
+              "image": "images/universities-map.svg",
+              "alt": "Karta zapadne Evrope sa Bolonjom i Parizom",
+              "intro": "Zvezdice označavaju gradove sa univerzitetima iz lekcije. Dodirni grad ili dugme.",
+              "hotspots": [
+                {
+                  "id": "bologna",
+                  "target": "bologna",
+                  "title": "Bolonja",
+                  "text": [
+                    "Bolonja (Italija): jedan od najstarijih evropskih univerziteta – prema udžbeniku, prvi univerzitet."
+                  ]
+                },
+                {
+                  "id": "paris",
+                  "target": "paris",
+                  "title": "Pariz",
+                  "text": [
+                    "Pariz: Sorbona i Latinska četvrt. Profesori i studenti govorili su i pisali na latinskom jeziku. Zato se deo Pariza oko Sorbone naziva Latinska četvrt."
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Latinska četvrt",
+              "tone": "info",
+              "text": "Profesori i studenti govorili su i pisali na latinskom jeziku. Zato se deo Pariza oko Sorbone naziva Latinska četvrt."
+            }
+          ]
+        },
+        {
+          "type": "explorer",
+          "wide": true,
+          "title": "Marko Polo i Put svile",
+          "scenes": [
+            {
+              "id": "silk",
+              "image": "images/silk-road.svg",
+              "alt": "Shematska karta trgovačkih puteva između Sredozemlja i Kine",
+              "intro": "Isprekidane linije su Put svile – mreža puteva, a ne jedan put. Crvena linija je putovanje Marka Pola (pojednostavljeno). Slojeve uključi ili isključi dugmićima iznad karte.",
+              "views": [
+                {
+                  "id": "all",
+                  "label": "Cela karta",
+                  "viewBox": "0 0 900 442"
+                },
+                {
+                  "id": "west",
+                  "label": "Venecija i Sredozemlje",
+                  "viewBox": "0 30 520 330"
+                },
+                {
+                  "id": "east",
+                  "label": "Mongolija i Kina",
+                  "viewBox": "420 30 480 412"
+                }
+              ],
+              "layers": [
+                {
+                  "id": "network",
+                  "label": "Put svile – mreža puteva",
+                  "target": "layer-network",
+                  "color": "#9a6a2a",
+                  "dash": true,
+                  "on": true,
+                  "text": "Mreža trgovačkih puteva između Sredozemlja i Azije, nazvana po svili koja je tim putevima stizala u Evropu."
+                },
+                {
+                  "id": "polo",
+                  "label": "Putovanje Marka Pola",
+                  "target": "layer-polo",
+                  "color": "#b3262e",
+                  "on": true,
+                  "text": "Iz Venecije preko Bliskog istoka i srednje Azije do Kine, a nazad morem. Trajalo je više od dve decenije."
+                },
+                {
+                  "id": "goods",
+                  "label": "Roba",
+                  "target": "layer-goods",
+                  "color": "#c23a6b",
+                  "on": true,
+                  "text": "Iz Azije su u Evropu stizali svila, začini i porcelan."
+                }
+              ],
+              "hotspots": [
+                {
+                  "id": "venice",
+                  "target": "venice",
+                  "title": "Venecija",
+                  "text": [
+                    "Grad iz kog je bio Marko Polo, venecijanski trgovac, putnik i istraživač."
+                  ]
+                },
+                {
+                  "id": "med",
+                  "target": "sea-med",
+                  "title": "Sredozemlje",
+                  "text": [
+                    "Odavde su trgovački putevi vodili ka Aziji. Na Sredozemlju se završavao Put svile."
+                  ]
+                },
+                {
+                  "id": "mongolia",
+                  "target": "mongolia",
+                  "title": "Mongolija",
+                  "text": [
+                    "Marko Polo je putovao kroz područja pod mongolskom vlašću."
+                  ]
+                },
+                {
+                  "id": "china",
+                  "target": "china",
+                  "title": "Kina",
+                  "text": [
+                    "Iz Kine je stizala svila, po kojoj je Put svile dobio ime. Marko Polo je godinama boravio u Kini."
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Marko Polo",
+              "tone": "info",
+              "list": [
+                "Marko Polo je bio venecijanski trgovac, putnik i istraživač.",
+                "Putovao je na Daleki istok, uključujući Kinu i područja pod mongolskom vlašću.",
+                "Njegovo putovanje trajalo je više od dve decenije.",
+                "Knjiga o njegovim putovanjima zove se „Milion“.",
+                "Njegovi opisi podstakli su kasnije istraživače i pomogli kartografima da poboljšaju karte."
+              ]
+            },
+            {
+              "title": "Pazi!",
+              "text": "Marko Polo nije napravio Put svile niti prvu kartu sveta – Put svile je postojao mnogo pre njega."
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "Književnost i nauka",
+          "cards": [
+            {
+              "id": "lit",
+              "title": "Srednjovekovna književnost",
+              "icon": "images/edu-books.svg",
+              "facts": [
+                "Žitija svetih – Dela koja opisuju živote svetitelja.",
+                "Prepisivačke radionice – Mesta na kojima su monasi prepisivali knjige.",
+                "Trubadurska poezija – Poezija povezana sa srednjovekovnim dvorskim životom i ljubavnim temama.",
+                "Putopis – Književno delo koje opisuje putovanja.",
+                "Razvoj gradova i širenje pismenosti doprineli su nastanku novih književnih vrsta."
+              ],
+              "memo": "Žitija, prepisivanje, trubaduri, putopisi."
+            },
+            {
+              "id": "science",
+              "title": "Razvoj nauke",
+              "icon": "images/edu-science.svg",
+              "facts": [
+                "Dodir sa arapskim svetom → nova matematička i astronomska znanja",
+                "Prevođenje stranih dela → širenje znanja",
+                "Otkrivanje Aristotelovih dela → upoznavanje antičke nauke i filozofije",
+                "Razvoj univerziteta → širenje obrazovanja",
+                "Napredak matematike i statike → razvoj arhitekture",
+                "Statika je deo nauke koji proučava ravnotežu sila."
+              ],
+              "memo": "Statika je deo nauke koji proučava ravnotežu sila."
+            },
+            {
+              "id": "thomas",
+              "title": "Za radoznale: Toma Akvinski",
+              "subtitle": "Dodatno – nije obavezno gradivo",
+              "facts": [
+                "Dominikanac i srednjovekovni učenjak.",
+                "Najpoznatije delo: „Suma teologije“."
+              ],
+              "memo": "Ovo je dodatna zanimljivost, ne mora da se uči."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "centers",
+      "label": "Središta znanja",
+      "parts": [
+        {
+          "type": "ordering",
+          "firstAttempt": true,
+          "title": "Od manastira do univerziteta",
+          "instructions": "Poređaj ustanove onako kako su se razvijale – od najstarijih središta pismenosti do univerziteta.",
+          "items": [
+            {
+              "id": "monastery",
+              "label": "Manastir",
+              "image": "images/edu-monastery.svg"
+            },
+            {
+              "id": "court",
+              "label": "Vladarski dvor",
+              "image": "images/edu-court.svg"
+            },
+            {
+              "id": "cathedral",
+              "label": "Katedralna škola",
+              "image": "images/edu-cathedral-school.svg"
+            },
+            {
+              "id": "university",
+              "label": "Univerzitet",
+              "image": "images/edu-university.svg"
+            }
+          ],
+          "correctOrder": [
+            "monastery",
+            "court",
+            "cathedral",
+            "university"
+          ],
+          "feedback": "Manastir → vladarski dvor → katedralna škola → univerzitet. Manastiri i vladarski dvorovi bili su važna rana središta pismenosti i obrazovanja. Sa razvojem gradova obrazovanje postaje dostupno širem delu društva i razvijaju se nove obrazovne ustanove.",
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Pokušaj ponovo",
+            "showSolution": "Prikaži rešenje"
+          }
+        },
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "title": "Pitanja",
+          "questions": [
+            {
+              "question": "Gde su se nalazila najvažnija središta pismenosti u srednjem veku?",
+              "options": [
+                "Manastiri i vladarski dvorovi",
+                "Gradske pijace i trgovi",
+                "Seoska imanja",
+                "Viteški turniri"
+              ],
+              "correct": 0,
+              "explanation": "Manastiri i vladarski dvorovi bili su važna rana središta pismenosti i obrazovanja. Sa razvojem gradova obrazovanje postaje dostupno širem delu društva i razvijaju se nove obrazovne ustanove."
+            },
+            {
+              "question": "Šta je univerzitet?",
+              "options": [
+                "Zajednica profesora i studenata čiji je rad bio uređen statutom.",
+                "Zajednica profesora i učitelja koja uči decu da čitaju.",
+                "Manastirska radionica u kojoj se prepisuju knjige.",
+                "Škola na dvoru za decu plemića."
+              ],
+              "correct": 0,
+              "explanation": "Univerzitet je zajednica profesora i studenata (ne učitelja), a njen rad je bio uređen statutom.",
+              "optionFeedback": [
+                "",
+                "Univerzitet okuplja profesore i studente, a ne učitelje i decu.",
+                "To je prepisivačka radionica.",
+                "To je obrazovanje na dvoru."
+              ]
+            },
+            {
+              "question": "Gde je nastao prvi univerzitet prema udžbeniku?",
+              "options": [
+                "U Bolonji, u Italiji",
+                "U Parizu, u Francuskoj",
+                "U Rimu",
+                "U Carigradu"
+              ],
+              "correct": 0,
+              "explanation": "Prema udžbeniku, prvi univerzitet nastao je u Bolonji, u Italiji. U Parizu je Sorbona."
+            },
+            {
+              "question": "Kada počinju da nastaju univerziteti?",
+              "options": [
+                "Od druge polovine XI veka",
+                "Od V veka",
+                "Od druge polovine XIII veka",
+                "Od XV veka"
+              ],
+              "correct": 0,
+              "explanation": "Univerziteti počinju da nastaju od druge polovine XI veka."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "label": "Mapa univerziteta",
+      "parts": [
+        {
+          "type": "picture-quiz",
+          "image": "images/universities-map.svg",
+          "shuffle": false,
+          "alt": "Karta zapadne Evrope sa nekoliko gradova",
+          "instructions": "Pročitaj opis i dodirni odgovarajući grad na karti.",
+          "hotspots": [
+            {
+              "id": "bologna",
+              "target": "bologna",
+              "label": "Bolonja"
+            },
+            {
+              "id": "paris",
+              "target": "paris",
+              "label": "Pariz"
+            },
+            {
+              "id": "rome",
+              "target": "rome",
+              "label": "Rim"
+            },
+            {
+              "id": "london",
+              "target": "london",
+              "label": "London"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Gde je jedan od najstarijih evropskih univerziteta – prema udžbeniku, prvi univerzitet?",
+              "answer": "bologna",
+              "explanation": "Bolonja (Italija): jedan od najstarijih evropskih univerziteta – prema udžbeniku, prvi univerzitet."
+            },
+            {
+              "question": "Gde se nalaze Sorbona i Latinska četvrt?",
+              "answer": "paris",
+              "explanation": "Pariz: Sorbona i Latinska četvrt. Profesori i studenti govorili su i pisali na latinskom jeziku. Zato se deo Pariza oko Sorbone naziva Latinska četvrt."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "showSolution": "Prikaži rešenje",
+            "correct": "Tačno!",
+            "tryAgain": "Pokušaj ponovo."
+          }
+        },
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "questions": [
+            {
+              "question": "Zašto se deo Pariza zove Latinska četvrt?",
+              "options": [
+                "Zato što su profesori i studenti koristili latinski jezik.",
+                "Zato što su tu živeli stari Rimljani.",
+                "Zato što je tu bila latinska pijaca.",
+                "Zato što su tu živeli samo Italijani."
+              ],
+              "correct": 0,
+              "explanation": "Profesori i studenti govorili su i pisali na latinskom jeziku. Zato se deo Pariza oko Sorbone naziva Latinska četvrt."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "literature",
+      "label": "Književnost",
+      "intro": "Razvoj gradova i širenje pismenosti doprineli su nastanku novih književnih vrsta.",
+      "parts": [
+        {
+          "type": "matching",
+          "shuffle": true,
+          "firstAttempt": true,
+          "instructions": "Poveži pojam sa objašnjenjem.",
+          "categories": [
+            {
+              "id": "l0",
+              "label": "Dela koja opisuju živote svetitelja."
+            },
+            {
+              "id": "l1",
+              "label": "Mesta na kojima su monasi prepisivali knjige."
+            },
+            {
+              "id": "l2",
+              "label": "Poezija povezana sa srednjovekovnim dvorskim životom i ljubavnim temama."
+            },
+            {
+              "id": "l3",
+              "label": "Književno delo koje opisuje putovanja."
+            }
+          ],
+          "items": [
+            {
+              "id": "i0",
+              "label": "Žitija svetih",
+              "answer": "l0",
+              "explanation": "Žitija svetih – dela koja opisuju živote svetitelja."
+            },
+            {
+              "id": "i1",
+              "label": "Prepisivačke radionice",
+              "answer": "l1",
+              "explanation": "Prepisivačke radionice – mesta na kojima su monasi prepisivali knjige."
+            },
+            {
+              "id": "i2",
+              "label": "Trubadurska poezija",
+              "answer": "l2",
+              "explanation": "Trubadurska poezija – poezija povezana sa srednjovekovnim dvorskim životom i ljubavnim temama."
+            },
+            {
+              "id": "i3",
+              "label": "Putopis",
+              "answer": "l3",
+              "explanation": "Putopis – književno delo koje opisuje putovanja."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "progress": "Povezano: {done}/{total}",
+            "categoriesHeading": "Objašnjenja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "polo",
+      "label": "Marko Polo",
+      "intro": "Marko Polo nije napravio Put svile niti prvu kartu sveta – Put svile je postojao mnogo pre njega.",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Izaberi tačan odgovor. Kartu možeš da pogledaš u delu „Učenje“.",
+          "questions": [
+            {
+              "question": "Ko je bio Marko Polo?",
+              "options": [
+                "Venecijanski trgovac, putnik i istraživač.",
+                "Mongolski vladar.",
+                "Vizantijski car.",
+                "Kartograf koji je nacrtao prvu kartu sveta."
+              ],
+              "correct": 0,
+              "explanation": "Marko Polo je bio venecijanski trgovac, putnik i istraživač. Nije nacrtao prvu kartu sveta."
+            },
+            {
+              "question": "Gde je Marko Polo putovao?",
+              "options": [
+                "Na Daleki istok, uključujući Kinu i područja pod mongolskom vlašću.",
+                "U Ameriku.",
+                "Samo po Italiji.",
+                "U severnu Afriku i Španiju."
+              ],
+              "correct": 0,
+              "explanation": "Putovao je na Daleki istok – do Kine i područja pod vlašću Mongola."
+            },
+            {
+              "question": "Koliko je približno trajalo njegovo putovanje?",
+              "options": [
+                "Više od dve decenije.",
+                "Oko dve godine.",
+                "Oko šest meseci.",
+                "Više od pola veka."
+              ],
+              "correct": 0,
+              "explanation": "Putovanje Marka Pola trajalo je više od dve decenije (više od 20 godina)."
+            },
+            {
+              "question": "Kako se zove knjiga o njegovim putovanjima?",
+              "options": [
+                "Milion",
+                "Milioner",
+                "Suma teologije",
+                "Put svile"
+              ],
+              "correct": 0,
+              "explanation": "Knjiga se zove „Milion“ (ne „Milioner“). „Suma teologije“ je delo Tome Akvinskog."
+            },
+            {
+              "question": "Šta je Put svile?",
+              "options": [
+                "Mreža trgovačkih puteva između Sredozemlja i Azije, nazvana po svili koja je tim putevima stizala u Evropu.",
+                "Jedan put koji je napravio Marko Polo.",
+                "Karta sveta koju je nacrtao Marko Polo.",
+                "Reka u Kini."
+              ],
+              "correct": 0,
+              "explanation": "Put svile nije jedan put, već mreža trgovačkih puteva. Marko Polo nije napravio Put svile niti prvu kartu sveta – Put svile je postojao mnogo pre njega."
+            },
+            {
+              "question": "Kako su opisi Marka Pola uticali na kasnija vremena?",
+              "options": [
+                "Podstakli su kasnije istraživače i pomogli kartografima da poboljšaju karte.",
+                "Zabranili su trgovinu sa Azijom.",
+                "Otkrili su Ameriku.",
+                "Napravili su Put svile."
+              ],
+              "correct": 0,
+              "explanation": "Opisi iz „Miliona“ podstakli su kasnije istraživače, a kartografi su na osnovu njih poboljšavali karte."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "Nauka",
+      "parts": [
+        {
+          "type": "matching",
+          "shuffle": true,
+          "firstAttempt": true,
+          "title": "Uzrok i posledica",
+          "instructions": "Šta je dovelo do čega? Poveži uzrok sa posledicom.",
+          "categories": [
+            {
+              "id": "s0",
+              "label": "Nova matematička i astronomska znanja"
+            },
+            {
+              "id": "s1",
+              "label": "Širenje znanja"
+            },
+            {
+              "id": "s2",
+              "label": "Upoznavanje antičke nauke i filozofije"
+            },
+            {
+              "id": "s3",
+              "label": "Širenje obrazovanja"
+            },
+            {
+              "id": "s4",
+              "label": "Razvoj arhitekture"
+            }
+          ],
+          "items": [
+            {
+              "id": "c0",
+              "label": "Dodir sa arapskim svetom",
+              "answer": "s0",
+              "explanation": "Dodir sa arapskim svetom → nova matematička i astronomska znanja."
+            },
+            {
+              "id": "c1",
+              "label": "Prevođenje stranih dela",
+              "answer": "s1",
+              "explanation": "Prevođenje stranih dela → širenje znanja."
+            },
+            {
+              "id": "c2",
+              "label": "Otkrivanje Aristotelovih dela",
+              "answer": "s2",
+              "explanation": "Otkrivanje Aristotelovih dela → upoznavanje antičke nauke i filozofije."
+            },
+            {
+              "id": "c3",
+              "label": "Razvoj univerziteta",
+              "answer": "s3",
+              "explanation": "Razvoj univerziteta → širenje obrazovanja."
+            },
+            {
+              "id": "c4",
+              "label": "Napredak matematike i statike",
+              "answer": "s4",
+              "explanation": "Napredak matematike i statike → razvoj arhitekture."
+            }
+          ],
+          "text": {
+            "check": "Proveri odgovor",
+            "retry": "Ponovi greške",
+            "showSolution": "Prikaži rešenje",
+            "restart": "Započni ponovo",
+            "progress": "Povezano: {done}/{total}",
+            "itemsHeading": "Uzroci",
+            "categoriesHeading": "Posledice"
+          }
+        },
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "title": "Statika",
+          "questions": [
+            {
+              "question": "Šta je statika?",
+              "options": [
+                "Deo nauke koji proučava ravnotežu sila.",
+                "Nauka o zvezdama i planetama.",
+                "Učenje o životu svetitelja.",
+                "Veština prepisivanja knjiga."
+              ],
+              "correct": 0,
+              "explanation": "Statika je deo nauke koji proučava ravnotežu sila. Napredak matematike i statike omogućio je gradnju visokih gotičkih katedrala."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    }
+  ]
+}

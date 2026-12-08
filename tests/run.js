@@ -3854,6 +3854,122 @@ await test('IST_14 phase 2: catalog order, no personal names', async () => {
   }
 });
 
+// ---------------------------------------------------------------- IST_14 phase 3: education and culture, the Black Death
+await test('IST_14_05 education and culture: path to the university, map of universities, literature, Marco Polo and the Silk Road, science', async () => {
+  const id = `${H14}/education-and-culture`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => bdPart(p, 'learn.0')?.querySelector('.bd-next'));
+  const story = bdPart(p, 'learn.0');
+  story.querySelector('.bd-all').click();
+  expect([...story.querySelectorAll('.bd-node')].map((n) => n.textContent.split('U ')[0]).length === 4
+    && story.querySelector('.bd-explanation').textContent.includes('zajednica profesora i studenata'), 'four steps, university defined');
+  await waitFor(() => bdPart(p, 'learn.2')?.querySelectorAll('.xp-layer').length === 3);
+  const silk = bdPart(p, 'learn.2');
+  expect(silk.querySelector('.xp-svg [data-source-id="layer-network"]') && silk.querySelectorAll('.xp-svg [data-source-id="layer-network"] path').length >= 10, 'a network of routes, not one road');
+  byText([...silk.querySelectorAll('.xp-layer')], 'Putovanje Marka Pola').click();
+  expect(silk.querySelector('.xp-svg [data-source-id="layer-polo"]').style.display === 'none', 'Polo layer can be hidden');
+  byText([...silk.querySelectorAll('.xp-hotspot')], 'Kina').click();
+  expect(silk.querySelector('.xp-info').textContent.includes('svila'), 'China explained');
+  expect(silk.textContent.includes('nije napravio Put svile niti prvu kartu sveta'), 'Polo did not make the Silk Road');
+  await waitFor(() => p.$$('.cd-card').length === 3);
+  expect(p.$('[data-card="thomas"]').textContent.includes('nije obavezno gradivo'), 'Thomas Aquinas is optional');
+
+  p.click(tab(p, 'Središta znanja'));
+  await waitFor(() => bdPart(p, 'centers.1')?.querySelector('.mc-option'));
+  let part = bdPart(p, 'centers.0');
+  i14Order(part, ['Manastir', 'Vladarski dvor', 'Katedralna škola', 'Univerzitet']);
+  histButton(part, 'Proveri odgovor').click();
+  expect(part.querySelector('.result .score').textContent.includes('4/4'), 'path ordered');
+  const edu = partsOf(json, 'centers')[1].questions;
+  expect(edu[1].options[0] === 'Zajednica profesora i studenata čiji je rad bio uređen statutom.' && edu[3].options[0] === 'Od druge polovine XI veka', 'answers of the spec');
+  expect(answerShuffled(bdPart(p, 'centers.1'), edu).includes('4/4'), 'questions');
+
+  p.click(tab(p, 'Mapa univerziteta'));
+  await waitFor(() => bdPart(p, 'map.0')?.querySelector('.pq-question'));
+  part = bdPart(p, 'map.0');
+  const mq = partsOf(json, 'map')[0].questions;
+  svgClick(p, pqPart(part, 'rome'));
+  expect(part.querySelector('.pq-feedback.is-wrong'), 'Rome is wrong');
+  for (let i = 0; i < 2; i += 1) {
+    if (!part.querySelector('[data-focus="next"]')) svgClick(p, pqPart(part, pqAnswer(part, mq).answer));
+    part.querySelector('[data-focus="next"]').click();
+  }
+  expect(part.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 1/2', part.querySelector('.result .score').textContent);
+  expect(partsOf(json, 'map')[1].questions[0].explanation.includes('latinskom jeziku'), 'Latin explains the Latin Quarter');
+
+  p.click(tab(p, 'Književnost'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.mt-item').length === 4);
+  let panel = visiblePanel(p);
+  const lit = partOf(json, 'literature');
+  lit.items.forEach((i) => histMatch(panel, i.label, lit.categories.find((c) => c.id === i.answer).label));
+  histButton(panel, 'Proveri odgovor').click();
+  expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 4/4', 'literature');
+
+  p.click(tab(p, 'Marko Polo'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const polo = partOf(json, 'polo').questions;
+  expect(polo[3].options[0] === 'Milion' && polo[2].options[0] === 'Više od dve decenije.' && polo[4].options[0].startsWith('Mreža trgovačkih puteva'), 'Milion, two decades, network');
+  expect(answerShuffled(visiblePanel(p), polo).includes('6/6'), 'Marco Polo');
+
+  p.click(tab(p, 'Nauka'));
+  await waitFor(() => bdPart(p, 'science.0')?.querySelectorAll('.mt-item').length === 5);
+  part = bdPart(p, 'science.0');
+  const sci = partsOf(json, 'science')[0];
+  sci.items.forEach((i) => histMatch(part, i.label, sci.categories.find((c) => c.id === i.answer).label));
+  histButton(part, 'Proveri odgovor').click();
+  expect(part.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 5/5', 'science');
+  expect(partsOf(json, 'science')[1].questions[0].explanation.startsWith('Statika je deo nauke koji proučava ravnotežu sila.'), 'statics defined');
+});
+
+await test('IST_14_07 Black Death: risky conditions, facts, one third of 30 people, the dance of death', async () => {
+  const id = `${H14}/black-death`;
+  const p = await open(id);
+  const json = await loadJson(id);
+  await waitFor(() => p.$$('.xp-hotspot').length === 8);
+  byText(p.$$('.xp-hotspot'), 'Uska ulica').click();
+  expect(p.text('.xp-info').includes('Uske ulice same po sebi nisu izazivale kugu'), 'narrow streets alone did not cause plague');
+  await waitFor(() => p.$$('.sim-state').length === 2);
+  p.click(p.$$('.sim-state')[1]);
+  await waitFor(() => p.$('.ss-svg')?.dataset.state === 'loss');
+  expect(p.$$('.ss-svg .lost').length === 10 && p.$$('.ss-svg .fig').length === 30, '10 of 30 marked');
+
+  p.click(tab(p, 'Rizični uslovi'));
+  await waitFor(() => visiblePanel(p)?.querySelectorAll('.ps-button').length === 7);
+  let panel = visiblePanel(p);
+  psButton(panel, 'Odbrambena kula').click();
+  ['Prenaseljenost', 'Loši higijenski uslovi', 'Nedostatak kanalizacije', 'Gusto naseljene gradske sredine'].forEach((l) => psButton(panel, l).click());
+  expect(panel.querySelector('.result .score').textContent === 'Rezultat: 3/4' && panel.querySelector('.result').textContent.includes('Uske ulice same po sebi'), panel.querySelector('.result').textContent);
+
+  p.click(tab(p, 'Činjenice'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-option'));
+  const facts = partOf(json, 'facts').questions;
+  expect(facts.map((q) => q.options[0]).join('|') === 'Crna smrt|U XIV veku|1348. godina|Oko jedne trećine', 'facts of the spec');
+  expect(answerShuffled(visiblePanel(p), facts).includes('4/4'), 'facts');
+
+  p.click(tab(p, 'Trećina'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-qimage'));
+  panel = visiblePanel(p);
+  expect(byText([...panel.querySelectorAll('.mc-option .mc-text')], '10'), 'option 10');
+  expect(answerShuffled(panel, partOf(json, 'third').questions).includes('1/1') && partOf(json, 'third').questions[0].explanation.includes('ilustracija'), 'one third is 10');
+
+  p.click(tab(p, 'Mrtvački ples'));
+  await waitFor(() => visiblePanel(p)?.querySelector('.mc-qimage'));
+  panel = visiblePanel(p);
+  expect(panel.textContent.includes('jednakost ljudi pred smrću'), 'dance explained');
+  expect(answerShuffled(panel, partOf(json, 'dance').questions).includes('1/1'), 'interpretation');
+});
+
+await test('IST_14 phase 3: all seven exercises in the catalog, no personal names', async () => {
+  const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
+  const ids = catalog.lessons.find((l) => l.code === 'IST_14').exercises.map((e) => e.id.split('/').pop());
+  expect(ids.join() === 'rise-of-towns,medieval-town,crafts-and-trade,society-and-life,education-and-culture,romanesque-and-gothic,black-death', ids.join());
+  for (const slug of ['education-and-culture', 'black-death']) {
+    const raw = JSON.stringify(await loadJson(`${H14}/${slug}`));
+    expect(!/Elena|Elenin/.test(raw), `${slug}: no personal names`);
+  }
+});
+
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 

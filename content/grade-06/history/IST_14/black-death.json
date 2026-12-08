@@ -1,0 +1,454 @@
+{
+  "exerciseId": "IST_14_07",
+  "type": "modes",
+  "subtitle": "IST_14 · Društvo, kultura i svakodnevni život u Evropi od XII do XV veka",
+  "title": "Vežba 7 – Crna smrt",
+  "instructions": "Poveži uslove života u gradovima, širenje kuge i posledice epidemije.",
+  "modes": [
+    {
+      "id": "learn",
+      "label": "Učenje",
+      "parts": [
+        {
+          "type": "explorer",
+          "wide": true,
+          "title": "Život u srednjovekovnom gradu",
+          "scenes": [
+            {
+              "id": "street",
+              "image": "images/street.svg",
+              "alt": "Srednjovekovna ulica sa zbijenim kućama, otpadom i mnogo ljudi",
+              "intro": "Dodirni deo slike ili dugme i saznaj da li je taj uslov pogodovao širenju bolesti.",
+              "hotspots": [
+                {
+                  "id": "crowd",
+                  "target": [
+                    "crowd",
+                    "crowd-label"
+                  ],
+                  "title": "Prenaseljenost – pogoduje širenju bolesti",
+                  "text": [
+                    "U gradovima je živelo mnogo ljudi na malom prostoru, pa se zarazna bolest brzo prenosila sa čoveka na čoveka."
+                  ]
+                },
+                {
+                  "id": "garbage",
+                  "target": [
+                    "garbage",
+                    "garbage-label"
+                  ],
+                  "title": "Loši higijenski uslovi – pogoduje širenju bolesti",
+                  "text": [
+                    "Otpad na ulicama i nečistoća pogodovali su širenju zaraznih bolesti."
+                  ]
+                },
+                {
+                  "id": "sewer",
+                  "target": [
+                    "sewer",
+                    "sewer-label"
+                  ],
+                  "title": "Nedostatak kanalizacije – pogoduje širenju bolesti",
+                  "text": [
+                    "Nije bilo kanalizacije: prljava voda i otpad oticali su ulicom, što je povećavalo opasnost od bolesti."
+                  ]
+                },
+                {
+                  "id": "dense",
+                  "target": [
+                    "dense",
+                    "dense-label"
+                  ],
+                  "title": "Gusto naseljene gradske sredine – pogoduje širenju bolesti",
+                  "text": [
+                    "Kuće su bile zbijene jedna uz drugu, a u njima je živelo mnogo ljudi – bolest se lakše širila."
+                  ]
+                },
+                {
+                  "id": "square",
+                  "target": [
+                    "square",
+                    "square-label"
+                  ],
+                  "title": "Gradski trg – nije rizičan uslov sam po sebi",
+                  "text": [
+                    "Trg je mesto trgovine i okupljanja. Sam trg nije uslov života koji izaziva bolest."
+                  ]
+                },
+                {
+                  "id": "church",
+                  "target": [
+                    "church",
+                    "church-label"
+                  ],
+                  "title": "Crkva – nije rizičan uslov sam po sebi",
+                  "text": [
+                    "Crkva je mesto verskih obreda. Ona nije uslov koji pogoduje širenju bolesti."
+                  ]
+                },
+                {
+                  "id": "tower",
+                  "target": [
+                    "tower",
+                    "tower-label"
+                  ],
+                  "title": "Odbrambena kula – nije rizičan uslov sam po sebi",
+                  "text": [
+                    "Kula služi za odbranu grada i nema veze sa širenjem bolesti."
+                  ]
+                },
+                {
+                  "id": "street",
+                  "target": [
+                    "street-label"
+                  ],
+                  "title": "Uska ulica",
+                  "text": [
+                    "Uske ulice same po sebi nisu izazivale kugu. Opasnost su povećavali prenaseljenost, loši higijenski uslovi, nedostatak kanalizacije i gusto naseljene gradske sredine – zajedno."
+                  ]
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "Crna smrt",
+              "tone": "info",
+              "list": [
+                "Velika epidemija kuge u XIV veku.",
+                "Posebno istaknuta godina: 1348.",
+                "Prema udžbeniku stradala je oko jedna trećina stanovništva Evrope."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "simulation",
+          "renderer": "svg-states",
+          "title": "Koliko je to jedna trećina?",
+          "instructions": "Izaberi korak ili pritisni „Sledeći korak“.",
+          "rendererOptions": {
+            "image": "images/people-30.svg",
+            "alt": "Trideset sivih figura ljudi"
+          },
+          "initialState": "all",
+          "states": [
+            {
+              "id": "all",
+              "label": "1. Trideset ljudi",
+              "description": "Zamisli da ovih 30 figura predstavlja stanovnike Evrope.",
+              "values": {
+                "n": "30"
+              }
+            },
+            {
+              "id": "loss",
+              "label": "2. Trećina",
+              "description": "Trećina od 30 je 10. Slika je samo ilustracija: 10 od 30 ljudi prikazuje približno trećinu, kako navodi udžbenik.",
+              "values": {
+                "n": "20 (10 svetlijih je stradalo)"
+              }
+            }
+          ],
+          "infoFields": [
+            {
+              "id": "n",
+              "label": "Ljudi"
+            }
+          ],
+          "controls": [
+            "next",
+            "restart"
+          ],
+          "autoControls": false,
+          "speeds": [
+            {
+              "id": "slow",
+              "label": "Sporo",
+              "duration": 1500
+            }
+          ],
+          "text": {
+            "next": "Sledeći korak",
+            "restart": "Započni ponovo"
+          }
+        },
+        {
+          "type": "explorer",
+          "wide": true,
+          "title": "Crna smrt i umetnost",
+          "scenes": [
+            {
+              "id": "dance",
+              "image": "images/dance-of-death.svg",
+              "alt": "Simboličan prikaz mrtvačkog plesa",
+              "intro": "Epidemija je snažno uticala na srednjovekovnu umetnost. Smrt je postala česta tema, a mrtvački ples prikazivao je jednakost ljudi pred smrću, bez obzira na njihov društveni položaj.",
+              "hotspots": []
+            }
+          ],
+          "cards": [
+            {
+              "title": "Mrtvački ples",
+              "tone": "info",
+              "text": "Smrt ne pravi razliku između bogatih i siromašnih, plemića i seljaka."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "label": "Rizični uslovi",
+      "parts": [
+        {
+          "type": "picture-select",
+          "image": "images/street.svg",
+          "alt": "Srednjovekovna ulica",
+          "question": "Koji uslovi života u srednjovekovnim gradovima pogoduju širenju zaraznih bolesti?",
+          "places": [
+            {
+              "id": "crowd",
+              "target": [
+                "crowd",
+                "crowd-label"
+              ],
+              "label": "Prenaseljenost",
+              "correct": true,
+              "explanation": "U gradovima je živelo mnogo ljudi na malom prostoru, pa se zarazna bolest brzo prenosila sa čoveka na čoveka."
+            },
+            {
+              "id": "garbage",
+              "target": [
+                "garbage",
+                "garbage-label"
+              ],
+              "label": "Loši higijenski uslovi",
+              "correct": true,
+              "explanation": "Otpad na ulicama i nečistoća pogodovali su širenju zaraznih bolesti."
+            },
+            {
+              "id": "sewer",
+              "target": [
+                "sewer",
+                "sewer-label"
+              ],
+              "label": "Nedostatak kanalizacije",
+              "correct": true,
+              "explanation": "Nije bilo kanalizacije: prljava voda i otpad oticali su ulicom, što je povećavalo opasnost od bolesti."
+            },
+            {
+              "id": "dense",
+              "target": [
+                "dense",
+                "dense-label"
+              ],
+              "label": "Gusto naseljene gradske sredine",
+              "correct": true,
+              "explanation": "Kuće su bile zbijene jedna uz drugu, a u njima je živelo mnogo ljudi – bolest se lakše širila."
+            },
+            {
+              "id": "square",
+              "target": [
+                "square",
+                "square-label"
+              ],
+              "label": "Gradski trg",
+              "correct": false,
+              "explanation": "Trg je mesto trgovine i okupljanja. Sam trg nije uslov života koji izaziva bolest."
+            },
+            {
+              "id": "church",
+              "target": [
+                "church",
+                "church-label"
+              ],
+              "label": "Crkva",
+              "correct": false,
+              "explanation": "Crkva je mesto verskih obreda. Ona nije uslov koji pogoduje širenju bolesti."
+            },
+            {
+              "id": "tower",
+              "target": [
+                "tower",
+                "tower-label"
+              ],
+              "label": "Odbrambena kula",
+              "correct": false,
+              "explanation": "Kula služi za odbranu grada i nema veze sa širenjem bolesti."
+            }
+          ],
+          "summary": "Ovi uslovi su povećavali opasnost od epidemija. Uske ulice same po sebi nisu izazivale kugu. Opasnost su povećavali prenaseljenost, loši higijenski uslovi, nedostatak kanalizacije i gusto naseljene gradske sredine – zajedno."
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "label": "Činjenice",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "instructions": "Izaberi tačan odgovor.",
+          "questions": [
+            {
+              "question": "Kako se nazivala velika epidemija kuge u srednjem veku?",
+              "options": [
+                "Crna smrt",
+                "Velika glad",
+                "Stogodišnji rat",
+                "Velika seoba"
+              ],
+              "correct": 0,
+              "explanation": "Velika epidemija kuge u srednjem veku nazvana je Crna smrt."
+            },
+            {
+              "question": "U kom veku se dogodila Crna smrt?",
+              "options": [
+                "U XIV veku",
+                "U XII veku",
+                "U XI veku",
+                "U XV veku"
+              ],
+              "correct": 0,
+              "explanation": "Crna smrt se dogodila u XIV veku."
+            },
+            {
+              "question": "Koja godina je posebno istaknuta na vremenskoj lenti u udžbeniku?",
+              "options": [
+                "1348. godina",
+                "1248. godina",
+                "1448. godina",
+                "1096. godina"
+              ],
+              "correct": 0,
+              "explanation": "Na vremenskoj lenti u udžbeniku posebno je istaknuta 1348. godina."
+            },
+            {
+              "question": "Koliki deo evropskog stanovništva je, prema udžbeniku, stradao?",
+              "options": [
+                "Oko jedne trećine",
+                "Oko polovine",
+                "Oko desetine",
+                "Skoro svi"
+              ],
+              "correct": 0,
+              "explanation": "Prema udžbeniku, stradala je oko jedna trećina stanovništva Evrope. To je približna procena."
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "label": "Trećina",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "questions": [
+            {
+              "question": "Ako je stradala približno trećina stanovništva, koliko od prikazanih 30 ljudi predstavlja taj gubitak?",
+              "options": [
+                "10",
+                "3",
+                "15",
+                "20"
+              ],
+              "correct": 0,
+              "explanation": "Trećina od 30 je 10 (30 : 3 = 10). Slika je samo ilustracija: 10 od 30 ljudi prikazuje približno trećinu, kako navodi udžbenik.",
+              "image": {
+                "src": "images/people-30.svg",
+                "alt": "Trideset sivih figura ljudi"
+              },
+              "optionFeedback": [
+                "",
+                "3 je desetina od 30, a ne trećina.",
+                "15 je polovina od 30.",
+                "20 su dve trećine – toliko je ljudi ostalo."
+              ]
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dance",
+      "label": "Mrtvački ples",
+      "intro": "Epidemija je snažno uticala na srednjovekovnu umetnost. Smrt je postala česta tema, a mrtvački ples prikazivao je jednakost ljudi pred smrću, bez obzira na njihov društveni položaj.",
+      "parts": [
+        {
+          "type": "multiple-choice",
+          "shuffleOptions": true,
+          "retryWrong": true,
+          "questions": [
+            {
+              "question": "Šta poručuje mrtvački ples?",
+              "options": [
+                "Smrt ne pravi razliku između bogatih i siromašnih, plemića i seljaka.",
+                "Od kuge su umirali samo siromašni.",
+                "Mrtvački ples bio je vesela zabava na dvoru.",
+                "Plemići su bili zaštićeni od bolesti."
+              ],
+              "correct": 0,
+              "explanation": "Na slikama mrtvačkog plesa u istom kolu su vladar, episkop, vitez, trgovac i seljak – svi su jednaki pred smrću.",
+              "image": {
+                "src": "images/dance-of-death.svg",
+                "alt": "Simboličan prikaz mrtvačkog plesa"
+              }
+            }
+          ],
+          "text": {
+            "next": "Sledeće pitanje",
+            "previous": "Prethodno pitanje",
+            "finish": "Završeno",
+            "restart": "Započni ponovo",
+            "resultTitle": "Rezultat",
+            "correct": "Tačno!",
+            "wrong": "Netačno.",
+            "tryAgain": "Pokušaj ponovo.",
+            "correctCount": "Tačno iz prvog pokušaja: {count}",
+            "retryWrong": "Ponovi greške",
+            "retryTitle": "Ponavljanje grešaka",
+            "showAnswer": "Prikaži rešenje",
+            "shownAnswer": "Rešenje:",
+            "progressLabel": "Napredak"
+          }
+        }
+      ]
+    }
+  ]
+}

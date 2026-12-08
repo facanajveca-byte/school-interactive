@@ -62,7 +62,7 @@ content/grade-06/history/IST_11/ timeline, historical-figures, cause-and-effect,
 content/grade-06/history/IST_12/ timeline, crusades-map, historical-figures, compare-crusades,
                                 knightly-orders, cause-and-effect, final-challenge
 content/grade-06/history/IST_14/ rise-of-towns, medieval-town, crafts-and-trade, society-and-life,
-                                romanesque-and-gothic (more in progress)
+                                education-and-culture, romanesque-and-gothic, black-death (review page next)
 tests/                          in-browser end-to-end tests (open /tests/)
 ```
 
@@ -651,6 +651,9 @@ python3 -m http.server 8000
 Then open http://localhost:8000/ (opening the files directly does not work because of `fetch`).
 
 ## Credits
+
+Coastlines in `content/grade-06/history/IST_14/images/universities-map.svg` and `silk-road.svg` also come from
+Natural Earth (public domain).
 
 Coastlines and rivers in `content/grade-06/history/IST_12/images/crusades-map.svg` come from
 Natural Earth (public domain); the routes are representative and the borders approximate.

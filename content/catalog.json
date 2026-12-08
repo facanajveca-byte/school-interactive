@@ -311,8 +311,16 @@
           "title": "Vežba 4 – Ko sam ja u srednjem veku?"
         },
         {
+          "id": "grade-06/history/IST_14/education-and-culture",
+          "title": "Vežba 5 – Razvoj obrazovanja, kulture i nauke"
+        },
+        {
           "id": "grade-06/history/IST_14/romanesque-and-gothic",
           "title": "Vežba 6 – Romanika i gotika"
+        },
+        {
+          "id": "grade-06/history/IST_14/black-death",
+          "title": "Vežba 7 – Crna smrt"
         }
       ]
     }
