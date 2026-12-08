@@ -11,7 +11,7 @@
 // Stored data: { version: 1, exercises: { "<exercise id>": {
 //   visited: "<ISO time>", parts: <number of scored parts>,
 //   results: { "<part>": { best: { score, total }, last: { score, total, at }, attempts } },
-//   state: { … engine data … } } } }
+//   state: { … engine data … } } }, migrations: ["…"] }   // one-time id renames already applied
 
 const BASE_KEY = 'school-interactive.progress';
 
@@ -21,12 +21,33 @@ function storageKey() {
   return name && /^[a-z0-9-]+$/i.test(name) ? `${BASE_KEY}.${name}` : BASE_KEY;
 }
 
+// One-time renames of saved exercise ids. "swap-IST_10-IST_11" (2026-12): the lessons
+// "Procvat evropskih država" (was IST_10) and "Pokrštavanje Slovena" (was IST_11) swapped numbers.
+const MIGRATIONS = [{
+  id: 'swap-IST_10-IST_11',
+  rename: (id) => id.replace(/^grade-06\/history\/IST_1([01])\//, (_, d) => `grade-06/history/IST_1${d === '0' ? '1' : '0'}/`),
+}];
+
+function migrate(data) {
+  const done = new Set(data.migrations ?? []);
+  let changed = false;
+  for (const m of MIGRATIONS) {
+    if (done.has(m.id)) continue;
+    data.exercises = Object.fromEntries(Object.entries(data.exercises).map(([id, entry]) => [m.rename(id), entry]));
+    done.add(m.id);
+    changed = true;
+  }
+  data.migrations = [...done];
+  if (changed) saveProgress(data);
+  return data;
+}
+
 export function loadProgress() {
   try {
     const data = JSON.parse(localStorage.getItem(storageKey()));
-    if (data && data.version === 1 && data.exercises) return data;
+    if (data && data.version === 1 && data.exercises) return migrate(data);
   } catch { /* storage blocked or damaged: start empty */ }
-  return { version: 1, exercises: {} };
+  return { version: 1, exercises: {}, migrations: MIGRATIONS.map((m) => m.id) };
 }
 
 function saveProgress(data) {

@@ -2079,8 +2079,8 @@ await test('BIO_12_17 detective: eight cases and twelve mistakes with correction
   expect(answerPanelQuiz(visiblePanel(p), mistakes.map((q) => q.correct)) === '12/12', 'mistakes');
 });
 
-// ---------------------------------------------------------------- IST_10: revision (Veliko ponavljanje)
-const H10 = 'grade-06/history/IST_10';
+// ---------------------------------------------------------------- IST_11: revision (Veliko ponavljanje)
+const H11 = 'grade-06/history/IST_11';
 const RV_READY = '.card .rv-views';
 const rvSaved = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');
 const rvStats = (p) => Object.fromEntries(p.$$('.rv-stat').map((el) => [el.className.match(/is-(\w+)/)[1], Number(el.querySelector('dd').textContent)]));
@@ -2089,9 +2089,9 @@ const rvRate = (p, status) => p.click(p.$(`.rv-rate-btn[data-status="${status}"]
 const rvView = (p, label) => p.click(byText(p.$$('.rv-views .seg'), label));
 const rvNext = (p) => p.click(byText(p.$$('.rv-nav .btn'), 'Sledeće pitanje →'));
 
-await test('IST_10_06 revision: 38 questions in 7 topics, answer hidden until revealed, ratings can change, counters add up', async () => {
-  const p = await open(`${H10}/revision`, RV_READY);
-  const json = await loadJson(`${H10}/revision`);
+await test('IST_11_06 revision: 38 questions in 7 topics, answer hidden until revealed, ratings can change, counters add up', async () => {
+  const p = await open(`${H11}/revision`, RV_READY);
+  const json = await loadJson(`${H11}/revision`);
   expect(json.type === 'revision' && json.questions.length === 38, '38 questions');
   const perTopic = json.topics.map((t) => json.questions.filter((q) => q.topicId === t.id).length).join();
   expect(perTopic === '3,6,7,5,7,7,3', `questions per topic ${perTopic}`);
@@ -2131,13 +2131,13 @@ await test('IST_10_06 revision: 38 questions in 7 topics, answer hidden until re
   const before = JSON.stringify(s);
 
   // Saved: reopening keeps every rating.
-  const again = await open(`${H10}/revision`, RV_READY, false);
+  const again = await open(`${H11}/revision`, RV_READY, false);
   expect(JSON.stringify(rvStats(again)) === before, 'ratings restored after reload');
   expect(again.text('.rv-bar-value') === '38/38', 'answered bar');
 });
 
-await test('IST_10_06 revision: topic and status filters, random order, parent examination', async () => {
-  const p = await open(`${H10}/revision`, RV_READY);
+await test('IST_11_06 revision: topic and status filters, random order, parent examination', async () => {
+  const p = await open(`${H11}/revision`, RV_READY);
   p.choose(p.$('.rv-topic-filter'), 'hre');
   expect(p.text('.rv-pos') === 'Pitanje 1 od 7' && rvId(p) === '10.22', 'Sveto rimsko carstvo: 7 questions');
   // Rate the first two, then filter by status.
@@ -2175,8 +2175,8 @@ await test('IST_10_06 revision: topic and status filters, random order, parent e
   expect(p.text('.rv-badge') === 'Znam' && rvId(p) === first, 'Potpuno tačno → known, stays on the question');
 });
 
-await test('IST_10_06 revision: flashcards, review queue until mastered, report, copy and reset', async () => {
-  const id = `${H10}/revision`;
+await test('IST_11_06 revision: flashcards, review queue until mastered, report, copy and reset', async () => {
+  const id = `${H11}/revision`;
   const p = await open(id, RV_READY);
   rvView(p, 'Brzo ponavljanje');
   expect(p.$('.rv-flash').getAttribute('aria-expanded') === 'false' && !p.$('.rv-flash-answer'), 'card shows the question');
@@ -2270,7 +2270,7 @@ await test('Revision engine works with any lesson data and without storage', asy
   root.remove();
 });
 
-// ---------------------------------------------------------------- IST_10 phase 2: rulers, who am I, timeline
+// ---------------------------------------------------------------- IST_11 phase 2: rulers, who am I, timeline
 const histCategory = (panel, label) => [...panel.querySelectorAll('.mt-category')].find((b) => b.querySelector('.mt-category-text > span').textContent === label);
 const histMatch = (panel, item, label) => {
   [...panel.querySelectorAll('.mt-item')].find((b) => b.querySelector('.mt-item-label').textContent === item).click();
@@ -2290,8 +2290,8 @@ const answerShuffled = (panel, bank, wrongAt = []) => {
   return panel.querySelector('.mc-score')?.textContent;
 };
 
-await test('IST_10_01 rulers: kingdoms to explore; rulers, dynasties and deeds matched; first attempt counted once', async () => {
-  const id = `${H10}/rulers-states`;
+await test('IST_11_01 rulers: kingdoms to explore; rulers, dynasties and deeds matched; first attempt counted once', async () => {
+  const id = `${H11}/rulers-states`;
   const p = await open(id);
   const json = await loadJson(id);
   await waitFor(() => p.$$('.xp-hotspot').length === 4);
@@ -2343,8 +2343,8 @@ await test('IST_10_01 rulers: kingdoms to explore; rulers, dynasties and deeds m
   expect(deeds.categories.find((c) => c.id === 'hajnrih4').label === 'Put u Kanosu', 'Canossa');
 });
 
-await test('IST_10_02 who am I: learning with hints and retries, practice with shuffled options, answers typed without options', async () => {
-  const id = `${H10}/who-am-i`;
+await test('IST_11_02 who am I: learning with hints and retries, practice with shuffled options, answers typed without options', async () => {
+  const id = `${H11}/who-am-i`;
   const p = await open(id);
   const json = await loadJson(id);
   const bank = partOf(json, 'learn').questions;
@@ -2428,8 +2428,8 @@ await test('IST_10_02 who am I: learning with hints and retries, practice with s
   expect(panel.querySelector('.mc-top').textContent === 'Pitanje 1 od 1', 'retry the missed one');
 });
 
-await test('IST_10_03 timeline: centuries and the war bar; years placed, retried and counted once; order, earlier, reigns, war', async () => {
-  const id = `${H10}/timeline`;
+await test('IST_11_03 timeline: centuries and the war bar; years placed, retried and counted once; order, earlier, reigns, war', async () => {
+  const id = `${H11}/timeline`;
   const p = await open(id);
   const json = await loadJson(id);
   await waitFor(() => p.$$('.tl-row').length === 15);
@@ -2506,7 +2506,7 @@ await test('IST_10_03 timeline: centuries and the war bar; years placed, retried
   expect(answerShuffled(panel, war) === '1/1' && panel.querySelector('.mc-result') && war[0].explanation.includes('116 godina, ali sa prekidima'), '116 years');
 });
 
-// ---------------------------------------------------------------- IST_10 phase 3: cause and effect, France or England
+// ---------------------------------------------------------------- IST_11 phase 3: cause and effect, France or England
 const bdPart = (p, key) => p.$(`.md-part[data-part="${key}"]`);
 const bdCard = (part, label) => [...part.querySelectorAll('.bd-card')].find((b) => b.textContent === label);
 const bdSlots = (part) => [...part.querySelectorAll('.bd-slot')];
@@ -2526,8 +2526,8 @@ const bdFillGroups = (part, cfg) => {
   for (const g of cfg.groups) g.accepts.slice(0, g.size).forEach((card, i) => bdPut(part, card, `${g.id}.${i}`));
 };
 
-await test('IST_10_04 cause and effect: chains filled by tap or drag, wrong cards explained, only the first check counts', async () => {
-  const id = `${H10}/cause-effect`;
+await test('IST_11_04 cause and effect: chains filled by tap or drag, wrong cards explained, only the first check counts', async () => {
+  const id = `${H11}/cause-effect`;
   const p = await open(id);
   const json = await loadJson(id);
   await waitFor(() => bdPart(p, 'rise.0')?.querySelector('.bd-slot'));
@@ -2648,8 +2648,8 @@ await test('IST_10_04 cause and effect: chains filled by tap or drag, wrong card
   expect(rvSaved().exercises[id].results['final.0'].last.total === 6, 'six pairs reported');
 });
 
-await test('IST_10_05 France or England: split screen, sorting, institutions assembled, true/false with corrections, missing words', async () => {
-  const id = `${H10}/france-england`;
+await test('IST_11_05 France or England: split screen, sorting, institutions assembled, true/false with corrections, missing words', async () => {
+  const id = `${H11}/france-england`;
   const p = await open(id);
   const json = await loadJson(id);
   await waitFor(() => p.$$('.xp-hotspot').length === 2);
@@ -2723,12 +2723,12 @@ await test('IST_10_05 France or England: split screen, sorting, institutions ass
   expect(answerShuffled(panel, e.questions) === '4/4', 'all sentences');
 
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
-  const order = catalog.lessons.find((l) => l.code === 'IST_10').exercises.map((x) => x.id.split('/').pop());
+  const order = catalog.lessons.find((l) => l.code === 'IST_11').exercises.map((x) => x.id.split('/').pop());
   expect(order.join(',') === 'rulers-states,who-am-i,timeline,cause-effect,france-england,revision', order.join(','));
 });
 
-// ---------------------------------------------------------------- IST_11 phase 1: final challenge (whole lesson)
-const H11 = 'grade-06/history/IST_11';
+// ---------------------------------------------------------------- IST_10 phase 1: final challenge (whole lesson)
+const H10 = 'grade-06/history/IST_10';
 const modePart = (json, modeId) => json.modes.find((m) => m.id === modeId).parts[0];
 // Answers the current question of an assessment inside a tab panel, right or wrong; options may be shuffled.
 const asAnswer = (panel, bank, right) => {
@@ -2759,8 +2759,8 @@ const asAnswer = (panel, bank, right) => {
 };
 const asNext = (panel) => panel.querySelector('[data-focus="next"]').click();
 
-await test('IST_11_06 final challenge: 30 questions as cards, every tab keeps its own progress, oral answers scored by the student', async () => {
-  const id = `${H11}/final-challenge`;
+await test('IST_10_06 final challenge: 30 questions as cards, every tab keeps its own progress, oral answers scored by the student', async () => {
+  const id = `${H10}/final-challenge`;
   const p = await open(id);
   const json = await loadJson(id);
   const cards = modePart(json, 'cards');
@@ -2814,8 +2814,8 @@ await test('IST_11_06 final challenge: 30 questions as cards, every tab keeps it
   expect(answerShuffled(panel, modePart(json, 'matura').questions) === '2/2', 'two questions from test 2');
 });
 
-await test('IST_11_06 final challenge: quick revision of 15 with the key facts, full check of all 30 objectives, mastery by topic, repeat what I did not know', async () => {
-  const id = `${H11}/final-challenge`;
+await test('IST_10_06 final challenge: quick revision of 15 with the key facts, full check of all 30 objectives, mastery by topic, repeat what I did not know', async () => {
+  const id = `${H10}/final-challenge`;
   const p = await open(id);
   const json = await loadJson(id);
   const quick = modePart(json, 'quick-check');
@@ -2881,9 +2881,9 @@ await test('IST_11_06 final challenge: quick revision of 15 with the key facts, 
   expect(typed.length === 3 && typed.every((q) => q.explanation), 'three typed answers');
 });
 
-// ---------------------------------------------------------------- IST_11 phase 2: timeline, figures, cause and effect
-await test('IST_11_01 timeline: periods marked, five key dates, details; events placed on years and periods; years guessed; which came first', async () => {
-  const id = `${H11}/timeline`;
+// ---------------------------------------------------------------- IST_10 phase 2: timeline, figures, cause and effect
+await test('IST_10_01 timeline: periods marked, five key dates, details; events placed on years and periods; years guessed; which came first', async () => {
+  const id = `${H10}/timeline`;
   const p = await open(id);
   const json = await loadJson(id);
   await waitFor(() => visiblePanel(p)?.querySelector('.tl-row'));
@@ -2932,8 +2932,8 @@ await test('IST_11_01 timeline: periods marked, five key dates, details; events 
   expect(answerShuffled(panel, earlier, [0]) === '4/5', 'which came first');
 });
 
-await test('IST_11_02 who is who: figure cards with symbols, figures matched to deeds (Kliment and Naum together), who am I, do not mix them up', async () => {
-  const id = `${H11}/historical-figures`;
+await test('IST_10_02 who is who: figure cards with symbols, figures matched to deeds (Kliment and Naum together), who am I, do not mix them up', async () => {
+  const id = `${H10}/historical-figures`;
   const p = await open(id);
   const json = await loadJson(id);
   await waitFor(() => visiblePanel(p)?.querySelector('.cd-card'));
@@ -2977,8 +2977,8 @@ await test('IST_11_02 who is who: figure cards with symbols, figures matched to 
   expect(panel.textContent.includes(why), 'a mixed-up figure is explained');
 });
 
-await test('IST_11_03 cause and effect: story step by step with two causes side by side, story filled in, causes matched, why questions', async () => {
-  const id = `${H11}/cause-and-effect`;
+await test('IST_10_03 cause and effect: story step by step with two causes side by side, story filled in, causes matched, why questions', async () => {
+  const id = `${H10}/cause-and-effect`;
   const p = await open(id);
   const json = await loadJson(id);
   await waitFor(() => bdPart(p, 'story.0')?.querySelector('.bd-next'));
@@ -3022,13 +3022,13 @@ await test('IST_11_03 cause and effect: story step by step with two causes side 
   expect(whyPanel.querySelector('.mc-result'), 'why finished');
 
   const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
-  const order = catalog.lessons.find((l) => l.code === 'IST_11').exercises.map((x) => x.id.split('/').pop());
+  const order = catalog.lessons.find((l) => l.code === 'IST_10').exercises.map((x) => x.id.split('/').pop());
   expect(order.join(',') === 'timeline,historical-figures,cause-and-effect,slavic-scripts,christianization-of-serbs,final-challenge', order.join(','));
 });
 
-// ---------------------------------------------------------------- IST_11 phase 3: scripts, Christianization of the Serbs
-await test('IST_11_04 scripts: two panels with real letters, features sorted in three groups, script recognised, monuments', async () => {
-  const id = `${H11}/slavic-scripts`;
+// ---------------------------------------------------------------- IST_10 phase 3: scripts, Christianization of the Serbs
+await test('IST_10_04 scripts: two panels with real letters, features sorted in three groups, script recognised, monuments', async () => {
+  const id = `${H10}/slavic-scripts`;
   const p = await open(id);
   const json = await loadJson(id);
   await waitFor(() => p.$$('.xp-hotspot').length === 2);
@@ -3069,8 +3069,8 @@ await test('IST_11_04 scripts: two panels with real letters, features sorted in 
   expect(!JSON.stringify(mon).match(/Temnićki[^"]*\d{3,4}\./), 'no exact date for the Temnić inscription');
 });
 
-await test('IST_11_05 Serbs: two waves, facts sorted, evidence board, true/false with corrections, Serbs or Rus', async () => {
-  const id = `${H11}/christianization-of-serbs`;
+await test('IST_10_05 Serbs: two waves, facts sorted, evidence board, true/false with corrections, Serbs or Rus', async () => {
+  const id = `${H10}/christianization-of-serbs`;
   const p = await open(id);
   const json = await loadJson(id);
   await waitFor(() => p.$$('.xp-hotspot').length === 2);
@@ -3117,9 +3117,9 @@ await test('IST_11_05 Serbs: two waves, facts sorted, evidence board, true/false
   expect(panel.querySelector('.result .score').textContent === 'Tačno iz prvog pokušaja: 7/7', 'Serbs or Rus');
 });
 
-await test('IST_11 all six exercises: same facts everywhere, no uncertain attribution scored, no other lessons, no names of children', async () => {
+await test('IST_10 all six exercises: same facts everywhere, no uncertain attribution scored, no other lessons, no names of children', async () => {
   const slugs = ['timeline', 'historical-figures', 'cause-and-effect', 'slavic-scripts', 'christianization-of-serbs', 'final-challenge'];
-  const all = await Promise.all(slugs.map((s) => loadJson(`${H11}/${s}`)));
+  const all = await Promise.all(slugs.map((s) => loadJson(`${H10}/${s}`)));
   const text = JSON.stringify(all);
   expect(!/Elena/.test(text), 'no child names');
   expect(!/Vilijem|Kapet|Plantagenet|Stogodišnj/.test(text), 'nothing from other history lessons');
@@ -3137,7 +3137,7 @@ await test('IST_11 all six exercises: same facts everywhere, no uncertain attrib
   };
   walk(all);
   expect(scored.length > 60 && !scored.some((o) => /Kliment/.test(o) && /ćiril/i.test(o)), 'Cyrillic author never scored');
-  for (const [slug, json] of slugs.map((s, i) => [s, all[i]])) expect(json.subtitle === 'IST_11 · Pokrštavanje Slovena' && json.type === 'modes', `${slug} header`);
+  for (const [slug, json] of slugs.map((s, i) => [s, all[i]])) expect(json.subtitle === 'IST_10 · Pokrštavanje Slovena' && json.type === 'modes', `${slug} header`);
 });
 
 // ---------------------------------------------------------------- IST_12 phase 1: timeline, historical figures, compare the crusades
@@ -4144,6 +4144,35 @@ await test('Index: table of contents grouped by subject, plain links (no Notion 
   expect(cont && cont.textContent === 'IST_14 · Ponavljanje – cela lekcija' && cont.href.includes('store=test') && cont.href.includes('id=grade-06/history/IST_14/review'), `continue: ${cont?.href}`);
   expect(doc.querySelector('a[href*="IST_14/black-death"]').href.includes('theme=light'), 'links keep the theme');
   expect(doc.title.startsWith('Elenina škola') && doc.querySelector('h1').textContent === 'Elenina škola', 'title kept');
+});
+// ---------------------------------------------------------------- IST_10 and IST_11 swapped numbers
+await test('Lessons renumbered: Pokrštavanje Slovena is IST_10 and comes first, Procvat is IST_11; saved progress follows the lesson', async () => {
+  const catalog = await (await fetch(new URL('content/catalog.json', BASE))).json();
+  const history = catalog.lessons.filter((l) => l.subject === 'Istorija').map((l) => `${l.code} ${l.title}`);
+  expect(history[0] === 'IST_10 Pokrštavanje Slovena' && history[1] === 'IST_11 Procvat evropskih država u srednjem veku', history.join(' | '));
+  const scripts = await loadJson('grade-06/history/IST_10/slavic-scripts');
+  const revision = await loadJson('grade-06/history/IST_11/revision');
+  expect(scripts.exerciseId === 'IST_10_04' && scripts.subtitle.startsWith('IST_10 ·') && revision.exerciseId === 'IST_11_06' && revision.lessonLink.href === 'index.html#IST_11', 'ids, subtitles and links');
+  // progress saved under the old numbers (old IST_10/revision = Procvat, old IST_11/final-challenge = Pokrštavanje)
+  localStorage.setItem(TEST_STORE, JSON.stringify({ version: 1, exercises: {
+    'grade-06/history/IST_10/revision': { visited: '2026-12-01T10:00:00Z', parts: 0, results: {}, state: {} },
+    'grade-06/history/IST_11/timeline': { visited: '2026-12-01T09:00:00Z', parts: 1, results: { main: { best: { score: 5, total: 5 } } }, state: {} },
+  } }));
+  document.querySelector('iframe')?.remove();
+  const frame = document.createElement('iframe');
+  frame.src = new URL('index.html?theme=light&store=test', BASE).href;
+  document.body.append(frame);
+  await new Promise((r) => { frame.onload = r; });
+  const doc = frame.contentDocument;
+  await waitFor(() => doc.getElementById('IST_11'));
+  const saved = JSON.parse(localStorage.getItem(TEST_STORE));
+  expect(saved.exercises['grade-06/history/IST_11/revision'] && saved.exercises['grade-06/history/IST_10/timeline']?.results.main && !saved.exercises['grade-06/history/IST_10/revision'], JSON.stringify(Object.keys(saved.exercises)));
+  expect(saved.migrations.includes('swap-IST_10-IST_11'), 'migration recorded');
+  expect(doc.querySelector('#IST_10 .pg-lesson-summary').textContent === 'Urađeno 1/6 vežbi', doc.querySelector('#IST_10 .pg-lesson-summary').textContent);
+  expect([...doc.querySelectorAll('#predmet-istorija > .lesson')].map((s) => s.id).slice(0, 2).join() === 'IST_10,IST_11', 'order on the index');
+  frame.contentWindow.location.reload();
+  await new Promise((r) => { frame.onload = r; });
+  expect(JSON.parse(localStorage.getItem(TEST_STORE)).exercises['grade-06/history/IST_11/revision'], 'not swapped back on the next load');
 });
 // ---------------------------------------------------------------- progress saved in the browser
 const savedProgress = () => JSON.parse(localStorage.getItem(TEST_STORE) ?? 'null');

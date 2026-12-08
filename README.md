@@ -59,10 +59,10 @@ content/grade-06/biology/BIO_13/ respiratory-organs, air-path, animal-respiratio
                                 breathing-simulation, gas-exchange, venn-diagram, quiz
 content/grade-06/biology/BIO_14/ blood-composition, blood-vessels, heart-anatomy,
                                 blood-circulation, animal-circulation, pulse-experiment
-content/grade-06/history/IST_10/ rulers-states, who-am-i, timeline, cause-effect,
-                                france-england, revision
-content/grade-06/history/IST_11/ timeline, historical-figures, cause-and-effect, slavic-scripts,
+content/grade-06/history/IST_10/ timeline, historical-figures, cause-and-effect, slavic-scripts,
                                 christianization-of-serbs, final-challenge
+content/grade-06/history/IST_11/ rulers-states, who-am-i, timeline, cause-effect,
+                                france-england, revision
 content/grade-06/history/IST_12/ timeline, crusades-map, historical-figures, compare-crusades,
                                 knightly-orders, cause-and-effect, final-challenge
 content/grade-06/history/IST_14/ rise-of-towns, medieval-town, crafts-and-trade, society-and-life,
@@ -102,7 +102,7 @@ order on every start), a picture per question `"image": { "src": "images/x.svg",
 shared drawing `"figure": { "image", "alt", "state" }` with `"highlight": ["svg-id"]` per question
 (`"size": "small"` for a small decorative picture).
 
-More options (IST_10 "Ko sam ja?"):
+More options (IST_11 "Ko sam ja?"):
 
 - `"shuffleOptions": true` mixes the options of every question (the right one is followed).
 - `"optionFeedback": ["", "why this option is wrong", …]` per question, aligned with `options`.
@@ -387,7 +387,7 @@ score, correct/wrong counts, percent, "Oblasti koje si savladala" / "Oblasti koj
 ponoviti" (by topic) and a review with explanations. "Ponovi pogrešne odgovore" starts a
 session of only the wrong questions; `lessonLink` gets the current `theme` added.
 
-More (IST_11 "Završni izazov"):
+More (IST_10 "Završni izazov"):
 
 - `"kind": "text"` – a typed answer, checked leniently like `recall` (`answer`, `accept`).
 - `"kind": "match"` – `"pairs": [{ "left", "right" }]`, a dropdown of the right-hand values per
@@ -432,7 +432,7 @@ from lesson to lesson; the engine has no lesson content in it.
 {
   "type": "revision",
   "title": "Vežba 6 – Veliko ponavljanje",
-  "lessonLink": { "href": "index.html#IST_10", "label": "Vrati se na lekciju" },
+  "lessonLink": { "href": "index.html#IST_11", "label": "Vrati se na lekciju" },
   "topics": [{ "id": "france", "title": "Francuska" }],
   "questions": [{
     "id": "10.8", "topicId": "france",
@@ -697,7 +697,7 @@ Natural Earth (public domain).
 Coastlines and rivers in `content/grade-06/history/IST_12/images/crusades-map.svg` come from
 Natural Earth (public domain); the routes are representative and the borders approximate.
 
-Letter shapes in `content/grade-06/history/IST_11/images/scripts.svg` and `sample-*.svg`
+Letter shapes in `content/grade-06/history/IST_10/images/scripts.svg` and `sample-*.svg`
 are glyph outlines taken from fonts, not photographs of manuscripts:
 Glagolitic from Noto Sans Glagolitic (SIL Open Font License 1.1),
 Cyrillic from PT Serif (ParaType Free Font License).
